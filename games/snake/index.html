@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>黑金贪吃蛇 · 雨果游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCONFIN</b> · 雨果游戏</div>
+    <div class="toolbar">
+      <button class="gbtn" id="pauseBtn">⏸ 暂停</button>
+      <button class="gbtn primary" id="newBtn">新游戏</button>
+      <button class="gbtn" id="soundBtn">🔊 音效</button>
+    </div>
+  </div>
+  <div class="ghead"><h1>黑金贪吃蛇 <span>Snake</span></h1><p>黑金质感经典复刻：吃食物变长，别撞墙，也别咬到自己。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box hi"><span>最高分</span><b id="best">0</b></div>
+    <div class="score-box"><span>长度</span><b id="len">3</b></div>
+  </div>
+  <div class="stage panel">
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas" width="440" height="440"></canvas>
+      <div class="overlay" id="overlay">
+        <div class="big">🐍</div>
+        <h2 id="ovTitle">准备出发</h2>
+        <p id="ovText">方向键 / WASD 转向，手机可滑动或使用下方按钮。</p>
+        <div class="row"><button class="gbtn primary" id="startBtn">开始游戏</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="dpads">
+    <button class="dpad" data-dir="up">↑</button>
+    <button class="dpad" data-dir="left">←</button>
+    <button class="dpad" data-dir="down">↓</button>
+    <button class="dpad" data-dir="right">→</button>
+  </div>
+  <div class="tips">每吃一颗食物 +10 分并加速；每 5 颗食物出现一颗限时金星（+50 分）。撞墙或撞到自己即结束。</div>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

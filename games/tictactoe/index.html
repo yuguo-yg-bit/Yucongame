@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>井字棋 · 雨果游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCONFIN</b> · 雨果游戏</div>
+    <div class="toolbar">
+      <button class="gbtn primary" id="newBtn">新一局</button>
+    </div>
+  </div>
+  <div class="ghead"><h1>井字棋 <span>Tic Tac Toe</span></h1><p>三子连线即获胜。你能打败无敌 AI 吗？</p></div>
+  <div class="row" style="margin-bottom:10px">
+    <button class="gbtn lvbtn active" data-mode="ai">🤖 人机对战</button>
+    <button class="gbtn lvbtn" data-mode="pvp">👥 双人对战</button>
+    <button class="gbtn" id="diffBtn">AI 难度：普通</button>
+  </div>
+  <div class="scores">
+    <div class="score-box"><span>你的胜场</span><b id="win">0</b></div>
+    <div class="score-box"><span>平局</span><b id="draw">0</b></div>
+    <div class="score-box hi"><span>对手胜场</span><b id="lose">0</b></div>
+  </div>
+  <div class="stage panel">
+    <div id="tttBoard"></div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big" id="ovIcon">🎉</div>
+      <h2 id="ovTitle">你赢了！</h2>
+      <p id="ovText"></p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">再来一局</button></div>
+    </div>
+  </div>
+  <div class="tips">你执 <span style="color:var(--lime)">✕</span>，AI 执 <span style="color:#7dd3fc">○</span>。无敌模式下 AI 永不犯错，平局就是胜利。</div>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

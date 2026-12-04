@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>记忆翻牌 · 雨果游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .mcard .back { color: rgba(163,230,53,.55); font-size: 22px; }
+  .mcard.matched .front { color: #fff; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCONFIN</b> · 雨果游戏</div>
+    <div class="toolbar">
+      <button class="gbtn primary" id="newBtn">新游戏</button>
+    </div>
+  </div>
+  <div class="ghead"><h1>记忆翻牌 <span>Memory</span></h1><p>翻开两张找出相同图案，用最少的步数完成配对。</p></div>
+  <div class="row" style="margin-bottom:12px">
+    <button class="gbtn lvbtn active" data-lv="easy">轻松 4×4</button>
+    <button class="gbtn lvbtn" data-lv="hard">挑战 4×5</button>
+  </div>
+  <div class="scores">
+    <div class="score-box"><span>步数</span><b id="moves">0</b></div>
+    <div class="score-box"><span>用时</span><b id="time">00:00</b></div>
+    <div class="score-box hi"><span>最佳步数</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel">
+    <div id="memoryBoard"></div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🎉</div>
+      <h2>全部配对成功！</h2>
+      <p id="ovText"></p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">再玩一次</button></div>
+    </div>
+  </div>
+  <div class="tips">连续翻开两张卡牌，图案相同即可配对消除。全部配对完成即获胜。</div>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

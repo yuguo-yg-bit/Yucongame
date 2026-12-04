@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>数独 · 雨果游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .sudoku-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  .status { text-align: center; min-height: 18px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCONFIN</b> · 雨果游戏</div>
+    <div class="toolbar"><button class="gbtn primary" id="newBtn">新一局</button></div>
+  </div>
+  <div class="ghead"><h1>数独 <span>Sudoku</span></h1><p>每一行、每一列、每个九宫格填入 1–9，不重复。</p></div>
+  <div class="row" style="margin-bottom:10px">
+    <button class="gbtn lvbtn active" data-lv="easy">简单</button>
+    <button class="gbtn lvbtn" data-lv="mid">中等</button>
+    <button class="gbtn lvbtn" data-lv="hard">困难</button>
+  </div>
+  <div class="scores">
+    <div class="score-box"><span>用时</span><b id="time">00:00</b></div>
+    <div class="score-box"><span>提示</span><b id="hints">3</b></div>
+    <div class="score-box hi"><span>最佳纪录</span><b id="best">--:--</b></div>
+  </div>
+  <div class="stage panel">
+    <div>
+      <div id="sudokuBoard"></div>
+      <div class="num-pad" id="numPad"></div>
+      <div class="sudoku-actions">
+        <button class="gbtn" id="eraseBtn">⌫ 擦除</button>
+        <button class="gbtn" id="noteBtn">✏️ 笔记：关</button>
+        <button class="gbtn" id="checkBtn">✓ 检查</button>
+        <button class="gbtn" id="hintBtn">💡 提示</button>
+      </div>
+      <div class="status" id="status">点击格子，再选择数字填入</div>
+      <div class="overlay hidden" id="overlay">
+        <div class="big">🧩</div>
+        <h2>数独完成！</h2>
+        <p id="ovText"></p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">再来一局</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="tips">选中格子后点击数字填入；<kbd>笔记</kbd> 模式可标记候选数字。同行、同列、同宫的数字会高亮显示。</div>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>钢琴块 · 雨果游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .tileKeys { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+  .tileKeys span { width: 46px; height: 34px; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--line); color: var(--soft); font-size: 12px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCONFIN</b> · 雨果游戏</div>
+    <div class="toolbar">
+      <button class="gbtn" id="pauseBtn">⏸ 暂停</button>
+      <button class="gbtn primary" id="newBtn">重新开始</button>
+      <button class="gbtn" id="soundBtn">🔊 音效</button>
+    </div>
+  </div>
+  <div class="ghead"><h1>钢琴块 <span>Piano Tiles</span></h1><p>只点绿色块，点错或漏掉就结束。连击越高，速度越快！</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box hi"><span>最高分</span><b id="best">0</b></div>
+    <div class="score-box"><span>连击</span><b id="combo">0</b></div>
+  </div>
+  <div class="stage panel">
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas" width="400" height="600"></canvas>
+      <div class="overlay" id="overlay">
+        <div class="big">🎹</div>
+        <h2 id="ovTitle">准备演奏</h2>
+        <p id="ovText">点击绿块，避开空白。键盘 D F J K 对应四条轨道。</p>
+        <div class="row"><button class="gbtn primary" id="startBtn">开始演奏</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="tileKeys"><span>D</span><span>F</span><span>J</span><span>K</span></div>
+  <div class="tips">点击 / 触摸绿色方块，切勿碰到空白区域。方块下落速度会随分数持续提升。</div>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

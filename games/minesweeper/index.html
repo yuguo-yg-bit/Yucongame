@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>扫雷 · 雨果游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .board-scroll { overflow: auto; max-width: 100%; padding-bottom: 6px; }
+  .lvbtn.active { background: rgba(34,197,94,.25); border-color: var(--line-strong); color: var(--soft); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCONFIN</b> · 雨果游戏</div>
+    <div class="toolbar">
+      <button class="gbtn primary" id="newBtn">重新开始</button>
+      <button class="gbtn" id="flagBtn">🚩 插旗模式：关</button>
+    </div>
+  </div>
+  <div class="ghead"><h1>扫雷 <span>Minesweeper</span></h1><p>根据数字推理雷的位置，找出所有安全格子！</p></div>
+  <div class="row" style="margin-bottom:12px">
+    <button class="gbtn lvbtn active" data-lv="easy">初级 9×9</button>
+    <button class="gbtn lvbtn" data-lv="mid">中级 16×16</button>
+    <button class="gbtn lvbtn" data-lv="hard">高级 16×30</button>
+  </div>
+  <div class="scores">
+    <div class="score-box"><span>剩余雷数</span><b id="mines">10</b></div>
+    <div class="score-box"><span>用时</span><b id="time">00:00</b></div>
+    <div class="score-box hi"><span>最佳纪录</span><b id="best">--:--</b></div>
+  </div>
+  <div class="stage panel">
+    <div class="board-scroll"><div id="mineBoard"></div></div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big" id="ovIcon">🎉</div>
+      <h2 id="ovTitle">扫雷成功！</h2>
+      <p id="ovText"></p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">再来一局</button></div>
+    </div>
+  </div>
+  <div class="tips">左键翻开格子，右键插旗。手机上可开启「插旗模式」后点击插旗。第一次点击永远安全。</div>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

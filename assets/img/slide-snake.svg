@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0b08"/><stop offset=".55" stop-color="#1a150c"/><stop offset="1" stop-color="#070a07"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#f4c95d"/><stop offset="1" stop-color="#b8860b"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#f4c95d" stop-opacity=".28"/><stop offset="1" stop-color="#f4c95d" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="440" fill="url(#bg)"/>
+  <circle cx="890" cy="220" r="320" fill="url(#glow)"/>
+  <g opacity=".1" stroke="#f4c95d" stroke-width="1">
+    <path d="M0 55H1200M0 110H1200M0 165H1200M0 220H1200M0 275H1200M0 330H1200M0 385H1200"/>
+    <path d="M55 0V440M110 0V440M165 0V440M220 0V440M275 0V440M330 0V440M385 0V440M440 0V440M495 0V440"/>
+  </g>
+  <g transform="translate(690 50)">
+    <rect width="430" height="340" rx="14" fill="#0d0f0a" stroke="#6b5417" stroke-width="2"/>
+    <g fill="url(#gold)">
+      <rect x="40" y="220" width="38" height="38" rx="9"/>
+      <rect x="82" y="220" width="38" height="38" rx="9"/>
+      <rect x="124" y="220" width="38" height="38" rx="9"/>
+      <rect x="166" y="220" width="38" height="38" rx="9"/>
+      <rect x="208" y="220" width="38" height="38" rx="9"/>
+      <rect x="250" y="220" width="38" height="38" rx="9"/>
+      <rect x="250" y="178" width="38" height="38" rx="9"/>
+      <rect x="250" y="136" width="38" height="38" rx="9"/>
+      <rect x="292" y="136" width="38" height="38" rx="9"/>
+      <rect x="334" y="136" width="38" height="38" rx="9"/>
+      <rect x="334" y="94" width="38" height="38" rx="9"/>
+      <rect x="334" y="52" width="38" height="38" rx="9"/>
+    </g>
+    <circle cx="363" cy="71" r="4" fill="#140f04"/>
+    <circle cx="376" cy="71" r="4" fill="#140f04"/>
+    <g>
+      <circle cx="124" cy="94" r="17" fill="#e2392e"/>
+      <circle cx="124" cy="94" r="8" fill="#ff8a6b"/>
+      <path d="M124 77c4-9 12-12 18-9-3 7-9 11-18 9z" fill="#4ade80"/>
+    </g>
+    <text x="20" y="316" font-family="Arial" font-size="14" fill="#f4c95d" letter-spacing="2">SCORE 01280 · BEST 05420</text>
+  </g>
+  <g font-family="Arial, 'Microsoft YaHei', sans-serif" transform="translate(66 0)">
+    <text x="0" y="150" font-size="20" fill="#f4c95d" font-weight="700" letter-spacing="6">ARCADE CLASSIC · 03</text>
+    <text x="-4" y="246" font-size="68" font-weight="900" fill="url(#gold)">黑金贪吃蛇</text>
+    <text x="0" y="300" font-size="26" fill="#e9d9a8" font-weight="700">经典复刻，越吃越长</text>
+    <text x="0" y="342" font-size="16" fill="#a99e7f">方向键 / WASD / 触屏滑动 · 逐步加速</text>
+    <rect x="0" y="404" width="180" height="44" rx="22" fill="#f4c95d"/>
+    <text x="90" y="432" font-size="15" fill="#181203" font-weight="800" text-anchor="middle">立即挑战 →</text>
+  </g>
+</svg>

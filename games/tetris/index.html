@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>俄罗斯方块 · 雨果游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .tetris-side { display: flex; gap: 16px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+  .next-box { padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.03); text-align: center; }
+  .next-box h4 { margin: 0 0 8px; font-size: 12px; color: var(--muted); letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCONFIN</b> · 雨果游戏</div>
+    <div class="toolbar">
+      <button class="gbtn" id="pauseBtn">⏸ 暂停</button>
+      <button class="gbtn primary" id="newBtn">新游戏</button>
+      <button class="gbtn" id="soundBtn">🔊 音效</button>
+    </div>
+  </div>
+  <div class="ghead"><h1>俄罗斯方块 <span>Tetris</span></h1><p>旋转、移动、消行。方块永不停落！</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box hi"><span>最高分</span><b id="best">0</b></div>
+    <div class="score-box"><span>消行</span><b id="lines">0</b></div>
+    <div class="score-box"><span>等级</span><b id="level">1</b></div>
+  </div>
+  <div class="stage panel">
+    <div class="tetris-side">
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="300" height="600"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="big">🧱</div>
+          <h2 id="ovTitle">准备开始</h2>
+          <p id="ovText">方向键移动，↑ / X 旋转，空格直接落底。</p>
+          <div class="row"><button class="gbtn primary" id="startBtn">开始游戏</button></div>
+        </div>
+      </div>
+      <div class="next-box"><h4>NEXT</h4><canvas id="nextCanvas" width="140" height="120"></canvas></div>
+    </div>
+  </div>
+  <div class="tips"><kbd>←</kbd><kbd>→</kbd> 移动 · <kbd>↓</kbd> 加速下落 · <kbd>↑</kbd>/<kbd>X</kbd> 顺时针旋转 · <kbd>Z</kbd> 逆时针 · <kbd>空格</kbd> 硬降 · <kbd>P</kbd> 暂停<br>消 1/2/3/4 行分别得 100/300/500/800 × 等级分。</div>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
