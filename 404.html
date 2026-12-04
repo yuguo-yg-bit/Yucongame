@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>页面走丢了 · 玉国游戏</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#06110d;--line:rgba(74,222,128,.18);--green:#4ade80;--green2:#22c55e;--txt:#e8f5ee;--muted:#93a99d}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 45% at 50% 22%,rgba(34,197,94,.16),transparent 70%);pointer-events:none}
+.wrap{width:min(1080px,92vw);margin:0 auto}
+header{padding:22px 0;border-bottom:1px solid var(--line);position:relative;z-index:1}
+.nav{display:flex;align-items:center}
+.brand{display:flex;align-items:center;gap:11px;color:var(--txt);text-decoration:none;font-weight:800;font-size:18px}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--green),var(--green2));color:#04140c;display:grid;place-items:center;font-size:19px;font-weight:900}
+.brand small{display:block;font-size:9px;letter-spacing:.22em;color:var(--green);font-weight:700;margin-top:1px}
+main{flex:1;display:grid;place-items:center;padding:48px 0 60px;position:relative;z-index:1}
+.box{text-align:center;max-width:560px}
+.code{font-size:clamp(96px,20vw,180px);line-height:.9;font-weight:900;letter-spacing:-.05em;background:linear-gradient(180deg,#86efac,#16a34a);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 12px}
+h1{font-size:clamp(24px,5vw,34px);margin:0 0 12px}
+p{color:var(--muted);font-size:15px;line-height:1.8;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:12px;background:linear-gradient(135deg,var(--green),var(--green2));color:#04140c;font-weight:800;text-decoration:none;font-size:15px;box-shadow:0 10px 30px rgba(34,197,94,.25)}
+.btn:hover{filter:brightness(1.08)}
+.quick{margin-top:42px;padding-top:26px;border-top:1px solid var(--line)}
+.quick>span{display:block;color:var(--muted);font-size:12px;margin-bottom:14px;letter-spacing:.05em}
+.links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.links a{display:flex;align-items:center;gap:7px;padding:9px 15px;border:1px solid var(--line);border-radius:10px;color:var(--txt);text-decoration:none;font-size:13px;background:rgba(255,255,255,.02)}
+.links a:hover{border-color:var(--green);color:var(--green)}
+.links svg{width:16px;height:16px;stroke:var(--green);fill:none;stroke-width:1.8}
+footer{padding:20px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center;position:relative;z-index:1}
+@media(max-width:600px){header{padding:16px 0}main{padding:36px 0 44px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" id="homeBrand" href="/"><span class="brand-mark">Y</span><span>玉国游戏<small>YUCON GAME</small></span></a>
+</div></header>
+<main><div class="wrap"><div class="box">
+  <div class="code">404</div>
+  <h1>这里好像没有游戏</h1>
+  <p>你要找的页面走丢啦，好玩的都在大厅里，回去挑一个开玩吧！</p>
+  <a class="btn" id="homeBtn" href="/">返回游戏大厅</a>
+  <div class="quick">
+    <span>或者试试这些热门游戏</span>
+    <div class="links">
+      <a data-game="2048"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>2048</a>
+      <a data-game="piano-tiles"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 5v9M12 5v9M17 5v9"/></svg>钢琴块</a>
+      <a data-game="snake"><svg viewBox="0 0 24 24"><path d="M4 18h5a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3h3"/><circle cx="19" cy="6" r="1.6"/></svg>黑金贪吃蛇</a>
+    </div>
+  </div>
+</div></div></main>
+<footer>玉国游戏 · YUCON GAME — 点击即玩，快乐随行</footer>
+<script>
+(function(){
+  var base = location.pathname.indexOf('/Yucongame') === 0 ? '/Yucongame/' : '/';
+  var home = document.getElementById('homeBrand');
+  var btn = document.getElementById('homeBtn');
+  if(home) home.href = base;
+  if(btn) btn.href = base;
+  var favicon = document.querySelector('link[rel="icon"]');
+  if(favicon) favicon.href = base + 'assets/img/favicon.svg';
+  var links = document.querySelectorAll('[data-game]');
+  for(var i=0;i<links.length;i++){
+    links[i].href = base + 'games/' + links[i].getAttribute('data-game') + '/index.html';
+  }
+})();
+</script>
+</body>
+</html>
