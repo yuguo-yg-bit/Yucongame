@@ -2,7 +2,7 @@
 
 一个点开即玩的经典小游戏合集，纯 HTML / CSS / JavaScript 实现，无需构建、无需依赖、无需后端。
 
-在线地址：<https://yuguo-yg-bit.github.io/yuconfin/>
+在线地址：<https://yuguo-yg-bit.github.io/Yucongame/>
 
 ## 游戏列表
 
