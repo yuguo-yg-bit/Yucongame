@@ -50,6 +50,7 @@
         let b = 0; try { b = Number(localStorage.getItem('yuconfin_' + bestKey())) || 0; } catch (e) {}
         const isNew = !b || moves < b;
         if (isNew) { try { localStorage.setItem('yuconfin_' + bestKey(), String(moves)); } catch (e) {} }
+        if (window.YG_ACCOUNT) YG_ACCOUNT.reportSpeed('memory', moves);
         ovText.textContent = '共 ' + moves + ' 步，用时 ' + YG.fmtTime(seconds) + (isNew ? ' 🎉 新纪录！' : '');
         updateHud(); overlay.classList.remove('hidden'); YG.good();
       }

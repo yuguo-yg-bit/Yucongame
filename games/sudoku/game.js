@@ -165,6 +165,7 @@
       done = true; clearInterval(timer);
       const b = bestTime(); const isNew = !b || seconds < b;
       if (isNew) { try { localStorage.setItem('yuconfin_' + bestKey(), String(seconds)); } catch (e) {} }
+        if (window.YG_ACCOUNT) YG_ACCOUNT.reportSpeed('sudoku', seconds);
       ovText.textContent = '用时 ' + YG.fmtTime(seconds) + (isNew ? ' 🎉 新纪录！' : '');
       updateHud(); overlay.classList.remove('hidden'); YG.good();
     }
