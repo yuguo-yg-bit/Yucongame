@@ -5,6 +5,15 @@
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <title>黑金贪吃蛇 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .joystick { position: absolute; right: 18px; bottom: 18px; width: 104px; height: 104px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,201,93,.12), rgba(0,0,0,.35)); border: 2px solid rgba(244,201,93,.45);
+    touch-action: none; z-index: 4; display: grid; place-items: center; }
+  .joystick::before { content: ''; position: absolute; inset: 14px; border-radius: 50%; border: 1px dashed rgba(244,201,93,.25); }
+  .joy-knob { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg,#fff3bd,#d4a017);
+    box-shadow: 0 4px 14px rgba(0,0,0,.5); pointer-events: none; }
+  .fs-hint { position: absolute; left: 12px; bottom: 12px; color: rgba(233,247,239,.4); font-size: 11px; z-index: 3; }
+</style>
 </head>
 <body>
 <div class="page">
@@ -12,35 +21,32 @@
     <a class="back" href="../../index.html">← 返回游戏大厅</a>
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div><span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
     <div class="toolbar">
+      <button class="gbtn" id="fullBtn">⛶ 全屏</button>
       <button class="gbtn" id="pauseBtn">⏸ 暂停</button>
       <button class="gbtn primary" id="newBtn">新游戏</button>
       <button class="gbtn" id="soundBtn">🔊 音效</button>
     </div>
   </div>
-  <div class="ghead"><h1>黑金贪吃蛇 <span>Snake</span></h1><p>黑金质感经典复刻：吃食物变长，别撞墙，也别咬到自己。</p></div>
+  <div class="ghead"><h1>黑金贪吃蛇 <span>Snake World</span></h1><p>1600×1600 自由世界：拖动摇杆任意转向，吞食光点成长，撞上别的蛇就会化作食物。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
     <div class="score-box hi"><span>最高分</span><b id="best">0</b></div>
-    <div class="score-box"><span>长度</span><b id="len">3</b></div>
+    <div class="score-box"><span>长度</span><b id="len">20</b></div>
   </div>
   <div class="stage panel">
     <div class="canvas-wrap">
-      <canvas id="gameCanvas" width="440" height="440"></canvas>
+      <canvas id="gameCanvas" width="520" height="520"></canvas>
+      <div class="joystick" id="joystick"><div class="joy-knob" id="joyKnob"></div></div>
+      <span class="fs-hint">鼠标移动 / 方向键 / 摇杆 控制方向</span>
       <div class="overlay" id="overlay">
         <div class="big">🐍</div>
-        <h2 id="ovTitle">准备出发</h2>
-        <p id="ovText">方向键 / WASD 转向，手机可滑动或使用下方按钮。</p>
+        <h2 id="ovTitle">走进蛇之世界</h2>
+        <p id="ovText">拖动右下角摇杆任意转向，去吃彩色光点让自己变长。碰到别的蛇身体就会死，但它们也会变成你的食物。自己穿过自己完全没事。</p>
         <div class="row"><button class="gbtn primary" id="startBtn">开始游戏</button></div>
       </div>
     </div>
   </div>
-  <div class="dpads">
-    <button class="dpad" data-dir="up">↑</button>
-    <button class="dpad" data-dir="left">←</button>
-    <button class="dpad" data-dir="down">↓</button>
-    <button class="dpad" data-dir="right">→</button>
-  </div>
-  <div class="tips">每吃一颗食物 +10 分并加速；每 5 颗食物出现一颗限时金星（+50 分）。撞墙或撞到自己即结束。</div>
+  <div class="tips">控制：电脑用鼠标移动或方向键 / WASD，手机拖动右下角摇杆。世界 1600×1600，摄像机跟随你移动，右下角是小地图。撞墙不会死，撞到别的蛇才会。</div>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

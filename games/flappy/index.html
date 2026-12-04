@@ -5,6 +5,14 @@
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <title>像素鸟 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .mode-select { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 4px 0 18px; }
+  .mode-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; transition: .18s; }
+  .mode-btn:hover { border-color: var(--line-strong); color: var(--text); }
+  .mode-btn.active { background: linear-gradient(135deg,#4ade80,#16a34a); color: #04140c; border-color: transparent; }
+  .mode-now { color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .mode-now b { color: var(--green-light); }
+</style>
 </head>
 <body>
 <div class="page">
@@ -16,7 +24,13 @@
       <button class="gbtn" id="soundBtn">🔊 音效</button>
     </div>
   </div>
-  <div class="ghead"><h1>像素鸟 <span>Flappy Bird</span></h1><p>轻点起飞，穿过管道。就那么简单，也没那么简单。</p></div>
+  <div class="ghead"><h1>像素鸟 <span>Flappy Bird</span></h1><p>选择难度，轻点起飞，穿过管道。撞到就结束，看你能飞多远。</p></div>
+  <div class="mode-select">
+    <button class="mode-btn" data-mode="easy">🌱 简单</button>
+    <button class="mode-btn active" data-mode="normal">⚡ 普通</button>
+    <button class="mode-btn" data-mode="hard">🔥 困难</button>
+    <span class="mode-now">当前：<b id="modeLabel">普通</b></span>
+  </div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
     <div class="score-box hi"><span>最高分</span><b id="best">0</b></div>
@@ -32,7 +46,7 @@
       </div>
     </div>
   </div>
-  <div class="tips">按 <kbd>空格</kbd>、<kbd>↑</kbd> 或点击画面振翅。每次穿越管道得 1 分，速度随得分提升。</div>
+  <div class="tips">按 <kbd>空格</kbd>、<kbd>↑</kbd> 或点击画面振翅。三档难度各自记录最高分；每穿越一根管道得 1 分，管道间隙随得分收紧、速度持续提升。碰到管道或地面立即结束。</div>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

@@ -8,6 +8,12 @@
 <style>
   .tileKeys { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
   .tileKeys span { width: 46px; height: 34px; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--line); color: var(--soft); font-size: 12px; font-weight: 700; }
+  .song-select { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 4px 0 18px; }
+  .song-btn { padding: 8px 14px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; transition: .18s; }
+  .song-btn:hover { border-color: var(--line-strong); color: var(--text); }
+  .song-btn.active { background: linear-gradient(135deg,#4ade80,#16a34a); color: #04140c; border-color: transparent; }
+  .song-now { color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .song-now b { color: var(--green-light); }
 </style>
 </head>
 <body>
@@ -21,25 +27,32 @@
       <button class="gbtn" id="soundBtn">🔊 音效</button>
     </div>
   </div>
-  <div class="ghead"><h1>钢琴块 <span>Piano Tiles</span></h1><p>只点绿色块，点错或漏掉就结束。连击越高，速度越快！</p></div>
+  <div class="ghead"><h1>钢琴块 <span>Piano Tiles</span></h1><p>选一首曲子，按序点击音符块奏出旋律。金色长块分更高，三次机会，尽情演奏。</p></div>
+  <div class="song-select">
+    <button class="song-btn active" data-song="twinkle">⭐ 小星星</button>
+    <button class="song-btn" data-song="ode">🎵 欢乐颂</button>
+    <button class="song-btn" data-song="canon">🎶 卡农</button>
+    <span class="song-now">当前：<b id="songLabel">小星星</b></span>
+  </div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
     <div class="score-box hi"><span>最高分</span><b id="best">0</b></div>
     <div class="score-box"><span>连击</span><b id="combo">0</b></div>
+    <div class="score-box"><span>机会</span><b id="life">♥♥♥</b></div>
   </div>
   <div class="stage panel">
     <div class="canvas-wrap">
       <canvas id="gameCanvas" width="400" height="600"></canvas>
       <div class="overlay" id="overlay">
         <div class="big">🎹</div>
-        <h2 id="ovTitle">准备演奏</h2>
-        <p id="ovText">点击绿块，避开空白。键盘 D F J K 对应四条轨道。</p>
+        <h2 id="ovTitle">准备演奏 · 小星星</h2>
+        <p id="ovText">点击绿块（金色长块分更高），按曲目顺序奏出旋律。漏掉或点错只扣一次机会，共三次。键盘 D F J K 对应四条轨道。</p>
         <div class="row"><button class="gbtn primary" id="startBtn">开始演奏</button></div>
       </div>
     </div>
   </div>
   <div class="tileKeys"><span>D</span><span>F</span><span>J</span><span>K</span></div>
-  <div class="tips">点击 / 触摸绿色方块，切勿碰到空白区域。方块下落速度会随分数持续提升。</div>
+  <div class="tips">点击 / 触摸绿色音符块按序奏出旋律，金色长块分更高。漏掉音符或点错空白会扣一次机会（共三次），三次用完才结束。每首曲目独立记录最高分。</div>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
