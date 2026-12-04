@@ -1,4 +1,4 @@
-/* 雨果游戏 · 通用工具：本地最高分 / 合成音效 / 随机数 */
+/* 玉国游戏 · 通用工具：本地最高分 / 合成音效 / 随机数 */
 window.YG = (function () {
   let ctx = null;
   let soundOn = true;

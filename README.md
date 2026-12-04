@@ -1,4 +1,4 @@
-# 雨果游戏 · YUCONFIN
+# 玉国游戏 · YUCON GAME
 
 一个点开即玩的经典小游戏合集，纯 HTML / CSS / JavaScript 实现，无需构建、无需依赖、无需后端。
 
