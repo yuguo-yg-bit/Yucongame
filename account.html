@@ -50,6 +50,7 @@
 <div class="acct-wrap">
   <div class="acct-head">
     <a class="back" href="index.html">← 返回游戏大厅</a>
+    <span data-userbar data-href="account.html" style="margin-left:auto;margin-right:14px"></span>
     <a class="brand" href="index.html" style="font-size:16px"><span class="brand-mark">Y</span><span>玉国游戏<small>YUCON GAME</small></span></a>
   </div>
   <div class="acct-grid">
@@ -100,6 +101,7 @@
 </div>
 <script src="assets/js/secure.js"></script>
 <script src="assets/js/account.js"></script>
+<script src="assets/js/userbar.js"></script>
 <script>
 (function(){
   var A = window.YG_ACCOUNT;
@@ -169,7 +171,7 @@
   document.getElementById('loginForm').onsubmit=function(e){
     e.preventDefault(); var m=document.getElementById('liMsg'); m.className='msg'; m.textContent='登录中…';
     A.login(document.getElementById('liEmail').value, document.getElementById('liPass').value)
-      .then(function(u){A.setSession(u);m.className='msg ok';m.textContent='登录成功！';refreshUser();})
+      .then(function(u){A.setSession(u);m.className='msg ok';m.textContent='登录成功！';refreshUser();window.YG_USERBAR.render();})
       .catch(function(err){m.className='msg err';m.textContent=err.message;});
   };
   document.getElementById('regForm').onsubmit=function(e){
@@ -177,10 +179,10 @@
     A.register(document.getElementById('reEmail').value, document.getElementById('rePass').value,
       document.getElementById('reBirth').value, document.getElementById('reGender').value,
       document.getElementById('reNick').value)
-      .then(function(u){A.setSession(u);m.className='msg ok';m.textContent='注册成功，已自动登录！';refreshUser();loadLb();})
+      .then(function(u){A.setSession(u);m.className='msg ok';m.textContent='注册成功，已自动登录！';refreshUser();window.YG_USERBAR.render();loadLb();})
       .catch(function(err){m.className='msg err';m.textContent=err.message;});
   };
-  document.getElementById('logoutBtn').onclick=function(){A.logout();refreshUser();};
+  document.getElementById('logoutBtn').onclick=function(){A.logout();refreshUser();window.YG_USERBAR.render();};
 
   tabs(); loadLb(); refreshUser();
 })();
