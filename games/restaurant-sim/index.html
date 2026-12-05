@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>餐厅经营 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .stage.wide{width:100%;display:block}
+  .mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px}
+  .mini-btn:hover{background:rgba(34,197,94,.16)}
+
+
+  .sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:100%}
+  .sim-card{padding:14px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));text-align:center}
+  .sim-card .ic{font-size:30px}.sim-card h4{margin:6px 0 2px;font-size:14px}.sim-card p{margin:0;font-size:11px;color:var(--muted);line-height:1.6}
+  .sim-card button{margin-top:10px;width:100%}
+  .sim-log{margin-top:14px;max-height:120px;overflow:auto;font-size:12px;color:var(--muted);line-height:1.9;text-align:left;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.2)}
+  .sim-log b{color:var(--lime)}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>餐厅经营 <span>Restaurant Sim</span></h1><p>从街边小馆到米其林：安排座位、研发菜品、升级厨房，征服食客的胃。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>资金</span><b id="money">¥300</b></div>
+    <div class="score-box"><span>星级</span><b id="level">1</b></div>
+    <div class="score-box"><span>人气</span><b id="fame">0</b></div>
+    <div class="score-box hi"><span>最高星级</span><b id="best">1</b></div>
+  </div>
+  <div class="stage panel wide">
+    <div class="sim-grid" id="simGrid">
+      <div class="sim-card"><div class="ic">🍜</div><h4>家常面</h4><p>基础菜品，稳定出餐</p><button class="gbtn mini-btn" data-act="noodle">出餐 ¥18</button></div>
+      <div class="sim-card"><div class="ic">🥩</div><h4>招牌牛排</h4><p>研发菜品，提升客单价</p><button class="gbtn mini-btn" data-act="steak">研发 ¥200</button></div>
+      <div class="sim-card"><div class="ic">🍰</div><h4>甜品台</h4><p>增加人气与复购</p><button class="gbtn mini-btn" data-act="dessert">扩建 ¥260</button></div>
+      <div class="sim-card"><div class="ic">👨‍🍳</div><h4>招募厨师</h4><p>提升出餐速度</p><button class="gbtn mini-btn" data-act="chef">招募 ¥180</button></div>
+      <div class="sim-card"><div class="ic">⭐</div><h4>餐厅升星</h4><p>升级装修，解锁高级菜</p><button class="gbtn mini-btn" data-act="upgrade">升星 ¥700</button></div>
+      <div class="sim-card"><div class="ic">📣</div><h4>线上推广</h4><p>花钱买人气</p><button class="gbtn mini-btn" data-act="ad">推广 ¥100</button></div>
+    </div>
+    <div class="sim-log" id="simLog"></div>
+    <div class="overlay hidden" id="overlay"><div class="big">🍳</div><h2 id="ovTitle">经营结束</h2><p id="ovText"></p><div class="row"><button class="gbtn primary" id="ovAgain">重新开业</button></div></div>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="gbtn primary" id="newBtn">重新开业</button><span class="mini-btn">每 4 秒自动接待食客</span></div>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

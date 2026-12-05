@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>打地鼠 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .stage.wide{width:100%;display:block}
+  .mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px}
+  .mini-btn:hover{background:rgba(34,197,94,.16)}
+
+
+  .whack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(92vw,420px)}
+  .hole{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 65%,#03110a 0 42%,#123522 44% 100%);border:1px solid var(--line);display:grid;place-items:center;position:relative;cursor:pointer;overflow:hidden}
+  .hole .critter{font-size:clamp(30px,9vw,48px);transform:translateY(110%);transition:transform .12s;user-select:none}
+  .hole.up .critter{transform:translateY(0)}
+  .hole.bad .critter{filter:grayscale(.4)}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>打地鼠 <span>Whack a Mole</span></h1><p>地鼠从洞里冒头，限时敲中拿高分，别砸到小兔子。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>命中</span><b id="hits">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="whack-grid" id="whackGrid"></div>
+    <div class="overlay hidden" id="overlay"><div class="big">🔨</div><h2 id="ovTitle">准备开打</h2><p id="ovText">30 秒内敲中冒头的地鼠，别砸到兔子！</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button><span class="mini-btn">⏱ 30 秒限时</span></div>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

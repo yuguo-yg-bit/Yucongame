@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>推箱子 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .stage.wide{width:100%;display:block}
+  .mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px}
+  .mini-btn:hover{background:rgba(34,197,94,.16)}
+
+
+  .soko-board{display:grid;gap:3px;justify-content:center;margin:0 auto}
+  .scell-s{width:38px;height:38px;border-radius:6px;background:#123521;border:1px solid rgba(74,222,128,.12);display:grid;place-items:center;font-size:21px;color:var(--text);user-select:none}
+  .scell-s.wall{background:#0a1e14;border-color:rgba(255,255,255,.06)}
+  .scell-s.goal{background:#1a3d2a;box-shadow:inset 0 0 0 2px rgba(163,230,53,.5)}
+  .scell-s.box{color:#f4c95d}.scell-s.box.on{color:#a3e635}.scell-s.player{color:#7dd3fc}
+  @media(max-width:520px){.scell-s{width:30px;height:30px;font-size:17px}}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>推箱子 <span>Sokoban</span></h1><p>把箱子推到目标点。一步走错就得重来，经典空间益智。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>关卡</span><b id="level">1</b></div>
+    <div class="score-box"><span>步数</span><b id="moves">0</b></div>
+    <div class="score-box hi"><span>最少步数</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="soko-board" id="sokoBoard"></div>
+    <div class="overlay hidden" id="overlay"><div class="big">📦</div><h2 id="ovTitle">过关！</h2><p id="ovText"></p><div class="row"><button class="gbtn primary" id="ovAgain">下一关</button></div></div>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="gbtn" id="undoBtn">↩ 撤销</button><button class="gbtn" id="resetBtn">重玩本关</button><button class="gbtn primary" id="nextBtn">下一关 →</button></div>
+  <div class="tips">方向键 / WASD 移动，手机可用下方按钮。<kbd>撤销</kbd> 可回退一步。</div>
+  <div class="dpads"><button class="dpad" data-dir="up">↑</button><button class="dpad" data-dir="left">←</button><button class="dpad" data-dir="down">↓</button><button class="dpad" data-dir="right">→</button></div>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

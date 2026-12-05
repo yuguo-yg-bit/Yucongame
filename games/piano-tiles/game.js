@@ -24,7 +24,7 @@
   let song = 'twinkle', S = SONGS[song];
 
   let state = 'ready', rows = [], particles = [], score = 0, combo = 0, lives = 3, noteIdx = 0;
-  let last = 0, raf = 0, grace = 0, ac = null;
+  let last = 0, raf = 0, grace = 0, ac = null, flash = '', flashLife = 0;
 
   function audio() {
     try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; }
@@ -42,7 +42,7 @@
   }
 
   function reset() {
-    rows = []; particles = []; score = 0; combo = 0; lives = 3; noteIdx = 0; grace = 0;
+    rows = []; particles = []; score = 0; combo = 0; lives = 3; noteIdx = 0; grace = 0; flash = ''; flashLife = 0;
     let y = -40;
     for (let i = 0; i < 9; i++) { const t = makeRow(y); rows.push(t); y -= t.len + 26; }
     updateHud(); draw();
@@ -65,7 +65,7 @@
     bestEl.textContent = YG.best('piano_' + song); songLabel.textContent = S.name;
   }
 
-  function speed() { return Math.min(760, 240 + score * 7); }
+  function speed() { return Math.min(680, 220 + score * 5); }
   function burst(lane) {
     const x = lane * LW + LW / 2, y = HIT_BOTTOM;
     for (let i = 0; i < 10; i++) particles.push({ x, y, vx: (Math.random() - .5) * 200, vy: -Math.random() * 160 - 30, life: .55, color: i % 3 === 0 ? '#f4c95d' : '#a3e635' });
@@ -73,6 +73,7 @@
   function loseLife(reason) {
     if (grace > 0) return;
     lives--; combo = 0; grace = .35; YG.bad();
+    flash = reason === 'miss' ? '漏掉一个音符' : '点错啦'; flashLife = .8;
     if (lives <= 0) gameOver();
     else { ovTitle.textContent = reason === 'miss' ? '漏掉一个音符' : '点错啦'; ovText.textContent = '还剩 ' + lives + ' 次机会，继续！'; updateHud(); }
   }
@@ -94,7 +95,12 @@
         if (!target || row.y > target.y) target = row;
       }
     }
-    if (!target) { loseLife('wrong'); return; }
+    if (!target) {
+      // 空点只清空连击并给轻提示，不扣机会——避免误触就生气
+      if (combo > 0) { combo = 0; updateHud(); }
+      YG.click(); flash = '空点，继续～'; flashLife = .5;
+      return;
+    }
     target.hit = true;
     score += target.long ? 3 : 1; combo++;
     playNote(target.freq, target.long ? .55 : .3, .12);
@@ -106,6 +112,7 @@
     if (state !== 'playing') { last = ts; return; }
     const dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
     grace = Math.max(0, grace - dt);
+    flashLife = Math.max(0, flashLife - dt);
     const v = speed();
     for (const row of rows) row.y += v * dt;
     for (const row of rows.slice()) {
@@ -154,6 +161,13 @@
       ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, 7); ctx.fill();
     }
     ctx.globalAlpha = 1;
+    if (flashLife > 0) {
+      ctx.globalAlpha = Math.min(1, flashLife * 2);
+      ctx.fillStyle = flash === '空点，继续～' ? 'rgba(163,230,53,.9)' : 'rgba(255,140,140,.95)';
+      ctx.font = '800 22px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(flash, W / 2, HIT_TOP - 24);
+      ctx.globalAlpha = 1;
+    }
     ctx.fillStyle = 'rgba(233,247,239,.55)'; ctx.font = '600 13px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('D       F       J       K', W / 2, H - 8);
   }

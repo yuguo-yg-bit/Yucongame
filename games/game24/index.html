@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>24 点 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .stage.wide{width:100%;display:block}
+  .mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px}
+  .mini-btn:hover{background:rgba(34,197,94,.16)}
+
+
+  .g24-cards{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 18px}
+  .g24-card{width:64px;height:88px;border-radius:10px;background:linear-gradient(145deg,#fff,#e8f5ee);color:#0d3b24;display:grid;place-items:center;font-size:30px;font-weight:900;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+  .g24-in{display:flex;gap:8px;width:min(92vw,420px)}
+  .g24-in input{flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-size:16px;outline:none}
+  .g24-in input:focus{border-color:var(--lime)}
+  .g24-msg{min-height:26px;margin-top:12px;text-align:center;font-weight:700;color:var(--lime)}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>24 点 <span>24 Game</span></h1><p>四张牌用加减乘除凑出 24。算得快不如算得巧。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>已解出</span><b id="solved">0</b></div>
+    <div class="score-box"><span>用时</span><b id="timer">00:00</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="g24-cards" id="cards"></div>
+    <div class="g24-in"><input id="expr" placeholder="输入算式，如 (1+2)*3+4" aria-label="输入算式"><button class="gbtn primary" id="checkBtn">验证</button></div>
+    <div class="g24-msg" id="msg">用 + - * / 和括号，把四个数凑成 24</div>
+    <div class="overlay hidden" id="overlay"><div class="big">🧠</div><h2 id="ovTitle"></h2><p id="ovText"></p><div class="row"><button class="gbtn primary" id="ovAgain">下一题</button></div></div>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="gbtn" id="hintBtn">💡 提示</button><button class="gbtn" id="skipBtn">换一题</button><button class="gbtn primary" id="newBtn">重新挑战</button></div>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

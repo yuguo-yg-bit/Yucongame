@@ -167,6 +167,48 @@ header {
 .card-play { position: absolute; right: 18px; top: 20px; font-size: 12px; font-weight: 700; color: var(--lime); opacity: 0; transform: translateX(-6px); transition: all .25s; }
 .game-card:hover .card-play { opacity: 1; transform: translateX(0); }
 
+/* 目录搜索与筛选 */
+.catalog-bar { margin: 4px 0 22px; }
+.search-box {
+  position: relative; display: flex; align-items: center;
+  max-width: 620px; margin: 0 auto 18px;
+  border: 1px solid var(--line-strong); border-radius: 14px;
+  background: rgba(255,255,255,.045); overflow: hidden;
+  transition: border-color .2s, box-shadow .2s;
+}
+.search-box:focus-within { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(163,230,53,.12); }
+.search-box .si { padding: 0 0 0 16px; font-size: 16px; opacity: .8; }
+.search-box input {
+  flex: 1; min-width: 0; padding: 13px 12px; border: 0; outline: none;
+  background: transparent; color: var(--text); font-size: 14px;
+}
+.search-box input::placeholder { color: #6f8e7d; }
+.search-box input::-webkit-search-cancel-button { display: none; }
+.search-box .sc {
+  border: 0; background: transparent; color: var(--muted); font-size: 22px;
+  padding: 4px 14px; line-height: 1; cursor: pointer;
+}
+.search-box .sc:hover { color: var(--lime); }
+.filter-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.filter-chip {
+  padding: 7px 15px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  color: var(--muted); border: 1px solid var(--line); background: rgba(255,255,255,.03);
+  transition: all .2s;
+}
+.filter-chip:hover { color: var(--green-light); border-color: var(--line-strong); }
+.filter-chip.active { color: #04150d; background: linear-gradient(135deg, var(--lime), var(--green)); border-color: transparent; }
+.game-card h3 small { display: block; font-size: 10px; color: var(--muted); font-weight: 600; letter-spacing: .8px; margin-top: 2px; }
+.game-card.big { border-color: rgba(244,201,93,.32); }
+.card-badge {
+  position: absolute; left: 18px; top: 18px; padding: 3px 9px; border-radius: 999px;
+  font-size: 10px; font-weight: 800; color: #2b1d00; background: linear-gradient(135deg, #ffe07a, var(--gold));
+}
+.empty-state { grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--muted); }
+.empty-state .ei { font-size: 42px; margin-bottom: 10px; }
+.empty-state h3 { margin: 0 0 6px; color: var(--text); }
+.empty-state p { margin: 0; font-size: 13px; }
+.load-more-wrap { display: flex; justify-content: center; margin-top: 28px; }
+
 /* 特色 */
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .feature { padding: 22px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); }

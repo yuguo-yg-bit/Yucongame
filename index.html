@@ -30,7 +30,7 @@
 
 <main id="top">
   <section class="hero wrap">
-    <div class="badge"><span class="dot"></span> 10 款经典游戏 · 点击即玩</div>
+    <div class="badge"><span class="dot"></span> <span id="heroCount">10</span> 款游戏 · 点击即玩</div>
     <h1>玉国游戏<span>Y U C O N · G A M E</span></h1>
     <p>把童年装进浏览器。无需下载、无需注册，点开就能玩。数字、节奏、方块、推理——总有一款让你停不下来。</p>
     <div class="hero-actions">
@@ -38,7 +38,7 @@
       <a class="btn btn-ghost" href="#featured">✨ 看看精选</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>10</b><span>款经典游戏</span></div>
+      <div class="stat"><b id="statCount">10</b><span>款精选游戏</span></div>
       <div class="stat"><b>0s</b><span>打开即玩</span></div>
       <div class="stat"><b>∞</b><span>无限重玩</span></div>
       <div class="stat"><b>100%</b><span>免费畅玩</span></div>
@@ -72,81 +72,20 @@
     <div class="section-head">
       <div>
         <h2>全部<em>游戏</em></h2>
-        <p>点开卡片直接开玩，最高分自动保存在你的浏览器里</p>
+        <p>目前收录 <b id="game-count">10</b> 款 · 点开卡片直接开玩，最高分自动保存在浏览器里</p>
       </div>
     </div>
-    <div class="game-grid">
-      <a class="game-card" href="games/2048/index.html">
-        <span class="card-play">进入游戏 →</span>
-        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M6 7h2M16 6v4M5.5 17h3M17 17h2"/></svg></div>
-        <h3>2048</h3>
-        <p>滑动合并相同数字，冲向 2048。一步一算，越玩越上头。</p>
-        <div class="tags"><span class="tag">数字</span><span class="tag">策略</span><span class="tag">高分存档</span></div>
-      </a>
-      <a class="game-card" href="games/piano-tiles/index.html">
-        <span class="card-play">进入游戏 →</span>
-        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 5v9M12 5v9M17 5v9M2 14h20"/></svg></div>
-        <h3>钢琴块</h3>
-        <p>只点绿块，避开空白。连击越高速度越快，看看你能撑到第几块。</p>
-        <div class="tags"><span class="tag">节奏</span><span class="tag">手速</span><span class="tag">音效</span></div>
-      </a>
-      <a class="game-card" href="games/snake/index.html">
-        <span class="card-play">进入游戏 →</span>
-        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18h5a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3h3"/><circle cx="19" cy="6" r="1.6"/><circle cx="18" cy="4" r=".7" fill="currentColor"/></svg></div>
-        <h3>黑金贪吃蛇</h3>
-        <p>黑金质感经典复刻，吃食物变长，别撞墙也别咬到自己。</p>
-        <div class="tags"><span class="tag">街机</span><span class="tag">经典</span><span class="tag">逐步加速</span></div>
-      </a>
-      <a class="game-card" href="games/tetris/index.html">
-        <span class="card-play">进入游戏 →</span>
-        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="8" height="5" rx="1"/><rect x="13" y="4" width="8" height="5" rx="1"/><rect x="3" y="11" width="8" height="5" rx="1"/><rect x="13" y="11" width="8" height="5" rx="1"/><rect x="8" y="18" width="8" height="4" rx="1"/></svg></div>
-        <h3>俄罗斯方块</h3>
-        <p>方块永不停落，旋转、移动、消行，追求那一记漂亮的全消。</p>
-        <div class="tags"><span class="tag">下落</span><span class="tag">消行</span><span class="tag">下一块预览</span></div>
-      </a>
-      <a class="game-card" href="games/minesweeper/index.html">
-        <span class="card-play">进入游戏 →</span>
-        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="14" r="6"/><path d="M14.5 9.5 18 6M17 4l2 2M14 3l1 3M19 8l3 1"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg></div>
-        <h3>扫雷</h3>
-        <p>根据数字推理雷区，插旗标记，一次点错前功尽弃。</p>
-        <div class="tags"><span class="tag">推理</span><span class="tag">三档难度</span><span class="tag">计时</span></div>
-      </a>
-      <a class="game-card" href="games/flappy/index.html">
-        <span class="card-play">进入游戏 →</span>
-        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 12c3-4 7-5 11-3l5 3-5 3c-4 2-8 1-11-3z"/><circle cx="16" cy="11" r="1" fill="currentColor"/><path d="M8 15l-2 5"/></svg></div>
-        <h3>像素鸟</h3>
-        <p>轻点起飞，穿越管道间隙。看似简单，却是最让人抓狂的小鸟。</p>
-        <div class="tags"><span class="tag">魔性</span><span class="tag">反应</span><span class="tag">一指操作</span></div>
-      </a>
-      <a class="game-card" href="games/breakout/index.html">
-        <span class="card-play">进入游戏 →</span>
-        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="6" height="4" rx="1"/><rect x="14" y="5" width="6" height="4" rx="1"/><rect x="4" y="12" width="6" height="4" rx="1"/><rect x="14" y="12" width="6" height="4" rx="1"/><path d="M3 20h18M12 16v4"/></svg></div>
-        <h3>打砖块</h3>
-        <p>移动挡板反弹小球，清空所有砖块。爽快的解压神器。</p>
-        <div class="tags"><span class="tag">弹球</span><span class="tag">关卡</span><span class="tag">道具</span></div>
-      </a>
-      <a class="game-card" href="games/memory/index.html">
-        <span class="card-play">进入游戏 →</span>
-        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div>
-        <h3>记忆翻牌</h3>
-        <p>翻开两张找出相同图案，用最少的步数完成配对。</p>
-        <div class="tags"><span class="tag">记忆</span><span class="tag">休闲</span><span class="tag">计时</span></div>
-      </a>
-      <a class="game-card" href="games/tictactoe/index.html">
-        <span class="card-play">进入游戏 →</span>
-        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7l4 4M11 7 7 11M14 14a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg></div>
-        <h3>井字棋</h3>
-        <p>三子连线就赢。和 AI 对战，看看你能不能跳出平局的宿命。</p>
-        <div class="tags"><span class="tag">对战</span><span class="tag">AI</span><span class="tag">双人模式</span></div>
-      </a>
-      <a class="game-card" href="games/sudoku/index.html">
-        <span class="card-play">进入游戏 →</span>
-        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><circle cx="7" cy="7" r=".8" fill="currentColor"/><circle cx="17" cy="17" r=".8" fill="currentColor"/></svg></div>
-        <h3>数独</h3>
-        <p>九宫格数字推理，三档难度，笔记模式助你层层突破。</p>
-        <div class="tags"><span class="tag">推理</span><span class="tag">笔记</span><span class="tag">检查答案</span></div>
-      </a>
+    <div class="catalog-bar">
+      <div class="search-box">
+        <span class="si">🔎</span>
+        <input id="game-search" type="search" placeholder="搜索游戏名、标签，例如：益智、贪吃蛇、经营…" autocomplete="off" aria-label="搜索游戏">
+        <button id="searchClear" class="sc" aria-label="清空搜索">×</button>
+      </div>
+      <div class="filter-chips" id="game-filters"></div>
     </div>
+    <div class="game-grid" id="game-grid">
+    </div>
+    <div class="load-more-wrap"><button class="btn btn-ghost hidden" id="loadMore">加载更多游戏 ↓</button></div>
   </section>
 
   <section class="section wrap" id="about">
@@ -174,6 +113,8 @@
 <script src="assets/js/secure.js"></script>
 <script src="assets/js/account.js"></script>
 <script src="assets/js/userbar.js"></script>
+<script src="assets/js/games-data.js"></script>
+<script src="assets/js/catalog.js"></script>
 <script src="assets/js/home.js"></script>
 </body>
 </html>
