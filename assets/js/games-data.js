@@ -42,7 +42,11 @@
 
     /* ===== 新增 2 款大游戏 ===== */
     { id: 'supermarket-sim', name: '超市经营', en: 'Supermarket Sim', desc: '开货架、勤补货、定价格、雇收银，30 天把社区小铺做成人气连锁超市。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🛒', path: 'games/supermarket-sim/index.html', big: true },
-    { id: 'airport-sim', name: '机场大亨', en: 'Airport Tycoon', desc: '修跑道、建登机口、挑航班接单，30 天把小型机场经营成四通八达的空港枢纽。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🛫', path: 'games/airport-sim/index.html', big: true }
+    { id: 'airport-sim', name: '机场大亨', en: 'Airport Tycoon', desc: '修跑道、建登机口、挑航班接单，30 天把小型机场经营成四通八达的空港枢纽。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🛫', path: 'games/airport-sim/index.html', big: true },
+
+    /* ===== 自动新增 2 款大游戏 ===== */
+    { id: 'school-sim', name: '校园经营大师', en: 'School Tycoon', desc: '建教室、聘名师、定学费，12 个学期把一所乡村小学办成远近闻名的名校。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏫', path: 'games/school-sim/index.html', big: true },
+    { id: 'cafe-sim', name: '咖啡馆物语', en: 'Café Story', desc: '摆设备、研新品、定价格，30 天把街角小店经营成人气咖啡馆。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '☕', path: 'games/cafe-sim/index.html', big: true }
   ];
 
   global.YG_GAMES = G;
