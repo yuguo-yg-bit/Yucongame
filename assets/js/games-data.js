@@ -46,7 +46,11 @@
 
     /* ===== 自动新增 2 款大游戏 ===== */
     { id: 'school-sim', name: '校园经营大师', en: 'School Tycoon', desc: '建教室、聘名师、定学费，12 个学期把一所乡村小学办成远近闻名的名校。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏫', path: 'games/school-sim/index.html', big: true },
-    { id: 'cafe-sim', name: '咖啡馆物语', en: 'Café Story', desc: '摆设备、研新品、定价格，30 天把街角小店经营成人气咖啡馆。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '☕', path: 'games/cafe-sim/index.html', big: true }
+    { id: 'cafe-sim', name: '咖啡馆物语', en: 'Café Story', desc: '摆设备、研新品、定价格，30 天把街角小店经营成人气咖啡馆。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '☕', path: 'games/cafe-sim/index.html', big: true },
+
+    /* ===== 自动新增 2 款大游戏 ===== */
+    { id: 'hotel-sim', name: '酒店大亨', en: 'Hotel Tycoon', desc: '建客房、配设施、定房价，30 天把小旅馆经营成五星级酒店。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏨', path: 'games/hotel-sim/index.html', big: true },
+    { id: 'theme-park-sim', name: '游乐园大亨', en: 'Theme Park Tycoon', desc: '建游乐设施、售门票、勤维修，30 天把荒地做成欢乐乐园。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🎡', path: 'games/theme-park-sim/index.html', big: true }
   ];
 
   global.YG_GAMES = G;
