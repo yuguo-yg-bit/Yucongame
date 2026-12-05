@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>狂飙赛车 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.stage.wide{width:100%;display:block}
+.mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;cursor:pointer}
+.mini-btn:hover{background:rgba(34,197,94,.16)}
+#raceCanvas{width:min(92vw,360px);aspect-ratio:360/560}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>狂飙赛车 <span>Neon Racing</span></h1><p>三车道无限狂飙，变换车道躲开前车，跑得越远分数越高。</p></div>
+  <div class="scores">
+<div class="score-box"><span>里程</span><b id="score">0</b></div>
+    <div class="score-box"><span>里程/时</span><b id="speed">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap"><canvas id="raceCanvas" width="360" height="560"></canvas><div class="overlay hidden" id="overlay"><div class="big">🏎️</div><h2 id="ovTitle">狂飙赛车</h2><p id="ovText">左右切换车道，避开前方车辆。撞车即结束，速度会越来越快。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> 换道 · 手机左右滑动或点击画面两侧。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

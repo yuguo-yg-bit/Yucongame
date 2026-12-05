@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>数字华容道 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.stage.wide{width:100%;display:block}
+.mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;cursor:pointer}
+.mini-btn:hover{background:rgba(34,197,94,.16)}
+.slide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(90vw,360px);margin:0 auto;touch-action:manipulation}
+.slide-cell{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:linear-gradient(150deg,#1d5b3a,#0d2a1c);display:grid;place-items:center;font-size:clamp(24px,7vw,40px);font-weight:900;color:var(--lime);cursor:pointer;user-select:none;transition:transform .12s}
+.slide-cell:active{transform:scale(.94)}
+.slide-cell.blank{background:rgba(0,0,0,.25);border-style:dashed;cursor:default}
+.slide-cell.ok{color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>数字华容道 <span>Slide Puzzle</span></h1><p>滑动方块，把 1 到 8 依次归位。步数越少、用时越短，分数越高。</p></div>
+  <div class="scores">
+<div class="score-box"><span>步数</span><b id="moves">0</b></div>
+    <div class="score-box"><span>用时</span><b id="time">0s</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap"><div class="slide-grid" id="slideGrid"></div><div class="overlay hidden" id="overlay"><div class="big">🔢</div><h2 id="ovTitle">数字华容道</h2><p id="ovText">点击空格旁边的数字滑动，或用方向键移动空格。把 1~8 排好即可通关。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 移动空格 · 手机点击相邻数字。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

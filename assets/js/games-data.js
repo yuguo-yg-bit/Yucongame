@@ -50,7 +50,23 @@
 
     /* ===== 自动新增 2 款大游戏 ===== */
     { id: 'hotel-sim', name: '酒店大亨', en: 'Hotel Tycoon', desc: '建客房、配设施、定房价，30 天把小旅馆经营成五星级酒店。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏨', path: 'games/hotel-sim/index.html', big: true },
-    { id: 'theme-park-sim', name: '游乐园大亨', en: 'Theme Park Tycoon', desc: '建游乐设施、售门票、勤维修，30 天把荒地做成欢乐乐园。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🎡', path: 'games/theme-park-sim/index.html', big: true }
+    { id: 'theme-park-sim', name: '游乐园大亨', en: 'Theme Park Tycoon', desc: '建游乐设施、售门票、勤维修，30 天把荒地做成欢乐乐园。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🎡', path: 'games/theme-park-sim/index.html', big: true },
+
+    /* ===== 自动新增 10 款小游戏 ===== */
+    { id: 'space-shooter', name: '星际射击', en: 'Space Shooter', desc: '驾驶战机穿梭星海，击落来袭敌舰，守住最后防线。', tags: ['射击', '街机', '手速'], cat: '经典', icon: '🚀', path: 'games/space-shooter/index.html' },
+    { id: 'slide-puzzle', name: '数字华容道', en: 'Slide Puzzle', desc: '滑动方块，把 1 到 8 依次归位。步数越少、用时越短，分数越高。', tags: ['滑块', '推理', '益智'], cat: '益智', icon: '🔢', path: 'games/slide-puzzle/index.html' },
+    { id: 'type-rush', name: '极速打字', en: 'Type Rush', desc: '单词不断落下，敲对就消除。连击越高，得分越猛，90 秒挑战你的手速。', tags: ['打字', '手速', '挑战'], cat: '休闲', icon: '⌨️', path: 'games/type-rush/index.html' },
+    { id: 'color-rush', name: '色彩风暴', en: 'Color Rush', desc: '看准提示的颜色，在时间耗尽前狂点对应色块。手快还要眼准。', tags: ['反应', '颜色', '手速'], cat: '反应', icon: '🎨', path: 'games/color-rush/index.html' },
+    { id: 'racing', name: '狂飙赛车', en: 'Neon Racing', desc: '三车道无限狂飙，变换车道躲开前车，跑得越远分数越高。', tags: ['赛车', '躲避', '街机'], cat: '经典', icon: '🏎️', path: 'games/racing/index.html' },
+    { id: 'bubble-shooter', name: '泡泡龙', en: 'Bubble Shooter', desc: '发射彩泡，三个同色相连就能消除。别让泡泡压到底线。', tags: ['消除', '泡泡', '策略'], cat: '消除', icon: '🫧', path: 'games/bubble-shooter/index.html' },
+    { id: 'link-game', name: '连连看', en: 'Link Match', desc: '找出相同图案，用不超过两次转折的路线相连消除，清空棋盘得分。', tags: ['消除', '观察', '配对'], cat: '益智', icon: '🀄', path: 'games/link-game/index.html' },
+    { id: 'stack-tower', name: '叠叠高', en: 'Stack Tower', desc: '让落下的方块精准叠在前一层上，错位会被削掉，完美叠加有连击奖励。', tags: ['堆叠', '节奏', '手速'], cat: '休闲', icon: '🧱', path: 'games/stack-tower/index.html' },
+    { id: 'fruit-ninja', name: '水果忍者', en: 'Fruit Ninja', desc: '挥动手指切开飞起的水果，连切加分，千万别切到炸弹。', tags: ['切割', '反应', '连击'], cat: '反应', icon: '🍉', path: 'games/fruit-ninja/index.html' },
+    { id: 'battleship', name: '海战棋', en: 'Battleship', desc: '在有限炮弹内找出并击沉隐藏舰队，命中率越高排名越靠前。', tags: ['策略', '对战', '推理'], cat: '对战', icon: '🚢', path: 'games/battleship/index.html' },
+
+    /* ===== 自动新增 2 款大游戏 ===== */
+    { id: 'bank-sim', name: '银行大亨', en: 'Bank Tycoon', desc: '建网点、定利率、控风险，30 天把小储蓄所经营成金融巨头。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏦', path: 'games/bank-sim/index.html', big: true },
+    { id: 'zoo-sim', name: '动物园大亨', en: 'Zoo Tycoon', desc: '建展区、引入珍兽、定票价，30 天把荒地做成亲子打卡胜地。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🦁', path: 'games/zoo-sim/index.html', big: true }
   ];
 
   global.YG_GAMES = G;

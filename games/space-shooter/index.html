@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>星际射击 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.stage.wide{width:100%;display:block}
+.mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;cursor:pointer}
+.mini-btn:hover{background:rgba(34,197,94,.16)}
+#shooterCanvas{width:min(92vw,420px);aspect-ratio:420/560}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>星际射击 <span>Space Shooter</span></h1><p>驾驶战机穿梭星海，击落来袭敌舰，守住最后防线。</p></div>
+  <div class="scores">
+<div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>生命</span><b id="life">3</b></div>
+    <div class="score-box"><span>波次</span><b id="wave">1</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap"><canvas id="shooterCanvas" width="420" height="560"></canvas><div class="overlay hidden" id="overlay"><div class="big">🚀</div><h2 id="ovTitle">星际射击</h2><p id="ovText">左右移动战机，击落敌舰。空格或点击开火，别被撞上。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> 移动 · <kbd>空格</kbd> 开火 · 手机拖动战机、点击开火。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
