@@ -1,14 +1,14 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var N = 8, TYPES = ['#ef4444','#f97316','#eab308','#22c55e','#06b6d4','#3b82f6','#a855f7','#ec4899'];
+  var N = 8, TYPES = ['🍎','🍋','🍇','🍒','🥝','🔵','🟣','🟠'];
   var board = [], sel = null, score = 0, moves = 30, busy = false;
 
   function hud() { $('score').textContent = score; $('moves').textContent = moves; $('best').textContent = YG.best('match3_best') || '--'; }
   function draw() {
     var h = '';
     for (var y = 0; y < N; y++) for (var x = 0; x < N; x++)
-      h += '<div class="gem t' + board[y][x] + (sel && sel.x === x && sel.y === y ? ' sel' : '') + '" data-x="' + x + '" data-y="' + y + '"></div>';
+      h += '<div class="gem' + (sel && sel.x === x && sel.y === y ? ' sel' : '') + '" data-x="' + x + '" data-y="' + y + '">' + TYPES[board[y][x]] + '</div>';
     $('matchBoard').innerHTML = h;
   }
   function fill() {

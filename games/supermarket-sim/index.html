@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>超市经营 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .stage.wide{width:100%;display:block}
+  .prod-bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+  .prod-btn{min-width:66px;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;line-height:1.3}
+  .prod-btn small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:2px}
+  .prod-btn:hover{background:rgba(34,197,94,.14)}
+  .prod-btn.sel{border-color:var(--lime);background:rgba(163,230,53,.16);box-shadow:0 0 0 2px rgba(163,230,53,.1)}
+  .prod-btn.locked{opacity:.4;cursor:not-allowed}
+  .store-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(94vw,480px);margin:0 auto;touch-action:manipulation;background:#0a1d14;padding:8px;border-radius:14px;border:1px solid var(--line)}
+  .slot{aspect-ratio:1;border-radius:9px;border:1px solid rgba(74,222,128,.15);background:linear-gradient(150deg,#173b28,#0d2419);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;cursor:pointer;user-select:none;transition:transform .12s,border-color .2s}
+  .slot:active{transform:scale(.94)}
+  .slot.cursor{border-color:var(--lime);box-shadow:0 0 0 2px rgba(163,230,53,.55);z-index:2}
+  .slot.empty{color:var(--muted);font-size:22px;opacity:.6}
+  .slot .ico{font-size:clamp(20px,6vw,30px);line-height:1}
+  .slot .price{position:absolute;top:3px;right:5px;font-size:10px;color:var(--lime);font-weight:800}
+  .slot .stock{position:absolute;bottom:5px;left:6px;right:6px;height:5px;border-radius:3px;background:rgba(0,0,0,.4);overflow:hidden}
+  .slot .stock i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#a3e635)}
+  .slot .num{position:absolute;bottom:11px;left:0;right:0;text-align:center;font-size:10px;color:var(--soft)}
+  .panel-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:12px}
+  .mini-btn{padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
+  .mini-btn:hover{background:rgba(34,197,94,.16)}
+  .mini-btn:disabled{opacity:.4;cursor:not-allowed}
+  .price-val{display:inline-block;min-width:34px;font-weight:800;color:var(--lime);font-size:15px}
+  .status{margin:12px auto 0;text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
+  .status b{color:var(--soft)}
+  .sim-log{margin-top:12px;max-height:120px;overflow:auto;font-size:12px;color:var(--muted);line-height:1.85;text-align:left;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.22)}
+  .sim-log b{color:var(--lime)}
+  .warn{color:#ff9a9a}
+  .overlay .big{font-size:44px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>超市经营 <span>Supermarket Sim</span></h1><p>铺货架、定价格、雇收银，30 天里把社区小铺做成人气爆棚的连锁超市。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>资金</span><b id="coins">¥800</b></div>
+    <div class="score-box"><span>天数</span><b id="day">1/30</b></div>
+    <div class="score-box"><span>口碑</span><b id="rep">50</b></div>
+    <div class="score-box"><span>等级</span><b id="level">1</b></div>
+    <div class="score-box hi"><span>最高分</span><b id="best">0</b></div>
+  </div>
+  <div class="stage panel wide">
+    <div class="prod-bar" id="prodBar"></div>
+    <div class="store-grid" id="storeGrid"></div>
+    <div class="panel-row">
+      <button class="mini-btn" id="priceDown">− 降价</button>
+      <span class="price-val" id="priceVal">¥0</span>
+      <button class="mini-btn" id="priceUp">+ 涨价</button>
+      <button class="mini-btn" id="stockBtn">补货 (空格)</button>
+      <button class="mini-btn" id="hireBtn">雇收银 (H)</button>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="sim-log" id="simLog"></div>
+    <div class="overlay" id="startOverlay">
+      <div class="big">🛒</div><h2>欢迎店长</h2>
+      <p>选商品后点空货架开架，再点货架补货。<br>价格越实惠越受欢迎，但利润也越薄。<br>收银员太少会让顾客空手而归，记得及时扩招。</p>
+      <div class="row"><button class="gbtn primary" id="startBtn">开门营业</button></div>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🏆</div><h2 id="ovTitle">经营结算</h2><p id="ovText"></p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">再开一家</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="gbtn primary" id="newBtn">新游戏</button>
+    <button class="gbtn" id="nextBtn">营业下一天 (N)</button>
+  </div>
+  <p class="tips">键盘：<kbd>1</kbd>~<kbd>7</kbd> 选商品 · <kbd>方向键</kbd> 移动货架 · <kbd>空格/回车</kbd> 开架/补货 · <kbd>[</kbd><kbd>]</kbd> 调价 · <kbd>H</kbd> 雇收银 · <kbd>N</kbd> 下一天 · <kbd>R</kbd> 重开。手机可直接点按。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
