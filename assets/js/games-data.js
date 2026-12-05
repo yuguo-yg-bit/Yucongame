@@ -34,9 +34,11 @@
     { id: 'jump-game', name: '跳一跳', en: 'Jump', desc: '按住蓄力松开起跳，稳稳落在下一个平台上，越跳越远。', tags: ['反应', '节奏', '魔性'], cat: '反应', icon: '🦘', path: 'games/jump-game/index.html' },
     { id: 'pong', name: '像素乒乓', en: 'Pong', desc: '经典双人乒乓，移动球板接球，先得 11 分者获胜。', tags: ['对战', '经典', '双人'], cat: '对战', icon: '🏓', path: 'games/pong/index.html' },
 
-    /* ===== 新增 2 款大游戏 ===== */
+    /* ===== 新增 4 款大游戏 ===== */
     { id: 'hospital-sim', name: '医院模拟', en: 'Hospital Sim', desc: '经营你的医院：招募医生、扩建科室、诊断病人，把小诊所做成三甲名院。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏥', path: 'games/hospital-sim/index.html', big: true },
-    { id: 'restaurant-sim', name: '餐厅经营', en: 'Restaurant Sim', desc: '从街边小馆到米其林：安排座位、研发菜品、升级厨房，征服食客的胃。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🍳', path: 'games/restaurant-sim/index.html', big: true }
+    { id: 'restaurant-sim', name: '餐厅经营', en: 'Restaurant Sim', desc: '从街边小馆到米其林：安排座位、研发菜品、升级厨房，征服食客的胃。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🍳', path: 'games/restaurant-sim/index.html', big: true },
+    { id: 'farm-sim', name: '农场物语', en: 'Farm Sim', desc: '播种、浇水、收获，用 30 天把一片荒地经营成远近闻名的丰收农场。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🌾', path: 'games/farm-sim/index.html', big: true },
+    { id: 'city-sim', name: '城市建造', en: 'City Builder', desc: '规划住宅、商铺、道路与公园，24 个月打造一座人口百万的幸福名城。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏙️', path: 'games/city-sim/index.html', big: true }
   ];
 
   global.YG_GAMES = G;

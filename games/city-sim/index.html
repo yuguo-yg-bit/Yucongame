@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>城市建造 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .stage.wide{width:100%;display:block}
+  .build-bar{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+  .build-btn{min-width:78px;padding:8px 9px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:13px;font-weight:700;cursor:pointer;line-height:1.35}
+  .build-btn small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:3px}
+  .build-btn:hover{background:rgba(34,197,94,.14)}
+  .build-btn.sel{border-color:var(--lime);background:rgba(163,230,53,.16);box-shadow:0 0 0 2px rgba(163,230,53,.1)}
+  .build-btn.locked{opacity:.42;cursor:not-allowed}
+  .city-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:min(94vw,520px);margin:0 auto;touch-action:manipulation;background:#0a1d14;padding:6px;border-radius:14px;border:1px solid var(--line)}
+  .cplot{aspect-ratio:1;border-radius:6px;border:1px solid rgba(74,222,128,.13);background:linear-gradient(150deg,#173b28,#0d2419);display:grid;place-items:center;position:relative;cursor:pointer;user-select:none;font-size:clamp(15px,4.2vw,25px);transition:transform .12s,border-color .2s}
+  .cplot:active{transform:scale(.9)}
+  .cplot.cursor{border-color:var(--lime);box-shadow:0 0 0 2px rgba(163,230,53,.6);z-index:2}
+  .cplot.road{background:#1d2a25}
+  .cplot .tag{position:absolute;bottom:1px;left:0;right:0;text-align:center;font-size:8px;color:var(--muted);line-height:1}
+  .status{margin:14px auto 0;text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
+  .status b{color:var(--soft)}
+  .sim-log{margin-top:14px;max-height:132px;overflow:auto;font-size:12px;color:var(--muted);line-height:1.9;text-align:left;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.22)}
+  .sim-log b{color:var(--lime)}
+  .warn{color:#ff9a9a}
+  .mini-btn{padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;cursor:pointer}
+  .mini-btn:hover{background:rgba(34,197,94,.16)}
+  .mini-btn.on{background:rgba(163,230,53,.2);border-color:var(--lime);color:var(--lime)}
+  .overlay .big{font-size:44px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>城市建造 <span>City Builder</span></h1><p>划定住宅、商铺、道路与公园，在 24 个月里把空地变成人口过百万的幸福之城。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>资金</span><b id="coins">¥600</b></div>
+    <div class="score-box"><span>人口</span><b id="pop">0</b></div>
+    <div class="score-box"><span>月份</span><b id="month">1/24</b></div>
+    <div class="score-box"><span>幸福度</span><b id="happy">60</b></div>
+    <div class="score-box hi"><span>最高分</span><b id="best">0</b></div>
+  </div>
+  <div class="stage panel wide">
+    <div class="build-bar" id="buildBar">
+      <button class="build-btn" data-b="0">🏠 住宅<small>¥60 · +6 人</small></button>
+      <button class="build-btn" data-b="1">🏪 商铺<small>¥90 · 营收高</small></button>
+      <button class="build-btn" data-b="2">🛣️ 道路<small>¥15 · 相邻加成</small></button>
+      <button class="build-btn" data-b="3">🌳 公园<small>¥70 · +幸福</small></button>
+      <button class="build-btn" data-b="4">🏭 工厂<small>¥140 · 2 级解锁</small></button>
+    </div>
+    <div class="city-grid" id="cityGrid"></div>
+    <div class="status" id="status"></div>
+    <div class="sim-log" id="simLog"></div>
+    <div class="overlay" id="startOverlay">
+      <div class="big">🏙️</div><h2>城市规划局</h2>
+      <p>选建筑后点地块建造；商铺、工厂挨着道路收入更高。<br>每月结算税收与维护费，人口达到 100 就是一座名城。</p>
+      <div class="row"><button class="gbtn primary" id="startBtn">开始建设</button></div>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🏆</div><h2 id="ovTitle">任期结算</h2><p id="ovText"></p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">再建一座</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="gbtn primary" id="newBtn">新游戏</button>
+    <button class="gbtn" id="nextBtn">下个月 (M)</button>
+    <button class="mini-btn" id="demoBtn">拆除模式 (X)</button>
+  </div>
+  <p class="tips">键盘：<kbd>1</kbd>~<kbd>5</kbd> 选建筑 · <kbd>方向键</kbd> 移动地块 · <kbd>空格/回车</kbd> 建造 · <kbd>X</kbd> 拆除 · <kbd>M</kbd> 下个月 · <kbd>R</kbd> 重开。手机可直接点按。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

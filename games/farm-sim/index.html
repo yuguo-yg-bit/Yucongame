@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>农场物语 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .stage.wide{width:100%;display:block}
+  .seed-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+  .seed-btn{min-width:88px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:13px;font-weight:700;cursor:pointer;line-height:1.35}
+  .seed-btn small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:3px}
+  .seed-btn:hover{background:rgba(34,197,94,.14)}
+  .seed-btn.sel{border-color:var(--lime);background:rgba(163,230,53,.16);box-shadow:0 0 0 2px rgba(163,230,53,.1)}
+  .seed-btn.locked{opacity:.42;cursor:not-allowed}
+  .farm-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:min(92vw,500px);margin:0 auto;touch-action:manipulation}
+  .plot{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:linear-gradient(160deg,#1d4a31,#0d2619);display:grid;place-items:center;position:relative;cursor:pointer;user-select:none;font-size:clamp(22px,6vw,34px);transition:transform .12s,border-color .2s}
+  .plot:active{transform:scale(.94)}
+  .plot.cursor{border-color:var(--lime);box-shadow:0 0 0 2px rgba(163,230,53,.55)}
+  .plot.ready{background:linear-gradient(160deg,#3c8a4f,#1b5a32);border-color:var(--lime);animation:glow 1.6s infinite alternate}
+  @keyframes glow{to{box-shadow:0 0 16px rgba(163,230,53,.4)}}
+  .plot .g{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:10px;color:var(--muted);white-space:nowrap}
+  .plot.ready .g{color:var(--lime)}
+  .plot .w{position:absolute;top:3px;right:5px;font-size:11px}
+  .status{margin:14px auto 0;text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
+  .status b{color:var(--soft)}
+  .sim-log{margin-top:14px;max-height:132px;overflow:auto;font-size:12px;color:var(--muted);line-height:1.9;text-align:left;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.22)}
+  .sim-log b{color:var(--lime)}
+  .warn{color:#ff9a9a}
+  .mini-btn{padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;cursor:pointer}
+  .mini-btn:hover{background:rgba(34,197,94,.16)}
+  .mini-btn.owned{opacity:.5;cursor:default}
+  .overlay .big{font-size:44px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>农场物语 <span>Farm Sim</span></h1><p>播种、浇水、收获，在 30 天里把荒地经营成远近闻名的丰收农场。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>金币</span><b id="coins">¥120</b></div>
+    <div class="score-box"><span>天数</span><b id="day">1/30</b></div>
+    <div class="score-box"><span>声望</span><b id="rep">0</b></div>
+    <div class="score-box hi"><span>最高分</span><b id="best">0</b></div>
+  </div>
+  <div class="stage panel wide">
+    <div class="seed-bar" id="seedBar">
+      <button class="seed-btn" data-seed="0">🌾 小麦<small>¥10 · 2 天 · 卖 ¥28</small></button>
+      <button class="seed-btn" data-seed="1">🌽 玉米<small>¥22 · 3 天 · 卖 ¥62</small></button>
+      <button class="seed-btn" data-seed="2">🍓 草莓<small>¥40 · 4 天 · 卖 ¥110 · 2 级</small></button>
+    </div>
+    <div class="farm-grid" id="farmGrid"></div>
+    <div class="status" id="status"></div>
+    <div class="sim-log" id="simLog"></div>
+    <div class="overlay" id="startOverlay">
+      <div class="big">🌱</div><h2>欢迎来到农场</h2>
+      <p>先选种子，再点田地播种；作物成熟后点一次即可收获。<br>每天记得浇水，30 天后结算最终得分。</p>
+      <div class="row"><button class="gbtn primary" id="startBtn">开始经营</button></div>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🏆</div><h2 id="ovTitle">经营结算</h2><p id="ovText"></p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">再种一季</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="gbtn primary" id="newBtn">新游戏</button>
+    <button class="gbtn" id="nextBtn">推进一天 (N)</button>
+    <button class="mini-btn" id="upIrr">💧 灌溉 ¥260 (I)</button>
+    <button class="mini-btn" id="upGreen">🏡 大棚 ¥480 (G)</button>
+  </div>
+  <p class="tips">键盘：<kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 选种子 · <kbd>方向键</kbd> 移动田格 · <kbd>空格/回车</kbd> 播种或收获 · <kbd>N</kbd> 推进一天 · <kbd>R</kbd> 重开。手机可直接点按。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
