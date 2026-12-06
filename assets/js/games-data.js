@@ -70,7 +70,11 @@
 
     /* ===== 自动新增 2 款大游戏 ===== */
     { id: 'logistics-sim', name: '快递物流大亨', en: 'Logistics Tycoon', desc: '建分拣、购货车、招募站点，30 天把社区小站做成全国物流网络。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🚚', path: 'games/logistics-sim/index.html', big: true },
-    { id: 'cinema-sim', name: '电影院大亨', en: 'Cinema Tycoon', desc: '建影厅、挑好片、定票价、卖爆米花，30 天把小影院做成城市地标。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🎬', path: 'games/cinema-sim/index.html', big: true }
+    { id: 'cinema-sim', name: '电影院大亨', en: 'Cinema Tycoon', desc: '建影厅、挑好片、定票价、卖爆米花，30 天把小影院做成城市地标。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🎬', path: 'games/cinema-sim/index.html', big: true },
+
+    /* ===== 自动新增 2 款大游戏 ===== */
+    { id: 'gym-sim', name: '健身俱乐部大亨', en: 'Gym Tycoon', desc: '建器械、开课程、聘教练、定会费，30 天把小健身房做成城市运动地标。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏋️', path: 'games/gym-sim/index.html', big: true },
+    { id: 'auto-repair-sim', name: '汽车修理厂大亨', en: 'Auto Repair Tycoon', desc: '扩工位、招技师、备配件、定价格，30 天把路边小铺做成全城信赖的修车名店。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🔧', path: 'games/auto-repair-sim/index.html', big: true }
   ];
 
   global.YG_GAMES = G;
