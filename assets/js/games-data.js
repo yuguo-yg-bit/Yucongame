@@ -78,7 +78,19 @@
 
     /* ===== 自动新增 2 款大游戏 ===== */
     { id: 'museum-sim', name: '博物馆大亨', en: 'Museum Tycoon', desc: '建展厅、征藏品、办特展、定票价，30 天把小陈列室做成城市文化地标。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏛️', path: 'games/museum-sim/index.html', big: true },
-    { id: 'ski-resort-sim', name: '滑雪场大亨', en: 'Ski Resort Tycoon', desc: '修雪道、架缆车、开租赁、建山屋，30 天把雪坡经营成热门度假胜地。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🎿', path: 'games/ski-resort-sim/index.html', big: true }
+    { id: 'ski-resort-sim', name: '滑雪场大亨', en: 'Ski Resort Tycoon', desc: '修雪道、架缆车、开租赁、建山屋，30 天把雪坡经营成热门度假胜地。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🎿', path: 'games/ski-resort-sim/index.html', big: true },
+
+    /* ===== 自动新增 10 款小游戏 ===== */
+    { id: 'zuma', name: '祖玛消消乐', en: 'Zuma', desc: '击打轨道上的彩球，让三个同色相连即可消除，别让球链滚进终点。', tags: ['消除', '益智', '连锁'], cat: '消除', icon: '🔮', path: 'games/zuma/index.html' },
+    { id: 'color-sort', name: '彩液排序', en: 'Color Sort', desc: '把混在一起的彩色液体倒来倒去，让每种颜色各自归拢到一个试管里。', tags: ['益智', '排序', '休闲'], cat: '益智', icon: '🧪', path: 'games/color-sort/index.html' },
+    { id: 'bowling', name: '保龄球大战', en: 'Bowling', desc: '调整站位与角度投出保龄球，十局之内撞倒尽可能多的球瓶。', tags: ['体育', '瞄准', '休闲'], cat: '休闲', icon: '🎳', path: 'games/bowling/index.html' },
+    { id: 'darts', name: '飞镖达人', en: 'Darts', desc: '瞄准移动的靶盘投出飞镖，越靠近靶心得分越高，限时 60 秒。', tags: ['瞄准', '反应', '限时'], cat: '反应', icon: '🎯', path: 'games/darts/index.html' },
+    { id: 'lights-out', name: '灭灯行动', en: 'Lights Out', desc: '点击灯泡会同时翻转它和上下左右的灯，把整片灯阵全部熄灭即可过关。', tags: ['益智', '推理', '关卡'], cat: '益智', icon: '💡', path: 'games/lights-out/index.html' },
+    { id: 'mastermind', name: '猜色大师', en: 'Mastermind', desc: '推理出 4 位隐藏颜色序列，每次猜测都会给出位置与颜色的提示。', tags: ['推理', '记忆', '经典'], cat: '益智', icon: '🔐', path: 'games/mastermind/index.html' },
+    { id: 'frogger', name: '青蛙过河', en: 'Frogger', desc: '躲开川流不息的车辆，踩着浮木渡过大河，安全抵达对岸。', tags: ['街机', '躲避', '反应'], cat: '经典', icon: '🐸', path: 'games/frogger/index.html' },
+    { id: 'golf', name: '迷你高尔夫', en: 'Mini Golf', desc: '拖拽瞄准、控制力度击球，绕过障碍把球打进洞，用最少的杆数通关。', tags: ['体育', '瞄准', '关卡'], cat: '休闲', icon: '⛳', path: 'games/golf/index.html' },
+    { id: 'pinball', name: '弹珠台', en: 'Pinball', desc: '发射弹珠，用两侧挡板把球击回上方，撞击目标累积分数，别让球掉落。', tags: ['街机', '弹球', '经典'], cat: '经典', icon: '🕹️', path: 'games/pinball/index.html' },
+    { id: 'checkers', name: '西洋跳棋', en: 'Checkers', desc: '与电脑对弈跳棋，斜走斜吃、到底线升王，吃光对方棋子即获胜。', tags: ['棋类', '对战', 'AI'], cat: '对战', icon: '♟️', path: 'games/checkers/index.html' }
   ];
 
   global.YG_GAMES = G;

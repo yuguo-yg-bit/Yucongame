@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>保龄球大战 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .stage.fit{width:auto}
+#bowlingCanvas{width:min(94vw,420px);aspect-ratio:420/520}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>保龄球大战 <span>Bowling</span></h1><p>调整站位与角度投出保龄球，十局之内撞倒尽可能多的球瓶。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>局数</span><b id="frame">1/10</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap"><canvas id="bowlingCanvas" width="420" height="520"></canvas>
+    <div class="overlay hidden" id="overlay"><div class="big">🎳</div><h2 id="ovTitle">保龄球大战</h2><p id="ovText">拖动底部的球调整位置，点击球道投球。越靠近中间撞倒的瓶越多。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips"><kbd>←</kbd><kbd>→</kbd> 移动球，<kbd>空格</kbd> 投球 · 手机拖动瞄准后点按投球</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

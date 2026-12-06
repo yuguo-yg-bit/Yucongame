@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>猜色大师 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .stage.fit{width:auto}
+.mm-board{display:flex;flex-direction:column;gap:6px;align-items:center;width:min(94vw,460px)}
+.mm-row{display:flex;align-items:center;gap:8px;padding:5px 8px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03)}
+.mm-row.active{border-color:var(--lime)}
+.mm-slot{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px}
+.mm-fb{display:flex;gap:3px;margin-left:8px}
+.mm-fb i{width:12px;height:12px;border-radius:50%;background:#264033;border:1px solid var(--line)}
+.mm-fb i.b{background:#111}.mm-fb i.w{background:#f1f5f9}
+.mm-pad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.mm-pad button{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.2);cursor:pointer;transition:transform .1s}
+.mm-pad button:active{transform:scale(.9)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>猜色大师 <span>Mastermind</span></h1><p>推理出 4 位隐藏颜色序列，每次猜测都会给出位置与颜色的提示。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>剩余</span><b id="tries">10</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div id="mmBoard" class="mm-board"></div>
+  <div class="mm-pad" id="mmPad"></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn" id="mmDel">删除</button><button class="gbtn primary" id="mmSubmit">提交猜测</button></div>
+  <div class="overlay hidden" id="overlay"><div class="big">🔐</div><h2 id="ovTitle">猜色大师</h2><p id="ovText">推出 4 位隐藏颜色。黑点=颜色和位置都对，白点=颜色对但位置错。10 次机会。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">点色块填入，点「提交猜测」确认 · 键盘 <kbd>1</kbd>~<kbd>6</kbd> 选色，<kbd>Backspace</kbd> 删除，<kbd>Enter</kbd> 提交</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

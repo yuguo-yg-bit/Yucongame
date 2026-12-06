@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>灭灯行动 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .stage.fit{width:auto}
+.lo-board{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:min(88vw,340px)}
+.lo-cell{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:#0c2016;cursor:pointer;position:relative;transition:background .12s}
+.lo-cell.on{background:radial-gradient(circle,#fef9c3,#f4c95d);box-shadow:0 0 18px rgba(244,201,93,.5)}
+.lo-cell.off::after{content:'';position:absolute;inset:30%;border-radius:50%;background:rgba(255,255,255,.05)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>灭灯行动 <span>Lights Out</span></h1><p>点击灯泡会同时翻转它和上下左右的灯，把整片灯阵全部熄灭即可过关。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>步数</span><b id="moves">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div id="loBoard" class="lo-board"></div>
+  <div class="overlay hidden" id="overlay"><div class="big">💡</div><h2 id="ovTitle">灭灯行动</h2><p id="ovText">点击一个灯，它和上下左右的灯都会亮暗翻转。用最少的步数熄灭全部灯。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">点击灯泡翻转十字区域 · 键盘 <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 移动，<kbd>空格</kbd> 翻转</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
