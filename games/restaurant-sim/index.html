@@ -9,15 +9,58 @@
   .stage.wide{width:100%;display:block}
   .mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px}
   .mini-btn:hover{background:rgba(34,197,94,.16)}
-
-
-  .sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:100%}
-  .sim-card{padding:14px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));text-align:center}
-  .sim-card .ic{font-size:30px}.sim-card h4{margin:6px 0 2px;font-size:14px}.sim-card p{margin:0;font-size:11px;color:var(--muted);line-height:1.6}
-  .sim-card button{margin-top:10px;width:100%}
-  .sim-log{margin-top:14px;max-height:120px;overflow:auto;font-size:12px;color:var(--muted);line-height:1.9;text-align:left;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.2)}
-  .sim-log b{color:var(--lime)}
-
+  .res-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .phase-tag{padding:5px 12px;border-radius:999px;background:rgba(244,201,93,.14);border:1px solid rgba(244,201,93,.4);color:var(--gold);font-size:12px;font-weight:800}
+  .kpi{flex:1;min-width:180px;font-size:12px;color:var(--muted)}
+  .kpi b{color:var(--soft)}
+  .kpi-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:5px;overflow:hidden}
+  .kpi-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--lime));border-radius:99px;transition:width .3s}
+  .res-cols{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px}
+  @media(max-width:820px){.res-cols{grid-template-columns:1fr}}
+  .hcol{min-width:0}
+  .hcol h3{margin:0 0 8px;font-size:13px;color:var(--soft);display:flex;justify-content:space-between;align-items:center}
+  .hcol h3 small{font-size:11px;color:var(--muted);font-weight:400}
+  .tables{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+  .table{padding:8px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.035);min-height:82px;cursor:pointer;transition:.15s;position:relative;overflow:hidden}
+  .table:hover{border-color:var(--line-strong)}
+  .table.sel{border-color:var(--gold);background:rgba(244,201,93,.1)}
+  .table.dirty{border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.07)}
+  .table.eating{border-color:rgba(163,230,53,.4)}
+  .t-top{font-size:10px;color:var(--muted);display:flex;justify-content:space-between}
+  .t-name{font-size:12px;font-weight:700;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .t-order{font-size:11px;color:var(--lime)}
+  .t-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:5px;overflow:hidden}
+  .t-bar i{display:block;height:100%;border-radius:99px;transition:width .3s}
+  .chef{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.035);margin-bottom:6px;cursor:pointer;transition:.15s}
+  .chef:hover{border-color:var(--line-strong);background:rgba(34,197,94,.08)}
+  .chef.busy{opacity:.7;cursor:default}
+  .chef.tired{border-color:rgba(248,113,113,.45)}
+  .c-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:rgba(244,201,93,.14);flex:0 0 30px}
+  .c-meta{flex:1;min-width:0}
+  .c-name{font-size:11px;font-weight:700}
+  .c-info{font-size:10px;color:var(--muted)}
+  .c-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:3px;overflow:hidden}
+  .c-bar i{display:block;height:100%;background:linear-gradient(90deg,#4ade80,#a3e635);border-radius:99px}
+  .queue-box{min-height:52px;max-height:120px;overflow:auto;padding:6px;border-radius:10px;background:rgba(0,0,0,.2);font-size:10px;color:var(--muted);line-height:1.7;margin-top:6px}
+  .queue-box b{color:var(--soft)}
+  .inv{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}
+  .inv-cell{padding:6px 3px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:center;font-size:10px}
+  .inv-cell b{display:block;font-size:15px;color:var(--lime)}
+  .inv-cell i{font-style:normal;font-size:9px;color:var(--muted)}
+  .inv-cell .up{color:#f87171}.inv-cell .down{color:#4ade80}
+  .shop2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .shop2 button{font-size:10px;padding:7px 5px;line-height:1.25;text-align:left}
+  .shop2 b{display:block;font-size:10px}
+  .shop2 span{font-size:9px;color:var(--muted)}
+  .menu-row{font-size:10px;color:var(--muted);margin-top:7px;line-height:1.7}
+  .menu-row b{color:var(--gold)}
+  .sim-log{margin-top:9px;height:112px;overflow:auto;font-size:10px;color:var(--muted);line-height:1.75;text-align:left;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.24)}
+  .sim-log b{color:var(--lime)} .sim-log .bad{color:#fca5a5} .sim-log .warn{color:#fbbf24}
+  .float{position:fixed;z-index:99;font-size:15px;font-weight:900;pointer-events:none;animation:floatUp .9s ease-out forwards;text-shadow:0 2px 8px #000}
+  @keyframes floatUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-46px);opacity:0}}
+  .banner{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 24px;border-radius:12px;background:rgba(4,20,12,.9);border:1px solid var(--line-strong);font-size:18px;font-weight:900;color:var(--gold);opacity:0;transition:opacity .2s;white-space:nowrap}
+  .banner.show{opacity:1}
+  .tip-line{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.8}
 </style>
 </head>
 <body>
@@ -27,26 +70,60 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>餐厅经营 <span>Restaurant Sim</span></h1><p>从街边小馆到米其林：安排座位、研发菜品、升级厨房，征服食客的胃。</p></div>
+  <div class="ghead"><h1>餐厅经营 <span>Restaurant Sim</span></h1><p>从街边小馆到米其林：看行情进货、安排厨师、翻台清洁，每一次决策都决定口碑与钱包。</p></div>
   <div class="scores">
-    <div class="score-box"><span>资金</span><b id="money">¥300</b></div>
-    <div class="score-box"><span>星级</span><b id="level">1</b></div>
-    <div class="score-box"><span>人气</span><b id="fame">0</b></div>
-    <div class="score-box hi"><span>最高星级</span><b id="best">1</b></div>
+    <div class="score-box"><span>资金</span><b id="money">¥500</b></div>
+    <div class="score-box"><span>人气</span><b id="fame">20</b></div>
+    <div class="score-box"><span>星级</span><b id="level">1 · 街边小馆</b></div>
+    <div class="score-box"><span>天数</span><b id="day">1</b></div>
+    <div class="score-box hi"><span>最佳记录</span><b id="best">1</b></div>
   </div>
-  <div class="stage panel wide">
-    <div class="sim-grid" id="simGrid">
-      <div class="sim-card"><div class="ic">🍜</div><h4>家常面</h4><p>基础菜品，稳定出餐</p><button class="gbtn mini-btn" data-act="noodle">出餐 ¥18</button></div>
-      <div class="sim-card"><div class="ic">🥩</div><h4>招牌牛排</h4><p>研发菜品，提升客单价</p><button class="gbtn mini-btn" data-act="steak">研发 ¥200</button></div>
-      <div class="sim-card"><div class="ic">🍰</div><h4>甜品台</h4><p>增加人气与复购</p><button class="gbtn mini-btn" data-act="dessert">扩建 ¥260</button></div>
-      <div class="sim-card"><div class="ic">👨‍🍳</div><h4>招募厨师</h4><p>提升出餐速度</p><button class="gbtn mini-btn" data-act="chef">招募 ¥180</button></div>
-      <div class="sim-card"><div class="ic">⭐</div><h4>餐厅升星</h4><p>升级装修，解锁高级菜</p><button class="gbtn mini-btn" data-act="upgrade">升星 ¥700</button></div>
-      <div class="sim-card"><div class="ic">📣</div><h4>线上推广</h4><p>花钱买人气</p><button class="gbtn mini-btn" data-act="ad">推广 ¥100</button></div>
+  <div class="stage panel wide" id="stage">
+    <div class="res-top">
+      <span class="phase-tag" id="phaseTag">街边小馆</span>
+      <div class="kpi"><span id="kpiText">今日营业额目标 ¥0/300</span><div class="kpi-bar"><i id="kpiBar"></i></div></div>
+      <span class="mini-btn" id="clock">10:00</span>
     </div>
-    <div class="sim-log" id="simLog"></div>
-    <div class="overlay hidden" id="overlay"><div class="big">🍳</div><h2 id="ovTitle">经营结束</h2><p id="ovText"></p><div class="row"><button class="gbtn primary" id="ovAgain">重新开业</button></div></div>
+    <div class="res-cols">
+      <div class="hcol">
+        <h3>前厅 · 桌位 <small id="tableInfo">2 张桌</small></h3>
+        <div class="tables" id="tables"></div>
+      </div>
+      <div class="hcol">
+        <h3>厨房 <small>点订单→点厨师做菜</small></h3>
+        <div id="chefs"></div>
+        <div class="queue-box" id="orders"></div>
+      </div>
+      <div class="hcol">
+        <h3>今日行情与采购 <small>价格每天波动</small></h3>
+        <div class="inv" id="inv"></div>
+        <div class="shop2" id="shop">
+          <button class="gbtn mini-btn" data-buy="flour"><b>🌾 买面粉 ×3</b><span id="pFlour">¥6</span></button>
+          <button class="gbtn mini-btn" data-buy="veg"><b>🥬 买蔬菜 ×3</b><span id="pVeg">¥9</span></button>
+          <button class="gbtn mini-btn" data-buy="meat"><b>🥩 买肉类 ×2</b><span id="pMeat">¥12</span></button>
+          <button class="gbtn mini-btn" data-buy="spice"><b>🧂 买香料 ×2</b><span id="pSpice">¥10</span></button>
+          <button class="gbtn mini-btn" data-act="hire"><b>👨‍🍳 招厨师</b><span id="costHire">¥220</span></button>
+          <button class="gbtn mini-btn" data-act="train"><b>📖 培训厨师</b><span id="costTrain">¥200</span></button>
+          <button class="gbtn mini-btn" data-act="equip"><b>🔥 升级厨具</b><span id="costEquip">¥380</span></button>
+          <button class="gbtn mini-btn" data-act="ad"><b>📣 发传单</b><span>¥100 · 人气+8</span></button>
+          <button class="gbtn mini-btn" data-act="research"><b>📜 研发新菜</b><span>提前解锁下一道菜</span></button>
+        </div>
+        <div class="menu-row" id="menu"></div>
+        <div class="sim-log" id="simLog"></div>
+      </div>
+    </div>
+    <div class="banner" id="banner"></div>
+    <div class="overlay" id="overlay">
+      <div class="big">🍜</div><h2 id="ovTitle">玉国美食街</h2>
+      <p id="ovText">你盘下了一间快倒闭的面馆。看行情买食材、给食客安排座位、点订单让厨师做菜、吃完要清台翻台。<br>点桌位订单 → 点厨师即可做菜；点脏桌可清理。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开门营业</button></div>
+    </div>
   </div>
-  <div class="row" style="margin-top:14px"><button class="gbtn primary" id="newBtn">重新开业</button><span class="mini-btn">每 4 秒自动接待食客</span></div>
+  <div class="row" style="margin-top:14px">
+    <button class="gbtn primary" id="newBtn">重新开业</button>
+    <span class="mini-btn">⏱ 每 12 秒营业 1 天 · 食材有保质期 · 每阶段最后一天是满座危机日</span>
+  </div>
+  <p class="tip-line">小提示：食材买多会过期报废、买少会错失订单；食客等太久会留差评；厨师疲劳过高会做错菜。评论家只在危机日出现，差评翻倍。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

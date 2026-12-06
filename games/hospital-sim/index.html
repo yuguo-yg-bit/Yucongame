@@ -10,14 +10,57 @@
   .mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px}
   .mini-btn:hover{background:rgba(34,197,94,.16)}
 
-
-  .sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:100%}
-  .sim-card{padding:14px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));text-align:center}
-  .sim-card .ic{font-size:30px}.sim-card h4{margin:6px 0 2px;font-size:14px}.sim-card p{margin:0;font-size:11px;color:var(--muted);line-height:1.6}
-  .sim-card button{margin-top:10px;width:100%}
-  .sim-log{margin-top:14px;max-height:120px;overflow:auto;font-size:12px;color:var(--muted);line-height:1.9;text-align:left;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.2)}
-  .sim-log b{color:var(--lime)}
-
+  .hosp-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .phase-tag{padding:5px 12px;border-radius:999px;background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.4);color:var(--lime);font-size:12px;font-weight:800}
+  .kpi{flex:1;min-width:180px;font-size:12px;color:var(--muted)}
+  .kpi b{color:var(--soft)}
+  .kpi-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:5px;overflow:hidden}
+  .kpi-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--lime));border-radius:99px;transition:width .3s}
+  .hosp-cols{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:12px}
+  @media(max-width:820px){.hosp-cols{grid-template-columns:1fr}}
+  .hcol{min-width:0}
+  .hcol h3{margin:0 0 8px;font-size:13px;color:var(--soft);display:flex;justify-content:space-between;align-items:center}
+  .hcol h3 small{font-size:11px;color:var(--muted);font-weight:400}
+  .queue-list{display:flex;flex-direction:column;gap:6px;min-height:300px;max-height:420px;overflow:auto;padding-right:2px}
+  .patient{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.035);cursor:pointer;transition:.15s;position:relative;overflow:hidden}
+  .patient:hover{border-color:var(--line-strong);background:rgba(34,197,94,.08)}
+  .patient.sel{border-color:var(--lime);background:rgba(163,230,53,.13);box-shadow:0 0 0 1px rgba(163,230,53,.35) inset}
+  .patient.urgent{border-left:3px solid #f87171}
+  .patient.ill{border-left:3px solid #c084fc}
+  .patient.treating{opacity:.72;cursor:default;border-left-color:var(--lime)}
+  .p-ic{font-size:22px;flex:0 0 26px;text-align:center}
+  .p-meta{flex:1;min-width:0}
+  .p-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .p-dis{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .p-tag{font-size:9px;padding:1px 5px;border-radius:99px;background:rgba(248,113,113,.18);color:#fca5a5}
+  .p-tag.ill{background:rgba(192,132,252,.18);color:#d8b4fe}
+  .pat-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:4px;overflow:hidden}
+  .pat-bar i{display:block;height:100%;border-radius:99px;transition:width .3s}
+  .doctor{display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.035);margin-bottom:6px;cursor:pointer;transition:.15s}
+  .doctor:hover{border-color:var(--line-strong);background:rgba(34,197,94,.08)}
+  .doctor.busy{opacity:.7;cursor:default}
+  .doctor.tired{border-color:rgba(248,113,113,.45)}
+  .d-av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:rgba(34,197,94,.16);flex:0 0 32px}
+  .d-meta{flex:1;min-width:0}
+  .d-name{font-size:12px;font-weight:700}
+  .d-info{font-size:10px;color:var(--muted)}
+  .d-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:4px;overflow:hidden}
+  .d-bar i{display:block;height:100%;background:linear-gradient(90deg,#4ade80,#a3e635);border-radius:99px}
+  .d-rest{font-size:10px;padding:4px 7px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--soft)}
+  .dept-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:8px}
+  .dept{font-size:10px;padding:5px 6px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);text-align:center}
+  .dept.open{color:var(--lime);border-color:rgba(163,230,53,.4);background:rgba(163,230,53,.08)}
+  .shop{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .shop button{font-size:11px;padding:8px 6px;line-height:1.3;text-align:left}
+  .shop button b{display:block;font-size:11px}
+  .shop button span{font-size:9px;color:var(--muted)}
+  .sim-log{margin-top:10px;height:120px;overflow:auto;font-size:11px;color:var(--muted);line-height:1.8;text-align:left;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.24)}
+  .sim-log b{color:var(--lime)} .sim-log .bad{color:#fca5a5} .sim-log .warn{color:#fbbf24}
+  .float{position:fixed;z-index:99;font-size:15px;font-weight:900;pointer-events:none;animation:floatUp .9s ease-out forwards;text-shadow:0 2px 8px #000}
+  @keyframes floatUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-46px);opacity:0}}
+  .banner{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 24px;border-radius:12px;background:rgba(4,20,12,.9);border:1px solid var(--line-strong);font-size:18px;font-weight:900;color:var(--lime);opacity:0;transition:opacity .2s;white-space:nowrap}
+  .banner.show{opacity:1}
+  .tip-line{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.8}
 </style>
 </head>
 <body>
@@ -27,26 +70,59 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>医院模拟 <span>Hospital Sim</span></h1><p>经营你的医院：招募医生、扩建科室、诊断病人，把小诊所做成三甲名院。</p></div>
+  <div class="ghead"><h1>医院模拟 <span>Hospital Sim</span></h1><p>从社区诊所到三甲名院：分诊、治病人、管医生，每一次取舍都影响医院的命运。</p></div>
   <div class="scores">
-    <div class="score-box"><span>资金</span><b id="money">¥500</b></div>
-    <div class="score-box"><span>等级</span><b id="level">1</b></div>
-    <div class="score-box"><span>声望</span><b id="fame">0</b></div>
-    <div class="score-box hi"><span>最高等级</span><b id="best">1</b></div>
+    <div class="score-box"><span>资金</span><b id="money">¥800</b></div>
+    <div class="score-box"><span>声望</span><b id="fame">20</b></div>
+    <div class="score-box"><span>阶段</span><b id="level">1</b></div>
+    <div class="score-box"><span>天数</span><b id="day">1</b></div>
+    <div class="score-box hi"><span>最佳记录</span><b id="best">1</b></div>
   </div>
-  <div class="stage panel wide">
-    <div class="sim-grid" id="simGrid">
-      <div class="sim-card"><div class="ic">🩺</div><h4>全科门诊</h4><p>接诊普通病人，稳定收入</p><button class="gbtn mini-btn" data-act="clinic">接诊 ¥20</button></div>
-      <div class="sim-card"><div class="ic">👨‍⚕️</div><h4>招募医生</h4><p>提升接诊量与治愈率</p><button class="gbtn mini-btn" data-act="hire">招募 ¥150</button></div>
-      <div class="sim-card"><div class="ic">🧪</div><h4>检验科</h4><p>解锁化验，单次收入更高</p><button class="gbtn mini-btn" data-act="lab">扩建 ¥300</button></div>
-      <div class="sim-card"><div class="ic">🚑</div><h4>急诊中心</h4><p>高风险高回报的急救</p><button class="gbtn mini-btn" data-act="er">扩建 ¥600</button></div>
-      <div class="sim-card"><div class="ic">🏢</div><h4>医院升级</h4><p>提升等级，解锁新科室</p><button class="gbtn mini-btn" data-act="upgrade">升级 ¥800</button></div>
-      <div class="sim-card"><div class="ic">📢</div><h4>宣传推广</h4><p>花钱买声望，吸引病人</p><button class="gbtn mini-btn" data-act="ad">推广 ¥100</button></div>
+  <div class="stage panel wide" id="stage">
+    <div class="hosp-top">
+      <span class="phase-tag" id="phaseTag">社区诊所</span>
+      <div class="kpi"><span id="kpiText">今日目标：治愈 0/4</span><div class="kpi-bar"><i id="kpiBar"></i></div></div>
+      <span class="mini-btn" id="clock">08:00</span>
     </div>
-    <div class="sim-log" id="simLog"></div>
-    <div class="overlay hidden" id="overlay"><div class="big">🏥</div><h2 id="ovTitle">经营结束</h2><p id="ovText"></p><div class="row"><button class="gbtn primary" id="ovAgain">重新开业</button></div></div>
+    <div class="hosp-cols">
+      <div class="hcol">
+        <h3>候诊区 <small id="queueCount">0 / 5</small></h3>
+        <div class="queue-list" id="queue"></div>
+      </div>
+      <div class="hcol">
+        <h3>医护与科室 <small>点病人→点医生接诊</small></h3>
+        <div id="staff"></div>
+        <div class="dept-grid" id="depts"></div>
+      </div>
+      <div class="hcol">
+        <h3>院长决策 <small>每一笔都要算</small></h3>
+        <div class="shop" id="shop">
+          <button class="gbtn mini-btn" data-act="hire"><b>👨‍⚕️ 招募医生</b><span id="costHire">¥250</span></button>
+          <button class="gbtn mini-btn" data-act="train"><b>📚 培训医生</b><span id="costTrain">¥200 · 提升技能</span></button>
+          <button class="gbtn mini-btn" data-act="lab"><b>🧪 检验科</b><span>¥300 · 降低误诊</span></button>
+          <button class="gbtn mini-btn" data-act="iso"><b>🦠 隔离室</b><span>¥450 · 阻断传染</span></button>
+          <button class="gbtn mini-btn" data-act="radio"><b>🩻 放射科</b><span>¥600 · 接诊骨折</span></button>
+          <button class="gbtn mini-btn" data-act="er"><b>🚑 急诊中心</b><span>¥800 · 抢救危重</span></button>
+          <button class="gbtn mini-btn" data-act="or"><b>🔪 手术室</b><span>¥1200 · 复杂手术</span></button>
+          <button class="gbtn mini-btn" data-act="icu"><b>💉 ICU</b><span>¥1800 · 终极救治</span></button>
+          <button class="gbtn mini-btn" data-act="equip"><b>⚙️ 设备升级</b><span id="costEquip">¥400 · 提升治愈率</span></button>
+          <button class="gbtn mini-btn" data-act="ad"><b>📢 宣传推广</b><span>¥120 · 声望+8</span></button>
+        </div>
+        <div class="sim-log" id="simLog"></div>
+      </div>
+    </div>
+    <div class="banner" id="banner"></div>
+    <div class="overlay" id="overlay">
+      <div class="big">🏥</div><h2 id="ovTitle">玉国医疗集团</h2>
+      <p id="ovText">你被任命为院长。从一间社区诊所开始，用有限资金与医生体力，接诊病人、扩建科室，把医院做成三甲名院。<br>点病人 → 点医生即可接诊；点「休」让疲劳医生休息。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开业接诊</button></div>
+    </div>
   </div>
-  <div class="row" style="margin-top:14px"><button class="gbtn primary" id="newBtn">重新开业</button><span class="mini-btn">每 4 秒自动结算病人</span></div>
+  <div class="row" style="margin-top:14px">
+    <button class="gbtn primary" id="newBtn">重新开业</button>
+    <span class="mini-btn">⏱ 每 12 秒为营业 1 天 · 每阶段最后一天是危机日</span>
+  </div>
+  <p class="tip-line">小提示：急症与传染病耐心掉得快，分错科室会误诊扣声望；医生疲劳超过 70 效率骤降，超过 90 可能出医疗事故。先稳住现金流，再谈扩张。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

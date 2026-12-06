@@ -9,14 +9,51 @@
   .stage.wide{width:100%;display:block}
   .mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px}
   .mini-btn:hover{background:rgba(34,197,94,.16)}
-
-
-  .whack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(92vw,420px)}
-  .hole{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 65%,#03110a 0 42%,#123522 44% 100%);border:1px solid var(--line);display:grid;place-items:center;position:relative;cursor:pointer;overflow:hidden}
-  .hole .critter{font-size:clamp(30px,9vw,48px);transform:translateY(110%);transition:transform .12s;user-select:none}
+  .lv-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .lv-tag{padding:5px 12px;border-radius:999px;background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.4);color:var(--lime);font-size:12px;font-weight:800}
+  .lv-tag.boss{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.5);color:#fca5a5}
+  .wave-info{flex:1;min-width:160px;font-size:12px;color:var(--muted)}
+  .wave-info b{color:var(--soft)}
+  .wave-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:5px;overflow:hidden}
+  .wave-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--lime));border-radius:99px;transition:width .2s}
+  .whack-wrap{display:grid;grid-template-columns:1fr 220px;gap:14px}
+  @media(max-width:760px){.whack-wrap{grid-template-columns:1fr}}
+  .whack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:430px;margin:0 auto}
+  .hole{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 68%,#03110a 0 40%,#163b26 42% 100%);border:1px solid var(--line);display:grid;place-items:center;position:relative;cursor:pointer;overflow:hidden;user-select:none}
+  .hole:hover{border-color:var(--line-strong)}
+  .hole .critter{font-size:clamp(32px,8vw,52px);transform:translateY(125%);transition:transform .1s;user-select:none;position:relative;z-index:2}
   .hole.up .critter{transform:translateY(0)}
-  .hole.bad .critter{filter:grayscale(.4)}
-
+  .hole .dirt{position:absolute;bottom:-4px;font-size:34px;opacity:.35}
+  .hole.hit .critter{animation:hit .28s}
+  @keyframes hit{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-12deg);filter:brightness(1.6)}100%{transform:scale(.4);opacity:0}}
+  .hole.bomb.up{box-shadow:inset 0 0 22px rgba(248,113,113,.55)}
+  .hole.gold.up{box-shadow:inset 0 0 22px rgba(244,201,93,.5)}
+  .hole.armor.up{box-shadow:inset 0 0 18px rgba(167,139,250,.5)}
+  .hole .hp-dots{position:absolute;top:8px;right:10px;font-size:10px;color:#c4b5fd;z-index:3}
+  .combo-pop{position:absolute;left:50%;top:12%;transform:translateX(-50%);font-size:clamp(20px,5vw,34px);font-weight:900;color:var(--gold);text-shadow:0 3px 12px #000;z-index:5;pointer-events:none;opacity:0}
+  .combo-pop.show{animation:comboPop .5s ease-out}
+  @keyframes comboPop{0%{opacity:0;transform:translateX(-50%) scale(.5)}40%{opacity:1;transform:translateX(-50%) scale(1.2)}100%{opacity:0;transform:translateX(-50%) scale(1)}}
+  .side{display:flex;flex-direction:column;gap:10px}
+  .side-card{padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .side-card h4{margin:0 0 7px;font-size:12px;color:var(--soft)}
+  .item-btn{width:100%;font-size:11px;padding:7px;margin-bottom:5px;text-align:left;display:flex;justify-content:space-between;align-items:center}
+  .item-btn b{font-size:11px}
+  .item-btn span{font-size:10px;color:var(--muted)}
+  .item-btn:disabled{opacity:.4;cursor:not-allowed}
+  .legend{font-size:10px;color:var(--muted);line-height:1.9}
+  .legend b{color:var(--soft)}
+  .shop-line{font-size:10px;margin-top:5px;color:var(--muted)}
+  .shop-line button{font-size:10px;padding:4px 8px;margin-left:4px}
+  .float{position:fixed;z-index:99;font-size:15px;font-weight:900;pointer-events:none;animation:floatUp .8s ease-out forwards;text-shadow:0 2px 8px #000}
+  @keyframes floatUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-42px);opacity:0}}
+  .banner{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 24px;border-radius:12px;background:rgba(4,20,12,.92);border:1px solid var(--line-strong);font-size:20px;font-weight:900;color:var(--lime);opacity:0;transition:opacity .2s;white-space:nowrap}
+  .banner.show{opacity:1}
+  .map{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+  .map-cell{aspect-ratio:1;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);display:grid;place-items:center;font-size:11px;color:var(--muted);cursor:pointer}
+  .map-cell.open{color:var(--lime);border-color:var(--line-strong);background:rgba(34,197,94,.1)}
+  .map-cell.done{background:rgba(163,230,53,.2);color:#eafff2;border-color:var(--lime)}
+  .map-cell.boss{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.4)}
+  .tip-line{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.8}
 </style>
 </head>
 <body>
@@ -26,16 +63,56 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>打地鼠 <span>Whack a Mole</span></h1><p>地鼠从洞里冒头，限时敲中拿高分，别砸到小兔子。</p></div>
+  <div class="ghead"><h1>打地鼠 <span>Whack a Mole</span></h1><p>丰收节的田鼠来袭：12 关闯荡、连击倍率、道具强化，最后还有鼹鼠王等你。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>命中</span><b id="hits">0</b></div>
-    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+    <div class="score-box"><span>连击</span><b id="combo">0</b></div>
+    <div class="score-box"><span>生命</span><b id="hp">3</b></div>
+    <div class="score-box"><span>金币</span><b id="coins">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">0</b></div>
   </div>
-  <div class="stage panel"><div class="whack-grid" id="whackGrid"></div>
-    <div class="overlay hidden" id="overlay"><div class="big">🔨</div><h2 id="ovTitle">准备开打</h2><p id="ovText">30 秒内敲中冒头的地鼠，别砸到兔子！</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div>
+  <div class="stage panel wide" id="stage">
+    <div class="lv-bar">
+      <span class="lv-tag" id="lvTag">第 1 关 · 田埂初战</span>
+      <div class="wave-info"><span id="waveText">波次 1/2 · 目标 0/120</span><div class="wave-bar"><i id="waveBar"></i></div></div>
+      <span class="mini-btn" id="waveTime">15s</span>
+    </div>
+    <div class="whack-wrap">
+      <div style="position:relative">
+        <div class="whack-grid" id="whackGrid"></div>
+        <div class="combo-pop" id="comboPop"></div>
+      </div>
+      <div class="side">
+        <div class="side-card"><h4>🎒 道具（点击使用）</h4>
+          <button class="gbtn mini-btn item-btn" data-item="freeze"><b>⏱ 时间冻结</b><span id="nFreeze">0</span></button>
+          <button class="gbtn mini-btn item-btn" data-item="quake"><b>💥 地震波</b><span id="nQuake">0</span></button>
+          <button class="gbtn mini-btn item-btn" data-item="shield"><b>🛡 护盾</b><span id="nShield">0</span></button>
+          <button class="gbtn mini-btn item-btn" data-item="double"><b>⭐ 双倍分</b><span id="nDouble">0</span></button>
+        </div>
+        <div class="side-card"><h4>🔨 木槌强化</h4>
+          <div class="shop-line">等级 <b id="hammerLv">1</b> · 每击 +<b id="hammerBonus">0</b> 分</div>
+          <div class="shop-line"><button class="gbtn mini-btn" data-up="hammer">强化 ¥<span id="hammerCost">60</span></button></div>
+          <div class="shop-line">生命上限 <b id="hpMax">3</b></div>
+          <div class="shop-line"><button class="gbtn mini-btn" data-up="hp">加生命 ¥<span id="hpCost">80</span></button></div>
+        </div>
+        <div class="side-card"><h4>📖 图鉴</h4>
+          <div class="legend">🐹 普通 +10　🦔 金鼠 +30<br>🐰 兔子 -20（别打！）　💣 炸弹 -1 命<br>🛡 装甲鼠 2 击　💨 疾风鼠 快<br><b>连击每 5 次 +0.5 倍，最高 ×3</b></div>
+        </div>
+        <div class="side-card"><h4>🗺️ 关卡地图</h4><div class="map" id="map"></div></div>
+      </div>
+    </div>
+    <div class="banner" id="banner"></div>
+    <div class="overlay" id="overlay">
+      <div class="big">🔨</div><h2 id="ovTitle">丰收节守卫战</h2>
+      <p id="ovText">田鼠军团来偷收成了！点冒头的田鼠得分，别打兔子和炸弹。<br>连续命中提升倍率，攒金币强化木槌、买道具，打穿 12 关击败鼹鼠王。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始守田</button></div>
+    </div>
   </div>
-  <div class="row" style="margin-top:14px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button><span class="mini-btn">⏱ 30 秒限时</span></div>
+  <div class="row" style="margin-top:14px">
+    <button class="gbtn primary" id="newBtn">重新开始</button>
+    <span class="mini-btn">🎯 12 关 · 每 3 关一个台阶 · 第 12 关 BOSS</span>
+  </div>
+  <p class="tip-line">小提示：兔子是受保护动物，打中会被扣 20 分并断连击；炸弹鼠会扣一条命。金币在关卡间保留，可强化木槌或购买道具。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

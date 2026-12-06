@@ -9,13 +9,49 @@
   .stage.wide{width:100%;display:block}
   .mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px}
   .mini-btn:hover{background:rgba(34,197,94,.16)}
-
-
-  .dice-face{width:96px;height:96px;border-radius:18px;background:linear-gradient(145deg,#fff,#dceadf);color:#0d3b24;display:grid;place-items:center;font-size:54px;font-weight:900;box-shadow:0 12px 28px rgba(0,0,0,.35)}
-  .dice-row{display:flex;gap:30px;justify-content:center;align-items:center;margin:10px 0 20px}
-  .dice-col{text-align:center}.dice-col span{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
-  .vs{font-size:22px;font-weight:900;color:var(--lime)}
-
+  .tower-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .floor-tag{padding:5px 13px;border-radius:999px;background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.4);color:var(--lime);font-size:12px;font-weight:800}
+  .floor-tag.boss{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.5);color:#fca5a5}
+  .floor-bar{flex:1;min-width:160px;font-size:11px;color:var(--muted)}
+  .floor-bar i{display:inline-block;height:7px;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--lime));transition:width .3s;vertical-align:middle;margin-left:6px;width:0}
+  .bar-wrap{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:5px}
+  .bar-wrap i{display:block;height:100%;border-radius:99px;transition:width .3s;background:linear-gradient(90deg,#22c55e,#a3e635)}
+  .bar-wrap.enemy i{background:linear-gradient(90deg,#ef4444,#fb923c)}
+  .arena{display:grid;grid-template-columns:1fr 110px 1fr;gap:10px;align-items:center}
+  @media(max-width:640px){.arena{grid-template-columns:1fr;gap:6px}}
+  .fighter{padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:center;min-height:184px}
+  .fighter.enemy{border-color:rgba(248,113,113,.28);background:linear-gradient(160deg,rgba(248,113,113,.08),rgba(255,255,255,.015))}
+  .f-av{font-size:52px;line-height:1.2;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+  .f-name{font-size:14px;font-weight:800;margin:4px 0 2px}
+  .f-sub{font-size:10px;color:var(--muted);min-height:14px}
+  .f-hp{font-size:12px;margin:8px 0 2px;font-weight:700}
+  .f-hp small{font-weight:400;color:var(--muted)}
+  .f-tags{margin-top:7px;font-size:10px;color:var(--lime);min-height:14px}
+  .vs{font-size:22px;font-weight:900;color:var(--muted);text-align:center}
+  .dice-row{display:flex;gap:10px;justify-content:center;margin:12px 0}
+  .die{width:56px;height:56px;border-radius:13px;border:1px solid var(--line-strong);background:linear-gradient(145deg,#173b29,#0a1c13);display:grid;place-items:center;font-size:34px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .die.roll{animation:roll .12s linear infinite}
+  @keyframes roll{0%{transform:rotate(-8deg) scale(.94)}50%{transform:rotate(8deg) scale(1.06)}100%{transform:rotate(-8deg) scale(.94)}}
+  .die.crit{border-color:var(--gold);box-shadow:0 0 20px rgba(244,201,93,.5)}
+  .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+  @media(max-width:560px){.acts{grid-template-columns:repeat(2,1fr)}}
+  .acts button{font-size:12px;padding:10px 6px;font-weight:700}
+  .acts button small{display:block;font-size:9px;color:var(--muted);font-weight:400;margin-top:2px}
+  .items{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:9px}
+  @media(max-width:560px){.items{grid-template-columns:repeat(3,1fr)}}
+  .items button{font-size:10px;padding:7px 3px;line-height:1.3}
+  .items button span{display:block;font-size:9px;color:var(--muted)}
+  .battle-log{margin-top:10px;height:84px;overflow:auto;font-size:11px;color:var(--muted);line-height:1.75;text-align:left;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.24)}
+  .battle-log b{color:var(--lime)} .battle-log .bad{color:#fca5a5} .battle-log .crit{color:#f4c95d}
+  .float{position:fixed;z-index:99;font-size:19px;font-weight:900;pointer-events:none;animation:floatUp .9s ease-out forwards;text-shadow:0 2px 8px #000}
+  @keyframes floatUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-52px);opacity:0}}
+  .banner{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 24px;border-radius:12px;background:rgba(4,20,12,.92);border:1px solid var(--line-strong);font-size:20px;font-weight:900;color:var(--lime);opacity:0;transition:opacity .2s;white-space:nowrap}
+  .banner.show{opacity:1}
+  .shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+  .shop-grid button{font-size:11px;padding:9px;text-align:left}
+  .shop-grid b{display:block;font-size:11px}
+  .shop-grid span{font-size:9px;color:var(--muted)}
+  .tip-line{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.8}
 </style>
 </head>
 <body>
@@ -25,18 +61,67 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>骰子对决 <span>Dice Duel</span></h1><p>和电脑各掷骰子比大小，三局两胜，运气与策略的博弈。</p></div>
+  <div class="ghead"><h1>骰子对决 <span>Dice Duel</span></h1><p>15 层骰子塔：进攻、蓄力、防御、道具，用策略击败守关者而不是只靠运气。</p></div>
   <div class="scores">
-    <div class="score-box"><span>你</span><b id="myScore">0</b></div>
-    <div class="score-box"><span>电脑</span><b id="cpuScore">0</b></div>
-    <div class="score-box hi"><span>胜场</span><b id="best">0</b></div>
+    <div class="score-box"><span>层数</span><b id="floor">1</b></div>
+    <div class="score-box"><span>生命</span><b id="hp">30/30</b></div>
+    <div class="score-box"><span>护盾</span><b id="shield">0</b></div>
+    <div class="score-box"><span>筹码</span><b id="coins">20</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">0</b></div>
   </div>
-  <div class="stage panel" style="text-align:center">
-    <div class="dice-row"><div class="dice-col"><span>你</span><div class="dice-face" id="myDie">🎲</div></div><div class="vs">VS</div><div class="dice-col"><span>电脑</span><div class="dice-face" id="cpuDie">🎲</div></div></div>
-    <div id="msg" style="min-height:24px;font-weight:700;color:var(--lime)">点「掷骰子」开始对局</div>
-    <div class="overlay hidden" id="overlay"><div class="big">🎲</div><h2 id="ovTitle"></h2><p id="ovText"></p><div class="row"><button class="gbtn primary" id="ovAgain">再来一局</button></div></div>
+  <div class="stage panel wide" id="stage">
+    <div class="tower-top">
+      <span class="floor-tag" id="floorTag">第 1 层 · 赌棍</span>
+      <div class="floor-bar"><span id="floorInfo">距下一层 BOSS 还有 4 层</span><div class="bar-wrap"><i id="bossBar"></i></div></div>
+      <span class="mini-btn" id="turnTag">第 1 回合</span>
+    </div>
+    <div class="arena">
+      <div class="fighter enemy" id="enemyCard">
+        <div class="f-av" id="enemyAv">🎭</div>
+        <div class="f-name" id="enemyName">赌棍</div>
+        <div class="f-sub" id="enemySub">只会莽撞进攻，偶尔失误</div>
+        <div class="f-hp" id="enemyHp">18/18 <small>HP</small></div>
+        <div class="bar-wrap enemy"><i id="enemyBar" style="width:100%"></i></div>
+        <div class="f-tags" id="enemyIntent">意图：进攻</div>
+      </div>
+      <div class="vs">VS</div>
+      <div class="fighter">
+        <div class="f-av">🎲</div>
+        <div class="f-name">挑战者</div>
+        <div class="f-sub" id="mySub">攻击 ×1.0 · 暴击 10%</div>
+        <div class="f-hp" id="myHp">30/30 <small>HP</small></div>
+        <div class="bar-wrap"><i id="myBar" style="width:100%"></i></div>
+        <div class="f-tags" id="myTags">蓄力 0 · 破甲 0</div>
+      </div>
+    </div>
+    <div class="dice-row"><div class="die" id="die1">⚀</div><div class="die" id="die2">⚀</div></div>
+    <div class="acts" id="acts">
+      <button class="gbtn primary" data-act="attack">⚔️ 进攻<small>掷两骰造成伤害 · 对子暴击</small></button>
+      <button class="gbtn" data-act="charge">🔋 蓄力<small>不受伤 · 下回合伤害 +50%</small></button>
+      <button class="gbtn" data-act="defend">🛡️ 防御<small>减伤 60% · 获得护盾</small></button>
+      <button class="gbtn" data-act="bet">💰 加注<small>赢多拿筹码 · 输多掉血</small></button>
+    </div>
+    <div class="items" id="items">
+      <button class="gbtn mini-btn" data-item="reroll">🔁 重铸<span id="nReroll">0 · ¥18</span></button>
+      <button class="gbtn mini-btn" data-item="boost">➕ 加持<span id="nBoost">0 · ¥20</span></button>
+      <button class="gbtn mini-btn" data-item="ward">🛡️ 护符<span id="nWard">0 · ¥16</span></button>
+      <button class="gbtn mini-btn" data-item="heal">💊 回春<span id="nHeal">0 · ¥22</span></button>
+      <button class="gbtn mini-btn" data-item="pierce">⚡ 破甲<span id="nPierce">0 · ¥24</span></button>
+    </div>
+    <div class="battle-log" id="battleLog"></div>
+    <div class="banner" id="banner"></div>
+    <div class="overlay" id="overlay">
+      <div class="big">🎲</div><h2 id="ovTitle">骰子塔</h2>
+      <p id="ovText">皇城地下的骰子塔，15 位守关者等你挑战。<br>每回合选进攻 / 蓄力 / 防御 / 加注，配合道具构筑自己的打法。对子必暴击，双击翻倍！</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始登塔</button></div>
+      <div id="shopBox" class="hidden"></div>
+    </div>
   </div>
-  <div class="row" style="margin-top:14px"><button class="gbtn primary" id="rollBtn">🎲 掷骰子</button><button class="gbtn" id="newBtn">新对局</button></div>
+  <div class="row" style="margin-top:14px">
+    <button class="gbtn primary" id="newBtn">重新开始</button>
+    <span class="mini-btn">🎯 15 层 · 每 5 层一个 BOSS · 失败保留一半筹码作为遗产</span>
+  </div>
+  <p class="tip-line">小提示：「加注」后本回合攻守伤害都提升，适合有把握时使用；护符和回春药能救急；击败守关者后进商店买道具或永久强化。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
