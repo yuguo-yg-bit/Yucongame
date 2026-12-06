@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>四子棋 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.c4-board{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:min(92vw,420px);padding:10px;background:#0b2a1b;border-radius:14px;border:2px solid var(--line-strong)}
+.c4-col{display:flex;flex-direction:column-reverse;gap:4px;cursor:pointer;border-radius:8px}
+.c4-col:hover{background:rgba(34,197,94,.08)}
+.c4-cell{aspect-ratio:1;border-radius:50%;background:#06140d;border:1px solid rgba(74,222,128,.16);margin:0 auto;width:100%}
+.c4-cell.p1{background:radial-gradient(circle at 35% 30%,#b6f36a,#15803d)}
+.c4-cell.p2{background:radial-gradient(circle at 35% 30%,#fca5a5,#b91c1c)}
+.c4-cell.win{box-shadow:0 0 0 3px var(--gold)}
+.c4-col.cur{background:rgba(163,230,53,.14)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>四子棋 <span>Connect Four</span></h1><p>从上方投下棋子，抢先在横、竖、斜方向连成四子，小心对手的封堵。</p></div>
+  <div class="scores"><div class="score-box"><span>得分</span><b id="score">0</b></div><div class="score-box"><span>对手</span><b id="ai">0</b></div><div class="score-box hi"><span>最佳</span><b id="best">--</b></div></div>
+  <div class="stage panel"><div id="c4Board" class="c4-board"></div>
+  <div class="overlay hidden" id="overlay"><div class="big">🔴</div><h2 id="ovTitle">四子棋</h2><p id="ovText">你执黄绿棋先手。点击任意列投子，棋子会落到该列最下方。先连成四子者获胜。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">点击列投子 · 键盘 <kbd>←</kbd><kbd>→</kbd> 选列，<kbd>空格</kbd> 投子</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

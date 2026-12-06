@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>投篮高手 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.bk-touch{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.bk-touch button{min-width:54px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--soft);font-size:17px;touch-action:manipulation}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>投篮高手 <span>Hoop Shooter</span></h1><p>调整角度与力度，把篮球抛进移动的篮筐。十次机会，命中越多分数越高。</p></div>
+  <div class="scores"><div class="score-box"><span>得分</span><b id="score">0</b></div><div class="score-box"><span>剩余</span><b id="shots">10</b></div><div class="score-box hi"><span>最佳</span><b id="best">--</b></div></div>
+  <div class="stage panel"><canvas id="cv" width="480" height="360"></canvas><div class="bk-touch"><button id="btnA">◀</button><button id="btnB">▶</button><button id="btnD">−</button><button id="btnU">＋</button><button id="btnS">🏀 投篮</button></div>
+  <div class="overlay hidden" id="overlay"><div class="big">🏀</div><h2 id="ovTitle">投篮高手</h2><p id="ovText">用左右键调整角度、上下键调整力度，按空格投篮。篮球空心入网还有额外奖励。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>←</kbd><kbd>→</kbd> 调角度，<kbd>↑</kbd><kbd>↓</kbd> 调力度，<kbd>空格</kbd> 投篮 · 触屏用下方按钮</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

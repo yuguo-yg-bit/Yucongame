@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>红绿灯反应王 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.tl-box{display:flex;flex-direction:column;align-items:center;gap:16px}
+.tl-lights{display:flex;gap:16px;padding:20px 26px;border-radius:22px;background:#0a1c13;border:2px solid var(--line-strong)}
+.tl-lamp{width:64px;height:64px;border-radius:50%;background:#172b1e;box-shadow:inset 0 3px 9px rgba(0,0,0,.6)}
+.tl-lamp.red.on{background:#ef4444;box-shadow:0 0 26px #ef4444}
+.tl-lamp.green.on{background:#4ade80;box-shadow:0 0 26px #4ade80}
+.tl-hint{color:var(--muted);font-size:14px;min-height:24px;text-align:center}
+.tl-tap{padding:14px 44px;font-size:18px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>红绿灯反应王 <span>Green Light</span></h1><p>红灯亮起时千万别动，等绿灯瞬间立即拍下。10 回合测出你的极限反应速度。</p></div>
+  <div class="scores"><div class="score-box"><span>得分</span><b id="score">0</b></div><div class="score-box"><span>回合</span><b id="round">0</b></div><div class="score-box hi"><span>最佳</span><b id="best">--</b></div></div>
+  <div class="stage panel"><div class="tl-box"><div class="tl-lights"><div class="tl-lamp red" id="tlRed"></div><div class="tl-lamp green" id="tlGreen"></div></div><div class="tl-hint" id="tlHint">红灯停，绿灯行</div><button class="gbtn primary tl-tap" id="tlTap">拍下！</button></div>
+  <div class="overlay hidden" id="overlay"><div class="big">🚦</div><h2 id="ovTitle">红绿灯反应王</h2><p id="ovText">保持耐心，红灯时拍下会判罚。绿灯亮起的瞬间立刻拍下，反应越快得分越高。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">点击「拍下」按钮或按 <kbd>空格</kbd> / <kbd>Enter</kbd></p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

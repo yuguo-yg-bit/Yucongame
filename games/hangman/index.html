@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>猜词大作战 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.hm-word{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.hm-word span{width:34px;height:44px;border-bottom:3px solid var(--line-strong);display:grid;place-items:center;font-size:24px;font-weight:800;color:var(--lime)}
+.hm-keys{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:560px}
+.hm-keys button{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-weight:700;cursor:pointer}
+.hm-keys button:hover:not(:disabled){background:rgba(34,197,94,.2)}
+.hm-keys button:disabled{opacity:.32;cursor:default}
+.hm-keys button.hit{background:rgba(34,197,94,.32);border-color:var(--lime)}
+.hm-keys button.miss{background:rgba(220,70,70,.25);border-color:#ef7a7a}
+.hm-fig{font-size:30px;letter-spacing:4px;min-height:40px;text-align:center}
+.hm-hint{color:var(--muted);font-size:13px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>猜词大作战 <span>Word Guess</span></h1><p>看提示猜英文单词，选字母试错。错 6 次就失败，猜对越单词得分越高。</p></div>
+  <div class="scores"><div class="score-box"><span>得分</span><b id="score">0</b></div><div class="score-box"><span>剩余</span><b id="lives">6</b></div><div class="score-box hi"><span>最佳</span><b id="best">--</b></div></div>
+  <div class="stage panel"><div class="hm-fig" id="hmFig">🟩⬜⬜⬜⬜⬜</div><p class="hm-hint" id="hmHint">提示：点击字母开始猜词</p><div class="hm-word" id="hmWord"></div><div class="hm-keys" id="hmKeys"></div>
+  <div class="overlay hidden" id="overlay"><div class="big">🔤</div><h2 id="ovTitle">猜词大作战</h2><p id="ovText">根据中文提示猜出英文单词，点击字母键或直接敲键盘。每猜错一次剩余机会减少。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">点击字母或直接按键 <kbd>A</kbd>-<kbd>Z</kbd> 猜词</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

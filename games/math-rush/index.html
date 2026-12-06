@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>极速心算 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.mr-q{font-size:clamp(30px,8vw,52px);font-weight:900;margin:6px 0 16px;letter-spacing:2px}
+.mr-answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(90vw,420px)}
+.mr-answers button{padding:14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-size:22px;font-weight:800;cursor:pointer}
+.mr-answers button:hover{background:rgba(34,197,94,.18)}
+.mr-combo{color:var(--gold);font-size:13px;min-height:20px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>极速心算 <span>Math Rush</span></h1><p>60 秒限时心算挑战，连续答对有连击加成。看看你能冲到多高的分数。</p></div>
+  <div class="scores"><div class="score-box"><span>得分</span><b id="score">0</b></div><div class="score-box"><span>时间</span><b id="time">60</b></div><div class="score-box hi"><span>最佳</span><b id="best">--</b></div></div>
+  <div class="stage panel"><div class="mr-combo" id="mrCombo">准备开始</div><div class="mr-q" id="mrQ">3 + 5 = ?</div><div class="mr-answers" id="mrAns"></div>
+  <div class="overlay hidden" id="overlay"><div class="big">🧮</div><h2 id="ovTitle">极速心算</h2><p id="ovText">60 秒内尽可能多答题。答对加 10 分并累积连击，答对越多每次加分越高。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">点击答案 · 键盘 <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> 选择答案</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

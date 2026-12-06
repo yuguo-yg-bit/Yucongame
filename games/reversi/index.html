@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>黑白棋 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.rev-board{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;width:min(90vw,420px);aspect-ratio:1;background:#0a1c13;border:2px solid var(--line-strong);border-radius:10px;padding:4px}
+.rev-cell{display:grid;place-items:center;background:#123a26;border-radius:4px;cursor:pointer;position:relative}
+.rev-cell:hover{background:#1a5537}
+.rev-cell .disc{width:80%;height:80%;border-radius:50%;transition:transform .2s;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.rev-cell .disc.b{background:radial-gradient(circle at 35% 30%,#5b6b63,#0d1a14)}
+.rev-cell .disc.w{background:radial-gradient(circle at 35% 30%,#fff,#b9c9be)}
+.rev-cell.valid::after{content:'';width:24%;height:24%;border-radius:50%;background:rgba(163,230,53,.65)}
+.rev-cell.cursor{outline:2px solid var(--lime);outline-offset:-2px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>黑白棋 <span>Reversi</span></h1><p>落子翻转对手棋子，抢占角落、步步为营，终局棋子多者获胜。</p></div>
+  <div class="scores"><div class="score-box"><span>得分</span><b id="score">0</b></div><div class="score-box"><span>电脑</span><b id="ai">0</b></div><div class="score-box hi"><span>最佳</span><b id="best">--</b></div></div>
+  <div class="stage panel"><div id="revBoard" class="rev-board"></div>
+  <div class="overlay hidden" id="overlay"><div class="big">⚫</div><h2 id="ovTitle">黑白棋</h2><p id="ovText">你执黑棋先行。落在能夹住白棋的位置即可将其翻转。抢到四角优势更大！</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">点击高亮位置落子 · 键盘 <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 移动，<kbd>空格</kbd> 落子</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

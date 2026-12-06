@@ -94,7 +94,19 @@
 
     /* ===== 自动新增 2 款大游戏 ===== */
     { id: 'bakery-sim', name: '烘焙坊物语', en: 'Bakery Story', desc: '选配方、进烤箱、控保鲜、定价格，30 天把街角小店做成全城人气烘焙坊。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🥐', path: 'games/bakery-sim/index.html', big: true },
-    { id: 'pet-shop-sim', name: '宠物店大亨', en: 'Pet Shop Tycoon', desc: '进货萌宠、喂食清洁陪玩，养出好品相再出售或收寄养费，30 天把小店做成城市萌宠乐园。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🐾', path: 'games/pet-shop-sim/index.html', big: true }
+    { id: 'pet-shop-sim', name: '宠物店大亨', en: 'Pet Shop Tycoon', desc: '进货萌宠、喂食清洁陪玩，养出好品相再出售或收寄养费，30 天把小店做成城市萌宠乐园。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🐾', path: 'games/pet-shop-sim/index.html', big: true },
+
+    /* ===== 自动新增 10 款小游戏 ===== */
+    { id: 'reversi', name: '黑白棋', en: 'Reversi', desc: '落子翻转对手棋子，抢占角落、步步为营，终局棋子多者获胜。', tags: ['棋类', '策略', '对战'], cat: '对战', icon: '⚫', path: 'games/reversi/index.html' },
+    { id: 'connect4', name: '四子棋', en: 'Connect Four', desc: '从上方投下棋子，抢先在横、竖、斜方向连成四子，小心对手的封堵。', tags: ['棋类', '策略', '对战'], cat: '对战', icon: '🔴', path: 'games/connect4/index.html' },
+    { id: 'hangman', name: '猜词大作战', en: 'Word Guess', desc: '看提示猜英文单词，选字母试错。错 6 次就失败，猜对越单词得分越高。', tags: ['单词', '推理', '休闲'], cat: '益智', icon: '🔤', path: 'games/hangman/index.html' },
+    { id: 'asteroids', name: '小行星大作战', en: 'Asteroids', desc: '驾驶飞船旋转推进，击碎来袭小行星。大行星会裂成小块，别让飞船撞上去。', tags: ['射击', '街机', '反应'], cat: '经典', icon: '🛸', path: 'games/asteroids/index.html' },
+    { id: 'basketball', name: '投篮高手', en: 'Hoop Shooter', desc: '调整角度与力度，把篮球抛进移动的篮筐。十次机会，命中越多分数越高。', tags: ['体育', '瞄准', '休闲'], cat: '休闲', icon: '🏀', path: 'games/basketball/index.html' },
+    { id: 'hanoi', name: '汉诺塔', en: 'Tower of Hanoi', desc: '把整摞圆盘从最左柱搬到最右柱，每次只能移动最上面的一个，大盘不能压在小盘上。', tags: ['益智', '推理', '经典'], cat: '益智', icon: '🗼', path: 'games/hanoi/index.html' },
+    { id: 'math-rush', name: '极速心算', en: 'Math Rush', desc: '60 秒限时心算挑战，连续答对有连击加成。看看你能冲到多高的分数。', tags: ['数字', '心算', '限时'], cat: '数字', icon: '🧮', path: 'games/math-rush/index.html' },
+    { id: 'ski-run', name: '高山滑雪', en: 'Alpine Ski', desc: '沿着雪道飞驰，左右闪避树木与岩石。滑得越远分数越高，撞上就结束。', tags: ['体育', '躲避', '街机'], cat: '经典', icon: '⛷️', path: 'games/ski-run/index.html' },
+    { id: 'bingo', name: '宾果达人', en: 'Bingo Master', desc: '随机号码不断开出，快速在 5×5 卡片上标记。先连成一线即可得分，闯关越多分越高。', tags: ['数字', '反应', '休闲'], cat: '数字', icon: '🎱', path: 'games/bingo/index.html' },
+    { id: 'traffic-light', name: '红绿灯反应王', en: 'Green Light', desc: '红灯亮起时千万别动，等绿灯瞬间立即拍下。10 回合测出你的极限反应速度。', tags: ['反应', '手速', '挑战'], cat: '反应', icon: '🚦', path: 'games/traffic-light/index.html' }
   ];
 
   global.YG_GAMES = G;
