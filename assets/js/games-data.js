@@ -90,7 +90,11 @@
     { id: 'frogger', name: '青蛙过河', en: 'Frogger', desc: '躲开川流不息的车辆，踩着浮木渡过大河，安全抵达对岸。', tags: ['街机', '躲避', '反应'], cat: '经典', icon: '🐸', path: 'games/frogger/index.html' },
     { id: 'golf', name: '迷你高尔夫', en: 'Mini Golf', desc: '拖拽瞄准、控制力度击球，绕过障碍把球打进洞，用最少的杆数通关。', tags: ['体育', '瞄准', '关卡'], cat: '休闲', icon: '⛳', path: 'games/golf/index.html' },
     { id: 'pinball', name: '弹珠台', en: 'Pinball', desc: '发射弹珠，用两侧挡板把球击回上方，撞击目标累积分数，别让球掉落。', tags: ['街机', '弹球', '经典'], cat: '经典', icon: '🕹️', path: 'games/pinball/index.html' },
-    { id: 'checkers', name: '西洋跳棋', en: 'Checkers', desc: '与电脑对弈跳棋，斜走斜吃、到底线升王，吃光对方棋子即获胜。', tags: ['棋类', '对战', 'AI'], cat: '对战', icon: '♟️', path: 'games/checkers/index.html' }
+    { id: 'checkers', name: '西洋跳棋', en: 'Checkers', desc: '与电脑对弈跳棋，斜走斜吃、到底线升王，吃光对方棋子即获胜。', tags: ['棋类', '对战', 'AI'], cat: '对战', icon: '♟️', path: 'games/checkers/index.html' },
+
+    /* ===== 自动新增 2 款大游戏 ===== */
+    { id: 'bakery-sim', name: '烘焙坊物语', en: 'Bakery Story', desc: '选配方、进烤箱、控保鲜、定价格，30 天把街角小店做成全城人气烘焙坊。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🥐', path: 'games/bakery-sim/index.html', big: true },
+    { id: 'pet-shop-sim', name: '宠物店大亨', en: 'Pet Shop Tycoon', desc: '进货萌宠、喂食清洁陪玩，养出好品相再出售或收寄养费，30 天把小店做成城市萌宠乐园。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🐾', path: 'games/pet-shop-sim/index.html', big: true }
   ];
 
   global.YG_GAMES = G;
