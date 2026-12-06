@@ -74,7 +74,11 @@
 
     /* ===== 自动新增 2 款大游戏 ===== */
     { id: 'gym-sim', name: '健身俱乐部大亨', en: 'Gym Tycoon', desc: '建器械、开课程、聘教练、定会费，30 天把小健身房做成城市运动地标。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏋️', path: 'games/gym-sim/index.html', big: true },
-    { id: 'auto-repair-sim', name: '汽车修理厂大亨', en: 'Auto Repair Tycoon', desc: '扩工位、招技师、备配件、定价格，30 天把路边小铺做成全城信赖的修车名店。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🔧', path: 'games/auto-repair-sim/index.html', big: true }
+    { id: 'auto-repair-sim', name: '汽车修理厂大亨', en: 'Auto Repair Tycoon', desc: '扩工位、招技师、备配件、定价格，30 天把路边小铺做成全城信赖的修车名店。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🔧', path: 'games/auto-repair-sim/index.html', big: true },
+
+    /* ===== 自动新增 2 款大游戏 ===== */
+    { id: 'museum-sim', name: '博物馆大亨', en: 'Museum Tycoon', desc: '建展厅、征藏品、办特展、定票价，30 天把小陈列室做成城市文化地标。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏛️', path: 'games/museum-sim/index.html', big: true },
+    { id: 'ski-resort-sim', name: '滑雪场大亨', en: 'Ski Resort Tycoon', desc: '修雪道、架缆车、开租赁、建山屋，30 天把雪坡经营成热门度假胜地。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🎿', path: 'games/ski-resort-sim/index.html', big: true }
   ];
 
   global.YG_GAMES = G;
