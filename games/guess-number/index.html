@@ -3,21 +3,62 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>猜数字 · 玉国游戏</title>
+<title>密码破译局 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
   .stage.wide{width:100%;display:block}
-  .mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px}
-  .mini-btn:hover{background:rgba(34,197,94,.16)}
-
-
-  .guess-wrap{width:min(92vw,420px);min-height:340px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
-  .feedback{font-size:20px;font-weight:800;color:var(--lime);min-height:28px;text-align:center}
-  .guess-row{display:flex;gap:8px;width:100%}
-  .guess-row input{flex:1;min-width:0;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-size:18px;text-align:center;outline:none}
-  .guess-row input:focus{border-color:var(--lime)}
-  .history{font-size:12px;color:var(--muted);line-height:1.9;text-align:center;max-height:70px;overflow:auto}
-
+  .cb-wrap{display:grid;grid-template-columns:1fr 260px;gap:16px}
+  @media(max-width:760px){.cb-wrap{grid-template-columns:1fr}}
+  .cb-main{min-width:0}
+  .case-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .case-tag{padding:5px 12px;border-radius:999px;background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.4);color:var(--lime);font-size:12px;font-weight:800}
+  .case-tag.boss{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.5);color:#fca5a5}
+  .case-prog{flex:1;min-width:140px;font-size:12px;color:var(--muted)}
+  .case-prog b{color:var(--soft)}
+  .prog-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:5px;overflow:hidden}
+  .prog-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--lime));border-radius:99px;transition:width .3s}
+  .telegram{position:relative;min-height:150px;padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(20,60,40,.5),rgba(6,24,16,.7));font-size:13px;line-height:1.9;color:var(--soft)}
+  .telegram .tg-label{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+  .telegram .tg-text{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--text)}
+  .telegram .cursor{display:inline-block;width:8px;height:15px;background:var(--lime);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .spec-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;justify-content:center}
+  .spec{padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12px;color:var(--muted)}
+  .spec b{color:var(--lime);font-size:14px;margin-left:4px}
+  .spec.rule{border-color:rgba(248,113,113,.4);color:#fca5a5}
+  .input-row{display:flex;gap:8px;justify-content:center;margin:14px 0}
+  .input-row input{width:min(60%,260px);padding:14px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(0,0,0,.3);color:var(--lime);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:26px;letter-spacing:8px;text-align:center;outline:none}
+  .input-row input:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(163,230,53,.12)}
+  .clue-list{display:flex;flex-direction:column;gap:6px;max-height:230px;overflow:auto;margin-top:12px}
+  .clue{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:9px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:13px;animation:clueIn .3s ease-out}
+  @keyframes clueIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+  .clue .num{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:4px;font-weight:800;color:var(--soft);flex:1}
+  .clue .ab{font-weight:900;letter-spacing:1px}
+  .clue .ab .a{color:var(--lime)}
+  .clue .ab .b{color:#7dd3fc}
+  .clue.silent{color:var(--muted);font-style:italic}
+  .side{display:flex;flex-direction:column;gap:10px}
+  .side-card{padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .side-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .stat-line{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:5px 0}
+  .stat-line b{color:var(--text)}
+  .btn-line{width:100%;margin-bottom:6px;font-size:11px;padding:8px;text-align:left;display:flex;justify-content:space-between}
+  .btn-line:disabled{opacity:.4;cursor:not-allowed}
+  .ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  .ach{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);display:grid;place-items:center;font-size:16px;filter:grayscale(1);opacity:.35}
+  .ach.got{filter:none;opacity:1;background:rgba(163,230,53,.14);border-color:var(--line-strong)}
+  .map{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:6px}
+  .map-cell{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);display:grid;place-items:center;font-size:10px;color:var(--muted);cursor:pointer}
+  .map-cell.open{color:var(--lime);border-color:var(--line-strong);background:rgba(34,197,94,.1)}
+  .map-cell.done{background:rgba(163,230,53,.2);color:#eafff2;border-color:var(--lime)}
+  .map-cell.boss{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.4)}
+  .map-cell.cur{box-shadow:0 0 0 2px var(--lime)}
+  .story{margin-top:12px;padding:10px 14px;border-radius:10px;border-left:3px solid var(--lime);background:rgba(163,230,53,.07);font-size:12px;color:var(--soft);line-height:1.8;display:none}
+  .story.show{display:block;animation:clueIn .4s}
+  .toast{position:fixed;z-index:99;left:50%;top:18%;transform:translateX(-50%);padding:10px 22px;border-radius:10px;background:rgba(4,20,12,.94);border:1px solid var(--line-strong);color:var(--lime);font-size:13px;font-weight:800;pointer-events:none;opacity:0;transition:opacity .25s}
+  .toast.show{opacity:1}
+  .overlay .big{font-size:44px}
+  .reason{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px}
 </style>
 </head>
 <body>
@@ -27,23 +68,61 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>猜数字 <span>Guess Number</span></h1><p>1 到 100，几次机会猜中秘密数字。大小提示帮你层层逼近。</p></div>
+  <div class="ghead"><h1>密码破译局 <span>Cipher Bureau</span></h1><p>截获密电，用「几 A 几 B」推理密码。12 桩案件、4 章剧情、幽灵协议 BOSS。</p></div>
   <div class="scores">
-    <div class="score-box"><span>剩余机会</span><b id="chances">7</b></div>
-    <div class="score-box"><span>当前范围</span><b id="rangeBox">1-100</b></div>
-    <div class="score-box hi"><span>最佳次数</span><b id="best">--</b></div>
+    <div class="score-box"><span>案件</span><b id="caseNum">1/12</b></div>
+    <div class="score-box"><span>机会</span><b id="chances">10</b></div>
+    <div class="score-box"><span>连胜</span><b id="streak">0</b></div>
+    <div class="score-box"><span>评级</span><b id="rank">见习</b></div>
+    <div class="score-box hi"><span>最佳分</span><b id="best">0</b></div>
   </div>
-  <div class="stage panel">
-    <div class="guess-wrap">
-      <div class="feedback" id="feedback">输入一个数开始吧</div>
-      <div class="guess-row"><input id="gin" type="number" min="1" max="100" placeholder="1 - 100" aria-label="输入猜测"><button class="gbtn primary" id="guessBtn">猜！</button></div>
-      <div class="history" id="history"></div>
-      <div class="overlay hidden" id="overlay"><div class="big" id="ovIcon">🎉</div><h2 id="ovTitle"></h2><p id="ovText"></p><div class="row"><button class="gbtn primary" id="ovAgain">再来一局</button></div></div>
+  <div class="stage panel wide" id="stage">
+    <div class="cb-wrap">
+      <div class="cb-main">
+        <div class="case-bar">
+          <span class="case-tag" id="caseTag">第 1 案 · 见习电报员</span>
+          <div class="case-prog"><span id="caseProg">案件进度 0/12</span><div class="prog-bar"><i id="progBar"></i></div></div>
+        </div>
+        <div class="telegram"><div class="tg-label">◈ 截获密电 · TRANSMISSION</div><div class="tg-text" id="tgText"></div><div class="cursor"></div></div>
+        <div class="spec-row" id="specRow"></div>
+        <div class="input-row"><input id="gin" type="text" inputmode="numeric" maxlength="5" placeholder="输入密码" aria-label="输入猜测密码"><button class="gbtn primary" id="guessBtn">破译 ↵</button></div>
+        <div class="clue-list" id="clueList"></div>
+        <div class="story" id="story"></div>
+        <div class="reason">A = 数字正确且位置正确　·　B = 数字正确但位置错误　·　每次破译都会消耗一次机会</div>
+      </div>
+      <div class="side">
+        <div class="side-card"><h4>👤 破译员档案</h4>
+          <div class="stat-line"><span>等级</span><b id="lv">Lv.1</b></div>
+          <div class="stat-line"><span>经验 EXP</span><b id="exp">0/60</b></div>
+          <div class="stat-line"><span>金币</span><b id="coins">0</b></div>
+          <div class="stat-line"><span>精力</span><b id="energy">3</b></div>
+          <div class="stat-line"><span>累计积分</span><b id="score">0</b></div>
+        </div>
+        <div class="side-card"><h4>🔍 破译工具</h4>
+          <button class="gbtn mini-btn btn-line" id="hintEx" disabled><b>排除法提示</b><span>30币 · Lv.2</span></button>
+          <button class="gbtn mini-btn btn-line" id="hintPos" disabled><b>定位提示</b><span>60币 · Lv.4</span></button>
+          <button class="gbtn mini-btn btn-line" id="reviveBtn" disabled><b>补充精力</b><span>80币</span></button>
+          <div class="reason" id="hintMsg">提示会扣 1 星评级。</div>
+        </div>
+        <div class="side-card"><h4>🏅 成就墙</h4><div class="ach-grid" id="achGrid"></div></div>
+        <div class="side-card"><h4>🗺️ 案件卷宗</h4><div class="map" id="map"></div></div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="overlay" id="startOverlay">
+      <div class="big">🔐</div><h2>密码破译局</h2>
+      <p>欢迎加入玉国情报局密码破译科。密电被编译成数字密码锁，每次提交会返回「几 A 几 B」线索。<br>12 桩案件、4 章剧情、幽灵协议 BOSS——用最少的次数破译，攒连胜、升等级、解锁工具。</p>
+      <div class="row"><button class="gbtn primary" id="startBtn">接受任务</button></div>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big" id="ovIcon">🏆</div><h2 id="ovTitle">案件结算</h2><p id="ovText"></p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">继续行动</button></div>
     </div>
   </div>
   <div class="row" style="margin-top:14px">
-    <button class="gbtn" data-lv="easy">轻松 10 次</button><button class="gbtn on" data-lv="normal">普通 7 次</button><button class="gbtn" data-lv="hard">困难 5 次</button>
-    <button class="gbtn primary" id="newBtn">新游戏</button>
+    <button class="gbtn primary" id="newBtn">重新出勤</button>
+    <button class="gbtn" id="dailyBtn">📅 每日密电</button>
+    <span class="mini-btn">🎯 12 案 · 4 章 · 第 12 案 BOSS</span>
   </div>
 </div>
 <script src="../../assets/js/common.js"></script>

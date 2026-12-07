@@ -7,29 +7,65 @@
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
   .stage.wide{width:100%;display:block}
-  .build-bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
-  .build-btn{min-width:66px;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;line-height:1.3}
-  .build-btn small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:2px}
-  .build-btn:hover{background:rgba(34,197,94,.14)}
-  .build-btn.sel{border-color:var(--lime);background:rgba(163,230,53,.16);box-shadow:0 0 0 2px rgba(163,230,53,.1)}
-  .build-btn.locked{opacity:.4;cursor:not-allowed}
-  .sim-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:min(94vw,520px);margin:0 auto;touch-action:manipulation;background:#0a1d14;padding:7px;border-radius:14px;border:1px solid var(--line)}
-  .slot{aspect-ratio:1;border-radius:8px;border:1px solid rgba(74,222,128,.14);background:linear-gradient(150deg,#173b28,#0d2419);display:grid;place-items:center;position:relative;cursor:pointer;user-select:none;font-size:clamp(17px,5vw,27px);transition:transform .12s}
-  .slot:active{transform:scale(.9)}
-  .slot.cursor{border-color:var(--lime);box-shadow:0 0 0 2px rgba(163,230,53,.55);z-index:2}
-  .slot .tag{position:absolute;bottom:1px;left:0;right:0;text-align:center;font-size:8px;color:var(--muted);line-height:1}
-  .slot.empty{color:var(--muted);opacity:.5;font-size:18px}
-  .rate-panel{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:12px}
-  .mini-btn{padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
-  .mini-btn:hover{background:rgba(34,197,94,.16)}
-  .mini-btn.on{background:rgba(163,230,53,.2);border-color:var(--lime);color:var(--lime)}
-  .rate-val{display:inline-block;min-width:46px;font-weight:800;color:var(--lime);font-size:15px}
-  .status{margin:12px auto 0;text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
-  .status b{color:var(--soft)}
-  .sim-log{margin-top:12px;max-height:126px;overflow:auto;font-size:12px;color:var(--muted);line-height:1.85;text-align:left;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.22)}
+  .bank-wrap{display:grid;grid-template-columns:1fr 300px;gap:14px}
+  @media(max-width:820px){.bank-wrap{grid-template-columns:1fr}}
+  .phase-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .phase-tag{padding:5px 12px;border-radius:999px;background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.4);color:var(--lime);font-size:12px;font-weight:800}
+  .phase-tag.up{background:rgba(248,113,113,.15);border-color:rgba(248,113,113,.5);color:#fca5a5}
+  .phase-prog{flex:1;min-width:150px;font-size:11px;color:var(--muted)}
+  .phase-prog b{color:var(--soft)}
+  .qbar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:4px;overflow:hidden}
+  .qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--lime));transition:width .3s}
+  .panel-2{padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .panel-2 h4{margin:0 0 9px;font-size:12px;color:var(--soft);display:flex;justify-content:space-between}
+  .queue{display:flex;gap:8px;flex-wrap:wrap;min-height:130px;align-content:flex-start}
+  .cust{width:88px;padding:8px 6px;border-radius:11px;border:1px solid var(--line-strong);background:linear-gradient(150deg,#173b28,#0d2419);text-align:center;cursor:pointer;user-select:none;transition:transform .12s;position:relative}
+  .cust:hover{transform:translateY(-3px)}
+  .cust:active{transform:scale(.94)}
+  .cust .ico{font-size:25px;line-height:1.2}
+  .cust .nm{font-size:10px;color:var(--soft);margin-top:2px}
+  .cust .amt{font-size:10px;color:var(--gold);font-weight:800}
+  .cust .pat{height:5px;border-radius:99px;background:rgba(0,0,0,.35);margin-top:5px;overflow:hidden}
+  .cust .pat i{display:block;height:100%;background:var(--lime);border-radius:99px}
+  .cust.angry{border-color:#f87171;background:rgba(248,113,113,.15)}
+  .cust.loan{border-color:#7dd3fc}
+  .empty-q{width:100%;text-align:center;color:var(--muted);font-size:12px;padding:36px 0}
+  .rate-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+  .rate-box{padding:9px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.18)}
+  .rate-box .lbl{font-size:10px;color:var(--muted)}
+  .rate-box .val{font-size:19px;font-weight:800;color:var(--lime);text-align:center;margin:3px 0}
+  .rate-box .btns{display:flex;gap:5px;justify-content:center}
+  .mini{padding:4px 9px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:11px;cursor:pointer}
+  .mini:hover{background:rgba(34,197,94,.18)}
+  .side{display:flex;flex-direction:column;gap:10px}
+  .stat-line{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:4px 0}
+  .stat-line b{color:var(--text)}
+  .stat-line.pos b{color:var(--lime)}
+  .stat-line.neg b{color:#fca5a5}
+  .row-btn{width:100%;margin-bottom:5px;font-size:11px;padding:7px;text-align:left;display:flex;justify-content:space-between}
+  .row-btn:disabled{opacity:.4;cursor:not-allowed}
+  .research{display:flex;flex-direction:column;gap:5px;max-height:220px;overflow:auto}
+  .res{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.02);font-size:10px;cursor:pointer}
+  .res:hover{background:rgba(34,197,94,.12)}
+  .res.done{background:rgba(163,230,53,.12);border-color:var(--line-strong);cursor:default}
+  .res.locked{opacity:.4;cursor:not-allowed}
+  .res b{color:var(--lime)}
+  .sim-log{max-height:150px;overflow:auto;font-size:11px;color:var(--muted);line-height:1.8;text-align:left;padding:9px 11px;border-radius:9px;background:rgba(0,0,0,.22)}
   .sim-log b{color:var(--lime)}
-  .warn{color:#ff9a9a}
-  .overlay .big{font-size:44px}
+  .warn{color:#fca5a5}
+  .ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  .ach{aspect-ratio:1;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.03);display:grid;place-items:center;font-size:14px;filter:grayscale(1);opacity:.35}
+  .ach.got{filter:none;opacity:1;background:rgba(163,230,53,.14);border-color:var(--line-strong)}
+  .toast{position:fixed;z-index:99;left:50%;top:16%;transform:translateX(-50%);padding:9px 20px;border-radius:10px;background:rgba(4,20,12,.94);border:1px solid var(--line-strong);color:var(--lime);font-size:13px;font-weight:800;pointer-events:none;opacity:0;transition:opacity .25s}
+  .toast.show{opacity:1}
+  .alarm{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:9;padding:6px 16px;border-radius:9px;background:rgba(127,29,29,.9);border:1px solid #f87171;color:#fecaca;font-size:12px;font-weight:800;opacity:0;transition:opacity .3s}
+  .alarm.show{opacity:1}
+  .ledger{width:100%;max-width:440px;font-size:12px;color:var(--soft);line-height:2;text-align:left;margin:8px 0}
+  .ledger .r{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(255,255,255,.08)}
+  .ledger .r b{color:var(--text)}
+  .ledger .r.net b{color:var(--lime);font-size:15px}
+  .overlay .big{font-size:42px}
+  .tip{font-size:10px;color:var(--muted);line-height:1.7;margin-top:6px}
 </style>
 </head>
 <body>
@@ -39,39 +75,73 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>银行大亨 <span>Bank Tycoon</span></h1><p>建网点、定利率、控风险，30 天把小储蓄所经营成金融巨头。</p></div>
+  <div class="ghead"><h1>银行大亨 <span>Finance Empire</span></h1><p>接待排队客户、逐笔审批贷款、雇佣员工、研究科技——30 天从街角储蓄所到金融集团。</p></div>
   <div class="scores">
-    <div class="score-box"><span>资金</span><b id="coins">¥1200</b></div>
+    <div class="score-box"><span>库存现金</span><b id="cash">¥3000</b></div>
+    <div class="score-box"><span>净资产</span><b id="equity">¥3000</b></div>
+    <div class="score-box"><span>声誉</span><b id="rep">50</b></div>
     <div class="score-box"><span>天数</span><b id="day">1/30</b></div>
-    <div class="score-box"><span>客户</span><b id="clients">40</b></div>
-    <div class="score-box"><span>口碑</span><b id="rep">50</b></div>
-    <div class="score-box hi"><span>最高分</span><b id="best">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">0</b></div>
   </div>
-  <div class="stage panel wide">
-    <div class="build-bar" id="buildBar"></div>
-    <div class="sim-grid" id="simGrid"></div>
-    <div class="rate-panel">
-      <button class="mini-btn" id="depDown">− 存利率</button><span class="rate-val" id="depVal">3%</span><button class="mini-btn" id="depUp">+ 存利率</button>
-      <button class="mini-btn" id="loanDown">− 贷利率</button><span class="rate-val" id="loanVal">9%</span><button class="mini-btn" id="loanUp">+ 贷利率</button>
-      <button class="mini-btn" id="demoBtn">拆除模式 (X)</button>
+  <div class="stage panel wide" id="stage">
+    <div class="alarm" id="alarm">⚠ 危机事件</div>
+    <div class="phase-bar">
+      <span class="phase-tag" id="phaseTag">阶段 1 · 街角储蓄所</span>
+      <div class="phase-prog"><span id="phaseProg">距离升级：现金 ¥8000 + 声誉 60</span><div class="qbar"><i id="phaseBar"></i></div></div>
     </div>
-    <div class="status" id="status"></div>
-    <div class="sim-log" id="simLog"></div>
+    <div class="bank-wrap">
+      <div>
+        <div class="panel-2" style="margin-bottom:10px">
+          <h4><span>👥 营业厅 · 点击客户办理业务</span><span id="queueCount">排队 0 人</span></h4>
+          <div class="queue" id="queue"></div>
+          <div class="rate-grid">
+            <div class="rate-box"><div class="lbl">存款利率（越高客户越多，成本越高）</div><div class="val" id="depRate">2%</div><div class="btns"><button class="mini" id="depDown">−</button><button class="mini" id="depUp">+</button></div></div>
+            <div class="rate-box"><div class="lbl">贷款利率（越高收益越大，坏账越多）</div><div class="val" id="loanRate">8%</div><div class="btns"><button class="mini" id="loanDown">−</button><button class="mini" id="loanUp">+</button></div></div>
+          </div>
+        </div>
+        <div class="panel-2"><h4><span>📒 营业日志</span><span id="dayProfit">今日待结算</span></h4><div class="sim-log" id="simLog"></div></div>
+      </div>
+      <div class="side">
+        <div class="panel-2"><h4>💰 资产负债</h4>
+          <div class="stat-line"><span>客户存款（负债）</span><b id="deposits">¥0</b></div>
+          <div class="stat-line"><span>发放贷款（资产）</span><b id="loans">¥0</b></div>
+          <div class="stat-line"><span>风险准备金</span><b id="reserve">¥0</b></div>
+          <div class="stat-line pos"><span>净资产</span><b id="equity2">¥3000</b></div>
+          <div class="stat-line"><span>客户数</span><b id="clients">20</b></div>
+          <div class="stat-line"><span>信用评级</span><b id="credit">BBB</b></div>
+          <div class="stat-line"><span>研究点</span><b id="rp">0</b></div>
+        </div>
+        <div class="panel-2"><h4>👔 员工（每日发薪）</h4>
+          <button class="gbtn mini-btn row-btn" data-staff="teller"><b>雇佣柜员 ¥200</b><span id="nTeller">1 人 · ¥40/天</span></button>
+          <button class="gbtn mini-btn row-btn" data-staff="officer"><b>雇佣信贷员 ¥300</b><span id="nOfficer">0 人 · ¥60/天</span></button>
+          <button class="gbtn mini-btn row-btn" data-staff="guard"><b>雇佣安保 ¥250</b><span id="nGuard">0 人 · ¥50/天</span></button>
+          <div class="tip">柜员加快办理、信贷员降低坏账、安保减少挤兑损失。</div>
+        </div>
+        <div class="panel-2"><h4>🔬 研究树</h4><div class="research" id="research"></div></div>
+        <div class="panel-2"><h4>🏅 成就</h4><div class="ach-grid" id="achGrid"></div></div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
     <div class="overlay" id="startOverlay">
-      <div class="big">🏦</div><h2>银行开张</h2>
-      <p>先在空地建造 <b>柜台</b> 吸引客户、<b>信贷部</b> 发放贷款、<b>理财部</b> 赚取收益。<br>存利率越高客户越多但成本越高；贷利率越高收益越大但借款人越少。<br>金库能降低坏账，每天结算一次收支，30 天后比拼总资产。</p>
+      <div class="big">🏦</div><h2>银行大亨 · 金融帝国</h2>
+      <p>你接手一家快倒闭的街角储蓄所。<br><b>存款是负债，贷款是资产</b>——点击排队客户办理业务，逐笔审批贷款，调利率、雇员工、研科技。<br>客户耐心耗尽会流失，坏账和挤兑能让你破产。30 天内建成金融集团。</p>
       <div class="row"><button class="gbtn primary" id="startBtn">开始营业</button></div>
     </div>
     <div class="overlay hidden" id="overlay">
-      <div class="big">🏆</div><h2 id="ovTitle">营业结算</h2><p id="ovText"></p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">再开一家</button></div>
+      <div class="big">📊</div><h2 id="ovTitle">今日对账</h2><div class="ledger" id="ovLedger"></div><p id="ovText"></p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">进入下一天</button></div>
+    </div>
+    <div class="overlay hidden" id="loanOverlay">
+      <div class="big">📝</div><h2>贷款审批</h2><p id="loanInfo"></p>
+      <div class="row"><button class="gbtn primary" id="loanApprove">✅ 批准</button><button class="gbtn" id="loanReject">❌ 拒绝</button></div>
+      <div class="tip" style="margin-top:10px">信用分越高坏账概率越低；信贷员与研究能降低风险。批准会占用库存现金。</div>
     </div>
   </div>
   <div class="row" style="margin-top:14px">
     <button class="gbtn primary" id="newBtn">新游戏</button>
-    <button class="gbtn" id="nextBtn">结算一天 (N)</button>
+    <button class="gbtn" id="nextBtn">结算今日 (N)</button>
+    <span class="mini-btn">🎯 30 天 · 4 阶段 · 8 项科技</span>
   </div>
-  <p class="tips">键盘：<kbd>1</kbd>~<kbd>6</kbd> 选设施 · <kbd>方向键</kbd> 移动地块 · <kbd>空格/回车</kbd> 建造 · <kbd>Q</kbd><kbd>W</kbd> 调存利率 · <kbd>E</kbd><kbd>T</kbd> 调贷利率 · <kbd>X</kbd> 拆除 · <kbd>N</kbd> 结算 · <kbd>R</kbd> 重开。手机可直接点按。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

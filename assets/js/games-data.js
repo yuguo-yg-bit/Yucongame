@@ -18,7 +18,7 @@
     { id: 'sudoku', name: '数独', en: 'Sudoku', desc: '九宫格数字推理，三档难度，笔记模式助你层层突破。', tags: ['推理', '笔记', '检查'], cat: '数字', icon: '9️⃣', path: 'games/sudoku/index.html' },
 
     /* ===== 新增 15 款小游戏 ===== */
-    { id: 'guess-number', name: '猜数字', en: 'Guess Number', desc: '1 到 100，几次机会猜中秘密数字。大小提示帮你层层逼近。', tags: ['推理', '数字', '短平快'], cat: '数字', icon: '🤔', path: 'games/guess-number/index.html' },
+    { id: 'guess-number', name: '密码破译局', en: 'Cipher Bureau', desc: '几A几B逻辑推理！12桩案件、4章剧情、幽灵协议BOSS，连胜升级解锁破译工具。', tags: ['推理', '剧情', '闯关'], cat: '数字', icon: '🔐', path: 'games/guess-number/index.html' },
     { id: 'whack-a-mole', name: '打地鼠', en: 'Whack a Mole', desc: '12 关守卫丰收节：连击倍率、金币强化、四种道具，最后决战鼹鼠王。', tags: ['闯关', '连击', 'BOSS'], cat: '反应', icon: '🔨', path: 'games/whack-a-mole/index.html' },
     { id: 'sokoban', name: '推箱子', en: 'Sokoban', desc: '把箱子推到目标点。一步走错就得重来，经典空间益智。', tags: ['益智', '关卡', '推箱子'], cat: '益智', icon: '📦', path: 'games/sokoban/index.html' },
     { id: 'gomoku', name: '五子棋', en: 'Gomoku', desc: '横竖斜连成五子即胜。和 AI 斗智，也能双人对战。', tags: ['对战', 'AI', '棋类'], cat: '对战', icon: '⚫', path: 'games/gomoku/index.html' },
@@ -28,7 +28,7 @@
     { id: 'fruit-catcher', name: '接水果', en: 'Fruit Catcher', desc: '移动篮子接住掉落的水果，躲开炸弹，连击越高分越多。', tags: ['休闲', '反应', '连击'], cat: '休闲', icon: '🍎', path: 'games/fruit-catcher/index.html' },
     { id: 'balloon-pop', name: '气球爆破', en: 'Balloon Pop', desc: '点击飘起的气球，红色加分、黑色扣分，眼疾手快。', tags: ['手速', '休闲', '限时'], cat: '反应', icon: '🎈', path: 'games/balloon-pop/index.html' },
     { id: 'merge-drop', name: '数字合成', en: 'Merge Drop', desc: '把相同数字落下合并，越大越高。比 2048 更讲究落点。', tags: ['数字', '策略', '合成'], cat: '数字', icon: '⬇️', path: 'games/merge-drop/index.html' },
-    { id: 'match3', name: '三消大师', en: 'Match 3', desc: '交换相邻宝石，三个同类连成一线即可消除，连锁有惊喜。', tags: ['消除', '益智', '连锁'], cat: '消除', icon: '💎', path: 'games/match3/index.html' },
+    { id: 'match3', name: '果园物语', en: 'Orchard Tales', desc: '12关三消冒险！收集果实、破冰除藤、火箭炸弹彩虹连击，星星装修荒废果园。', tags: ['消除', '闯关', '装修'], cat: '消除', icon: '🍎', path: 'games/match3/index.html' },
     { id: 'spot-difference', name: '找不同', en: 'Spot Difference', desc: '两幅图藏着若干处不同，用鼠标或手指圈出来，考验眼力。', tags: ['观察', '休闲', '找茬'], cat: '休闲', icon: '🔍', path: 'games/spot-difference/index.html' },
     { id: 'dice-duel', name: '骰子对决', en: 'Dice Duel', desc: '15 层骰子塔爬塔：进攻/蓄力/防御/加注的策略博弈，道具构筑与三阶段 BOSS。', tags: ['策略', '爬塔', '对战'], cat: '对战', icon: '🎲', path: 'games/dice-duel/index.html' },
     { id: 'jump-game', name: '跳一跳', en: 'Jump', desc: '按住蓄力松开起跳，稳稳落在下一个平台上，越跳越远。', tags: ['反应', '节奏', '魔性'], cat: '反应', icon: '🦘', path: 'games/jump-game/index.html' },
@@ -65,7 +65,7 @@
     { id: 'battleship', name: '海战棋', en: 'Battleship', desc: '在有限炮弹内找出并击沉隐藏舰队，命中率越高排名越靠前。', tags: ['策略', '对战', '推理'], cat: '对战', icon: '🚢', path: 'games/battleship/index.html' },
 
     /* ===== 自动新增 2 款大游戏 ===== */
-    { id: 'bank-sim', name: '银行大亨', en: 'Bank Tycoon', desc: '建网点、定利率、控风险，30 天把小储蓄所经营成金融巨头。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏦', path: 'games/bank-sim/index.html', big: true },
+    { id: 'bank-sim', name: '银行大亨', en: 'Finance Empire', desc: '接待排队客户、逐笔审批贷款、雇员工研科技，30天从储蓄所到金融集团，坏账挤兑可破产。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏦', path: 'games/bank-sim/index.html', big: true },
     { id: 'zoo-sim', name: '动物园大亨', en: 'Zoo Tycoon', desc: '建展区、引入珍兽、定票价，30 天把荒地做成亲子打卡胜地。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🦁', path: 'games/zoo-sim/index.html', big: true },
 
     /* ===== 自动新增 2 款大游戏 ===== */
@@ -87,7 +87,7 @@
     { id: 'darts', name: '飞镖达人', en: 'Darts', desc: '瞄准移动的靶盘投出飞镖，越靠近靶心得分越高，限时 60 秒。', tags: ['瞄准', '反应', '限时'], cat: '反应', icon: '🎯', path: 'games/darts/index.html' },
     { id: 'lights-out', name: '灭灯行动', en: 'Lights Out', desc: '点击灯泡会同时翻转它和上下左右的灯，把整片灯阵全部熄灭即可过关。', tags: ['益智', '推理', '关卡'], cat: '益智', icon: '💡', path: 'games/lights-out/index.html' },
     { id: 'mastermind', name: '猜色大师', en: 'Mastermind', desc: '推理出 4 位隐藏颜色序列，每次猜测都会给出位置与颜色的提示。', tags: ['推理', '记忆', '经典'], cat: '益智', icon: '🔐', path: 'games/mastermind/index.html' },
-    { id: 'frogger', name: '青蛙过河', en: 'Frogger', desc: '躲开川流不息的车辆，踩着浮木渡过大河，安全抵达对岸。', tags: ['街机', '躲避', '反应'], cat: '经典', icon: '🐸', path: 'games/frogger/index.html' },
+    { id: 'frogger', name: '归途大冒险', en: 'Hopping Home', desc: '9关送蛙归家！躲避车流踩浮木，昼夜天气变化，母蛙苍蝇奖励，鳄鱼王BOSS与皮肤收集。', tags: ['街机', '闯关', '收集'], cat: '经典', icon: '🐸', path: 'games/frogger/index.html' },
     { id: 'golf', name: '迷你高尔夫', en: 'Mini Golf', desc: '拖拽瞄准、控制力度击球，绕过障碍把球打进洞，用最少的杆数通关。', tags: ['体育', '瞄准', '关卡'], cat: '休闲', icon: '⛳', path: 'games/golf/index.html' },
     { id: 'pinball', name: '弹珠台', en: 'Pinball', desc: '发射弹珠，用两侧挡板把球击回上方，撞击目标累积分数，别让球掉落。', tags: ['街机', '弹球', '经典'], cat: '经典', icon: '🕹️', path: 'games/pinball/index.html' },
     { id: 'checkers', name: '西洋跳棋', en: 'Checkers', desc: '与电脑对弈跳棋，斜走斜吃、到底线升王，吃光对方棋子即获胜。', tags: ['棋类', '对战', 'AI'], cat: '对战', icon: '♟️', path: 'games/checkers/index.html' },

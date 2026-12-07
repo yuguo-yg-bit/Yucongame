@@ -3,11 +3,47 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>青蛙过河 · 玉国游戏</title>
+<title>归途大冒险 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
   .stage.fit{width:auto}
-#froggerCanvas{width:min(94vw,480px);aspect-ratio:480/500}
+  #froggerCanvas{width:min(94vw,480px);aspect-ratio:480/540;border-radius:14px}
+  .wrap2{display:grid;grid-template-columns:1fr 240px;gap:16px;align-items:start}
+  @media(max-width:760px){.wrap2{grid-template-columns:1fr}}
+  .main-col{display:flex;flex-direction:column;align-items:center;min-width:0}
+  .lv-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%;margin-bottom:10px}
+  .lv-tag{padding:5px 12px;border-radius:999px;background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.4);color:var(--lime);font-size:12px;font-weight:800}
+  .lv-tag.boss{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.5);color:#fca5a5}
+  .weather-tag{padding:5px 10px;border-radius:999px;border:1px solid var(--line);font-size:11px;color:var(--muted)}
+  .goal-info{flex:1;min-width:130px;font-size:12px;color:var(--muted);text-align:right}
+  .goal-info b{color:var(--soft)}
+  .side{display:flex;flex-direction:column;gap:10px}
+  .side-card{padding:11px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .side-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .stat-line{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:5px 0}
+  .stat-line b{color:var(--text)}
+  .item-btn{width:100%;font-size:11px;padding:8px;margin-bottom:6px;text-align:left;display:flex;justify-content:space-between}
+  .item-btn:disabled{opacity:.4;cursor:not-allowed}
+  .skins{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .skin{aspect-ratio:1;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.03);display:grid;place-items:center;font-size:19px;cursor:pointer;filter:grayscale(1);opacity:.35}
+  .skin.got{filter:none;opacity:1}
+  .skin.on{border-color:var(--lime);box-shadow:0 0 0 2px rgba(163,230,53,.35)}
+  .ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  .ach{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);display:grid;place-items:center;font-size:15px;filter:grayscale(1);opacity:.35}
+  .ach.got{filter:none;opacity:1;background:rgba(163,230,53,.14);border-color:var(--line-strong)}
+  .map{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .map-cell{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);display:grid;place-items:center;font-size:10px;color:var(--muted)}
+  .map-cell.done{background:rgba(163,230,53,.2);color:#eafff2;border-color:var(--lime)}
+  .map-cell.cur{color:var(--lime);border-color:var(--line-strong);background:rgba(34,197,94,.1);box-shadow:0 0 0 2px var(--lime)}
+  .map-cell.boss{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.4)}
+  .legend{font-size:10px;color:var(--muted);line-height:1.9}
+  .legend b{color:var(--soft)}
+  .toast{position:fixed;z-index:99;left:50%;top:18%;transform:translateX(-50%);padding:9px 20px;border-radius:10px;background:rgba(4,20,12,.94);border:1px solid var(--line-strong);color:var(--lime);font-size:13px;font-weight:800;pointer-events:none;opacity:0;transition:opacity .25s}
+  .toast.show{opacity:1}
+  .dpads{display:flex;gap:8px;justify-content:center;margin-top:12px}
+  .dpad{width:54px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--soft);font-size:17px;display:grid;place-items:center;touch-action:manipulation}
+  .dpad:active{background:rgba(34,197,94,.25)}
+  .overlay .big{font-size:44px}
 </style>
 </head>
 <body>
@@ -17,16 +53,53 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>青蛙过河 <span>Frogger</span></h1><p>躲开川流不息的车辆，踩着浮木渡过大河，安全抵达对岸。</p></div>
+  <div class="ghead"><h1>归途大冒险 <span>Hopping Home</span></h1><p>把 5 只小青蛙送回池塘家园。8 关 + 鳄鱼王 BOSS，昼夜天气变化，皮肤收集。</p></div>
   <div class="scores">
-    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>关卡</span><b id="lvNum">1/9</b></div>
+    <div class="score-box"><span>送达</span><b id="delivered">0/5</b></div>
+    <div class="score-box"><span>剩余时间</span><b id="timeLeft">30s</b></div>
     <div class="score-box"><span>生命</span><b id="lives">3</b></div>
-    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">0</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap"><canvas id="froggerCanvas" width="480" height="500"></canvas>
-    <div class="overlay hidden" id="overlay"><div class="big">🐸</div><h2 id="ovTitle">青蛙过河</h2><p id="ovText">方向键移动青蛙，躲开车辆，踩着浮木渡河。到达对岸得分并重新开始，共有 3 条命。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips"><kbd>方向键</kbd>/<kbd>WASD</kbd> 移动 · 手机在画面上滑动</p>
+  <div class="stage panel wide" id="stage">
+    <div class="wrap2">
+      <div class="main-col">
+        <div class="lv-bar">
+          <span class="lv-tag" id="lvTag">第 1 关 · 晴日乡间</span>
+          <span class="weather-tag" id="weatherTag">☀️ 晴朗</span>
+          <div class="goal-info"><b id="goalText">送 5 只青蛙回家</b></div>
+        </div>
+        <div class="canvas-wrap"><canvas id="froggerCanvas" width="480" height="540"></canvas>
+          <div class="overlay hidden" id="overlay"><div class="big" id="ovIcon">🐸</div><h2 id="ovTitle">归途大冒险</h2><p id="ovText"></p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div>
+        </div>
+        <div class="dpads"><button class="dpad" data-dir="up">↑</button><div><button class="dpad" data-dir="left">←</button><button class="dpad" data-dir="down">↓</button><button class="dpad" data-dir="right">→</button></div></div>
+      </div>
+      <div class="side">
+        <div class="side-card"><h4>👤 旅人档案</h4>
+          <div class="stat-line"><span>得分</span><b id="score">0</b></div>
+          <div class="stat-line"><span>金币</span><b id="coins">0</b></div>
+          <div class="stat-line"><span>🍃 萤火虫</span><b id="fireflies">0</b></div>
+          <div class="stat-line"><span>连续送达</span><b id="combo">0</b></div>
+        </div>
+        <div class="side-card"><h4>🎒 道具</h4>
+          <button class="gbtn mini-btn item-btn" data-item="shield"><b>🛡 护盾（挡一次死亡）</b><span id="nShield">0</span></button>
+          <button class="gbtn mini-btn item-btn" data-item="boost"><b>⚡ 加速（3 关）</b><span id="nBoost">0</span></button>
+          <div class="stat-line"><span>护盾 ¥30 · 加速 ¥50</span><b></b></div>
+        </div>
+        <div class="side-card"><h4>🐸 青蛙皮肤（金币解锁）</h4><div class="skins" id="skins"></div></div>
+        <div class="side-card"><h4>🏅 成就</h4><div class="ach-grid" id="achGrid"></div></div>
+        <div class="side-card"><h4>🗺️ 迁徙路线</h4><div class="map" id="map"></div></div>
+        <div class="side-card"><h4>📖 图鉴</h4><div class="legend">🐸 你　🐳 浮木　🚗 车辆　🐍 蛇<br>🦦 水獭　🐊 鳄鱼王　♀️ 母蛙(+200)<br>🪰 苍蝇(+200)　🍃 萤火虫(买道具)</div></div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="gbtn primary" id="newBtn">重新开始</button>
+    <button class="gbtn" id="dailyBtn">📅 每日路线</button>
+    <span class="mini-btn">🎯 9 关 · 每关送满 5 只 · BOSS 鳄鱼王</span>
+  </div>
+  <p class="tips">方向键 / WASD 移动，手机滑动或点按方向键。踩浮木过河会被水流带走，看准时机再跳。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

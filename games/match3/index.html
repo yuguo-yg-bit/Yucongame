@@ -3,18 +3,66 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>三消大师 · 玉国游戏</title>
+<title>果园物语 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
   .stage.wide{width:100%;display:block}
-  .mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px}
-  .mini-btn:hover{background:rgba(34,197,94,.16)}
-
-
-  #matchBoard{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;width:min(94vw,440px);aspect-ratio:1;background:#0a1d14;padding:4px;border-radius:12px}
-  .gem{aspect-ratio:1;border-radius:7px;display:grid;place-items:center;font-size:clamp(14px,4.4vw,24px);cursor:pointer;user-select:none;transition:transform .12s}
-  .gem.sel{transform:scale(.82);box-shadow:0 0 0 3px var(--lime)}
-
+  .m3-wrap{display:grid;grid-template-columns:1fr 240px;gap:16px}
+  @media(max-width:760px){.m3-wrap{grid-template-columns:1fr}}
+  .m3-main{min-width:0;display:flex;flex-direction:column;align-items:center}
+  .lv-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%;margin-bottom:10px}
+  .lv-tag{padding:5px 12px;border-radius:999px;background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.4);color:var(--lime);font-size:12px;font-weight:800}
+  .lv-tag.boss{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.5);color:#fca5a5}
+  .goal-box{flex:1;min-width:150px;font-size:12px;color:var(--muted)}
+  .goal-box b{color:var(--soft)}
+  .goal-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:5px;overflow:hidden}
+  .goal-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--lime));border-radius:99px;transition:width .25s}
+  .board-wrap{position:relative;padding:8px;border-radius:16px;background:#0a1d14;border:1px solid var(--line-strong)}
+  #m3Board{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;width:min(88vw,420px);aspect-ratio:1;touch-action:manipulation}
+  .gem{position:relative;aspect-ratio:1;border-radius:9px;display:grid;place-items:center;font-size:clamp(16px,4.4vw,28px);user-select:none;cursor:pointer;background:linear-gradient(150deg,#1a4330,#0e2a1d);border:1px solid rgba(74,222,128,.12);transition:transform .12s}
+  .gem:active{transform:scale(.9)}
+  .gem.sel{border-color:var(--lime);box-shadow:0 0 0 2px var(--lime);z-index:2}
+  .gem.pop{animation:gemPop .28s ease-out}
+  @keyframes gemPop{0%{transform:scale(1)}45%{transform:scale(1.35);filter:brightness(1.8)}100%{transform:scale(.2);opacity:0}}
+  .gem.spawn{animation:gemSpawn .25s ease-out}
+  @keyframes gemSpawn{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+  .gem.ice::after{content:"";position:absolute;inset:0;border-radius:9px;background:linear-gradient(135deg,rgba(160,220,255,.42),rgba(120,180,230,.28));border:1.5px solid rgba(180,230,255,.7);pointer-events:none}
+  .gem.ice2::after{background:linear-gradient(135deg,rgba(160,220,255,.65),rgba(120,180,230,.45));border-width:2px}
+  .gem.vine::before{content:"";position:absolute;inset:2px;border-radius:8px;border:2px dashed rgba(163,230,53,.75);pointer-events:none;z-index:1}
+  .gem .sp{position:absolute;top:-4px;right:-4px;font-size:11px;z-index:3;filter:drop-shadow(0 1px 2px #000)}
+  .gem.rocketH::after{content:"➡";position:absolute;bottom:-2px;left:-2px;font-size:10px;z-index:3}
+  .gem.rocketV::after{content:"⬇";position:absolute;bottom:-2px;left:-2px;font-size:10px;z-index:3}
+  .gem.bomb::after{content:"💥";position:absolute;bottom:-4px;left:-2px;font-size:10px;z-index:3}
+  .gem.rainbow{background:conic-gradient(from 0deg,#f43f5e,#f4c95d,#22c55e,#3b82f6,#a855f7,#f43f5e);animation:rainbowSpin 3s linear infinite}
+  @keyframes rainbowSpin{to{filter:hue-rotate(360deg)}}
+  .combo-pop{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:22px;font-weight:900;color:var(--gold);text-shadow:0 2px 10px #000;z-index:8;pointer-events:none;opacity:0}
+  .combo-pop.show{animation:comboPop .7s ease-out}
+  @keyframes comboPop{0%{opacity:0;transform:translateX(-50%) scale(.5)}40%{opacity:1;transform:translateX(-50%) scale(1.25)}100%{opacity:0;transform:translateX(-50%) scale(1)}}
+  .boss-hp{width:100%;max-width:420px;margin-top:10px;padding:8px 12px;border-radius:10px;border:1px solid rgba(248,113,113,.4);background:rgba(248,113,113,.08);font-size:12px;color:#fca5a5}
+  .boss-hp .bar{height:10px;border-radius:99px;background:rgba(0,0,0,.3);margin-top:6px;overflow:hidden}
+  .boss-hp .bar i{display:block;height:100%;background:linear-gradient(90deg,#f43f5e,#fca5a5);transition:width .3s}
+  .side{display:flex;flex-direction:column;gap:10px}
+  .side-card{padding:11px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .side-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .item-btn{width:100%;font-size:11px;padding:8px;margin-bottom:6px;text-align:left;display:flex;justify-content:space-between}
+  .item-btn:disabled{opacity:.4;cursor:not-allowed}
+  .decor{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+  .decor-cell{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);display:grid;place-items:center;font-size:17px;filter:grayscale(1);opacity:.3}
+  .decor-cell.got{filter:none;opacity:1;background:rgba(163,230,53,.13);border-color:var(--line-strong)}
+  .map{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:6px}
+  .map-cell{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);display:grid;place-items:center;font-size:10px;color:var(--muted);cursor:pointer}
+  .map-cell.open{color:var(--lime);border-color:var(--line-strong);background:rgba(34,197,94,.1)}
+  .map-cell.done{background:rgba(163,230,53,.2);color:#eafff2;border-color:var(--lime)}
+  .map-cell.boss{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.4)}
+  .map-cell.cur{box-shadow:0 0 0 2px var(--lime)}
+  .ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  .ach{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);display:grid;place-items:center;font-size:15px;filter:grayscale(1);opacity:.35}
+  .ach.got{filter:none;opacity:1;background:rgba(163,230,53,.14);border-color:var(--line-strong)}
+  .toast{position:fixed;z-index:99;left:50%;top:18%;transform:translateX(-50%);padding:9px 20px;border-radius:10px;background:rgba(4,20,12,.94);border:1px solid var(--line-strong);color:var(--lime);font-size:13px;font-weight:800;pointer-events:none;opacity:0;transition:opacity .25s}
+  .toast.show{opacity:1}
+  .stat-line{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:4px 0}
+  .stat-line b{color:var(--text)}
+  .overlay .big{font-size:44px}
 </style>
 </head>
 <body>
@@ -24,15 +72,56 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>三消大师 <span>Match 3</span></h1><p>交换相邻宝石，三个同类连成一线即可消除，连锁有惊喜。</p></div>
+  <div class="ghead"><h1>果园物语 <span>Orchard Tales</span></h1><p>三消收集果实，修复荒废果园。12 关 + 果树之王 BOSS，星星装修你的果园。</p></div>
   <div class="scores">
-    <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>步数</span><b id="moves">30</b></div>
-    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+    <div class="score-box"><span>关卡</span><b id="lvNum">1/12</b></div>
+    <div class="score-box"><span>步数</span><b id="moves">25</b></div>
+    <div class="score-box"><span>本关分</span><b id="score">0</b></div>
+    <div class="score-box"><span>生命</span><b id="lives">5</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">0</b></div>
   </div>
-  <div class="stage panel"><div id="matchBoard"></div>
-    <div class="overlay hidden" id="overlay"><div class="big">💎</div><h2 id="ovTitle">步数用尽</h2><p id="ovText"></p><div class="row"><button class="gbtn primary" id="ovAgain">再玩一次</button></div></div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">新游戏</button></div>
+  <div class="stage panel wide" id="stage">
+    <div class="m3-wrap">
+      <div class="m3-main">
+        <div class="lv-bar">
+          <span class="lv-tag" id="lvTag">第 1 关 · 春醒</span>
+          <div class="goal-box"><span id="goalText">目标：收集 15 个🍎</span><div class="goal-bar"><i id="goalBar"></i></div></div>
+        </div>
+        <div class="board-wrap">
+          <div id="m3Board"></div>
+          <div class="combo-pop" id="comboPop"></div>
+        </div>
+        <div class="boss-hp hidden" id="bossHp"><span>👑 果树之王</span><div class="bar"><i id="bossBar"></i></div></div>
+      </div>
+      <div class="side">
+        <div class="side-card"><h4>🛒 道具</h4>
+          <button class="gbtn mini-btn item-btn" data-item="extra"><b>➕ 额外 5 步</b><span>60币</span></button>
+          <button class="gbtn mini-btn item-btn" data-item="hammer"><b>🔨 锤子</b><span>40币</span></button>
+          <button class="gbtn mini-btn item-btn" data-item="shuffle"><b>🔀 洗牌</b><span>30币</span></button>
+          <div class="stat-line"><span>金币</span><b id="coins">0</b></div>
+          <div class="stat-line"><span>累计星星</span><b id="stars">0</b></div>
+        </div>
+        <div class="side-card"><h4>🌳 果园装修（星星解锁）</h4><div class="decor" id="decor"></div></div>
+        <div class="side-card"><h4>🏅 成就</h4><div class="ach-grid" id="achGrid"></div></div>
+        <div class="side-card"><h4>🗺️ 关卡</h4><div class="map" id="map"></div></div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="overlay" id="startOverlay">
+      <div class="big">🍎</div><h2>果园物语</h2>
+      <p>交换相邻果实，三个连成一线即可收获。<br>完成每关目标、敲碎冰封、清除藤蔓，用星星修复果园六个区域。<br>4 连造火箭、5 连造炸弹、L/T 型造彩虹果——连击倍率让分数暴涨。</p>
+      <div class="row"><button class="gbtn primary" id="startBtn">进入果园</button></div>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🏆</div><h2 id="ovTitle">关卡结算</h2><p id="ovText"></p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">继续</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="gbtn primary" id="newBtn">重新开始</button>
+    <button class="gbtn" id="dailyBtn">📅 每日果园</button>
+    <span class="mini-btn">🎯 12 关 · 4 障碍类型 · BOSS 果树之王</span>
+  </div>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
