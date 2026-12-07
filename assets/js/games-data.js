@@ -126,7 +126,33 @@
 
     /* ===== 自动新增 2 款大游戏 ===== */
     { id: 'bubble-tea-sim', name: '奶茶店大亨', en: 'Bubble Tea Tycoon', desc: '照单调茶底、加配料、定甜度，一杯杯做出口碑，30 天把街边小店开成人气茶饮品牌。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🧋', path: 'games/bubble-tea-sim/index.html', big: true },
-    { id: 'library-sim', name: '图书馆大亨', en: 'Library Tycoon', desc: '看读者热点备书、控馆藏损耗、升座位与环境，30 天把社区阅览室办成人气图书馆。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '📚', path: 'games/library-sim/index.html', big: true }
+    { id: 'library-sim', name: '图书馆大亨', en: 'Library Tycoon', desc: '看读者热点备书、控馆藏损耗、升座位与环境，30 天把社区阅览室办成人气图书馆。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '📚', path: 'games/library-sim/index.html', big: true },
+
+    /* ===== 自动新增 20 款小游戏 ===== */
+    { id: 'pacman', name: '吃豆人', en: 'Pac Man', desc: '在迷宫里吃光豆子，避开幽灵，吃下能量豆即可反杀。', tags: ['迷宫', '街机', '经典'], cat: '经典', icon: '🟡', path: 'games/pacman/index.html' },
+    { id: 'wordle', name: '猜词达人', en: 'Wordle', desc: '六次机会猜出五字母单词，绿色位置对、黄色字母对。', tags: ['单词', '推理', '经典'], cat: '益智', icon: '🔤', path: 'games/wordle/index.html' },
+    { id: 'space-invaders', name: '太空侵略者', en: 'Space Invaders', desc: '守住防线，消灭一波波逼近的外星舰队。', tags: ['射击', '街机', '波次'], cat: '经典', icon: '👽', path: 'games/space-invaders/index.html' },
+    { id: 'qbert', name: '金字塔跳跃', en: 'Qbert', desc: '沿着立方体金字塔跳跃，踩遍每一块，别被怪物抓到。', tags: ['跳跃', '街机', '反应'], cat: '经典', icon: '🔺', path: 'games/qbert/index.html' },
+    { id: 'reaction-test', name: '极速反应', en: 'Reaction Test', desc: '等绿灯亮起立刻出手，五轮平均反应速度决定成绩。', tags: ['反应', '手速', '挑战'], cat: '反应', icon: '⚡', path: 'games/reaction-test/index.html' },
+    { id: 'balance-ball', name: '平衡迷宫', en: 'Balance Ball', desc: '倾斜迷宫，引导小球避开陷阱滚到终点。', tags: ['迷宫', '物理', '益智'], cat: '益智', icon: '⚖️', path: 'games/balance-ball/index.html' },
+    { id: 'odd-one-out', name: '火眼金睛', en: 'Odd One Out', desc: '在一堆图标中找出唯一的异类，越快分越高。', tags: ['观察', '找茬', '限时'], cat: '休闲', icon: '🔍', path: 'games/odd-one-out/index.html' },
+    { id: 'snakes-ladders', name: '蛇梯大冒险', en: 'Snakes & Ladders', desc: '掷骰子爬楼梯、躲蛇，抢先抵达 100 格。', tags: ['骰子', '棋类', '对战'], cat: '对战', icon: '🎲', path: 'games/snakes-ladders/index.html' },
+    { id: 'stick-game', name: '21根火柴', en: '21 Sticks', desc: '每次取 1~3 根，取走最后一根的人输。', tags: ['策略', '推理', '博弈'], cat: '益智', icon: '🪵', path: 'games/stick-game/index.html' },
+    { id: 'count-rush', name: '极速数数', en: 'Count Rush', desc: '快速数出指定图标的数量，选对得分。', tags: ['数字', '反应', '限时'], cat: '数字', icon: '🔢', path: 'games/count-rush/index.html' },
+    { id: 'fishing', name: '钓鱼达人', en: 'Fishing', desc: '看准时机收线，钓起大鱼，别钓到旧靴子。', tags: ['休闲', '时机', '连击'], cat: '休闲', icon: '🎣', path: 'games/fishing/index.html' },
+    { id: 'archery', name: '射箭高手', en: 'Archery', desc: '考虑风力，瞄准移动的靶心，一箭定胜负。', tags: ['体育', '瞄准', '休闲'], cat: '休闲', icon: '🏹', path: 'games/archery/index.html' },
+    { id: 'dodge-ball', name: '躲避球', en: 'Dodge Ball', desc: '左右闪避落下的球，撑得越久分越高。', tags: ['躲避', '反应', '街机'], cat: '反应', icon: '🏐', path: 'games/dodge-ball/index.html' },
+    { id: 'color-switch', name: '颜色切换', en: 'Color Switch', desc: '切换小球颜色，穿过同色的障碍环。', tags: ['反应', '颜色', '魔性'], cat: '反应', icon: '🎨', path: 'games/color-switch/index.html' },
+    { id: 'memory-grid', name: '记忆方格', en: 'Memory Grid', desc: '记住亮起的格子顺序，再依次点出来。', tags: ['记忆', '关卡', '挑战'], cat: '记忆', icon: '🧠', path: 'games/memory-grid/index.html' },
+    { id: 'math-battle', name: '算术对决', en: 'Math Battle', desc: '快速算出正确答案攻击对手，答错自己受伤。', tags: ['数学', '对战', '心算'], cat: '数字', icon: '⚔️', path: 'games/math-battle/index.html' },
+    { id: 'mini-tower-defense', name: '迷你塔防', en: 'Mini TD', desc: '沿路布置炮塔，挡住一波波来袭的敌人。', tags: ['策略', '塔防', '闯关'], cat: '策略', icon: '🗼', path: 'games/mini-tower-defense/index.html' },
+    { id: 'pattern-lock', name: '图案解锁', en: 'Pattern Lock', desc: '记住并复现九宫格上的连线图案。', tags: ['记忆', '图案', '挑战'], cat: '记忆', icon: '🔒', path: 'games/pattern-lock/index.html' },
+    { id: 'bubble-wrap', name: '捏泡泡乐', en: 'Bubble Wrap', desc: '在倒计时内捏破所有泡泡，解压又考验手速。', tags: ['休闲', '手速', '解压'], cat: '休闲', icon: '🫧', path: 'games/bubble-wrap/index.html' },
+    { id: 'sort-trash', name: '垃圾分类', en: 'Trash Sort', desc: '把落下的垃圾投进正确的垃圾桶，环保又有趣。', tags: ['休闲', '分类', '反应'], cat: '休闲', icon: '♻️', path: 'games/sort-trash/index.html' },
+
+    /* ===== 自动新增 2 款大游戏 ===== */
+    { id: 'car-wash-sim', name: '洗车店大亨', en: 'Car Wash Tycoon', desc: '洗车、打蜡、镀晶、吸尘，30 天把路边洗车点做成全城车主信赖的美容名店。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🚗', path: 'games/car-wash-sim/index.html', big: true },
+    { id: 'flower-shop-sim', name: '花店大亨', en: 'Flower Shop Tycoon', desc: '选花材、扎花束、控保鲜、定价格，30 天把街角小花摊做成全城人气的花艺名店。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '💐', path: 'games/flower-shop-sim/index.html', big: true }
   ];
 
   global.YG_GAMES = G;

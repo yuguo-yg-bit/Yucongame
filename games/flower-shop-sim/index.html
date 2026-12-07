@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>花店大亨 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .stage.wide{width:100%;display:block}
+  .fl-bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+  .fl-btn{min-width:80px;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;line-height:1.3}
+  .fl-btn small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:2px}
+  .fl-btn:hover{background:rgba(34,197,94,.14)}
+  .fl-btn.sel{border-color:var(--lime);background:rgba(163,230,53,.16);box-shadow:0 0 0 2px rgba(163,230,53,.1)}
+  .fl-btn.locked{opacity:.4;cursor:not-allowed}
+  .shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(94vw,520px);margin:0 auto;touch-action:manipulation;background:#0a1d14;padding:8px;border-radius:14px;border:1px solid var(--line)}
+  .vase{aspect-ratio:1;border-radius:9px;border:1px solid rgba(74,222,128,.14);background:linear-gradient(150deg,#173b28,#0d2419);display:grid;place-items:center;position:relative;cursor:pointer;user-select:none;font-size:clamp(18px,5vw,28px);transition:transform .12s,border-color .2s}
+  .vase:active{transform:scale(.92)}
+  .vase.cursor{border-color:var(--lime);box-shadow:0 0 0 2px rgba(163,230,53,.55);z-index:2}
+  .vase .fresh{position:absolute;bottom:3px;left:4px;right:4px;height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
+  .vase .fresh i{display:block;height:100%;background:var(--lime)}
+  .vase .fresh i.low{background:#f87171}
+  .vase .tag{position:absolute;top:2px;left:0;right:0;text-align:center;font-size:8px;color:var(--muted)}
+  .vase.empty{color:var(--muted);opacity:.5;font-size:16px}
+  .vase.wilt{filter:grayscale(1);opacity:.55}
+  .panel-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:12px}
+  .mini-btn{padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
+  .mini-btn:hover{background:rgba(34,197,94,.16)}
+  .mini-btn.on{background:rgba(163,230,53,.2);border-color:var(--lime);color:var(--lime)}
+  .price-val{display:inline-block;min-width:48px;font-weight:800;color:var(--lime);font-size:15px}
+  .status{margin:12px auto 0;text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
+  .status b{color:var(--soft)}
+  .sim-log{margin-top:12px;max-height:118px;overflow:auto;font-size:12px;color:var(--muted);line-height:1.85;text-align:left;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.22)}
+  .sim-log b{color:var(--lime)}
+  .warn{color:#ff9a9a}
+  .overlay .big{font-size:44px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>花店大亨 <span>Flower Shop Tycoon</span></h1><p>选花材、扎花束、控保鲜、定价格，30 天把街角小花摊做成全城人气的花艺名店。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>资金</span><b id="coins">¥1200</b></div>
+    <div class="score-box"><span>天数</span><b id="day">1/30</b></div>
+    <div class="score-box"><span>口碑</span><b id="rep">45</b></div>
+    <div class="score-box"><span>花束</span><b id="sold">0</b></div>
+    <div class="score-box"><span>评级</span><b id="rank">★</b></div>
+    <div class="score-box hi"><span>最高分</span><b id="best">0</b></div>
+  </div>
+  <div class="stage panel wide">
+    <div class="fl-bar" id="flBar"></div>
+    <div class="shop-grid" id="shopGrid"></div>
+    <div class="panel-row">
+      <button class="mini-btn" id="priceDown">− 降价</button>
+      <span class="price-val" id="priceVal">100%</span>
+      <button class="mini-btn" id="priceUp">+ 涨价</button>
+      <button class="mini-btn" id="waterBtn">💧 全部保鲜 (W)</button>
+      <button class="mini-btn" id="clearBtn">🧹 清理枯萎 (C)</button>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="sim-log" id="simLog"></div>
+    <div class="overlay" id="startOverlay">
+      <div class="big">💐</div><h2>花店开张</h2>
+      <p>先在花架上<b>扎花束</b>：花材越名贵售价越高。<br>鲜花每天<b>损耗</b>保鲜度，见底会枯萎卖不出去，记得浇水保鲜。<br>口碑越高、花束越丰富，客流越多；定价要公道，太贵会吓跑客人。</p>
+      <div class="row"><button class="gbtn primary" id="startBtn">开始营业</button></div>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🏆</div><h2 id="ovTitle">营业结算</h2><p id="ovText"></p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">再开一家</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="gbtn primary" id="newBtn">新游戏</button>
+    <button class="gbtn" id="nextBtn">营业结算 (N)</button>
+  </div>
+  <p class="tips">键盘：<kbd>1</kbd>~<kbd>5</kbd> 选花束 · <kbd>方向键</kbd> 移动花架 · <kbd>空格/回车</kbd> 扎花 · <kbd>[</kbd><kbd>]</kbd> 调价格 · <kbd>W</kbd> 保鲜 · <kbd>C</kbd> 清理 · <kbd>N</kbd> 结算 · <kbd>R</kbd> 重开。手机可直接点按。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

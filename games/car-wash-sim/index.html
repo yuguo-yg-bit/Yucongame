@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>洗车店大亨 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .stage.wide{width:100%;display:block}
+  .srv-bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+  .srv-btn{min-width:82px;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;line-height:1.3}
+  .srv-btn small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:2px}
+  .srv-btn:hover{background:rgba(34,197,94,.14)}
+  .srv-btn.sel{border-color:var(--lime);background:rgba(163,230,53,.16);box-shadow:0 0 0 2px rgba(163,230,53,.1)}
+  .srv-btn.locked{opacity:.4;cursor:not-allowed}
+  .wash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:min(94vw,520px);margin:0 auto;touch-action:manipulation;background:#0a1d14;padding:8px;border-radius:14px;border:1px solid var(--line)}
+  .bay{aspect-ratio:1.25;border-radius:9px;border:1px solid rgba(74,222,128,.14);background:linear-gradient(150deg,#173b28,#0d2419);display:grid;place-items:center;position:relative;cursor:pointer;user-select:none;transition:transform .12s,border-color .2s}
+  .bay:active{transform:scale(.96)}
+  .bay.cursor{border-color:var(--lime);box-shadow:0 0 0 2px rgba(163,230,53,.55);z-index:2}
+  .bay .car{font-size:clamp(24px,7vw,38px)}
+  .bay .prog{position:absolute;bottom:5px;left:6px;right:6px;height:5px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+  .bay .prog i{display:block;height:100%;background:var(--lime)}
+  .bay .tag{position:absolute;top:3px;left:0;right:0;text-align:center;font-size:9px;color:var(--muted)}
+  .bay.empty{color:var(--muted);opacity:.5;font-size:14px}
+  .bay.broken{filter:grayscale(1);opacity:.55}
+  .bay.broken::after{content:'🔧';position:absolute;font-size:18px}
+  .panel-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:12px}
+  .mini-btn{padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
+  .mini-btn:hover{background:rgba(34,197,94,.16)}
+  .mini-btn.on{background:rgba(163,230,53,.2);border-color:var(--lime);color:var(--lime)}
+  .price-val{display:inline-block;min-width:48px;font-weight:800;color:var(--lime);font-size:15px}
+  .status{margin:12px auto 0;text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
+  .status b{color:var(--soft)}
+  .sim-log{margin-top:12px;max-height:118px;overflow:auto;font-size:12px;color:var(--muted);line-height:1.85;text-align:left;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.22)}
+  .sim-log b{color:var(--lime)}
+  .warn{color:#ff9a9a}
+  .overlay .big{font-size:44px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>洗车店大亨 <span>Car Wash Tycoon</span></h1><p>洗车、打蜡、镀晶、吸尘，30 天把路边洗车点做成全城车主信赖的美容名店。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>资金</span><b id="coins">¥1500</b></div>
+    <div class="score-box"><span>天数</span><b id="day">1/30</b></div>
+    <div class="score-box"><span>口碑</span><b id="rep">45</b></div>
+    <div class="score-box"><span>洗车</span><b id="cars">0</b></div>
+    <div class="score-box"><span>评级</span><b id="rank">★</b></div>
+    <div class="score-box hi"><span>最高分</span><b id="best">0</b></div>
+  </div>
+  <div class="stage panel wide">
+    <div class="srv-bar" id="srvBar"></div>
+    <div class="wash-grid" id="washGrid"></div>
+    <div class="panel-row">
+      <button class="mini-btn" id="priceDown">− 降价</button>
+      <span class="price-val" id="priceVal">100%</span>
+      <button class="mini-btn" id="priceUp">+ 涨价</button>
+      <button class="mini-btn" id="repairBtn">🔧 检修设备 (M)</button>
+      <button class="mini-btn" id="buildBtn">＋ 扩建工位 (B)</button>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="sim-log" id="simLog"></div>
+    <div class="overlay" id="startOverlay">
+      <div class="big">🚗</div><h2>洗车店开张</h2>
+      <p>先在工位上<b>接单清洗</b>：服务越全面收费越高。<br>设备每天<b>损耗</b>，耐久见底就接不了单，记得花钱检修。<br>口碑越高、工位越多，客流越多；定价要公道，太贵会吓跑车主。</p>
+      <div class="row"><button class="gbtn primary" id="startBtn">开始营业</button></div>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🏆</div><h2 id="ovTitle">营业结算</h2><p id="ovText"></p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">再开一家</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="gbtn primary" id="newBtn">新游戏</button>
+    <button class="gbtn" id="nextBtn">营业结算 (N)</button>
+  </div>
+  <p class="tips">键盘：<kbd>1</kbd>~<kbd>5</kbd> 选服务 · <kbd>方向键</kbd> 移动工位 · <kbd>空格/回车</kbd> 接单 · <kbd>[</kbd><kbd>]</kbd> 调价格 · <kbd>M</kbd> 检修 · <kbd>B</kbd> 扩建 · <kbd>N</kbd> 结算 · <kbd>R</kbd> 重开。手机可直接点按。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
