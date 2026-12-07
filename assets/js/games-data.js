@@ -106,7 +106,11 @@
     { id: 'math-rush', name: '极速心算', en: 'Math Rush', desc: '60 秒限时心算挑战，连续答对有连击加成。看看你能冲到多高的分数。', tags: ['数字', '心算', '限时'], cat: '数字', icon: '🧮', path: 'games/math-rush/index.html' },
     { id: 'ski-run', name: '高山滑雪', en: 'Alpine Ski', desc: '沿着雪道飞驰，左右闪避树木与岩石。滑得越远分数越高，撞上就结束。', tags: ['体育', '躲避', '街机'], cat: '经典', icon: '⛷️', path: 'games/ski-run/index.html' },
     { id: 'bingo', name: '宾果达人', en: 'Bingo Master', desc: '随机号码不断开出，快速在 5×5 卡片上标记。先连成一线即可得分，闯关越多分越高。', tags: ['数字', '反应', '休闲'], cat: '数字', icon: '🎱', path: 'games/bingo/index.html' },
-    { id: 'traffic-light', name: '红绿灯反应王', en: 'Green Light', desc: '红灯亮起时千万别动，等绿灯瞬间立即拍下。10 回合测出你的极限反应速度。', tags: ['反应', '手速', '挑战'], cat: '反应', icon: '🚦', path: 'games/traffic-light/index.html' }
+    { id: 'traffic-light', name: '红绿灯反应王', en: 'Green Light', desc: '红灯亮起时千万别动，等绿灯瞬间立即拍下。10 回合测出你的极限反应速度。', tags: ['反应', '手速', '挑战'], cat: '反应', icon: '🚦', path: 'games/traffic-light/index.html' },
+
+    /* ===== 自动新增 2 款大游戏 ===== */
+    { id: 'gas-station-sim', name: '加油站大亨', en: 'Gas Station Tycoon', desc: '建加油机、开便利店、上充电桩、定油价，30 天把路边小站做成全城车流必停的能源驿站。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '⛽', path: 'games/gas-station-sim/index.html', big: true },
+    { id: 'wedding-sim', name: '婚礼策划大亨', en: 'Wedding Planner Tycoon', desc: '接喜帖、搭舞台、配花艺与车队，30 天把一间小工作室做成全城新人信赖的婚礼品牌。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '💒', path: 'games/wedding-sim/index.html', big: true }
   ];
 
   global.YG_GAMES = G;
