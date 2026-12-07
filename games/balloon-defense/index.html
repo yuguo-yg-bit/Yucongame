@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>气球拦截 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+#bdCanvas{width:min(96vw,560px);height:min(56vh,360px);touch-action:none;box-shadow:0 0 0 1px var(--line),0 20px 50px rgba(0,0,0,.4)}
+.bd-combo{text-align:center;margin-top:8px;color:var(--gold);font-size:13px;min-height:20px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>气球拦截 <span>Balloon Defense</span></h1><p>气球不断升起，抢在它们飞走前戳破。连击有加成，漏掉太多就失败。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>生命</span><b id="extra">3</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<canvas id="bdCanvas" width="560" height="360"></canvas><div class="bd-combo" id="bdCombo"></div><div class="overlay" id="overlay"><div class="big">🎈</div><h2 id="ovTitle">气球拦截</h2><p id="ovText">点击/触摸气球将其戳破得分，连击越高倍率越高。气球飞出顶部会扣生命，生命耗尽或时间到即结束。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div>
+  </div></div>
+  <div class="row" style="margin-top:12px">
+<button class="gbtn primary" id="newBtn">开始 / 重玩</button>
+  </div>
+  <p class="tips">鼠标点击气球 · 手机点触气球 · 键盘 <kbd>←</kbd><kbd>→</kbd> 移动准星、<kbd>空格</kbd> 戳破。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>单词搜索 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.ws-layout{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.ws-grid{display:grid;gap:2px;width:min(88vw,400px);aspect-ratio:1;touch-action:none}
+.ws-cell{display:grid;place-items:center;border-radius:4px;background:rgba(255,255,255,.045);font-size:clamp(11px,3vw,17px);font-weight:700;color:var(--text);user-select:none;cursor:pointer}
+.ws-cell.found{background:rgba(163,230,53,.25);color:var(--lime)}
+.ws-cell.sel{background:rgba(34,197,94,.3)}
+.ws-words{width:150px;color:var(--muted);font-size:13px;line-height:2}
+.ws-words b{display:block;color:var(--soft);font-weight:600}
+.ws-words b.ok{color:var(--lime);text-decoration:line-through;opacity:.65}
+.ws-entry{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.ws-entry input{width:180px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--text);font-size:14px;text-transform:uppercase;outline:none}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>单词搜索 <span>Word Search</span></h1><p>在字母方阵中找出隐藏的英文单词，横竖斜都有可能。找到越多分越高。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>剩余</span><b id="extra">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<div class="ws-layout"><div class="ws-grid" id="wsGrid"></div><div class="ws-words" id="wsWords"></div></div><div class="ws-entry"><input id="wsInput" maxlength="12" placeholder="输入单词回车" autocomplete="off"><button class="gbtn primary" id="wsSubmit">提交</button></div><div class="overlay" id="overlay"><div class="big">🔤</div><h2 id="ovTitle">单词搜索</h2><p id="ovText">在字母方阵中找出右侧单词，横、竖、斜均可。可以直接点选首尾字母，也可以输入单词回车提交。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div>
+  </div></div>
+  <div class="row" style="margin-top:12px">
+<button class="gbtn primary" id="newBtn">开始 / 重玩</button>
+  </div>
+  <p class="tips">鼠标拖拽或点选首尾字母 · 手机滑动选择 · 键盘直接输入单词后按 <kbd>Enter</kbd>。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

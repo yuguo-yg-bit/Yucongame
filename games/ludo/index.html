@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>飞行棋 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.ld-wrap{width:min(90vw,400px);margin:0 auto}
+#ldCanvas{width:100%;height:auto;touch-action:manipulation}
+.ld-bar{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:12px;flex-wrap:wrap}
+.ld-dice{width:54px;height:54px;border-radius:12px;border:1px solid var(--line-strong);background:linear-gradient(145deg,#1e6c43,#0b2a1b);display:grid;place-items:center;font-size:26px;font-weight:900;color:var(--lime)}
+.ld-msg{text-align:center;color:var(--soft);font-size:13px;min-height:22px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>飞行棋 <span>Ludo</span></h1><p>掷骰子、走棋子，把四架飞机送回终点。踩中对手还能把它送回机场。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>回航</span><b id="extra">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<div class="ld-wrap"><canvas id="ldCanvas" width="400" height="400"></canvas><div class="ld-bar"><div class="ld-dice" id="ldDice">⚄</div><button class="gbtn primary" id="rollBtn">掷骰子</button></div><div class="ld-msg" id="ldMsg">你的回合，掷骰子出发</div></div><div class="overlay" id="overlay"><div class="big">🎲</div><h2 id="ovTitle">飞行棋</h2><p id="ovText">掷骰子后选择一架飞机移动。掷出 6 可从机场起飞，走到对手所在格可把它送回机场，先把 4 架飞机送回终点者获胜。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div>
+  </div></div>
+  <div class="row" style="margin-top:12px">
+<button class="gbtn primary" id="newBtn">开始 / 重玩</button>
+  </div>
+  <p class="tips">点击棋子或按 <kbd>1</kbd>~<kbd>4</kbd> 选择飞机 · <kbd>空格</kbd> 掷骰子。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

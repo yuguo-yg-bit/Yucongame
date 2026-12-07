@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>管道连接 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.pc-grid{display:grid;gap:3px;width:min(90vw,420px);aspect-ratio:1;margin:0 auto;border-radius:12px;background:rgba(0,0,0,.22);padding:6px;touch-action:manipulation}
+.pc-cell{border-radius:6px;background:rgba(255,255,255,.04);position:relative;cursor:pointer;user-select:none;overflow:hidden}
+.pc-cell svg{width:100%;height:100%;display:block}
+.pc-cell .pipe{stroke:#2f6b49;stroke-width:12;stroke-linecap:round;fill:none}
+.pc-cell.on .pipe{stroke:var(--lime)}
+.pc-cell.sel{outline:2px solid var(--gold);outline-offset:-2px}
+.pc-cell.src,.pc-cell.dst{background:rgba(163,230,53,.14)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>管道连接 <span>Pipe Connect</span></h1><p>旋转管道，让水流从入口一路通到出口。接口对齐才能接通，步数越少越好。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>旋转</span><b id="extra">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<div class="pc-grid" id="pcBoard"></div><div class="overlay" id="overlay"><div class="big">🔧</div><h2 id="ovTitle">管道连接</h2><p id="ovText">点击管道旋转 90°，让入口的水一路流到出口。连通后自动过关，旋转次数越少分数越高。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div>
+  </div></div>
+  <div class="row" style="margin-top:12px">
+<button class="gbtn primary" id="newBtn">开始 / 重玩</button>
+  </div>
+  <p class="tips">点击或触摸管道旋转 · 键盘 <kbd>方向键</kbd> 选择格子、<kbd>空格</kbd> 旋转。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

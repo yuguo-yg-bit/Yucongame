@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>极限酷跑 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+#rnCanvas{width:min(96vw,560px);height:min(52vh,320px);touch-action:none;box-shadow:0 0 0 1px var(--line),0 20px 50px rgba(0,0,0,.4)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>极限酷跑 <span>Neon Runner</span></h1><p>一路狂奔，跳过障碍、收集金币。速度越来越快，看你能跑多远。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>金币</span><b id="extra">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<canvas id="rnCanvas" width="560" height="320"></canvas><div class="overlay" id="overlay"><div class="big">🏃</div><h2 id="ovTitle">极限酷跑</h2><p id="ovText">按空格 / 上键 / 点击屏幕起跳，躲开红色障碍并收集金币。撞上障碍立即结束。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div>
+  </div></div>
+  <div class="row" style="margin-top:12px">
+<button class="gbtn primary" id="newBtn">开始 / 重玩</button><button class="gbtn" id="slideBtn">下滑</button>
+  </div>
+  <p class="tips">键盘 <kbd>空格</kbd> / <kbd>↑</kbd> 起跳，<kbd>↓</kbd> 下滑 · 手机点屏幕上部跳跃、下部下滑。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

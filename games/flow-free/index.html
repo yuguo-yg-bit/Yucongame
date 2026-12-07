@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>彩色连线 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.ff-grid{display:grid;gap:3px;width:min(90vw,400px);aspect-ratio:1;margin:0 auto;border-radius:12px;background:rgba(0,0,0,.25);padding:6px;touch-action:none}
+.ff-cell{border-radius:7px;background:rgba(255,255,255,.05);position:relative;cursor:pointer;user-select:none;display:grid;place-items:center}
+.ff-cell .dot{width:55%;height:55%;border-radius:50%;box-shadow:0 0 8px currentColor}
+.ff-cell .seg{position:absolute;border-radius:6px;pointer-events:none}
+.ff-cell .seg.h{left:0;right:0;top:50%;height:22%;transform:translateY(-50%)}
+.ff-cell .seg.v{top:0;bottom:0;left:50%;width:22%;transform:translateX(-50%)}
+.ff-cell .seg.c{left:50%;top:50%;width:22%;height:22%;transform:translate(-50%,-50%);border-radius:50%}
+.ff-pal{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.ff-pal button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.ff-pal button.on{border-color:#fff;transform:scale(1.12)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>彩色连线 <span>Flow Free</span></h1><p>把相同颜色的两个端点连起来，路径不能交叉或重叠。连满所有颜色即可过关。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>关卡</span><b id="extra">1</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<div class="ff-grid" id="ffBoard"></div><div class="ff-pal" id="ffPal"></div><div class="overlay" id="overlay"><div class="big">🌈</div><h2 id="ovTitle">彩色连线</h2><p id="ovText">按住端点拖到同色端点，或先点色盘再点格子逐格延伸。路径不能重叠，连满全部颜色过关。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div>
+  </div></div>
+  <div class="row" style="margin-top:12px">
+<button class="gbtn primary" id="newBtn">开始 / 重玩</button><button class="gbtn" id="undoBtn">撤销一步</button>
+  </div>
+  <p class="tips">按住端点拖到同色端点 · 键盘 <kbd>1</kbd>~<kbd>4</kbd> 选颜色、<kbd>方向键</kbd> 延伸、<kbd>Z</kbd> 撤销。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

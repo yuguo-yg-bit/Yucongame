@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>拼图大师 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.jg-grid{display:grid;gap:4px;width:min(90vw,420px);aspect-ratio:1;margin:0 auto;border-radius:12px;overflow:hidden;touch-action:manipulation}
+.jg-tile{border-radius:6px;display:grid;place-items:center;cursor:pointer;user-select:none;position:relative;transition:transform .12s,box-shadow .12s;font-size:clamp(14px,4vw,26px);font-weight:800;color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.jg-tile:hover{filter:brightness(1.15)}
+.jg-tile.sel{transform:scale(.92);box-shadow:0 0 0 3px var(--lime) inset;z-index:2}
+.jg-tile.done{box-shadow:0 0 0 2px rgba(163,230,53,.35) inset}
+.jg-info{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>拼图大师 <span>Jigsaw Puzzle</span></h1><p>打乱的方块等你归位。点两块交换位置，步数越少、用时越短，得分越高。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>步数</span><b id="extra">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<div class="jg-grid" id="jgBoard"></div><div class="jg-info" id="jgInfo">选中两块交换位置</div><div class="overlay" id="overlay"><div class="big">🧩</div><h2 id="ovTitle">拼图大师</h2><p id="ovText">依次点击两块交换位置，把图案复原。每关步数越少、用时越短，得分越高。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div>
+  </div></div>
+  <div class="row" style="margin-top:12px">
+<button class="gbtn primary" id="newBtn">开始 / 重玩</button><button class="gbtn" id="hintBtn">提示一下</button>
+  </div>
+  <p class="tips">鼠标点击两块交换 · 手机点触交换 · 键盘 <kbd>方向键</kbd> 移动光标、<kbd>空格</kbd> 选中两块、<kbd>H</kbd> 提示。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

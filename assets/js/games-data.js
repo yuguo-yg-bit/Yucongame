@@ -110,7 +110,19 @@
 
     /* ===== 自动新增 2 款大游戏 ===== */
     { id: 'gas-station-sim', name: '加油站大亨', en: 'Gas Station Tycoon', desc: '建加油机、开便利店、上充电桩、定油价，30 天把路边小站做成全城车流必停的能源驿站。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '⛽', path: 'games/gas-station-sim/index.html', big: true },
-    { id: 'wedding-sim', name: '婚礼策划大亨', en: 'Wedding Planner Tycoon', desc: '接喜帖、搭舞台、配花艺与车队，30 天把一间小工作室做成全城新人信赖的婚礼品牌。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '💒', path: 'games/wedding-sim/index.html', big: true }
+    { id: 'wedding-sim', name: '婚礼策划大亨', en: 'Wedding Planner Tycoon', desc: '接喜帖、搭舞台、配花艺与车队，30 天把一间小工作室做成全城新人信赖的婚礼品牌。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '💒', path: 'games/wedding-sim/index.html', big: true },
+
+    /* ===== 自动新增 10 款小游戏 ===== */
+    { id: 'jigsaw', name: '拼图大师', en: 'Jigsaw Puzzle', desc: '打乱的方块等你归位。点两块交换位置，步数越少、用时越短，得分越高，共三关。', tags: ['益智', '拼图', '交换'], cat: '益智', icon: '🧩', path: 'games/jigsaw/index.html' },
+    { id: 'nonogram', name: '数织拼图', en: 'Picross', desc: '根据行列数字提示填满格子，揭开隐藏的图案。数字代表连续空格的长度，共四幅。', tags: ['益智', '推理', '图案'], cat: '益智', icon: '🔲', path: 'games/nonogram/index.html' },
+    { id: 'flow-free', name: '彩色连线', en: 'Flow Free', desc: '把相同颜色的两个端点连起来，路径不能交叉或重叠。连满所有颜色即可过关。', tags: ['益智', '连线', '颜色'], cat: '益智', icon: '🌈', path: 'games/flow-free/index.html' },
+    { id: 'doodle-jump', name: '弹跳大师', en: 'Doodle Jump', desc: '自动弹跳向上冲，左右移动踩准平台。跳得越高分数越高，掉出屏幕就结束。', tags: ['街机', '跳跃', '反应'], cat: '经典', icon: '🦘', path: 'games/doodle-jump/index.html' },
+    { id: 'runner', name: '极限酷跑', en: 'Neon Runner', desc: '一路狂奔，跳过障碍、收集金币。速度越来越快，看你能跑多远。', tags: ['跑酷', '躲避', '街机'], cat: '经典', icon: '🏃', path: 'games/runner/index.html' },
+    { id: 'blackjack', name: '21 点', en: 'Blackjack', desc: '和庄家斗智：要牌还是停牌？点数尽量接近 21 又不爆牌，赢取筹码。', tags: ['纸牌', '策略', '博弈'], cat: '休闲', icon: '🃏', path: 'games/blackjack/index.html' },
+    { id: 'word-search', name: '单词搜索', en: 'Word Search', desc: '在字母方阵中找出隐藏的英文单词，横竖斜都有可能。找到越多分越高。', tags: ['单词', '观察', '休闲'], cat: '益智', icon: '🔤', path: 'games/word-search/index.html' },
+    { id: 'pipe-connect', name: '管道连接', en: 'Pipe Connect', desc: '旋转管道，让水流从入口一路通到出口。接口对齐才能接通，步数越少越好。', tags: ['益智', '旋转', '通路'], cat: '益智', icon: '🔧', path: 'games/pipe-connect/index.html' },
+    { id: 'ludo', name: '飞行棋', en: 'Ludo', desc: '掷骰子、走棋子，把四架飞机送回终点。踩中对手还能把它送回机场。', tags: ['棋类', '骰子', '对战'], cat: '对战', icon: '🎲', path: 'games/ludo/index.html' },
+    { id: 'balloon-defense', name: '气球拦截', en: 'Balloon Defense', desc: '气球不断升起，抢在它们飞走前戳破。连击有加成，漏掉太多就失败。', tags: ['反应', '手速', '连击'], cat: '反应', icon: '🎈', path: 'games/balloon-defense/index.html' }
   ];
 
   global.YG_GAMES = G;

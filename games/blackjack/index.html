@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>21 点 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.bj-area{min-width:min(92vw,460px)}
+.bj-hand{min-height:96px;padding:12px;border-radius:12px;border:1px dashed var(--line);margin-bottom:10px}
+.bj-hand h4{margin:0 0 8px;color:var(--muted);font-size:12px;letter-spacing:1px}
+.bj-cards{display:flex;gap:7px;flex-wrap:wrap;min-height:56px}
+.bj-card{width:42px;height:58px;border-radius:7px;background:linear-gradient(145deg,#f8fff9,#d8f5e3);color:#0c2e1c;display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.bj-card.red{color:#c62828}.bj-card.back{background:linear-gradient(145deg,#1a5c39,#0b2c1b);color:var(--lime)}
+.bj-msg{text-align:center;color:var(--soft);font-size:14px;min-height:24px;margin:6px 0}
+.bj-bet{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:8px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>21 点 <span>Blackjack</span></h1><p>和庄家斗智：要牌还是停牌？点数尽量接近 21 又不爆牌，赢取筹码。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">100</b></div>
+    <div class="score-box"><span>下注</span><b id="extra">10</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<div class="bj-area"><div class="bj-hand"><h4>庄家 DEALER</h4><div class="bj-cards" id="bjDealer"></div></div><div class="bj-hand"><h4>玩家 PLAYER</h4><div class="bj-cards" id="bjPlayer"></div></div><div class="bj-msg" id="bjMsg">点击下方按钮开始</div><div class="bj-bet">下注 <button class="mini-btn" id="betDown">−</button><b id="betVal" style="color:var(--lime)">10</b><button class="mini-btn" id="betUp">＋</button></div></div><div class="overlay" id="overlay"><div class="big">🃏</div><h2 id="ovTitle">21 点</h2><p id="ovText">每轮先下注，再和庄家比点数。接近 21 且不爆牌者获胜，赢家获得双倍下注。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div>
+  </div></div>
+  <div class="row" style="margin-top:12px">
+<button class="gbtn primary" id="dealBtn">发牌</button><button class="gbtn" id="hitBtn">要牌</button><button class="gbtn" id="standBtn">停牌</button><button class="gbtn" id="newBtn">重玩</button>
+  </div>
+  <p class="tips">键盘 <kbd>H</kbd> 要牌、<kbd>S</kbd> 停牌、<kbd>Enter</kbd> 发牌、<kbd>+/−</kbd> 调整下注。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
