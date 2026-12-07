@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>细胞大作战 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+
+canvas{width:min(94vw,720px);height:auto;margin:0 auto}
+.ag-bar{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>细胞大作战 <span>Agario Lite</span></h1><p>操纵你的细胞吃小点长大，躲开比自己大的细胞。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>体积</span><b id="extra">10</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+
+<canvas id="cv" width="720" height="480"></canvas>
+<div class="dpads"><button class="dpad" id="mLeft">◀</button><button class="dpad" id="mFwd">▲</button><button class="dpad" id="mRight">▶</button><button class="dpad" id="mBack">▼</button></div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🫧</div>
+      <h2 id="ovTitle">细胞大作战</h2>
+      <p id="ovText">用方向键或屏幕按钮移动细胞。吃掉散落的小光点会长大，碰到比你大的细胞会被吞掉，比你小的则能被你吃掉。90 秒内长到越大分数越高。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键移动 · 手机用屏幕方向键。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -177,6 +177,30 @@
     { id: 'crossword-mini', name: '迷你填字', en: 'Mini Crossword', desc: '四个英文单词交织在 5×5 的方格里，看着提示把字母一个个填进去。', tags: ['填字', '单词', '益智'], cat: '益智', icon: '📝', path: 'games/crossword-mini/index.html' },
     { id: 'pharmacy-sim', name: '药店大亨', en: 'Pharmacy Tycoon', desc: '备药、定价、聘药师、看行情。30 天把社区小药铺经营成街坊信赖的健康驿站。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '💊', path: 'games/pharmacy-sim/index.html', big: true },
     { id: 'post-office-sim', name: '邮局大亨', en: 'Post Office Tycoon', desc: '分拣包裹、安排线路、招募快递员。30 天把社区小邮局做成四通八达的寄递枢纽。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '📮', path: 'games/post-office-sim/index.html', big: true },
+
+    /* ===== 自动新增 20 款小游戏 + 2 款第一/第二视角经营大游戏 ===== */
+    { id: 'aquarium-sim', name: '水族馆大亨', en: 'Aquarium Tycoon', desc: '第二视角亲临展厅：走动喂鱼、刷缸、售票、补货，30 天把小水族馆做成城市打卡地。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '🐠', path: 'games/aquarium-sim/index.html', big: true },
+    { id: 'train-station-sim', name: '火车站大亨', en: 'Train Station Tycoon', desc: '第一视角站上站台：检票、开关车门、调度发车，30 天把小站台做成繁忙铁路枢纽。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🚉', path: 'games/train-station-sim/index.html', big: true },
+    { id: 'solitaire', name: '纸牌接龙', en: 'Solitaire', desc: '经典七列接龙：翻牌、移牌、归堆，把 52 张牌全部送回四个底座。', tags: ['纸牌', '经典', '益智'], cat: '经典', icon: '🃏', path: 'games/solitaire/index.html' },
+    { id: 'poker', name: '德州扑克', en: 'Poker Duel', desc: '五张牌定胜负：跟注、加注还是弃牌？读懂对手，赢下筹码。', tags: ['纸牌', '博弈', '对战'], cat: '休闲', icon: '🃏', path: 'games/poker/index.html' },
+    { id: 'gold-miner', name: '黄金矿工', en: 'Gold Miner', desc: '摆动钩爪，抓金块躲石头，60 秒内挖到目标金额。', tags: ['抓取', '时机', '街机'], cat: '经典', icon: '⛏️', path: 'games/gold-miner/index.html' },
+    { id: 'kakuro', name: '数字谜宫', en: 'Kakuro', desc: '根据行列提示填入数字，让每一段数字之和恰好等于线索。', tags: ['数字', '推理', '益智'], cat: '数字', icon: '🔢', path: 'games/kakuro/index.html' },
+    { id: 'futoshiki', name: '不等式谜题', en: 'Futoshiki', desc: '填满方阵，让每行每列数字不重复，且全部满足大小于号。', tags: ['推理', '数字', '益智'], cat: '益智', icon: '⚖️', path: 'games/futoshiki/index.html' },
+    { id: 'skyscraper-puzzle', name: '摩天楼谜题', en: 'Skyscraper', desc: '根据四周的可见楼数，把不同高度的楼房填进方阵。', tags: ['推理', '逻辑', '益智'], cat: '益智', icon: '🏙️', path: 'games/skyscraper-puzzle/index.html' },
+    { id: 'number-sort', name: '数字速排', en: 'Number Sort', desc: '按从小到大顺序快速点完所有数字，考验眼力与手速。', tags: ['数字', '反应', '限时'], cat: '数字', icon: '🔢', path: 'games/number-sort/index.html' },
+    { id: 'shape-match', name: '图形速配', en: 'Shape Match', desc: '翻开卡片找出相同图形，用最少步数完成全部配对。', tags: ['记忆', '配对', '益智'], cat: '记忆', icon: '🔷', path: 'games/shape-match/index.html' },
+    { id: 'color-tap', name: '颜色速点', en: 'Color Tap', desc: '看准提示的颜色，在时限内狂点对应色块。', tags: ['颜色', '反应', '连击'], cat: '反应', icon: '🎨', path: 'games/color-tap/index.html' },
+    { id: 'agario-lite', name: '细胞大作战', en: 'Agario Lite', desc: '操纵你的细胞吃小点长大，躲开比自己大的细胞。', tags: ['吞噬', '躲避', '休闲'], cat: '休闲', icon: '🫧', path: 'games/agario-lite/index.html' },
+    { id: 'traffic-control', name: '交通指挥官', en: 'Traffic Control', desc: '切换红绿灯，让车流顺畅通过路口，别撞车也别堵死。', tags: ['调度', '反应', '策略'], cat: '休闲', icon: '🚦', path: 'games/traffic-control/index.html' },
+    { id: 'elevator-sim', name: '电梯调度师', en: 'Elevator Dispatch', desc: '调度电梯接送乘客，把每个人送到目标楼层。', tags: ['调度', '模拟', '反应'], cat: '休闲', icon: '🛗', path: 'games/elevator-sim/index.html' },
+    { id: 'laser-reflect', name: '激光反射', en: 'Laser Reflect', desc: '摆放镜面，把激光反射到目标上。', tags: ['解谜', '镜面', '关卡'], cat: '益智', icon: '🔆', path: 'games/laser-reflect/index.html' },
+    { id: 'magnet-run', name: '磁铁跑酷', en: 'Magnet Run', desc: '切换磁极，让小球在轨道间吸附穿行。', tags: ['跑酷', '反应', '街机'], cat: '经典', icon: '🧲', path: 'games/magnet-run/index.html' },
+    { id: 'star-hopper', name: '摘星小能手', en: 'Star Hopper', desc: '跳上平台收集星星，跳得越高分数越多。', tags: ['跳跃', '收集', '街机'], cat: '经典', icon: '⭐', path: 'games/star-hopper/index.html' },
+    { id: 'dice-merge', name: '骰子合成', en: 'Dice Merge', desc: '合并相同点数的骰子，一路合到六点大骰。', tags: ['合成', '骰子', '策略'], cat: '数字', icon: '🎲', path: 'games/dice-merge/index.html' },
+    { id: 'chain-react', name: '连锁引爆', en: 'Chain React', desc: '点爆一个方块，让连锁反应席卷整个棋盘。', tags: ['连锁', '消除', '策略'], cat: '益智', icon: '💥', path: 'games/chain-react/index.html' },
+    { id: 'ice-breaker', name: '破冰行动', en: 'Ice Breaker', desc: '在冰面上凿出通道，救出被困的小企鹅。', tags: ['解谜', '闯关', '休闲'], cat: '益智', icon: '🧊', path: 'games/ice-breaker/index.html' },
+    { id: 'word-chain', name: '单词接龙', en: 'Word Chain', desc: '用上一个单词的结尾字母接出下一个单词。', tags: ['单词', '接龙', '益智'], cat: '益智', icon: '🔤', path: 'games/word-chain/index.html' },
+    { id: 'tap-rush', name: '手速狂潮', en: 'Tap Rush', desc: '30 秒内疯狂点击出现的目标，冲击极限手速。', tags: ['手速', '反应', '限时'], cat: '反应', icon: '👆', path: 'games/tap-rush/index.html' },
   ];
 
   global.YG_GAMES = G;

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>骰子合成 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+
+.dm{max-width:520px;margin:0 auto;text-align:center}
+.dm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:min(92vw,400px);margin:0 auto;background:#0a1c13;padding:5px;border-radius:10px}
+.dm-cell{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;font-size:clamp(20px,6vw,32px);cursor:pointer;background:rgba(255,255,255,.03);user-select:none}
+.dm-cell.sel{border-color:var(--lime);box-shadow:0 0 0 2px rgba(163,230,53,.4)}
+.dm-msg{color:var(--gold);font-size:13px;margin-top:10px;min-height:20px}
+.dm-ctrl{display:flex;gap:8px;justify-content:center;margin-top:10px}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>骰子合成 <span>Dice Merge</span></h1><p>合并相同点数的骰子，一路合到六点大骰。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>最高</span><b id="extra">1</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+
+<div class="dm">
+  <div class="dm-msg" id="dmMsg">合并相同点数的骰子</div>
+  <div class="dm-grid" id="dmGrid"></div>
+  <div class="dm-ctrl"><button class="gbtn" id="dmDrop">放骰子 (1)</button><button class="gbtn primary" id="dmMerge">合并 (空格)</button></div>
+</div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🎲</div>
+      <h2 id="ovTitle">骰子合成</h2>
+      <p id="ovText">骰子不断出现在棋盘上。拖动或点击两个相同点数的骰子让它们合并，点数 +1。合并出高点数骰子得高分，棋盘填满则结束。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>方向键</kbd> 选格 · <kbd>空格</kbd> 选中/合并 · <kbd>1</kbd>~<kbd>9</kbd> 放骰 · 手机点格子与按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

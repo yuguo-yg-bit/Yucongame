@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>磁铁跑酷 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+
+canvas{width:min(94vw,600px);height:auto;margin:0 auto}
+.mg-bar{display:flex;gap:8px;justify-content:center;margin-top:10px}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>磁铁跑酷 <span>Magnet Run</span></h1><p>切换磁极，让小球在轨道间吸附穿行。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>距离</span><b id="extra">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+
+<canvas id="cv" width="600" height="480"></canvas>
+<div class="mg-bar"><button class="gbtn primary" id="mgFlip">切换磁极 (空格)</button></div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🧲</div>
+      <h2 id="ovTitle">磁铁跑酷</h2>
+      <p id="ovText">小球自动向前奔跑，遇到弯道需要切换磁极（N/S）吸附到对应颜色的轨道上。吸错轨道会坠落。切换次数越少、跑得越远分越高。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>空格</kbd> 切换磁极 · <kbd>↑</kbd> 加速 · 手机点屏幕按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

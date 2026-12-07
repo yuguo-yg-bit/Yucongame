@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>图形速配 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+
+.sm{max-width:560px;margin:0 auto;text-align:center}
+.sm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(92vw,440px);margin:0 auto}
+.sm-card{aspect-ratio:1;border-radius:12px;border:1px solid var(--line-strong);background:linear-gradient(145deg,#1d5b3a,#0d2a1c);display:grid;place-items:center;font-size:clamp(24px,7vw,40px);cursor:pointer;position:relative;transition:transform .25s,background .25s;transform-style:preserve-3d;user-select:none}
+.sm-card .face{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden}
+.sm-card .front{transform:rotateY(180deg);background:#103523;border-radius:12px}
+.sm-card.flip{transform:rotateY(180deg)}
+.sm-card.matched{background:linear-gradient(145deg,#3b9e5f,#1a5d37);border-color:var(--lime)}
+.sm-card.cur{outline:3px solid var(--lime)}
+.sm-msg{color:var(--gold);font-size:13px;margin-top:10px;min-height:20px}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>图形速配 <span>Shape Match</span></h1><p>翻开卡片找出相同图形，用最少步数完成全部配对。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>步数</span><b id="extra">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+
+<div class="sm">
+  <div class="sm-msg" id="smMsg">点开两张，找出相同的图形</div>
+  <div class="sm-grid" id="smGrid"></div>
+</div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🔷</div>
+      <h2 id="ovTitle">图形速配</h2>
+      <p id="ovText">16 张卡片背面朝上，藏着 8 种图形。每次翻开两张，相同就配对成功、留在场上，不同则翻回去。用越少的步数完成 8 对，得分越高。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>方向键</kbd> 移动光标 · <kbd>空格</kbd> / <kbd>Enter</kbd> 翻牌 · 手机直接点卡片。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

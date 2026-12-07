@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>激光反射 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+
+.lr{max-width:620px;margin:0 auto;text-align:center}
+.lr-grid{display:grid;gap:2px;width:min(94vw,520px);margin:0 auto;background:#0a1c13;padding:3px;border-radius:10px}
+.lr-cell{aspect-ratio:1;border:1px solid rgba(74,222,128,.15);display:grid;place-items:center;font-size:clamp(14px,3.5vw,22px);cursor:pointer;background:rgba(255,255,255,.03);position:relative}
+.lr-cell.wall{background:#1a3323}
+.lr-cell.cur{outline:2px solid var(--lime);outline-offset:-2px}
+.lr-cell.beam{background:rgba(163,230,53,.16)}
+.lr-msg{color:var(--gold);font-size:13px;margin-top:10px;min-height:20px}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>激光反射 <span>Laser Reflect</span></h1><p>摆放镜面，把激光反射到目标上。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>关卡</span><b id="extra">1/6</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+
+<div class="lr">
+  <div class="lr-msg" id="lrMsg"></div>
+  <div class="lr-grid" id="lrGrid"></div>
+  <div class="row" style="margin-top:10px"><button class="gbtn" id="lrRot">旋转镜面 (Q/E)</button><button class="gbtn primary" id="lrFire">发射激光</button></div>
+</div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🔆</div>
+      <h2 id="ovTitle">激光反射</h2>
+      <p id="ovText">激光从发射器射出，遇到镜面会按角度反射。拖动或点击空格放置镜面，调整方向，让光束最终命中目标。每关镜面数量有限，用最少镜面通关得分最高。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>方向键</kbd> 选位置 · <kbd>Q</kbd><kbd>E</kbd> 旋转镜面 · <kbd>空格</kbd> 放置 · 手机点击格子与按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

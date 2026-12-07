@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>破冰行动 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+
+.ib{max-width:560px;margin:0 auto;text-align:center}
+.ib-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;width:min(94vw,460px);margin:0 auto}
+.ib-cell{aspect-ratio:1;border-radius:6px;border:1px solid rgba(125,211,252,.35);background:linear-gradient(145deg,rgba(125,211,252,.35),rgba(59,130,246,.2));display:grid;place-items:center;font-size:clamp(13px,3vw,20px);cursor:pointer;user-select:none}
+.ib-cell.water{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3)}
+.ib-cell.cur{outline:2px solid var(--lime);outline-offset:-2px}
+.ib-cell.penguin{background:rgba(244,201,93,.2)}
+.ib-msg{color:var(--gold);font-size:13px;margin-top:10px;min-height:20px}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>破冰行动 <span>Ice Breaker</span></h1><p>在冰面上凿出通道，救出被困的小企鹅。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>步数</span><b id="extra">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+
+<div class="ib">
+  <div class="ib-msg" id="ibMsg">敲碎冰块，帮企鹅逃生</div>
+  <div class="ib-grid" id="ibGrid"></div>
+  <div class="row" style="margin-top:10px"><button class="gbtn" id="ibNew">换一张冰面</button></div>
+</div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🧊</div>
+      <h2 id="ovTitle">破冰行动</h2>
+      <p id="ovText">冰冻的湖面上困着一只小企鹅。点击冰块把它敲碎，让企鹅沿着裂开的通道走到边缘逃生。每一步都会消耗步数，用最少步数救出企鹅得分最高。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>方向键</kbd> 移动光标 · <kbd>空格</kbd> 敲冰 · 手机点冰块。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

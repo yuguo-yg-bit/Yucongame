@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>单词接龙 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+
+.wc{max-width:560px;margin:0 auto;text-align:center}
+.wc-chain{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:80px;margin:12px 0}
+.wc-word{padding:6px 12px;border-radius:8px;border:1px solid var(--line-strong);background:rgba(34,197,94,.1);color:var(--lime);font-weight:700;font-size:14px}
+.wc-input{font-size:24px;font-weight:800;letter-spacing:3px;min-height:40px;color:var(--gold)}
+.wc-keys{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:520px;margin:10px auto}
+.wc-keys button{padding:8px 2px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--soft);font-size:13px;font-weight:700;touch-action:manipulation}
+.wc-msg{color:var(--gold);font-size:13px;margin-top:8px;min-height:20px}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>单词接龙 <span>Word Chain</span></h1><p>用上一个单词的结尾字母接出下一个单词。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>接龙数</span><b id="extra">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+
+<div class="wc">
+  <div class="wc-chain" id="wcChain"></div>
+  <div class="wc-input" id="wcInput">_</div>
+  <div class="wc-msg" id="wcMsg"></div>
+  <div class="wc-keys" id="wcKeys"></div>
+  <div class="row" style="margin-top:10px"><button class="gbtn" id="wcDel">删除</button><button class="gbtn primary" id="wcOk">提交 (Enter)</button></div>
+</div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🔤</div>
+      <h2 id="ovTitle">单词接龙</h2>
+      <p id="ovText">给出一个英文单词，你要接上一个以它末尾字母开头的新单词。不能重复，也不能乱编（词库会校验）。接得越多分越高，接不上就结束。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘直接输入字母 · <kbd>Enter</kbd> 提交 · <kbd>Backspace</kbd> 删除 · 手机用屏幕按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

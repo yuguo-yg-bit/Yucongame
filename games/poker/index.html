@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>德州扑克 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+
+.pk{max-width:720px;margin:0 auto;text-align:center}
+.pk-cards{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0;min-height:100px}
+.pkc{width:58px;height:82px;border-radius:9px;background:#f2fff7;color:#123;border:1px solid var(--line-strong);display:grid;place-items:center;font-size:25px;font-weight:900;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.pkc.red{color:#c62828}
+.pkc.back{background:linear-gradient(135deg,#1a5c39,#0b2a1b);color:var(--lime)}
+.pk-label{color:var(--muted);font-size:12px;letter-spacing:1px;margin-top:8px}
+.pk-act{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.pk-msg{color:var(--gold);font-size:14px;min-height:22px;margin-top:8px}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>德州扑克 <span>Poker Duel</span></h1><p>五张牌定胜负：跟注、加注还是弃牌？读懂对手，赢下筹码。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>筹码</span><b id="extra">1000</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+
+<div class="pk">
+  <div class="pk-label">电脑 · 对手</div><div class="pk-cards" id="pkCpu"></div>
+  <div class="pk-msg" id="pkMsg">点击开始发牌</div>
+  <div class="pk-label">你的手牌</div><div class="pk-cards" id="pkMe"></div>
+  <div class="pk-act"><button class="gbtn" id="pkCall">1 跟注</button><button class="gbtn" id="pkRaise">2 加注</button><button class="gbtn" id="pkFold">3 弃牌</button></div>
+</div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🃏</div>
+      <h2 id="ovTitle">德州扑克</h2>
+      <p id="ovText">每局你和电脑各拿 5 张牌，先下底注，然后选择跟注、加注或弃牌。亮牌后按牌型大小比较：同花顺 > 四条 > 葫芦 > 同花 > 顺子 > 三条 > 两对 > 一对 > 高牌。10 局后结算筹码。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>1</kbd> 跟注 · <kbd>2</kbd> 加注 · <kbd>3</kbd> 弃牌 · 手机点对应按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

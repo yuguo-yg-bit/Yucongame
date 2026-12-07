@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>电梯调度师 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+
+.el{max-width:560px;margin:0 auto;text-align:center}
+.el-shaft{display:flex;flex-direction:column-reverse;gap:3px;width:min(90vw,420px);margin:0 auto}
+.el-floor{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:5px 8px;min-height:46px;background:rgba(255,255,255,.03)}
+.el-floor.cur{border-color:var(--lime);background:rgba(163,230,53,.1)}
+.el-num{width:24px;font-weight:800;color:var(--muted)}
+.el-car{width:46px;height:32px;border-radius:6px;background:linear-gradient(135deg,#3b9e5f,#1a5d37);display:grid;place-items:center;color:#eafff2;font-size:18px}
+.el-wait{flex:1;display:flex;gap:5px;flex-wrap:wrap}
+.el-pax{border-radius:14px;padding:2px 8px;font-size:12px;background:rgba(244,201,93,.15);color:var(--gold)}
+.el-msg{color:var(--gold);font-size:13px;margin-top:10px;min-height:20px}
+.el-ctrl{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.el-ctrl button{width:40px;height:38px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--soft);font-weight:800}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>电梯调度师 <span>Elevator Dispatch</span></h1><p>调度电梯接送乘客，把每个人送到目标楼层。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>送达</span><b id="extra">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+
+<div class="el">
+  <div class="el-msg" id="elMsg">调度电梯，接送乘客</div>
+  <div class="el-shaft" id="elShaft"></div>
+  <div class="el-ctrl" id="elCtrl"></div>
+  <div class="row" style="margin-top:10px"><button class="gbtn" id="elDoor">开关门 (空格)</button></div>
+</div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🛗</div>
+      <h2 id="ovTitle">电梯调度师</h2>
+      <p id="ovText">一座 6 层楼的电梯，乘客在各层呼叫并要去往不同楼层。点击楼层按钮或使用键盘调度电梯上去接人、送人。每送达一人得分，等待太久乘客会离开并扣分。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>1</kbd>~<kbd>6</kbd> 选择目标楼层 · <kbd>空格</kbd> 开关门 · 手机点楼层按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
