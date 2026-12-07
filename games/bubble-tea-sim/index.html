@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>奶茶店大亨 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .stage.wide{width:100%;display:block}
+  .order-card{max-width:560px;margin:2px auto 12px;padding:14px;border-radius:16px;border:1px solid var(--line-strong);background:linear-gradient(150deg,rgba(34,197,94,.14),rgba(0,0,0,.2));text-align:center}
+  .order-card .lbl{font-size:11px;color:var(--muted);letter-spacing:2px}
+  .order-card .drink{font-size:clamp(26px,7vw,42px);margin:4px 0 2px;line-height:1.2}
+  .order-card .name{font-size:18px;font-weight:800;color:var(--lime)}
+  .order-card .recipe{margin-top:8px;font-size:14px;color:var(--soft);font-weight:700}
+  .order-card .recipe span{display:inline-block;padding:3px 9px;margin:0 3px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+  .order-card .price{font-size:12px;color:var(--gold);margin-top:6px}
+  .order-card .prog{font-size:11px;color:var(--muted);margin-top:8px}
+  .order-card.done{border-color:rgba(244,201,93,.5)}
+  .pick-label{text-align:center;font-size:11px;color:var(--muted);letter-spacing:2px;margin:10px 0 6px}
+  .pick-row{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+  .pick{min-width:76px;padding:9px 8px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:13px;font-weight:700;cursor:pointer;line-height:1.35;touch-action:manipulation;transition:transform .1s}
+  .pick:active{transform:scale(.93)}
+  .pick small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:2px}
+  .pick.sel{border-color:var(--lime);background:rgba(163,230,53,.16);box-shadow:0 0 0 2px rgba(163,230,53,.12)}
+  .mix{max-width:560px;margin:12px auto 0;padding:10px;border-radius:12px;border:1px dashed var(--line-strong);background:rgba(0,0,0,.2);text-align:center;font-size:15px;font-weight:700;color:var(--soft)}
+  .mix .q{color:var(--muted);font-weight:500;font-size:12px}
+  .act-row{display:flex;gap:10px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+  .up-bar{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:4px 0 8px}
+  .up-btn{min-width:88px;padding:8px 9px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;line-height:1.35}
+  .up-btn small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:2px}
+  .up-btn:hover{background:rgba(34,197,94,.14)}
+  .up-btn.locked{opacity:.42;cursor:not-allowed}
+  .status{margin:10px auto 0;text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
+  .status b{color:var(--soft)}
+  .sim-log{margin-top:12px;max-height:126px;overflow:auto;font-size:12px;color:var(--muted);line-height:1.85;text-align:left;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.22)}
+  .sim-log b{color:var(--lime)}
+  .warn{color:#ff9a9a}
+  .ok{color:var(--lime)}
+  .overlay .big{font-size:44px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>奶茶店大亨 <span>Bubble Tea Tycoon</span></h1><p>看订单调茶底、加配料、定甜度，一杯杯做出口碑，30 天把街边小店开成人气茶饮品牌。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>资金</span><b id="coins">¥1200</b></div>
+    <div class="score-box"><span>天数</span><b id="day">1/30</b></div>
+    <div class="score-box"><span>出杯</span><b id="served">0</b></div>
+    <div class="score-box"><span>口碑</span><b id="rep">50</b></div>
+    <div class="score-box hi"><span>最高分</span><b id="best">0</b></div>
+  </div>
+  <div class="stage panel wide">
+    <div class="order-card" id="orderCard">
+      <div class="lbl">当前顾客订单</div>
+      <div class="drink" id="oDrink">🧋</div>
+      <div class="name" id="oName">等待开张</div>
+      <div class="recipe" id="oRecipe">选择茶底 · 配料 · 甜度，照单出杯</div>
+      <div class="price" id="oPrice"></div>
+      <div class="prog" id="oProg">0 / 0</div>
+    </div>
+
+    <div class="pick-label">① 选茶底（1~4）</div>
+    <div class="pick-row" id="baseRow"></div>
+    <div class="pick-label">② 加配料（Q / W / E / T）</div>
+    <div class="pick-row" id="topRow"></div>
+    <div class="pick-label">③ 定甜度（A / S / D）</div>
+    <div class="pick-row" id="sugarRow"></div>
+
+    <div class="mix" id="mix">你的调制：<span class="q">还没选好</span></div>
+    <div class="act-row">
+      <button class="gbtn primary" id="serveBtn">出杯 (空格)</button>
+      <button class="gbtn" id="skipBtn">跳过这单 (X)</button>
+    </div>
+
+    <div class="pick-label">店铺升级</div>
+    <div class="up-bar" id="upBar"></div>
+    <div class="status" id="status"></div>
+    <div class="sim-log" id="simLog"></div>
+
+    <div class="overlay" id="startOverlay">
+      <div class="big">🧋</div><h2>奶茶店开张</h2>
+      <p>每位顾客会点一杯指定配方：<b>茶底 + 配料 + 甜度</b>。按订单选好三项后点 <b>出杯</b>，做对收钱涨口碑，做错顾客空手离开。<br>每天顾客有限，<b>员工</b>可自动帮你服务后面的单子；<b>设备</b>提高单价，<b>广告</b>带来客流，<b>新品</b>解锁高价饮品。<br>30 天后比拼总资产，冲上排行榜！</p>
+      <div class="row"><button class="gbtn primary" id="startBtn">开始营业</button></div>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🏆</div><h2 id="ovTitle">奶茶店结算</h2><p id="ovText"></p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">再开一家</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="gbtn primary" id="newBtn">新游戏</button>
+    <button class="gbtn" id="nextBtn">结算一天 (N)</button>
+  </div>
+  <p class="tips">键盘：<kbd>1</kbd>~<kbd>4</kbd> 选茶底 · <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>T</kbd> 选配料 · <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 选甜度 · <kbd>空格/回车</kbd> 出杯 · <kbd>X</kbd> 跳过 · <kbd>H</kbd> 聘员工 · <kbd>F</kbd> 升设备 · <kbd>G</kbd> 打广告 · <kbd>U</kbd> 研发新品 · <kbd>N</kbd> 结算 · <kbd>R</kbd> 重开。手机直接点按即可。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

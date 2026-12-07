@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>图书馆大亨 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+  .stage.wide{width:100%;display:block}
+  .hot-card{max-width:600px;margin:2px auto 12px;padding:12px;border-radius:14px;border:1px solid var(--line-strong);background:linear-gradient(150deg,rgba(34,197,94,.14),rgba(0,0,0,.22));text-align:center;font-size:13px;line-height:1.9}
+  .hot-card b{color:var(--gold)}
+  .hot-card .cold{color:#ff9a9a}
+  .hot-card .daytag{color:var(--muted);font-size:11px;letter-spacing:2px}
+  .stock-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:600px;margin:0 auto}
+  .stock-card{padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);text-align:center;touch-action:manipulation;cursor:pointer;transition:border-color .15s}
+  .stock-card.sel{border-color:var(--lime);box-shadow:0 0 0 2px rgba(163,230,53,.12);background:rgba(163,230,53,.09)}
+  .stock-card .ic{font-size:24px;line-height:1.2}
+  .stock-card .nm{font-size:13px;font-weight:800;color:var(--soft)}
+  .stock-card .meta{font-size:10px;color:var(--muted);margin:3px 0 7px}
+  .stock-card .meta b{color:var(--lime)}
+  .stepper{display:flex;align-items:center;justify-content:center;gap:8px}
+  .stepper button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);font-size:18px;font-weight:800;cursor:pointer;touch-action:manipulation}
+  .stepper button:active{transform:scale(.9)}
+  .stepper b{min-width:32px;font-size:20px;color:var(--gold);font-variant-numeric:tabular-nums}
+  .buy-row{display:flex;gap:10px;justify-content:center;align-items:center;margin:12px 0;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .buy-row b{color:var(--gold);font-size:17px}
+  .up-bar{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:4px 0 8px}
+  .up-btn{min-width:96px;padding:8px 9px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;line-height:1.35}
+  .up-btn small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:2px}
+  .up-btn:hover{background:rgba(34,197,94,.14)}
+  .up-btn.locked{opacity:.42;cursor:not-allowed}
+  .status{margin:10px auto 0;text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
+  .status b{color:var(--soft)}
+  .sim-log{margin-top:12px;max-height:126px;overflow:auto;font-size:12px;color:var(--muted);line-height:1.85;text-align:left;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.22)}
+  .sim-log b{color:var(--lime)}
+  .warn{color:#ff9a9a}
+  .overlay .big{font-size:44px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>图书馆大亨 <span>Library Tycoon</span></h1><p>看读者热点备书、控馆藏损耗、升座位与环境，30 天把社区阅览室办成人气图书馆。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>资金</span><b id="coins">¥1200</b></div>
+    <div class="score-box"><span>天数</span><b id="day">1/30</b></div>
+    <div class="score-box"><span>借出</span><b id="lent">0</b></div>
+    <div class="score-box"><span>口碑</span><b id="rep">50</b></div>
+    <div class="score-box hi"><span>最高分</span><b id="best">0</b></div>
+  </div>
+  <div class="stage panel wide">
+    <div class="hot-card" id="hotCard">
+      <div class="daytag">今日读者需求</div>
+      <div id="hotText">开始营业后公布热点，按需求备书更容易借出。</div>
+    </div>
+
+    <div class="stock-grid" id="stockGrid"></div>
+    <div class="buy-row">
+      <span>选中的书：<b id="selName">文学</b></span>
+      <span>本次进货小计 ¥<b id="buyCost">0</b></span>
+      <button class="gbtn primary" id="buyBtn">确认进货 (回车)</button>
+    </div>
+
+    <div class="pick-label" style="text-align:center;font-size:11px;color:var(--muted);letter-spacing:2px;margin:10px 0 6px">场馆升级</div>
+    <div class="up-bar" id="upBar"></div>
+    <div class="status" id="status"></div>
+    <div class="sim-log" id="simLog"></div>
+
+    <div class="overlay" id="startOverlay">
+      <div class="big">📚</div><h2>图书馆开张</h2>
+      <p>每天公布 <b>热门类别（需求 ×2.2）</b> 与 <b>冷门类别（×0.5）</b>。点书卡选中、用 <b>+ / −</b> 填采购数量，再点 <b>确认进货</b>。<br>结算时读者按需求上门借书：备对了就借得多、赚得多；<b>借出的书次日归还</b>，少量会损耗需补购。<br><b>座位</b>增客流、<b>环境</b>提会员费并减少损耗、<b>活动</b>引入更多读者、<b>数字</b>提升借阅费。30 天比拼总资产！</p>
+      <div class="row"><button class="gbtn primary" id="startBtn">开始营业</button></div>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🏆</div><h2 id="ovTitle">图书馆结算</h2><p id="ovText"></p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">再开一家</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="gbtn primary" id="newBtn">新游戏</button>
+    <button class="gbtn" id="nextBtn">结算一天 (N)</button>
+  </div>
+  <p class="tips">键盘：<kbd>1</kbd>~<kbd>4</kbd> 选书类 · <kbd>←</kbd><kbd>→</kbd> 或 <kbd>+</kbd><kbd>-</kbd> 调采购数量 · <kbd>回车</kbd> 进货 · <kbd>N</kbd> 结算一天 · <kbd>H</kbd> 加座 · <kbd>F</kbd> 环境 · <kbd>G</kbd> 活动 · <kbd>U</kbd> 数字 · <kbd>R</kbd> 重开。手机直接点按卡片与按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

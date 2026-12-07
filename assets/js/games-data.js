@@ -122,7 +122,11 @@
     { id: 'word-search', name: '单词搜索', en: 'Word Search', desc: '在字母方阵中找出隐藏的英文单词，横竖斜都有可能。找到越多分越高。', tags: ['单词', '观察', '休闲'], cat: '益智', icon: '🔤', path: 'games/word-search/index.html' },
     { id: 'pipe-connect', name: '管道连接', en: 'Pipe Connect', desc: '旋转管道，让水流从入口一路通到出口。接口对齐才能接通，步数越少越好。', tags: ['益智', '旋转', '通路'], cat: '益智', icon: '🔧', path: 'games/pipe-connect/index.html' },
     { id: 'ludo', name: '飞行棋', en: 'Ludo', desc: '掷骰子、走棋子，把四架飞机送回终点。踩中对手还能把它送回机场。', tags: ['棋类', '骰子', '对战'], cat: '对战', icon: '🎲', path: 'games/ludo/index.html' },
-    { id: 'balloon-defense', name: '气球拦截', en: 'Balloon Defense', desc: '气球不断升起，抢在它们飞走前戳破。连击有加成，漏掉太多就失败。', tags: ['反应', '手速', '连击'], cat: '反应', icon: '🎈', path: 'games/balloon-defense/index.html' }
+    { id: 'balloon-defense', name: '气球拦截', en: 'Balloon Defense', desc: '气球不断升起，抢在它们飞走前戳破。连击有加成，漏掉太多就失败。', tags: ['反应', '手速', '连击'], cat: '反应', icon: '🎈', path: 'games/balloon-defense/index.html' },
+
+    /* ===== 自动新增 2 款大游戏 ===== */
+    { id: 'bubble-tea-sim', name: '奶茶店大亨', en: 'Bubble Tea Tycoon', desc: '照单调茶底、加配料、定甜度，一杯杯做出口碑，30 天把街边小店开成人气茶饮品牌。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🧋', path: 'games/bubble-tea-sim/index.html', big: true },
+    { id: 'library-sim', name: '图书馆大亨', en: 'Library Tycoon', desc: '看读者热点备书、控馆藏损耗、升座位与环境，30 天把社区阅览室办成人气图书馆。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '📚', path: 'games/library-sim/index.html', big: true }
   ];
 
   global.YG_GAMES = G;
