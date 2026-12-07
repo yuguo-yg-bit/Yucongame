@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>点击大师 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.clk{width:min(94vw,520px);margin:0 auto;text-align:center}
+.big-cookie{font-size:110px;line-height:1;cursor:pointer;user-select:none;touch-action:manipulation;filter:drop-shadow(0 10px 18px rgba(244,201,93,.25));transition:transform .08s}
+.big-cookie:active{transform:scale(.9)}
+.upgrades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.up{padding:10px 6px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;cursor:pointer;touch-action:manipulation}
+.up:hover{background:rgba(34,197,94,.16)}
+.up b{display:block;font-size:14px;color:var(--lime);margin-bottom:2px}
+.up.poor{opacity:.45}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>点击大师 <span>Click Master</span></h1><p>点饼干、攒分数、买升级，从手动点击一路进化到全自动流水线。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>每秒</span><b id="extra">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<div class="clk">
+      <div class="big-cookie" id="bigCookie">🍪</div>
+      <div class="upgrades" id="upgrades"></div>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🍪</div>
+      <h2 id="ovTitle">点击大师</h2>
+      <p id="ovText">点大饼干得分。用分数购买升级：强力点击、自动点击、自动工厂。60 秒内冲出最高分。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>空格</kbd> 点击饼干 · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 购买升级 · 手机点按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

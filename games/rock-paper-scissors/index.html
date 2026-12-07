@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>猜拳大作战 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.rps{width:min(94vw,520px);margin:0 auto;text-align:center}
+.rps-row{display:flex;gap:12px;justify-content:center;margin:16px 0}
+.rps-btn{flex:1;max-width:150px;padding:16px 6px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-size:40px;cursor:pointer;touch-action:manipulation;transition:transform .12s,background .2s}
+.rps-btn:hover{background:rgba(34,197,94,.14)}
+.rps-btn:active{transform:scale(.92)}
+.rps-btn small{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.rps-vs{font-size:15px;color:var(--soft);margin:12px 0;min-height:22px}
+.rps-result{font-size:22px;font-weight:800;min-height:30px}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>猜拳大作战 <span>Rock Paper Scissors</span></h1><p>石头剪刀布十局对决，读一读对手的习惯，赢下尽可能多的回合。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>回合</span><b id="extra">10</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<div class="rps">
+      <div class="rps-row" id="rpsRow">
+        <button class="rps-btn" data-i="0">✊<small>石头</small></button>
+        <button class="rps-btn" data-i="1">✌️<small>剪刀</small></button>
+        <button class="rps-btn" data-i="2">🖐️<small>布</small></button>
+      </div>
+      <div class="rps-vs" id="rpsVs">电脑：？　你：？</div>
+      <div class="rps-result" id="rpsResult">—</div>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">✊</div>
+      <h2 id="ovTitle">猜拳大作战</h2>
+      <p id="ovText">选石头、剪刀或布与电脑对决。赢了 +10 分，输了 -5 分，平局不加分。十局之后结算。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>1</kbd> 石头 · <kbd>2</kbd> 剪刀 · <kbd>3</kbd> 布 · 手机点对应按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

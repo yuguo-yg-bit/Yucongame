@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>邮局大亨 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.sim{width:min(94vw,680px);margin:0 auto;text-align:left}
+.sim-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--soft);font-size:13px;margin-bottom:12px}
+.sim-head b{color:var(--lime)}
+.pkg{border-radius:12px;border:1px solid var(--line-strong);background:linear-gradient(160deg,#173a27,#0a2116);padding:16px;text-align:center;margin-bottom:12px}
+.pkg .big{font-size:44px}
+.pkg .nm{font-size:15px;font-weight:800;margin:4px 0;color:var(--text)}
+.pkg .sub{color:var(--muted);font-size:12px}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.route{padding:12px 6px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:13px;cursor:pointer;touch-action:manipulation;text-align:center}
+.route:hover{background:rgba(34,197,94,.18)}
+.route b{display:block;font-size:15px;color:var(--lime);margin-bottom:3px}
+.route small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.sim-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>邮局大亨 <span>Post Office Tycoon</span></h1><p>分拣包裹、安排线路、招募快递员。30 天把社区小邮局做成四通八达的寄递枢纽。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>资金</span><b id="extra">¥5000</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<div class="sim">
+      <div class="sim-head"><span>第 <b id="oDay">1</b> / 30 天</span><span>现金 <b id="oCash">¥5000</b></span><span>口碑 <b id="oRep">50</b></span><span>快递员 <b id="oStaff">2</b> 人</span></div>
+      <div class="pkg"><div class="big">📦</div><div class="nm" id="oPkg">待送达的包裹</div><div class="sub" id="oQueue">今日还有 0 件待分拣</div></div>
+      <div class="routes" id="oRoutes"></div>
+      <div class="sim-bar">
+        <button class="gbtn" id="oHire">招快递员 ¥600 (H)</button>
+        <button class="gbtn" id="oAds">做广告 ¥400</button>
+        <button class="gbtn primary" id="oNext">结束当天 (N)</button>
+      </div>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">📮</div>
+      <h2 id="ovTitle">邮局大亨</h2>
+      <p id="ovText">每天包裹会送到分拣台，按目的地分到同城、跨省、国际三条线路。每条线路的运力由快递员数量决定，超出运力的包裹会延误并损失口碑。及时升级运力，30 天后结算总资产。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 分拣到三条线路 · <kbd>H</kbd> 招快递员 · <kbd>N</kbd> 结束当天 · 手机点按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

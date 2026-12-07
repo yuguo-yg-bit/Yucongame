@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>炮轰靶场 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+canvas { width: min(94vw, 640px); height: auto; margin: 0 auto; }
+.dpads{margin-top:12px}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>炮轰靶场 <span>Cannon Blast</span></h1><p>调整角度与火力，让炮弹划出漂亮弧线，把靶子一个个炸飞。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>炮弹</span><b id="extra">10</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<canvas id="cv" width="640" height="480"></canvas>
+    <div class="dpads">
+      <button class="dpad" id="cLeft">◀</button>
+      <button class="dpad" id="cUp">▲</button>
+      <button class="dpad" id="cRight">▶</button>
+      <button class="dpad" id="cDown">▼</button>
+      <button class="dpad" id="cFire" style="width:74px">发射</button>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">💥</div>
+      <h2 id="ovTitle">炮轰靶场</h2>
+      <p id="ovText">用左右键调角度、上下键调火力，空格发射。也可用屏幕按钮。击中靶子 +20 分，共 10 发炮弹。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>←</kbd><kbd>→</kbd> 角度 · <kbd>↑</kbd><kbd>↓</kbd> 火力 · <kbd>空格</kbd> 发射 · 手机用屏幕按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

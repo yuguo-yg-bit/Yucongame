@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>幸运老虎机 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.slot{width:min(94vw,520px);margin:0 auto;text-align:center}
+.slot-machine{display:inline-block;padding:16px;border-radius:18px;border:1px solid var(--line-strong);background:linear-gradient(160deg,#163d29,#0a2116)}
+.slot-reels{display:flex;gap:8px}
+.slot-reels span{width:88px;height:100px;border-radius:12px;background:#06130d;border:1px solid var(--line);display:grid;place-items:center;font-size:46px}
+.slot-msg{color:var(--muted);font-size:14px;min-height:22px;margin:14px 0 8px}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>幸运老虎机 <span>Lucky Slots</span></h1><p>拉动拉杆，三个滚轮转起来。三个同款是大奖，两个同款也有安慰奖。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>筹码</span><b id="extra">20</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<div class="slot">
+      <div class="slot-machine"><div class="slot-reels"><span id="reel0">🍒</span><span id="reel1">🍋</span><span id="reel2">⭐</span></div></div>
+      <p class="slot-msg" id="slotMsg">三同赢大奖，两同 +10 分</p>
+      <button class="gbtn primary" id="spinBtn">拉杆 🎰</button>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🎰</div>
+      <h2 id="ovTitle">幸运老虎机</h2>
+      <p id="ovText">每次拉杆消耗 1 枚筹码。三个图案完全相同按图案派奖（7 最高 100 分），两个相同 +10 分。共 20 枚筹码。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>空格</kbd> 拉杆 · 手机点「拉杆」按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

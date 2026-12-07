@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>药店大亨 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.sim{width:min(94vw,680px);margin:0 auto;text-align:left}
+.sim-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--soft);font-size:13px;margin-bottom:12px}
+.sim-head b{color:var(--lime)}
+.sim-news{border-left:3px solid var(--gold);background:rgba(244,201,93,.07);padding:9px 12px;border-radius:0 8px 8px 0;color:#f8dfa0;font-size:13px;margin-bottom:14px}
+.med{display:grid;grid-template-columns:1.4fr .8fr .9fr .9fr;gap:8px;align-items:center;padding:10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);margin-bottom:8px;font-size:13px}
+.med.sel{border-color:var(--lime);background:rgba(163,230,53,.09)}
+.med .nm{font-weight:800;color:var(--text)}
+.med .nm small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:2px}
+.med button{padding:5px 8px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--soft);font-size:12px;cursor:pointer;touch-action:manipulation}
+.med button:hover{background:rgba(34,197,94,.2)}
+.sim-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>药店大亨 <span>Pharmacy Tycoon</span></h1><p>备药、定价、聘药师、看行情。30 天把社区小药铺经营成街坊信赖的健康驿站。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>资金</span><b id="extra">¥5000</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<div class="sim">
+      <div class="sim-head"><span>第 <b id="pDay">1</b> / 30 天</span><span>现金 <b id="pCash">¥5000</b></span><span>口碑 <b id="pRep">50</b></span><span>药师 <b id="pStaff">2</b> 人</span></div>
+      <div class="sim-news" id="pNews">今日行情即将揭晓，点「开始」营业。</div>
+      <div id="pMeds"></div>
+      <div class="sim-bar">
+        <button class="gbtn" id="pBuy">进货 10 件 (B)</button>
+        <button class="gbtn" id="pDown">降价 ( [ )</button>
+        <button class="gbtn" id="pUp">涨价 ( ] )</button>
+        <button class="gbtn" id="pHire">聘药师 ¥600 (H)</button>
+        <button class="gbtn primary" id="pNext">结束当天 (N)</button>
+      </div>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">💊</div>
+      <h2 id="ovTitle">药店大亨</h2>
+      <p id="ovText">每天先看行情提示，再决定每种药的进货量与售价。售价过高会流失顾客，口碑会影响客流。每天要付房租与药师工资，30 天后按净资产结算。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>1</kbd>~<kbd>4</kbd> 选药 · <kbd>[</kbd><kbd>]</kbd> 调价 · <kbd>B</kbd> 进货 · <kbd>H</kbd> 聘药师 · <kbd>N</kbd> 结束当天 · 手机用按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

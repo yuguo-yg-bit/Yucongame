@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>数字接龙 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.chain{width:min(94vw,420px);margin:0 auto;text-align:center}
+.chain-tip{color:var(--soft);font-size:15px;margin-bottom:10px}
+.chain-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.chain-cell{aspect-ratio:1;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05);display:grid;place-items:center;font-size:clamp(16px,4.6vw,26px);font-weight:800;cursor:pointer;user-select:none;touch-action:manipulation}
+.chain-cell.sel{border-color:var(--lime);background:rgba(163,230,53,.2)}
+.chain-cell.done{opacity:.28;color:var(--lime)}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>数字接龙 <span>Number Chain</span></h1><p>25 个数字乱成一团，按 1 到 25 的顺序逐个点出来，手眼并用别点错。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>秒</span><b id="extra">60</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<div class="chain"><div class="chain-tip" id="chainTip">下一个：1</div><div class="chain-grid" id="chainGrid"></div></div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🔢</div>
+      <h2 id="ovTitle">数字接龙</h2>
+      <p id="ovText">按 1、2、3…… 的顺序点击方格。点对 +10 分，点错扣 2 分。60 秒内点完 25 个数字即可通关。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>方向键</kbd> 移动光标、<kbd>Enter</kbd> 确认 · 手机直接点方格。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

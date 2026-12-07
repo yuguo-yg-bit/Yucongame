@@ -152,7 +152,31 @@
 
     /* ===== 自动新增 2 款大游戏 ===== */
     { id: 'car-wash-sim', name: '洗车店大亨', en: 'Car Wash Tycoon', desc: '洗车、打蜡、镀晶、吸尘，30 天把路边洗车点做成全城车主信赖的美容名店。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🚗', path: 'games/car-wash-sim/index.html', big: true },
-    { id: 'flower-shop-sim', name: '花店大亨', en: 'Flower Shop Tycoon', desc: '选花材、扎花束、控保鲜、定价格，30 天把街角小花摊做成全城人气的花艺名店。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '💐', path: 'games/flower-shop-sim/index.html', big: true }
+    { id: 'flower-shop-sim', name: '花店大亨', en: 'Flower Shop Tycoon', desc: '选花材、扎花束、控保鲜、定价格，30 天把街角小花摊做成全城人气的花艺名店。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '💐', path: 'games/flower-shop-sim/index.html', big: true },
+
+    /* ===== 自动新增 20 款小游戏 + 2 款经营模拟大游戏 ===== */
+    { id: 'lucky-wheel', name: '幸运转盘', en: 'Lucky Wheel', desc: '看准时机喊停，指针停在哪个扇区就拿下对应分数，八次机会冲击高分。', tags: ['转盘', '时机', '休闲'], cat: '休闲', icon: '🎡', path: 'games/lucky-wheel/index.html' },
+    { id: 'rock-paper-scissors', name: '猜拳大作战', en: 'Rock Paper Scissors', desc: '石头剪刀布十局对决，读一读对手的习惯，赢下尽可能多的回合。', tags: ['猜拳', '对战', '休闲'], cat: '对战', icon: '✊', path: 'games/rock-paper-scissors/index.html' },
+    { id: 'slot-machine', name: '幸运老虎机', en: 'Lucky Slots', desc: '拉动拉杆，三个滚轮转起来。三个同款是大奖，两个同款也有安慰奖。', tags: ['老虎机', '运气', '休闲'], cat: '休闲', icon: '🎰', path: 'games/slot-machine/index.html' },
+    { id: 'helix-jump', name: '螺旋跳跃', en: 'Helix Jump', desc: '小球不断下坠，左右旋转塔身让缺口对准小球，一层层穿过，越往下越快。', tags: ['旋转', '下落', '反应'], cat: '休闲', icon: '🌀', path: 'games/helix-jump/index.html' },
+    { id: 'number-chain', name: '数字接龙', en: 'Number Chain', desc: '25 个数字乱成一团，按 1 到 25 的顺序逐个点出来，手眼并用别点错。', tags: ['数字', '顺序', '限时'], cat: '数字', icon: '🔢', path: 'games/number-chain/index.html' },
+    { id: 'word-scramble', name: '字母拼词', en: 'Word Scramble', desc: '打乱的字母藏着一个英文单词，看提示、找答案，十道题比拼词汇量。', tags: ['单词', '益智', '限时'], cat: '益智', icon: '🔤', path: 'games/word-scramble/index.html' },
+    { id: 'quiz-rush', name: '知识速答', en: 'Quiz Rush', desc: '十二道常识题轮番来袭，连对越多加成越高，看看你能冲到多少分。', tags: ['问答', '常识', '连击'], cat: '益智', icon: '🧠', path: 'games/quiz-rush/index.html' },
+    { id: 'cookie-clicker', name: '点击大师', en: 'Click Master', desc: '点饼干、攒分数、买升级，从手动点击一路进化到全自动流水线。', tags: ['点击', '升级', '放置'], cat: '休闲', icon: '🍪', path: 'games/cookie-clicker/index.html' },
+    { id: 'war-cards', name: '卡牌大战', en: 'War Cards', desc: '翻牌比大小，赢走对方的牌。遇到平局就发起“战争”，一次押上更多筹码。', tags: ['纸牌', '比大小', '对战'], cat: '休闲', icon: '🃏', path: 'games/war-cards/index.html' },
+    { id: 'sniper-shot', name: '狙击训练营', en: 'Sniper Training', desc: '架起狙击枪，在风偏中锁定目标。十发子弹，命中越靠近靶心分越高。', tags: ['射击', '瞄准', '反应'], cat: '休闲', icon: '🎯', path: 'games/sniper-shot/index.html' },
+    { id: 'pov-maze', name: '第一人称迷宫', en: 'First Person Maze', desc: '走进立体迷宫，靠墙面与迷你地图辨路，找到那块金色的出口。', tags: ['迷宫', '探索', '第一人称'], cat: '益智', icon: '🧭', path: 'games/pov-maze/index.html' },
+    { id: 'meteor-defender', name: '陨石守卫', en: 'Meteor Defender', desc: '陨石雨来袭，操纵防御炮台发射拦截弹，别让任何一颗砸到地面。', tags: ['射击', '躲避', '街机'], cat: '经典', icon: '☄️', path: 'games/meteor-defender/index.html' },
+    { id: 'cannon-blast', name: '炮轰靶场', en: 'Cannon Blast', desc: '调整角度与火力，让炮弹划出漂亮弧线，把靶子一个个炸飞。', tags: ['瞄准', '物理', '休闲'], cat: '休闲', icon: '💥', path: 'games/cannon-blast/index.html' },
+    { id: 'rush-hour', name: '移车出关', en: 'Rush Hour', desc: '车堵成一团了。挪开挡路的车，把红色小车一路开到右侧出口。', tags: ['解谜', '滑块', '关卡'], cat: '益智', icon: '🚗', path: 'games/rush-hour/index.html' },
+    { id: 'tug-of-war', name: '拔河大赛', en: 'Tug of War', desc: '抓紧绳子往回拉！比拼手速与节奏，三局两胜，把对手拽过中线。', tags: ['拔河', '手速', '对战'], cat: '休闲', icon: '🪢', path: 'games/tug-of-war/index.html' },
+    { id: 'tap-beat', name: '节拍大师', en: 'Beat Master', desc: '指针来回扫动，在正中间的一瞬间敲下去。越准连击越高，分数越猛。', tags: ['节奏', '时机', '连击'], cat: '反应', icon: '🥁', path: 'games/tap-beat/index.html' },
+    { id: 'color-drop', name: '彩色收纳', en: 'Color Drop', desc: '彩色方块不断落下，切换下方收纳筐的颜色，把每一块都接进对应筐里。', tags: ['颜色', '反应', '休闲'], cat: '休闲', icon: '🌈', path: 'games/color-drop/index.html' },
+    { id: 'lunar-lander', name: '登月着陆', en: 'Lunar Lander', desc: '控制推力与姿态，让登月舱稳稳落在平台中央。速度太快可是会摔个粉碎的。', tags: ['物理', '着陆', '街机'], cat: '经典', icon: '🌕', path: 'games/lunar-lander/index.html' },
+    { id: 'yahtzee', name: '快艇骰子', en: 'Yahtzee', desc: '五颗骰子、三次机会，凑出顺子、葫芦或五同，在十三轮里拿下最高总分。', tags: ['骰子', '策略', '数字'], cat: '数字', icon: '🎲', path: 'games/yahtzee/index.html' },
+    { id: 'crossword-mini', name: '迷你填字', en: 'Mini Crossword', desc: '四个英文单词交织在 5×5 的方格里，看着提示把字母一个个填进去。', tags: ['填字', '单词', '益智'], cat: '益智', icon: '📝', path: 'games/crossword-mini/index.html' },
+    { id: 'pharmacy-sim', name: '药店大亨', en: 'Pharmacy Tycoon', desc: '备药、定价、聘药师、看行情。30 天把社区小药铺经营成街坊信赖的健康驿站。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '💊', path: 'games/pharmacy-sim/index.html', big: true },
+    { id: 'post-office-sim', name: '邮局大亨', en: 'Post Office Tycoon', desc: '分拣包裹、安排线路、招募快递员。30 天把社区小邮局做成四通八达的寄递枢纽。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '📮', path: 'games/post-office-sim/index.html', big: true },
   ];
 
   global.YG_GAMES = G;

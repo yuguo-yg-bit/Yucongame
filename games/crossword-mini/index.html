@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>迷你填字 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.cw{width:min(94vw,500px);margin:0 auto;text-align:center}
+.cw-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:min(80vw,330px);margin:0 auto}
+.cw-cell{aspect-ratio:1;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.03);display:grid;place-items:center;font-size:clamp(18px,5vw,28px);font-weight:800;color:var(--lime);cursor:pointer;user-select:none;touch-action:manipulation}
+.cw-cell.off{background:rgba(0,0,0,.25);border-color:transparent;cursor:default}
+.cw-cell.sel{border-color:var(--lime);background:rgba(163,230,53,.2)}
+.cw-clues{text-align:left;max-width:330px;margin:14px auto 0;color:var(--muted);font-size:13px;line-height:1.9}
+.cw-keys{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:430px;margin:14px auto 0}
+.cw-key{width:32px;height:32px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--soft);font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.cw-key:hover{background:rgba(34,197,94,.2)}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>迷你填字 <span>Mini Crossword</span></h1><p>四个英文单词交织在 5×5 的方格里，看着提示把字母一个个填进去。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>已填</span><b id="extra">0/12</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<div class="cw">
+      <div class="cw-grid" id="cwGrid"></div>
+      <div class="cw-clues">横向 1：苹果（5）　纵向 1：昆虫（3）<br>横向 2：老虎（5）　纵向 2：猪（3）</div>
+      <div class="row" style="margin-top:12px"><button class="gbtn primary" id="cwCheck">检查答案 ✓</button></div>
+      <div class="cw-keys" id="cwKeys"></div>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">📝</div>
+      <h2 id="ovTitle">迷你填字</h2>
+      <p id="ovText">根据左侧四条提示，在方格中填入字母。点格子后再点字母按钮，或直接敲键盘。填满后按「检查答案」，每个正确字母 10 分。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>A</kbd>~<kbd>Z</kbd> 输入 · <kbd>Backspace</kbd> 删除 · 手机点字母按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

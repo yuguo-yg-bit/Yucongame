@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>快艇骰子 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.yat{width:min(94vw,600px);margin:0 auto;text-align:center}
+.yat-dice{display:flex;gap:10px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.yat-die{width:62px;height:62px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.05);display:grid;place-items:center;font-size:34px;cursor:pointer;user-select:none;touch-action:manipulation}
+.yat-die.hold{border-color:var(--lime);background:rgba(163,230,53,.18)}
+.yat-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}
+.yat-cat{padding:9px 4px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;cursor:pointer;touch-action:manipulation}
+.yat-cat:hover:not(:disabled){background:rgba(34,197,94,.18)}
+.yat-cat:disabled{opacity:.3;cursor:default}
+.yat-cat b{display:block;color:var(--lime);font-size:14px}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>快艇骰子 <span>Yahtzee</span></h1><p>五颗骰子、三次机会，凑出顺子、葫芦或五同，在十三轮里拿下最高总分。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>回合</span><b id="extra">1/13</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<div class="yat">
+      <div class="yat-dice" id="yatDice"></div>
+      <div class="row"><button class="gbtn primary" id="yatRoll">掷骰（3 次）</button></div>
+      <div class="yat-cats" id="yatCats"></div>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🎲</div>
+      <h2 id="ovTitle">快艇骰子</h2>
+      <p id="ovText">每回合最多掷三次，点骰子可锁定。选一个计分类别结算：单一数字按个数计分，三条/四条按总点数，葫芦 25、小顺 30、大顺 40、五同 50、机会按总点数。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>空格</kbd> 掷骰 · <kbd>1</kbd>~<kbd>5</kbd> 锁定骰子 · 手机点骰子与按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

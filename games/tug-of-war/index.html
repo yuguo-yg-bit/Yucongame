@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>拔河大赛 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.tug{width:min(94vw,560px);margin:0 auto;text-align:center}
+.tug-field{position:relative;height:70px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(90deg,#173a27,#0c1f16 50%,#3a1d1d);margin:18px 0;overflow:hidden}
+.tug-mid{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--muted);opacity:.6}
+.tug-rope{position:absolute;left:8%;right:8%;top:32px;height:5px;background:repeating-linear-gradient(90deg,#a3e635 0 8px,#6b8e23 8px 14px);opacity:.5}
+.tug-mark{position:absolute;top:14px;width:20px;height:42px;border-radius:8px;background:#f4c95d;transform:translateX(-50%);box-shadow:0 0 16px rgba(244,201,93,.5);transition:left .08s}
+.tug-btn{padding:14px 32px;font-size:18px}
+.tug-msg{color:var(--soft);font-size:15px;min-height:24px;margin-bottom:6px}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>拔河大赛 <span>Tug of War</span></h1><p>抓紧绳子往回拉！比拼手速与节奏，三局两胜，把对手拽过中线。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>回合</span><b id="extra">1/3</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<div class="tug">
+      <div class="tug-field"><div class="tug-mid"></div><div class="tug-rope"></div><div class="tug-mark" id="tugMark" style="left:50%"></div></div>
+      <div class="tug-msg" id="tugMsg">点开始，然后拼命拉！</div>
+      <button class="gbtn primary tug-btn" id="tugBtn">用力拉 🪢</button>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🪢</div>
+      <h2 id="ovTitle">拔河大赛</h2>
+      <p id="ovText">狂按空格或点「用力拉」把绳子往左拉，电脑会持续往右拽。把绳子拉到最左端赢下一局，三局两胜。每赢一局 +100 分。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>空格</kbd> 连续拉 · 手机连续点「用力拉」按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

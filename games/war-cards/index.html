@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>卡牌大战 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+.war{width:min(94vw,520px);margin:0 auto;text-align:center}
+.war-cards{display:flex;gap:24px;justify-content:center;margin:18px 0}
+.war-card{width:110px;height:150px;border-radius:12px;border:2px solid var(--line-strong);background:linear-gradient(160deg,#163d29,#0a2116);display:grid;place-items:center;font-size:52px;font-weight:900;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.war-card small{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:4px}
+.war-msg{color:var(--soft);font-size:15px;min-height:24px;margin-bottom:12px}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>卡牌大战 <span>War Cards</span></h1><p>翻牌比大小，赢走对方的牌。遇到平局就发起“战争”，一次押上更多筹码。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>回合</span><b id="extra">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+<div class="war">
+      <div class="war-cards">
+        <div class="war-card" id="warP">?<small>你的牌</small></div>
+        <div class="war-card" id="warA">?<small>电脑的牌</small></div>
+      </div>
+      <div class="war-msg" id="warMsg">点翻牌开始</div>
+      <button class="gbtn primary" id="warBtn">翻牌 🃏</button>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🃏</div>
+      <h2 id="ovTitle">卡牌大战</h2>
+      <p id="ovText">你和电脑各翻一张牌，点数大的一方赢走两张牌。点数相同则进入战争：各弃两张牌后再比一次。赢到的牌数就是得分。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>空格</kbd> 翻牌 · 手机点「翻牌」按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
