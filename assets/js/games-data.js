@@ -19,7 +19,7 @@
 
     /* ===== 新增 15 款小游戏 ===== */
     { id: 'guess-number', name: '猜数字', en: 'Guess Number', desc: '1 到 100，几次机会猜中秘密数字。大小提示帮你层层逼近。', tags: ['推理', '数字', '短平快'], cat: '数字', icon: '🤔', path: 'games/guess-number/index.html' },
-    { id: 'whack-a-mole', name: '打地鼠', en: 'Whack a Mole', desc: '地鼠从洞里冒头，限时敲中拿高分，别砸到小兔子。', tags: ['反应', '手速', '限时'], cat: '反应', icon: '🔨', path: 'games/whack-a-mole/index.html' },
+    { id: 'whack-a-mole', name: '打地鼠', en: 'Whack a Mole', desc: '12 关守卫丰收节：连击倍率、金币强化、四种道具，最后决战鼹鼠王。', tags: ['闯关', '连击', 'BOSS'], cat: '反应', icon: '🔨', path: 'games/whack-a-mole/index.html' },
     { id: 'sokoban', name: '推箱子', en: 'Sokoban', desc: '把箱子推到目标点。一步走错就得重来，经典空间益智。', tags: ['益智', '关卡', '推箱子'], cat: '益智', icon: '📦', path: 'games/sokoban/index.html' },
     { id: 'gomoku', name: '五子棋', en: 'Gomoku', desc: '横竖斜连成五子即胜。和 AI 斗智，也能双人对战。', tags: ['对战', 'AI', '棋类'], cat: '对战', icon: '⚫', path: 'games/gomoku/index.html' },
     { id: 'game24', name: '24 点', en: '24 Game', desc: '四张牌用加减乘除凑出 24。算得快不如算得巧。', tags: ['数学', '益智', '速算'], cat: '数字', icon: '➗', path: 'games/game24/index.html' },
@@ -30,13 +30,13 @@
     { id: 'merge-drop', name: '数字合成', en: 'Merge Drop', desc: '把相同数字落下合并，越大越高。比 2048 更讲究落点。', tags: ['数字', '策略', '合成'], cat: '数字', icon: '⬇️', path: 'games/merge-drop/index.html' },
     { id: 'match3', name: '三消大师', en: 'Match 3', desc: '交换相邻宝石，三个同类连成一线即可消除，连锁有惊喜。', tags: ['消除', '益智', '连锁'], cat: '消除', icon: '💎', path: 'games/match3/index.html' },
     { id: 'spot-difference', name: '找不同', en: 'Spot Difference', desc: '两幅图藏着若干处不同，用鼠标或手指圈出来，考验眼力。', tags: ['观察', '休闲', '找茬'], cat: '休闲', icon: '🔍', path: 'games/spot-difference/index.html' },
-    { id: 'dice-duel', name: '骰子对决', en: 'Dice Duel', desc: '和电脑各掷骰子比大小，三局两胜，运气与策略的博弈。', tags: ['运气', '对战', '休闲'], cat: '对战', icon: '🎲', path: 'games/dice-duel/index.html' },
+    { id: 'dice-duel', name: '骰子对决', en: 'Dice Duel', desc: '15 层骰子塔爬塔：进攻/蓄力/防御/加注的策略博弈，道具构筑与三阶段 BOSS。', tags: ['策略', '爬塔', '对战'], cat: '对战', icon: '🎲', path: 'games/dice-duel/index.html' },
     { id: 'jump-game', name: '跳一跳', en: 'Jump', desc: '按住蓄力松开起跳，稳稳落在下一个平台上，越跳越远。', tags: ['反应', '节奏', '魔性'], cat: '反应', icon: '🦘', path: 'games/jump-game/index.html' },
     { id: 'pong', name: '像素乒乓', en: 'Pong', desc: '经典双人乒乓，移动球板接球，先得 11 分者获胜。', tags: ['对战', '经典', '双人'], cat: '对战', icon: '🏓', path: 'games/pong/index.html' },
 
     /* ===== 新增 4 款大游戏 ===== */
-    { id: 'hospital-sim', name: '医院模拟', en: 'Hospital Sim', desc: '经营你的医院：招募医生、扩建科室、诊断病人，把小诊所做成三甲名院。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏥', path: 'games/hospital-sim/index.html', big: true },
-    { id: 'restaurant-sim', name: '餐厅经营', en: 'Restaurant Sim', desc: '从街边小馆到米其林：安排座位、研发菜品、升级厨房，征服食客的胃。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🍳', path: 'games/restaurant-sim/index.html', big: true },
+    { id: 'hospital-sim', name: '医院模拟', en: 'Hospital Sim', desc: '从社区诊所到三甲名院：分诊病人、管理医生疲劳、扩建科室，每一次取舍都影响医院的命运。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏥', path: 'games/hospital-sim/index.html', big: true },
+    { id: 'restaurant-sim', name: '餐厅经营', en: 'Restaurant Sim', desc: '从街边小馆到米其林：看行情进货、安排厨师出餐、清台翻台，用真实经营征服食客。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🍳', path: 'games/restaurant-sim/index.html', big: true },
     { id: 'farm-sim', name: '农场物语', en: 'Farm Sim', desc: '播种、浇水、收获，用 30 天把一片荒地经营成远近闻名的丰收农场。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🌾', path: 'games/farm-sim/index.html', big: true },
     { id: 'city-sim', name: '城市建造', en: 'City Builder', desc: '规划住宅、商铺、道路与公园，24 个月打造一座人口百万的幸福名城。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏙️', path: 'games/city-sim/index.html', big: true },
 

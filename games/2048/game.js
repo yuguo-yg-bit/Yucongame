@@ -138,7 +138,7 @@
 
   function checkEnd() {
     let max = 0;
-    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) max = Math.max(max, grid[r][c].value);
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (grid[r][c]) max = Math.max(max, grid[r][c].value);
     if (!won && max >= 2048) {
       won = true;
       showOverlay('🎉', '达成 2048！', '太棒了，你合出了 2048。要继续冲击 4096 吗？', true);
