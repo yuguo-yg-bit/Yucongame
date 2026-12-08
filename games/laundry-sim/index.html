@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>洗衣店大亨 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
+.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
+.act { padding:10px 18px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
+.act:active { background:rgba(163,230,53,.28); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>洗衣店大亨 <span>Laundry Tycoon</span></h1><p>第二视角走进洗衣店：收衣、分拣、洗涤、烘干、熨烫、交付，每件衣服都要过你的手。30 天把街角小洗衣店做成全城信赖的洗护名店。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>资金</span><b id="extra">¥1500</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+    <canvas id="cv" width="800" height="520"></canvas>
+    <div class="dpads">
+      <button class="dpad" id="mLeft">◀</button>
+      <button class="dpad" id="mFwd">▲</button>
+      <button class="dpad" id="mRight">▶</button>
+      <button class="dpad" id="mBack">▼</button>
+    </div>
+    <div class="ctrl">
+      <button class="act" id="mAct">E 交互</button>
+      <button class="act" id="mDay">N 结束当天</button>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🧺</div>
+      <h2 id="ovTitle">洗衣店大亨</h2>
+      <p id="ovText">你是洗衣店店长，第二视角亲自走动干活。顾客送来要洗的衣物并说明需求（洗/烘/熨），走到<b>收衣台</b>按 E 收下，再到<b>洗衣机</b>按 E 洗；洗好后去<b>烘干机</b>烘干，最后到<b>熨烫台</b>熨平，回到顾客身边按 E 交付。工具要对、步骤要全，客人等太久会走掉。用 <kbd>WASD</kbd> / 方向键走动，<kbd>E</kbd> 交互，<kbd>N</kbd> 结束当天。坚持 30 天，打造你的洗护名店。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始营业</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键走动 · <kbd>E</kbd> 交互 · <kbd>N</kbd> 结束当天 · 手机用屏幕按钮。头顶图标是顾客需求，屏幕下方会提示当前能做的事。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

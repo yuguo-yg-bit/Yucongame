@@ -209,6 +209,10 @@
     /* ===== 自动新增 2 款第一/第二视角经营大游戏 ===== */
     { id: 'dental-clinic-sim', name: '牙科诊所大亨', en: 'Dental Clinic Tycoon', desc: '第一视角站进诊室：接诊、取器械、做治疗、收银，30 天把小牙科做成全城信赖的口腔名店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🦷', path: 'games/dental-clinic-sim/index.html', big: true },
     { id: 'parcel-sorting-sim', name: '快递分拣中心大亨', en: 'Parcel Sorting Tycoon', desc: '第二视角走进分拣大厅：卸货、扫码、投格口、装车、发车，30 天把小站点做成高效物流枢纽。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '📦', path: 'games/parcel-sorting-sim/index.html', big: true },
+
+    /* ===== 自动新增 2 款第一/第二视角经营大游戏 ===== */
+    { id: 'fire-rescue-sim', name: '消防救援队大亨', en: 'Fire Rescue Tycoon', desc: '第一视角亲临火场：接警、装备、出警，端起水枪瞄准火舌、救出被困者，30 天把小消防站做成王牌救援队。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🚒', path: 'games/fire-rescue-sim/index.html', big: true },
+    { id: 'laundry-sim', name: '洗衣店大亨', en: 'Laundry Tycoon', desc: '第二视角走进洗衣店：收衣、洗涤、烘干、熨烫、交付，每件衣物都过你的手，30 天做成全城信赖的洗护名店。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '🧺', path: 'games/laundry-sim/index.html', big: true },
   ];
 
   global.YG_GAMES = G;
