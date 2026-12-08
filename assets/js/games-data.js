@@ -201,6 +201,10 @@
     { id: 'ice-breaker', name: '破冰行动', en: 'Ice Breaker', desc: '在冰面上凿出通道，救出被困的小企鹅。', tags: ['解谜', '闯关', '休闲'], cat: '益智', icon: '🧊', path: 'games/ice-breaker/index.html' },
     { id: 'word-chain', name: '单词接龙', en: 'Word Chain', desc: '用上一个单词的结尾字母接出下一个单词。', tags: ['单词', '接龙', '益智'], cat: '益智', icon: '🔤', path: 'games/word-chain/index.html' },
     { id: 'tap-rush', name: '手速狂潮', en: 'Tap Rush', desc: '30 秒内疯狂点击出现的目标，冲击极限手速。', tags: ['手速', '反应', '限时'], cat: '反应', icon: '👆', path: 'games/tap-rush/index.html' },
+
+    /* ===== 自动新增 2 款第一/第二视角经营大游戏 ===== */
+    { id: 'barbershop-sim', name: '理发店大亨', en: 'Barbershop Tycoon', desc: '第二视角亲自走动：取工具、给顾客洗发剪发染发、收银结账，30 天把小理发店做成全城人气造型屋。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '💈', path: 'games/barbershop-sim/index.html', big: true },
+    { id: 'pizza-sim', name: '披萨店大亨', en: 'Pizza Shop Tycoon', desc: '第一视角站进厨房：接单、备料、烤制、出餐一步不少，30 天把小披萨店做成全城人气餐厅。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🍕', path: 'games/pizza-sim/index.html', big: true },
   ];
 
   global.YG_GAMES = G;
