@@ -237,6 +237,36 @@
     { id: 'pipe-flow', name: '接水管', en: 'Pipe Flow', desc: '旋转管道，让水流从起点一路通到终点。接口对齐才能接通，步数越少评分越高。', tags: ['解谜', '旋转', '通路'], cat: '益智', icon: '🔧', path: 'games/pipe-flow/index.html' },
     { id: 'sushi-sim', name: '寿司料理店大亨', en: 'Sushi Shop Tycoon', desc: '第一视角站进料理台：接单、捏饭、加料、卷制、上菜、收银一步不少，30 天把小铺做成全城人气寿司店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🍣', path: 'games/sushi-sim/index.html', big: true },
     { id: 'pet-grooming-sim', name: '宠物美容院大亨', en: 'Pet Grooming Tycoon', desc: '第二视角走进美容院：接待、洗澡、吹干、剪造型、交付收银，每件萌宠都过你的手，30 天做成全城人气宠物美容院。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '🐩', path: 'games/pet-grooming-sim/index.html', big: true },
+
+    
+    
+    
+    
+    
+    
+    /* ===== 自动新增 20 款小游戏 + 2 款第一/第二视角经营大游戏（第三批） ===== */
+    { id: 'plinko', name: '弹珠大乐透', en: 'Plinko', desc: '投放弹珠，看它在钉阵间跳跃落袋。越靠边分值越高，12 颗珠冲击最高分，键盘 A/D 瞄准、空格投放，触屏直接点。', tags: ['物理', '运气', '街机'], cat: '休闲', icon: '🎯', path: 'games/plinko/index.html' },
+    { id: 'pop-it', name: '戳戳乐', en: 'Pop It', desc: '4×6 泡泡板限时 30 秒，戳破全部即可通关，连戳有额外奖励。', tags: ['解压', '手速', '限时'], cat: '休闲', icon: '🫧', path: 'games/pop-it/index.html' },
+    { id: 'coin-flip', name: '猜硬币', en: 'Coin Flip', desc: '猜正面还是反面，连对倍率一路翻倍，12 轮定胜负。', tags: ['运气', '博弈', '连击'], cat: '休闲', icon: '🪙', path: 'games/coin-flip/index.html' },
+    { id: 'baccarat', name: '百家乐', en: 'Baccarat', desc: '庄闲对决，押注庄、闲或和。发牌比点数，20 局内把筹码越滚越多。', tags: ['博弈', '纸牌', '策略'], cat: '休闲', icon: '🃏', path: 'games/baccarat/index.html' },
+    { id: 'morse-code', name: '摩尔斯电码', en: 'Morse Code', desc: '听电码、看提示，从四个字母中选出正确答案。10 题限时 60 秒。', tags: ['记忆', '听辨', '益智'], cat: '益智', icon: '📡', path: 'games/morse-code/index.html' },
+    { id: 'chimp-test', name: '猩猩记忆', en: 'Chimp Test', desc: '屏幕依次闪现数字，按顺序点出来。关卡越高，数字越长、闪得越快。', tags: ['记忆', '反应', '挑战'], cat: '记忆', icon: '🧠', path: 'games/chimp-test/index.html' },
+    { id: 'schulte-grid', name: '舒尔特方格', en: 'Schulte Grid', desc: '5×5 方格按 1 到 25 顺序点完，用时越短得分越高。', tags: ['反应', '眼力', '计时'], cat: '反应', icon: '🔢', path: 'games/schulte-grid/index.html' },
+    { id: 'keep-up', name: '顶球挑战', en: 'Keep Up', desc: '左右移动挡板，别让弹跳球落地。接得越多分数越高，三次落地结束。', tags: ['反应', '街机', '解压'], cat: '反应', icon: '🏓', path: 'games/keep-up/index.html' },
+    { id: 'slope-run', name: '斜坡狂奔', en: 'Slope Run', desc: '控制小球在斜坡上左右穿梭，躲开障碍、收集金币，跑得越远越好。', tags: ['躲避', '跑酷', '街机'], cat: '经典', icon: '⛷️', path: 'games/slope-run/index.html' },
+    { id: 'suika', name: '合成大西瓜', en: 'Suika', desc: '投放水果，相同的碰到一起就会合成更大一级。别让水果堆过警戒线。', tags: ['合成', '物理', '解压'], cat: '休闲', icon: '🍉', path: 'games/suika/index.html' },
+    { id: 'nut-bolt', name: '拧螺丝', en: 'Nut & Bolt', desc: '把散落的螺丝拧进同色的螺孔，连对有倍率加成。六关递进。', tags: ['分类', '反应', '益智'], cat: '益智', icon: '🔩', path: 'games/nut-bolt/index.html' },
+    { id: 'hitori', name: '消消乐', en: 'Hitori', desc: '点击格子涂黑重复数字，让每行每列都不出现重复。五关逻辑推理。', tags: ['推理', '逻辑', '益智'], cat: '益智', icon: '🔢', path: 'games/hitori/index.html' },
+    { id: 'sudoku-6', name: '六宫数独', en: 'Mini Sudoku', desc: '6×6 六宫格数独，每行每列 1-6 不重复。四关挑战。', tags: ['数独', '推理', '数字'], cat: '数字', icon: '🧩', path: 'games/sudoku-6/index.html' },
+    { id: 'air-hockey', name: '空气曲棍球', en: 'Air Hockey', desc: '操控球拍把冰球撞进对方球门，进八球获胜。', tags: ['体育', '对战', '反应'], cat: '休闲', icon: '🏒', path: 'games/air-hockey/index.html' },
+    { id: 'curling', name: '冰壶挑战', en: 'Curling', desc: '调整角度和力度投出冰壶，撞击靶心得分。八次投掷见真章。', tags: ['体育', '瞄准', '物理'], cat: '休闲', icon: '🥌', path: 'games/curling/index.html' },
+    { id: 'long-jump', name: '跳远高手', en: 'Long Jump', desc: '助跑蓄速，看准时机起跳，落点越远越好。六次试跳冲击纪录。', tags: ['体育', '时机', '挑战'], cat: '休闲', icon: '🏃', path: 'games/long-jump/index.html' },
+    { id: 'block-blast', name: '方块爆破', en: 'Block Blast', desc: '把方块拖进 8×8 棋盘，填满整行整列即可消除，连锁消除分数翻倍。', tags: ['拼放', '消除', '策略'], cat: '益智', icon: '🧱', path: 'games/block-blast/index.html' },
+    { id: 'freecell', name: '空当接龙', en: 'FreeCell', desc: '经典空当接龙：红黑交替、点数递减叠放，把 52 张牌全部送回底座即通关。', tags: ['纸牌', '经典', '策略'], cat: '经典', icon: '🃏', path: 'games/freecell/index.html' },
+    { id: 'mahjong-solitaire', name: '麻将连连看', en: 'Mahjong Solitaire', desc: '找出相同牌面的麻将配对消除，五关递进，90 秒限时。', tags: ['消除', '配对', '观察'], cat: '消除', icon: '🀄', path: 'games/mahjong-solitaire/index.html' },
+    { id: 'emoji-quiz', name: '表情猜谜', en: 'Emoji Quiz', desc: '看表情组合猜词语，12 道题连对越多分越高。', tags: ['猜谜', '趣味', '文字'], cat: '休闲', icon: '🤔', path: 'games/emoji-quiz/index.html' },
+    { id: 'delivery-rider-sim', name: '外卖骑手大亨', en: 'Delivery Rider Tycoon', desc: '第一视角跨上电动车：接单、取餐、导航送达、充电续航，30 天把兼职跑成全城金牌骑手。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🛵', path: 'games/delivery-rider-sim/index.html', big: true },
+    { id: 'phone-repair-sim', name: '手机维修铺大亨', en: 'Phone Repair Tycoon', desc: '第二视角走进维修铺：接待、检测、取配件、维修、收银，30 天把路边小铺做成全城信赖的维修名店。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '📱', path: 'games/phone-repair-sim/index.html', big: true },
   ];
 
   global.YG_GAMES = G;
