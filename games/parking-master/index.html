@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>停车大师 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+canvas { width: min(94vw, 640px); height: auto; margin: 0 auto; }
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>停车大师 <span>Parking Master</span></h1><p>第二视角倒车入库：控制方向与油门，把车稳稳停进车位，别碰到障碍。三关递进。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>关卡</span><b id="extra">1/3</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+    <canvas id="cv" width="640" height="480"></canvas>
+    <div class="dpads">
+      <button class="dpad" id="mLeft">◀</button>
+      <button class="dpad" id="mUp">▲</button>
+      <button class="dpad" id="mRight">▶</button>
+      <button class="dpad" id="mDown">▼</button>
+    </div>
+    <div class="overlay" id="overlay">
+      <div class="big">🅿️</div>
+      <h2 id="ovTitle">停车大师</h2>
+      <p id="ovText">站在停车场里指挥你的爱车。用方向键控制前进后退与转向，把车开进高亮车位并摆正车身。碰到障碍或越线就要重来，共三关。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>↑</kbd><kbd>↓</kbd> 前进/后退 · <kbd>←</kbd><kbd>→</kbd> 转向 · 手机用屏幕方向按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
