@@ -6,15 +6,47 @@
 <title>猜拳大作战 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-.rps{width:min(94vw,520px);margin:0 auto;text-align:center}
-.rps-row{display:flex;gap:12px;justify-content:center;margin:16px 0}
-.rps-btn{flex:1;max-width:150px;padding:16px 6px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-size:40px;cursor:pointer;touch-action:manipulation;transition:transform .12s,background .2s}
-.rps-btn:hover{background:rgba(34,197,94,.14)}
-.rps-btn:active{transform:scale(.92)}
-.rps-btn small{display:block;font-size:13px;color:var(--muted);margin-top:4px}
-.rps-vs{font-size:15px;color:var(--soft);margin:12px 0;min-height:22px}
-.rps-result{font-size:22px;font-weight:800;min-height:30px}
-
+  .arena{width:min(94vw,560px);margin:0 auto;text-align:center}
+  .opp-head{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);text-align:left}
+  .opp-avatar{font-size:36px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+  .opp-info{flex:1;min-width:0}
+  .opp-info b{display:block;font-size:15px;color:var(--soft)}
+  .opp-info span{display:block;font-size:11px;color:var(--muted);line-height:1.5;margin-top:2px}
+  .opp-hp{width:120px;text-align:right;font-size:11px;color:var(--muted)}
+  .bar{height:9px;border-radius:6px;background:rgba(0,0,0,.4);overflow:hidden;margin-top:4px;border:1px solid var(--line)}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,var(--lime));transition:width .35s}
+  .bar.hp i{background:linear-gradient(90deg,#dc2626,#fb7185)}
+  .history{font-size:12px;color:var(--muted);margin:10px 0;min-height:18px}
+  .history b{color:var(--soft)}
+  .battle{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px 0 12px}
+  .battle .side{width:90px}
+  .battle .side span{display:block;font-size:11px;color:var(--muted)}
+  .battle .side b{display:block;font-size:44px;line-height:1.2;filter:drop-shadow(0 5px 8px rgba(0,0,0,.4))}
+  .battle .center{min-width:110px}
+  .battle .center b{display:block;font-size:20px;min-height:26px}
+  .battle .center span{font-size:11px;color:var(--gold)}
+  .mebar{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:12px;color:var(--soft);margin-bottom:10px}
+  .mebar .bar{width:90px;display:inline-block;vertical-align:middle;margin:0 4px}
+  .controls{width:min(94vw,560px);margin:0 auto}
+  .gestures,.skills{display:flex;gap:10px;justify-content:center;margin:8px 0;flex-wrap:wrap}
+  .g-btn{flex:1;min-width:90px;max-width:150px;padding:12px 6px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-size:34px;cursor:pointer;touch-action:manipulation;transition:transform .12s,background .2s,border-color .2s}
+  .g-btn small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+  .g-btn:hover{background:rgba(34,197,94,.14);border-color:var(--line-strong)}
+  .g-btn:active{transform:scale(.94)}
+  .s-btn{flex:1;min-width:96px;max-width:170px;padding:9px 6px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--soft);font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation;transition:background .2s,border-color .2s,opacity .2s}
+  .s-btn small{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:2px}
+  .s-btn:hover:not(:disabled){background:rgba(34,197,94,.14);border-color:var(--line-strong)}
+  .s-btn:disabled{opacity:.35;cursor:not-allowed}
+  .s-btn.armed{background:rgba(244,201,93,.2);border-color:var(--gold);color:var(--gold)}
+  .hint{text-align:center;font-size:12px;color:var(--muted);min-height:18px;margin:6px 0}
+  .ach-wrap{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+  .ach{font-size:11px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.03)}
+  .ach.on{color:var(--gold);border-color:var(--gold);background:rgba(244,201,93,.1)}
+  .ach-list{max-width:420px;margin:8px auto;text-align:left}
+  .ach-list div{font-size:12px;color:var(--muted);padding:3px 0}
+  .ach-list div.on{color:var(--soft)}
+  .flash{animation:fl .4s}
+  @keyframes fl{0%{transform:scale(1.4);filter:brightness(2.4)}100%{transform:scale(1);filter:none}}
 </style>
 </head>
 <body>
@@ -24,31 +56,56 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>猜拳大作战 <span>Rock Paper Scissors</span></h1><p>石头剪刀布十局对决，读一读对手的习惯，赢下尽可能多的回合。</p></div>
+  <div class="ghead"><h1>猜拳大作战 <span>猜拳擂台</span></h1><p>读对手的惯用手法，善用内力招式，一路打下十关擂台，挑战拳圣。</p></div>
   <div class="scores">
-    <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>回合</span><b id="extra">10</b></div>
+    <div class="score-box"><span>关卡</span><b id="level">1/10</b></div>
+    <div class="score-box"><span>金币</span><b id="gold">0</b></div>
+    <div class="score-box"><span>段位</span><b id="rank" style="font-size:15px">入门</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
   <div class="stage panel"><div class="canvas-wrap">
-<div class="rps">
-      <div class="rps-row" id="rpsRow">
-        <button class="rps-btn" data-i="0">✊<small>石头</small></button>
-        <button class="rps-btn" data-i="1">✌️<small>剪刀</small></button>
-        <button class="rps-btn" data-i="2">🖐️<small>布</small></button>
+    <div class="arena">
+      <div class="opp-head">
+        <div class="opp-avatar" id="oppAvatar">🥋</div>
+        <div class="opp-info"><b id="oppName">木人桩</b><span id="oppIntel">毫无章法，纯凭运气。</span></div>
+        <div class="opp-hp"><span>对手气血</span><div class="bar hp"><i id="oppBar" style="width:100%"></i></div><b id="oppHP">2/2</b></div>
       </div>
-      <div class="rps-vs" id="rpsVs">电脑：？　你：？</div>
-      <div class="rps-result" id="rpsResult">—</div>
+      <div class="history" id="history">对手历史出拳：—</div>
+      <div class="battle">
+        <div class="side"><span>你</span><b id="myMove">✊</b></div>
+        <div class="center"><b id="result">—</b><span id="combo">连胜 0</span></div>
+        <div class="side"><span>对手</span><b id="oppMove">❓</b></div>
+      </div>
+      <div class="mebar">
+        <span>气血 <b id="myHP">♥♥♥</b></span>
+        <span>内力 <div class="bar"><i id="powerBar" style="width:50%"></i></div> <b id="powerTxt">3/6</b></span>
+        <span>护身符 <b id="shield">0</b></span>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="gestures" id="gestures">
+        <button class="g-btn" data-m="0">✊<small>石头 [1]</small></button>
+        <button class="g-btn" data-m="1">✌️<small>剪刀 [2]</small></button>
+        <button class="g-btn" data-m="2">🖐️<small>布 [3]</small></button>
+      </div>
+      <div class="skills" id="skills">
+        <button class="s-btn" data-s="feint" disabled>佯攻 <small>2 内力 · [Q]</small></button>
+        <button class="s-btn" data-s="still" disabled>以静制动 <small>2 内力 · [W]</small></button>
+        <button class="s-btn" data-s="insight" disabled>破绽洞察 <small>3 内力 · [E]</small></button>
+      </div>
+      <div class="hint" id="hint">选择手势出招。招式会消耗内力，每回合回复 1 点。</div>
     </div>
     <div class="overlay hidden" id="overlay">
-      <div class="big">✊</div>
-      <h2 id="ovTitle">猜拳大作战</h2>
-      <p id="ovText">选石头、剪刀或布与电脑对决。赢了 +10 分，输了 -5 分，平局不加分。十局之后结算。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+      <div class="big" id="ovIcon">✊</div>
+      <h2 id="ovTitle">武道猜拳</h2>
+      <p id="ovText">十关擂台，读拳制胜。</p>
+      <div class="ach-list hidden" id="ovAch"></div>
+      <div class="row" id="ovActions"></div>
     </div>
   </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>1</kbd> 石头 · <kbd>2</kbd> 剪刀 · <kbd>3</kbd> 布 · 手机点对应按钮。</p>
+  <div class="row" style="margin-top:12px"><button class="gbtn" id="newBtn">🔄 重新闯擂</button></div>
+  <div class="ach-wrap" id="achWrap"></div>
+  <p class="tips">手势 <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> · 招式 <kbd>Q</kbd>/<kbd>W</kbd>/<kbd>E</kbd> · 手机点按。段位越高解锁越多招式。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
