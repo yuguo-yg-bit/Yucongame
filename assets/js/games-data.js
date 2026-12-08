@@ -201,6 +201,95 @@
     { id: 'ice-breaker', name: '破冰行动', en: 'Ice Breaker', desc: '在冰面上凿出通道，救出被困的小企鹅。', tags: ['解谜', '闯关', '休闲'], cat: '益智', icon: '🧊', path: 'games/ice-breaker/index.html' },
     { id: 'word-chain', name: '单词接龙', en: 'Word Chain', desc: '用上一个单词的结尾字母接出下一个单词。', tags: ['单词', '接龙', '益智'], cat: '益智', icon: '🔤', path: 'games/word-chain/index.html' },
     { id: 'tap-rush', name: '手速狂潮', en: 'Tap Rush', desc: '30 秒内疯狂点击出现的目标，冲击极限手速。', tags: ['手速', '反应', '限时'], cat: '反应', icon: '👆', path: 'games/tap-rush/index.html' },
+
+    /* ===== 自动新增 2 款第一/第二视角经营大游戏 ===== */
+    { id: 'barbershop-sim', name: '理发店大亨', en: 'Barbershop Tycoon', desc: '第二视角亲自走动：取工具、给顾客洗发剪发染发、收银结账，30 天把小理发店做成全城人气造型屋。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '💈', path: 'games/barbershop-sim/index.html', big: true },
+    { id: 'pizza-sim', name: '披萨店大亨', en: 'Pizza Shop Tycoon', desc: '第一视角站进厨房：接单、备料、烤制、出餐一步不少，30 天把小披萨店做成全城人气餐厅。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🍕', path: 'games/pizza-sim/index.html', big: true },
+
+    /* ===== 自动新增 2 款第一/第二视角经营大游戏 ===== */
+    { id: 'dental-clinic-sim', name: '牙科诊所大亨', en: 'Dental Clinic Tycoon', desc: '第一视角站进诊室：接诊、取器械、做治疗、收银，30 天把小牙科做成全城信赖的口腔名店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🦷', path: 'games/dental-clinic-sim/index.html', big: true },
+    { id: 'parcel-sorting-sim', name: '快递分拣中心大亨', en: 'Parcel Sorting Tycoon', desc: '第二视角走进分拣大厅：卸货、扫码、投格口、装车、发车，30 天把小站点做成高效物流枢纽。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '📦', path: 'games/parcel-sorting-sim/index.html', big: true },
+
+    /* ===== 自动新增 2 款第一/第二视角经营大游戏 ===== */
+    { id: 'fire-rescue-sim', name: '消防救援队大亨', en: 'Fire Rescue Tycoon', desc: '第一视角亲临火场：接警、装备、出警，端起水枪瞄准火舌、救出被困者，30 天把小消防站做成王牌救援队。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🚒', path: 'games/fire-rescue-sim/index.html', big: true },
+    { id: 'laundry-sim', name: '洗衣店大亨', en: 'Laundry Tycoon', desc: '第二视角走进洗衣店：收衣、洗涤、烘干、熨烫、交付，每件衣物都过你的手，30 天做成全城信赖的洗护名店。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '🧺', path: 'games/laundry-sim/index.html', big: true },
+
+    /* ===== 自动新增 20 款小游戏 + 2 款第一/第二视角经营大游戏（第二批） ===== */
+    { id: 'brick-blitz', name: '砖块风暴', en: 'Brick Blitz', desc: '移动挡板反弹小球，清空五层砖块。球别掉下去，连关奖励等你来拿。', tags: ['打砖块', '街机', '经典'], cat: '经典', icon: '🧱', path: 'games/brick-blitz/index.html' },
+    { id: 'galaxy-guard', name: '银河守卫', en: 'Galaxy Guard', desc: '驾驶战机左右穿梭，发射炮弹击落来袭敌机。金色敌舰分值翻倍，三条命守住防线。', tags: ['射击', '街机', '反应'], cat: '经典', icon: '🚀', path: 'games/galaxy-guard/index.html' },
+    { id: 'bubble-burst', name: '气泡爆破', en: 'Bubble Burst', desc: '泡泡不断上浮，抓准时机戳破它们。连击越高倍率越高，30 秒冲击高分。', tags: ['手速', '连击', '限时'], cat: '反应', icon: '🫧', path: 'games/bubble-burst/index.html' },
+    { id: 'star-catcher', name: '摘星达人', en: 'Star Catcher', desc: '移动篮子接住坠落的星星，躲开陨石。连接有加成，三条命撑满 60 秒。', tags: ['接物', '反应', '连击'], cat: '休闲', icon: '⭐', path: 'games/star-catcher/index.html' },
+    { id: 'samegame', name: '同色消消消', en: 'Same Game', desc: '点击相连的同色方块成片消除，块数越多得分越高。消到无处可消，看你能拿多少分。', tags: ['消除', '益智', '策略'], cat: '益智', icon: '🧩', path: 'games/samegame/index.html' },
+    { id: 'tap-target', name: '精准点靶', en: 'Tap Target', desc: '靶子随机闪现，命中得分、落空扣连击。30 秒考验你的眼力与手速。', tags: ['瞄准', '手速', '限时'], cat: '反应', icon: '🎯', path: 'games/tap-target/index.html' },
+    { id: 'color-stroop', name: '色彩干扰', en: 'Color Stroop', desc: '文字说红、字却是蓝？别被词义骗了，点出文字真正的颜色。30 秒挑战大脑。', tags: ['反应', '益智', '限时'], cat: '反应', icon: '🎨', path: 'games/color-stroop/index.html' },
+    { id: 'neon-dodge', name: '霓虹闪避', en: 'Neon Dodge', desc: '在霓虹雨中左右闪避落下的障碍，撑得越久分数越高。速度会越来越快。', tags: ['躲避', '反应', '街机'], cat: '反应', icon: '⚡', path: 'games/neon-dodge/index.html' },
+    { id: 'volcano-escape', name: '火山逃生', en: 'Volcano Escape', desc: '岩浆不断上涨，踩着平台向上攀爬。跳得越高活得越久，一步踏空就被岩浆吞没。', tags: ['跳跃', '逃脱', '街机'], cat: '经典', icon: '🌋', path: 'games/volcano-escape/index.html' },
+    { id: 'high-jump', name: '跳高高手', en: 'High Jump', desc: '看准力量条蓄力起跳，越过不断升高的横杆。三次失误结束，看你能跳多高。', tags: ['时机', '体育', '挑战'], cat: '休闲', icon: '🤸', path: 'games/high-jump/index.html' },
+    { id: 'penalty-shoot', name: '点球大战', en: 'Penalty Shoot', desc: '轮流主罚与扑救：选准角度射门，读出对手意图扑出点球，五轮定胜负。', tags: ['体育', '博弈', '对战'], cat: '休闲', icon: '⚽', path: 'games/penalty-shoot/index.html' },
+    { id: 'mini-chess', name: '迷你国际象棋', en: 'Mini Chess', desc: '6×6 袖珍棋盘，兵马象车后王俱全。带兵升变，吃子得分，将死对手赢大奖。', tags: ['棋类', '策略', 'AI'], cat: '对战', icon: '♟️', path: 'games/mini-chess/index.html' },
+    { id: 'shape-sequence', name: '图形序列', en: 'Shape Sequence', desc: '记住亮起的图形顺序，再依次点出来。每过一关多一个图形，看你能记到几步。', tags: ['记忆', '关卡', '挑战'], cat: '记忆', icon: '🔷', path: 'games/shape-sequence/index.html' },
+    { id: 'number-sprint', name: '数字冲刺', en: 'Number Sprint', desc: '乱序数字铺满屏幕，按从小到大依次点完。越快完成分数越高。', tags: ['数字', '手速', '限时'], cat: '数字', icon: '🔢', path: 'games/number-sprint/index.html' },
+    { id: 'grid-memory', name: '闪格记忆', en: 'Grid Memory', desc: '4×4 方格依次闪烁，记住顺序再复现。每关多亮一格，挑战你的记忆力。', tags: ['记忆', '关卡', '挑战'], cat: '记忆', icon: '🧠', path: 'games/grid-memory/index.html' },
+    { id: 'billiards', name: '台球大师', en: 'Billiards', desc: '俯视台球桌：拖动瞄准、控制力度击球，把彩球打入袋口。三杆一局，进球越多分越高。', tags: ['体育', '瞄准', '物理'], cat: '休闲', icon: '🎱', path: 'games/billiards/index.html' },
+    { id: 'claw-machine', name: '娃娃机', en: 'Claw Machine', desc: '第二视角站到娃娃机前：移动爪子、看准时机抓取，60 秒抓到越多毛绒越多分。', tags: ['抓取', '时机', '休闲'], cat: '休闲', icon: '🧸', path: 'games/claw-machine/index.html' },
+    { id: 'parking-master', name: '停车大师', en: 'Parking Master', desc: '第二视角倒车入库：控制方向与油门，把车稳稳停进车位，别碰到障碍。三关递进。', tags: ['驾驶', '模拟', '关卡'], cat: '休闲', icon: '🅿️', path: 'games/parking-master/index.html' },
+    { id: 'balance-scale', name: '天平称重', en: 'Balance Scale', desc: '用有限砝码配出目标重量，让天平平衡。砝码越少、用时越短，得分越高。', tags: ['益智', '策略', '数字'], cat: '数字', icon: '⚖️', path: 'games/balance-scale/index.html' },
+    { id: 'pipe-flow', name: '接水管', en: 'Pipe Flow', desc: '旋转管道，让水流从起点一路通到终点。接口对齐才能接通，步数越少评分越高。', tags: ['解谜', '旋转', '通路'], cat: '益智', icon: '🔧', path: 'games/pipe-flow/index.html' },
+    { id: 'sushi-sim', name: '寿司料理店大亨', en: 'Sushi Shop Tycoon', desc: '第一视角站进料理台：接单、捏饭、加料、卷制、上菜、收银一步不少，30 天把小铺做成全城人气寿司店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🍣', path: 'games/sushi-sim/index.html', big: true },
+    { id: 'pet-grooming-sim', name: '宠物美容院大亨', en: 'Pet Grooming Tycoon', desc: '第二视角走进美容院：接待、洗澡、吹干、剪造型、交付收银，每件萌宠都过你的手，30 天做成全城人气宠物美容院。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '🐩', path: 'games/pet-grooming-sim/index.html', big: true },
+
+    
+    
+    
+    
+    
+    
+    /* ===== 自动新增 20 款小游戏 + 2 款第一/第二视角经营大游戏（第三批） ===== */
+    { id: 'plinko', name: '弹珠大乐透', en: 'Plinko', desc: '投放弹珠，看它在钉阵间跳跃落袋。越靠边分值越高，12 颗珠冲击最高分，键盘 A/D 瞄准、空格投放，触屏直接点。', tags: ['物理', '运气', '街机'], cat: '休闲', icon: '🎯', path: 'games/plinko/index.html' },
+    { id: 'pop-it', name: '戳戳乐', en: 'Pop It', desc: '4×6 泡泡板限时 30 秒，戳破全部即可通关，连戳有额外奖励。', tags: ['解压', '手速', '限时'], cat: '休闲', icon: '🫧', path: 'games/pop-it/index.html' },
+    { id: 'coin-flip', name: '猜硬币', en: 'Coin Flip', desc: '猜正面还是反面，连对倍率一路翻倍，12 轮定胜负。', tags: ['运气', '博弈', '连击'], cat: '休闲', icon: '🪙', path: 'games/coin-flip/index.html' },
+    { id: 'baccarat', name: '百家乐', en: 'Baccarat', desc: '庄闲对决，押注庄、闲或和。发牌比点数，20 局内把筹码越滚越多。', tags: ['博弈', '纸牌', '策略'], cat: '休闲', icon: '🃏', path: 'games/baccarat/index.html' },
+    { id: 'morse-code', name: '摩尔斯电码', en: 'Morse Code', desc: '听电码、看提示，从四个字母中选出正确答案。10 题限时 60 秒。', tags: ['记忆', '听辨', '益智'], cat: '益智', icon: '📡', path: 'games/morse-code/index.html' },
+    { id: 'chimp-test', name: '猩猩记忆', en: 'Chimp Test', desc: '屏幕依次闪现数字，按顺序点出来。关卡越高，数字越长、闪得越快。', tags: ['记忆', '反应', '挑战'], cat: '记忆', icon: '🧠', path: 'games/chimp-test/index.html' },
+    { id: 'schulte-grid', name: '舒尔特方格', en: 'Schulte Grid', desc: '5×5 方格按 1 到 25 顺序点完，用时越短得分越高。', tags: ['反应', '眼力', '计时'], cat: '反应', icon: '🔢', path: 'games/schulte-grid/index.html' },
+    { id: 'keep-up', name: '顶球挑战', en: 'Keep Up', desc: '左右移动挡板，别让弹跳球落地。接得越多分数越高，三次落地结束。', tags: ['反应', '街机', '解压'], cat: '反应', icon: '🏓', path: 'games/keep-up/index.html' },
+    { id: 'slope-run', name: '斜坡狂奔', en: 'Slope Run', desc: '控制小球在斜坡上左右穿梭，躲开障碍、收集金币，跑得越远越好。', tags: ['躲避', '跑酷', '街机'], cat: '经典', icon: '⛷️', path: 'games/slope-run/index.html' },
+    { id: 'suika', name: '合成大西瓜', en: 'Suika', desc: '投放水果，相同的碰到一起就会合成更大一级。别让水果堆过警戒线。', tags: ['合成', '物理', '解压'], cat: '休闲', icon: '🍉', path: 'games/suika/index.html' },
+    { id: 'nut-bolt', name: '拧螺丝', en: 'Nut & Bolt', desc: '把散落的螺丝拧进同色的螺孔，连对有倍率加成。六关递进。', tags: ['分类', '反应', '益智'], cat: '益智', icon: '🔩', path: 'games/nut-bolt/index.html' },
+    { id: 'hitori', name: '消消乐', en: 'Hitori', desc: '点击格子涂黑重复数字，让每行每列都不出现重复。五关逻辑推理。', tags: ['推理', '逻辑', '益智'], cat: '益智', icon: '🔢', path: 'games/hitori/index.html' },
+    { id: 'sudoku-6', name: '六宫数独', en: 'Mini Sudoku', desc: '6×6 六宫格数独，每行每列 1-6 不重复。四关挑战。', tags: ['数独', '推理', '数字'], cat: '数字', icon: '🧩', path: 'games/sudoku-6/index.html' },
+    { id: 'air-hockey', name: '空气曲棍球', en: 'Air Hockey', desc: '操控球拍把冰球撞进对方球门，进八球获胜。', tags: ['体育', '对战', '反应'], cat: '休闲', icon: '🏒', path: 'games/air-hockey/index.html' },
+    { id: 'curling', name: '冰壶挑战', en: 'Curling', desc: '调整角度和力度投出冰壶，撞击靶心得分。八次投掷见真章。', tags: ['体育', '瞄准', '物理'], cat: '休闲', icon: '🥌', path: 'games/curling/index.html' },
+    { id: 'long-jump', name: '跳远高手', en: 'Long Jump', desc: '助跑蓄速，看准时机起跳，落点越远越好。六次试跳冲击纪录。', tags: ['体育', '时机', '挑战'], cat: '休闲', icon: '🏃', path: 'games/long-jump/index.html' },
+    { id: 'block-blast', name: '方块爆破', en: 'Block Blast', desc: '把方块拖进 8×8 棋盘，填满整行整列即可消除，连锁消除分数翻倍。', tags: ['拼放', '消除', '策略'], cat: '益智', icon: '🧱', path: 'games/block-blast/index.html' },
+    { id: 'freecell', name: '空当接龙', en: 'FreeCell', desc: '经典空当接龙：红黑交替、点数递减叠放，把 52 张牌全部送回底座即通关。', tags: ['纸牌', '经典', '策略'], cat: '经典', icon: '🃏', path: 'games/freecell/index.html' },
+    { id: 'mahjong-solitaire', name: '麻将连连看', en: 'Mahjong Solitaire', desc: '找出相同牌面的麻将配对消除，五关递进，90 秒限时。', tags: ['消除', '配对', '观察'], cat: '消除', icon: '🀄', path: 'games/mahjong-solitaire/index.html' },
+    { id: 'emoji-quiz', name: '表情猜谜', en: 'Emoji Quiz', desc: '看表情组合猜词语，12 道题连对越多分越高。', tags: ['猜谜', '趣味', '文字'], cat: '休闲', icon: '🤔', path: 'games/emoji-quiz/index.html' },
+    { id: 'delivery-rider-sim', name: '外卖骑手大亨', en: 'Delivery Rider Tycoon', desc: '第一视角跨上电动车：接单、取餐、导航送达、充电续航，30 天把兼职跑成全城金牌骑手。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🛵', path: 'games/delivery-rider-sim/index.html', big: true },
+    { id: 'phone-repair-sim', name: '手机维修铺大亨', en: 'Phone Repair Tycoon', desc: '第二视角走进维修铺：接待、检测、取配件、维修、收银，30 天把路边小铺做成全城信赖的维修名店。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '📱', path: 'games/phone-repair-sim/index.html', big: true },
+    /* ===== 本次自动新增 20 款小游戏 + 2 款第一/第二视角经营大游戏 ===== */
+    { id: 'flood-fill', name: '染色扩散', en: 'Flood Fill', desc: '从左上角出发挑选颜色向外扩张，用有限的步数把整张棋盘染成同一种颜色。', tags: ['填色', '策略', '益智'], cat: '益智', icon: '🟦', path: 'games/flood-fill/index.html' },
+    { id: 'slingshot', name: '弹弓神射手', en: 'Slingshot', desc: '拖动弹弓蓄力，松手把石子射向靶子。风会影响弹道，命中靶心得高分。', tags: ['瞄准', '物理', '休闲'], cat: '休闲', icon: '🎯', path: 'games/slingshot/index.html' },
+    { id: 'parachute', name: '空降救援', en: 'Parachute Rescue', desc: '开着救援车左右移动，接住空降的跳伞员，别让他们落到危险区。', tags: ['接物', '反应', '救援'], cat: '反应', icon: '🪂', path: 'games/parachute/index.html' },
+    { id: 'circuit', name: '电路达人', en: 'Circuit Master', desc: '旋转线路方块，把电源和所有灯泡连成通路。每一步都要算好走向。', tags: ['解谜', '旋转', '通路'], cat: '益智', icon: '🔌', path: 'games/circuit/index.html' },
+    { id: 'snowball', name: '雪球大战', en: 'Snowball Fight', desc: '左右移动投出雪球，砸中捣乱的企鹅。小心它们也会反击。', tags: ['投掷', '反应', '休闲'], cat: '休闲', icon: '⛄', path: 'games/snowball/index.html' },
+    { id: 'bubble-rise', name: '泡泡逃生', en: 'Bubble Escape', desc: '控制泡泡一路上浮，躲开尖刺与障碍，飞得越高分越多。', tags: ['躲避', '上升', '街机'], cat: '经典', icon: '🫧', path: 'games/bubble-rise/index.html' },
+    { id: 'color-tunnel', name: '色彩隧道', en: 'Color Tunnel', desc: '切换小球颜色，穿过同色的障碍环。看准下一个环的颜色。', tags: ['反应', '颜色', '魔性'], cat: '反应', icon: '🌀', path: 'games/color-tunnel/index.html' },
+    { id: 'cup-stack', name: '猜杯寻球', en: 'Cup Stack', desc: '记住小球藏在哪个杯子里，跟着洗牌的步骤，最后指出正确的杯子。', tags: ['记忆', '观察', '休闲'], cat: '记忆', icon: '🥤', path: 'games/cup-stack/index.html' },
+    { id: 'rocket-jump', name: '火箭升空', en: 'Rocket Launch', desc: '按住蓄力点燃火箭，松开升空，躲避障碍飞得越高越好。', tags: ['蓄力', '躲避', '街机'], cat: '经典', icon: '🚀', path: 'games/rocket-jump/index.html' },
+    { id: 'bug-catcher', name: '捕虫达人', en: 'Bug Catcher', desc: '挥动网兜捕捉四处乱飞的虫子，连捕有加成，别让它们跑掉。', tags: ['捕捉', '连击', '限时'], cat: '休闲', icon: '🐛', path: 'games/bug-catcher/index.html' },
+    { id: 'gem-sweep', name: '宝石扫雷', en: 'Gem Sweep', desc: '根据格子周围的数字推理宝石的位置，把所有宝石挖出来。', tags: ['推理', '扫雷', '益智'], cat: '益智', icon: '💎', path: 'games/gem-sweep/index.html' },
+    { id: 'fruit-stack', name: '水果叠叠', en: 'Fruit Stack', desc: '让落下的水果稳稳叠在高塔上，歪太多就会倒塌，越叠越高分越多。', tags: ['堆叠', '平衡', '休闲'], cat: '休闲', icon: '🍓', path: 'games/fruit-stack/index.html' },
+    { id: 'ice-fishing', name: '冰钓达人', en: 'Ice Fishing', desc: '在冰面上选点打洞下钩，看准鱼咬钩的时机拉竿，钓起大鱼。', tags: ['时机', '钓鱼', '休闲'], cat: '休闲', icon: '🎣', path: 'games/ice-fishing/index.html' },
+    { id: 'train-switch', name: '火车调度', en: 'Train Switch', desc: '切换铁轨道岔，把火车引导到对应颜色的车站，别让它们撞车。', tags: ['调度', '反应', '策略'], cat: '休闲', icon: '🚂', path: 'games/train-switch/index.html' },
+    { id: 'paint-ball', name: '彩球涂鸦', en: 'Paint Ball', desc: '发射彩色颜料球，把目标区域涂满指定颜色，涂得越准分越高。', tags: ['射击', '涂色', '休闲'], cat: '休闲', icon: '🎨', path: 'games/paint-ball/index.html' },
+    { id: 'shadow-jump', name: '暗影跳跃', en: 'Shadow Jump', desc: '在平台间跳跃向上冲刺，踩稳每一块石板，别掉进深渊。', tags: ['跳跃', '平台', '街机'], cat: '经典', icon: '🌑', path: 'games/shadow-jump/index.html' },
+    { id: 'star-guard', name: '星星守卫', en: 'Star Guard', desc: '拦截想偷走星星的怪物，站在星星前把它们全部挡下来。', tags: ['防守', '反应', '街机'], cat: '反应', icon: '⭐', path: 'games/star-guard/index.html' },
+    { id: 'number-climb', name: '数字攀登', en: 'Number Climb', desc: '按从小到大的顺序依次踩上数字台阶，越快越高分。', tags: ['数字', '顺序', '限时'], cat: '数字', icon: '🔢', path: 'games/number-climb/index.html' },
+    { id: 'tile-flip', name: '翻砖消消', en: 'Tile Flip', desc: '翻开两块相同的图案即可消除，用最少的步数清空所有砖块。', tags: ['记忆', '配对', '消除'], cat: '记忆', icon: '🔲', path: 'games/tile-flip/index.html' },
+    { id: 'wave-surfer', name: '冲浪达人', en: 'Wave Surfer', desc: '驾驶冲浪板在海面上飞驰，跳过海浪与障碍，冲得越远越好。', tags: ['跑酷', '躲避', '街机'], cat: '经典', icon: '🏄', path: 'games/wave-surfer/index.html' },
+    { id: 'photo-studio-sim', name: '摄影工作室大亨', en: 'Photo Studio Tycoon', desc: '第一视角走进影棚：布景、打光、对焦、按下快门、修图交付，30 天把小工作室做成全城网红影楼。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '📸', path: 'games/photo-studio-sim/index.html', big: true },
+    { id: 'tailor-sim', name: '裁缝铺大亨', en: 'Tailor Tycoon', desc: '第二视角经营裁缝铺：量体、选料、裁剪、缝纫、试衣、收银，30 天把小铺做成全城高定名店。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '🧵', path: 'games/tailor-sim/index.html', big: true },
   ];
 
   global.YG_GAMES = G;

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>迷你国际象棋 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+canvas { width: min(94vw, 640px); height: auto; margin: 0 auto; }
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>迷你国际象棋 <span>Mini Chess</span></h1><p>6×6 袖珍棋盘，兵马象车后王俱全。带兵升变，吃子得分，将死对手赢大奖。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>回合</span><b id="extra">1</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+    <canvas id="cv" width="640" height="480"></canvas>
+    
+    <div class="overlay" id="overlay">
+      <div class="big">♟️</div>
+      <h2 id="ovTitle">迷你国际象棋</h2>
+      <p id="ovText">精简版国际象棋，6×6 棋盘。你执白棋（浅色），电脑执黑棋。点击自己的棋子再点目标格走子。吃子按价值得分，将死对手有 200 分大奖，兵到底线自动升后。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>方向键</kbd> 移动光标、<kbd>空格</kbd> 选中/落子 · 手机点棋子再点目标格。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

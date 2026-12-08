@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>外卖骑手大亨 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
+.acts { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+.act { padding:9px 15px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
+.act:active { background:rgba(163,230,53,.28); }
+.act.on { background:rgba(163,230,53,.3); border-color:var(--lime); color:#eafff2; }
+.opts { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
+.opt { padding:7px 13px; border-radius:9px; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--text); font-size:12px; font-weight:600; touch-action:manipulation; }
+.opt.sel { background:rgba(163,230,53,.28); border-color:var(--lime); }
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>外卖骑手大亨 <span>Delivery Rider Tycoon</span></h1><p>第一视角跨上电动车：接单、取餐、导航送达、充电续航，30 天把兼职跑成全城金牌骑手。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span id="exLabel">资金</span><b id="extra">¥1800</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+    <canvas id="cv" width="800" height="480"></canvas>
+    <div class="dpads">
+      <button class="dpad" id="mLeft">◀</button>
+      <button class="dpad" id="mFwd">▲</button>
+      <button class="dpad" id="mRight">▶</button>
+      <button class="dpad" id="mBack">▼</button>
+    </div>
+    <div class="acts">
+      <button class="act" id="mAct">E 交互</button>
+      <button class="act" id="mDay">N 结束当天</button>
+    </div>
+    <div class="overlay" id="overlay">
+      <div class="big">🛵</div>
+      <h2 id="ovTitle">外卖骑手大亨</h2>
+      <p id="ovText">你就是外卖骑手，第一视角站在街头。到餐厅站点接单取餐，骑到对应的东街/南巷/西城顾客处交付收款；订单有耐心条，超时口碑下降；现金不足时可到充电站买续航时间。每天结束按口碑与送达数结算，30 天后看你的最终成绩。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>W</kbd><kbd>S</kbd> 前进后退 · <kbd>A</kbd><kbd>D</kbd> 转向 · <kbd>E</kbd>/空格 交互 · <kbd>N</kbd> 结束当天 · 手机用屏幕方向键与交互按钮。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
