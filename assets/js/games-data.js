@@ -363,6 +363,31 @@
     { id: 'brewery-sim', name: '精酿啤酒厂大亨', en: 'Brewery Tycoon', desc: '第一视角走进酿造车间：取麦芽、糖化、煮沸、加酒花、发酵、灌装、贴标、交付，30 天把小作坊做成全城精酿名厂。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🍺', path: 'games/brewery-sim/index.html', big: true },
     { id: 'nail-salon-sim', name: '美甲沙龙大亨', en: 'Nail Salon Tycoon', desc: '第一视角站进美甲台：接待、修形、打磨、上色、烤灯、装饰、收银，30 天把小摊位做成全城网红沙龙。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '💅', path: 'games/nail-salon-sim/index.html', big: true },
 
+
+
+    /* ===== 自动新增 20 款小游戏 + 2 款第一/第二视角经营大游戏（第七批） ===== */
+    { id: 'idiom-quiz', name: '成语小达人', en: 'Idiom Quiz', desc: '看释义猜成语，四选一。答对越多连击越高，十题见真章。', tags: ['成语', '问答', '连击'], cat: '益智', icon: '🏮', path: 'games/idiom-quiz/index.html' },
+    { id: 'flag-quiz', name: '环球国旗', en: 'Flag Quiz', desc: '看国旗猜国家，四选一。十五道题环游世界，考验你的地理眼力。', tags: ['地理', '问答', '国旗'], cat: '益智', icon: '🚩', path: 'games/flag-quiz/index.html' },
+    { id: 'science-quiz', name: '科学探秘', en: 'Science Quiz', desc: '物理、化学、天文、生物，十二道科学常识题轮番来袭。', tags: ['科学', '问答', '常识'], cat: '益智', icon: '🔬', path: 'games/science-quiz/index.html' },
+    { id: 'math-equation', name: '算式填空', en: 'Equation Fill', desc: '补全算式中的空缺数字，越快越准分越高，限时 60 秒。', tags: ['数学', '速算', '限时'], cat: '数字', icon: '➗', path: 'games/math-equation/index.html' },
+    { id: 'color-snap', name: '色彩速配', en: 'Color Snap', desc: '屏幕闪出目标色名，抢在时限内点中对应色块，连击有加成。', tags: ['颜色', '反应', '连击'], cat: '反应', icon: '🎨', path: 'games/color-snap/index.html' },
+    { id: 'emoji-hunt', name: '表情寻宝', en: 'Emoji Hunt', desc: '在一堆表情里快速找出指定目标，眼力与速度的双重考验。', tags: ['观察', '找茬', '限时'], cat: '反应', icon: '🔍', path: 'games/emoji-hunt/index.html' },
+    { id: 'neon-tap', name: '霓虹连击', en: 'Neon Tap', desc: '霓虹方块随机闪现，点中得分、漏点断连，30 秒冲击高分。', tags: ['手速', '连击', '限时'], cat: '反应', icon: '⚡', path: 'games/neon-tap/index.html' },
+    { id: 'quick-tap', name: '极速拍打', en: 'Quick Tap', desc: '30 秒极限手速：疯狂点击屏幕中央的能量核，冲击你的手速纪录。', tags: ['手速', '反应', '限时'], cat: '反应', icon: '👆', path: 'games/quick-tap/index.html' },
+    { id: 'bubble-tap', name: '气泡连拍', en: 'Bubble Tap', desc: '气泡不断上浮，戳破得分、连拍有倍率，黑色炸弹气泡千万别碰。', tags: ['手速', '连击', '反应'], cat: '反应', icon: '🫧', path: 'games/bubble-tap/index.html' },
+    { id: 'ball-catch', name: '接球达人', en: 'Ball Catch', desc: '左右移动挡板接住弹球，漏接扣命。速度会越来越快。', tags: ['接物', '反应', '街机'], cat: '反应', icon: '🏀', path: 'games/ball-catch/index.html' },
+    { id: 'star-drop', name: '流星接接接', en: 'Star Drop', desc: '移动篮子接住坠落的星星，躲开炸弹，连接有加成。', tags: ['接物', '连击', '反应'], cat: '反应', icon: '⭐', path: 'games/star-drop/index.html' },
+    { id: 'meteor-fall', name: '陨石雨', en: 'Meteor Fall', desc: '驾驶飞船左右躲闪陨石雨，撑得越久分越高，三命挑战。', tags: ['躲避', '街机', '反应'], cat: '经典', icon: '☄️', path: 'games/meteor-fall/index.html' },
+    { id: 'fish-catch', name: '捕鱼达人', en: 'Fish Catch', desc: '移动渔网捞起游鱼，别捞到水母。金币鱼分值翻倍。', tags: ['接物', '反应', '街机'], cat: '休闲', icon: '🐟', path: 'games/fish-catch/index.html' },
+    { id: 'cloud-jump', name: '云朵跳跃', en: 'Cloud Jump', desc: '踩着云朵一路向上跳，落脚要稳，掉下去就结束。', tags: ['跳跃', '街机', '反应'], cat: '经典', icon: '☁️', path: 'games/cloud-jump/index.html' },
+    { id: 'barrier-run', name: '跨栏飞奔', en: 'Barrier Run', desc: '一路狂奔跨过障碍，空格起跳，跑得越远分越高。', tags: ['跑酷', '躲避', '街机'], cat: '经典', icon: '🏃', path: 'games/barrier-run/index.html' },
+    { id: 'color-order', name: '颜色排序', en: 'Color Order', desc: '记住颜色闪烁顺序，再依次点出来。每关多一格，挑战记忆力。', tags: ['记忆', '顺序', '关卡'], cat: '记忆', icon: '🎨', path: 'games/color-order/index.html' },
+    { id: 'shape-pair', name: '图形配对', en: 'Shape Pair', desc: '翻开卡片找出相同图形，用最少步数完成全部配对。', tags: ['记忆', '配对', '休闲'], cat: '记忆', icon: '🔷', path: 'games/shape-pair/index.html' },
+    { id: 'number-link', name: '数字连线', en: 'Number Link', desc: '按从小到大的顺序依次点完所有数字，越快分数越高。', tags: ['数字', '反应', '限时'], cat: '数字', icon: '🔢', path: 'games/number-link/index.html' },
+    { id: 'tile-turn', name: '翻转方块', en: 'Tile Turn', desc: '点击方块会翻转它和相邻方块，把整片棋盘翻成同色即可过关。', tags: ['益智', '翻转', '关卡'], cat: '益智', icon: '🔲', path: 'games/tile-turn/index.html' },
+    { id: 'path-find', name: '寻路达人', en: 'Path Find', desc: '用方向键控制小人穿过迷宫，收集星星抵达出口，别撞墙。', tags: ['迷宫', '探索', '闯关'], cat: '益智', icon: '🧭', path: 'games/path-find/index.html' },
+    { id: 'bookstore-sim', name: '书店大亨', en: 'Bookstore Tycoon', desc: '第二视角走进书店：接客、登记、找书、收银、理货，30 天把小书摊做成全城闻名的书房。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '📚', path: 'games/bookstore-sim/index.html', big: true },
+    { id: 'jewelry-sim', name: '珠宝店大亨', en: 'Jewelry Tycoon', desc: '第一视角站进珠宝店：接客、鉴定、选宝石、镶嵌、交付，30 天把小铺做成全城信赖的名店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '💎', path: 'games/jewelry-sim/index.html', big: true },
   ];
 
   global.YG_GAMES = G;
