@@ -388,6 +388,31 @@
     { id: 'path-find', name: '寻路达人', en: 'Path Find', desc: '用方向键控制小人穿过迷宫，收集星星抵达出口，别撞墙。', tags: ['迷宫', '探索', '闯关'], cat: '益智', icon: '🧭', path: 'games/path-find/index.html' },
     { id: 'bookstore-sim', name: '书店大亨', en: 'Bookstore Tycoon', desc: '第二视角走进书店：接客、登记、找书、收银、理货，30 天把小书摊做成全城闻名的书房。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '📚', path: 'games/bookstore-sim/index.html', big: true },
     { id: 'jewelry-sim', name: '珠宝店大亨', en: 'Jewelry Tycoon', desc: '第一视角站进珠宝店：接客、鉴定、选宝石、镶嵌、交付，30 天把小铺做成全城信赖的名店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '💎', path: 'games/jewelry-sim/index.html', big: true },
+
+
+    /* ===== 自动新增 20 款小游戏 + 2 款第一视角经营大游戏（第八批） ===== */
+    { id: 'idiom-chain', name: '成语接龙', en: 'Idiom Chain', desc: '给出成语，选出能接上的下一个成语，接得越多连击越高。', tags: ['成语', '问答', '接龙'], cat: '益智', icon: '🔗', path: 'games/idiom-chain/index.html' },
+    { id: 'poem-fill', name: '古诗填空', en: 'Poem Fill', desc: '补全千古名句，四选一，考验你的诗词积累。', tags: ['古诗', '问答', '文学'], cat: '益智', icon: '📜', path: 'games/poem-fill/index.html' },
+    { id: 'xiehouyu', name: '歇后语', en: 'Xiehouyu', desc: '猜歇后语的后半句，趣味横生，十题见真章。', tags: ['歇后语', '问答', '趣味'], cat: '益智', icon: '🏮', path: 'games/xiehouyu/index.html' },
+    { id: 'riddle', name: '灯谜竞猜', en: 'Lantern Riddle', desc: '看谜面猜谜底，四选一，脑洞大开。', tags: ['谜语', '问答', '益智'], cat: '益智', icon: '🧩', path: 'games/riddle/index.html' },
+    { id: 'couplet', name: '对对联', en: 'Couplet', desc: '给出上联，选出最工整的下联，考验对仗功底。', tags: ['对联', '问答', '文学'], cat: '益智', icon: '🖌️', path: 'games/couplet/index.html' },
+    { id: 'chinese-chess', name: '中国象棋', en: 'Chinese Chess', desc: '楚河汉界，车马炮兵，和 AI 斗智斗勇。', tags: ['棋类', '策略', '对战'], cat: '对战', icon: '♟️', path: 'games/chinese-chess/index.html' },
+    { id: 'slitherlink', name: '数回', en: 'Slitherlink', desc: '根据数字画闭合回路，经典逻辑谜题，十关逐步升级。', tags: ['逻辑', '谜题', '关卡'], cat: '益智', icon: '🔄', path: 'games/slitherlink/index.html' },
+    { id: 'tents', name: '帐篷谜题', en: 'Tents', desc: '给每棵树配一顶帐篷，行列数量匹配，帐篷之间不能相邻。', tags: ['逻辑', '谜题', '配对'], cat: '益智', icon: '⛺', path: 'games/tents/index.html' },
+    { id: 'abacus', name: '算盘达人', en: 'Abacus', desc: '看算盘读数值，四选一，越快越准分越高。', tags: ['算盘', '数字', '速算'], cat: '数字', icon: '🧮', path: 'games/abacus/index.html' },
+    { id: 'note-reader', name: '音符速认', en: 'Note Reader', desc: '看五线谱音符，快速选出正确音名，挑战你的乐感。', tags: ['音乐', '音符', '反应'], cat: '益智', icon: '🎵', path: 'games/note-reader/index.html' },
+    { id: 'thermometer', name: '温度速读', en: 'Thermometer', desc: '读出温度计上的刻度，判断准确才有高分。', tags: ['测量', '读数', '反应'], cat: '反应', icon: '🌡️', path: 'games/thermometer/index.html' },
+    { id: 'traffic-sign', name: '交通标志', en: 'Traffic Signs', desc: '看标志选含义，安全出行从认识交通标志开始。', tags: ['交通', '问答', '常识'], cat: '益智', icon: '🚦', path: 'games/traffic-sign/index.html' },
+    { id: 'element-quiz', name: '元素速查', en: 'Element Quiz', desc: '看元素符号猜名称，化学常识大挑战。', tags: ['化学', '问答', '常识'], cat: '益智', icon: '⚗️', path: 'games/element-quiz/index.html' },
+    { id: 'history-timeline', name: '历史年代', en: 'History Timeline', desc: '重大历史事件年代速答，穿越千年见真章。', tags: ['历史', '问答', '常识'], cat: '益智', icon: '⏳', path: 'games/history-timeline/index.html' },
+    { id: 'zodiac-match', name: '生肖配对', en: 'Zodiac Match', desc: '十二生肖排排坐，选出正确的生肖与顺序。', tags: ['生肖', '配对', '常识'], cat: '益智', icon: '🐲', path: 'games/zodiac-match/index.html' },
+    { id: 'unit-convert', name: '单位换算', en: 'Unit Convert', desc: '长度、重量、时间单位换算，速答挑战。', tags: ['数学', '问答', '换算'], cat: '数字', icon: '📏', path: 'games/unit-convert/index.html' },
+    { id: 'robot-arm', name: '机械臂抓娃娃', en: 'Robot Arm', desc: '操控机械臂抓取目标，稳准狠才有高分。', tags: ['街机', '抓取', '反应'], cat: '休闲', icon: '🦾', path: 'games/robot-arm/index.html' },
+    { id: 'conveyor-catch', name: '传送带接物', en: 'Conveyor Catch', desc: '移动挡板接住传送带送来的物品，躲开炸弹。', tags: ['街机', '接物', '反应'], cat: '反应', icon: '📦', path: 'games/conveyor-catch/index.html' },
+    { id: 'traffic-police', name: '交警指挥', en: 'Traffic Police', desc: '手势指挥车流，绿灯放行红灯停，别让路口堵死。', tags: ['反应', '指挥', '街机'], cat: '反应', icon: '👮', path: 'games/traffic-police/index.html' },
+    { id: 'flag-capital', name: '世界首都', en: 'World Capitals', desc: '看国旗猜首都，十五道题环游世界。', tags: ['地理', '问答', '国旗'], cat: '益智', icon: '🌍', path: 'games/flag-capital/index.html' },
+    { id: 'pottery-sim', name: '陶艺坊大亨', en: 'Pottery Tycoon', desc: '第一视角站进陶艺坊：接客、选泥、拉坯、上釉、烧制、交付，30 天把小作坊做成全城闻名的陶艺名店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🏺', path: 'games/pottery-sim/index.html', big: true },
+    { id: 'perfume-sim', name: '香水工坊大亨', en: 'Perfume Tycoon', desc: '第一视角走进香水工坊：接客、闻香、调配、装瓶、贴标、收银，30 天把小铺做成全城追捧的香氛名店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🌸', path: 'games/perfume-sim/index.html', big: true },
   ];
 
   global.YG_GAMES = G;
