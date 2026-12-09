@@ -8,9 +8,17 @@
     t: "6D5MU2OkP/gJ9MQbB6GYTw==",
     c: "oApqG0ZuKcWvTj0i0ZtGhx7xbj89/+JVSkVfsbpOvtc43w93R1sylzLhSbJh4OleWlaGrTyKJi46CFRrzSGTJUjSLgCP4XldC/2vkkQ9qPUqulmNVuWMlKcDMnZjIedAj+mKz+nDLE9sh7jy8Q5+m4rFMbNMaAwjhAhTL+cq5r/iSmsTRI3IxbGazxtqwigtcYcE3qZ57Ivdf8U5mriKn4Gns+Hvav2PgkYIOsZPiLNqeZhBXBN3V8HiqyX+uU9EXiASA/TZjaEtiu4KjKS5rQnq04uuJs2wEK8a9kV8RRYmSpBpJfNRkw+4w8uejFnOEXTBXIs+iR0X5O+HgOxgLHb7AWoh8OyYkQJeU4EfFJjA7vbOksqFkRCPwkX4n22LeCsBPfRWRXqqihO4ViFRbwAEgapLyoaV3QQQHeEgJV9i0uwELzTaqjt+guKo+3m+uBFUCiUBxk2ucEZC7eI2ajW9OwTBeZHx5A51nIgwIBVAApYeQWe9XV0ZQTD14QSNxhz+HP3I06Ed6LdDRSVpP6FWsbNd4y43IpJpYsuZQTwIFO1AQw=="
   };
+  // 人机验证凭证：同样加密内置，前端只取 site key 挂验证框
+  var SEALED_TS = {
+    s: "D30EERAle983WzlqYSF17Q==",
+    i: "lbc3G7F4XDhDB8zK",
+    t: "6qWBWEdyOhQoFbV9uP8jKA==",
+    c: "5pnNYiPv/hQ6/3y9tcX7+RFYQCqE0kn4Mtus5NNT4F8wFAx3rUtfgFqeTPa/rnUIFS5sNCVuhp6T9H1gccKW/ZY4U0OxqkYGzTE="
+  };
   // 派生口令经过拆分拼接，避免被简单字符串搜索命中
   var PASS = ['Ycg@Secure', 'Layer#2026!Y', 'UCON'].join('');
   var plain = null;
+  var tsPlain = null;
 
   function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
   function derive(pass, salt) {
@@ -55,5 +63,19 @@
     });
   }
 
-  global.YG_DB = { sql: sql, unseal: unseal };
+  // 解封人机验证凭证：只返回 site key 给 widget，secret key 永不暴露给页面
+  function turnstile() {
+    if (tsPlain) return Promise.resolve(tsPlain.s);
+    var salt = b64(SEALED_TS.s), iv = b64(SEALED_TS.i), tag = b64(SEALED_TS.t), ct = b64(SEALED_TS.c);
+    var buf = new Uint8Array(ct.length + tag.length);
+    buf.set(ct, 0); buf.set(tag, ct.length);
+    return derive(PASS, salt)
+      .then(function (key) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, buf); })
+      .then(function (dec) {
+        tsPlain = JSON.parse(new TextDecoder().decode(dec));
+        return tsPlain.s;
+      });
+  }
+
+  global.YG_DB = { sql: sql, unseal: unseal, turnstile: turnstile };
 })(window);

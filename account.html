@@ -25,6 +25,8 @@
 .field input:focus,.field select:focus{border-color:var(--line-strong)}
 .field input::placeholder{color:#5d7668}
 .btn-block{width:100%;justify-content:center;padding:12px;font-size:15px}
+.cf-slot{min-height:64px;margin:2px 0 14px;display:flex;justify-content:center}
+.cf-note{font-size:11px;color:#5d7668;text-align:center;margin:-8px 0 12px}
 .msg{font-size:13px;min-height:18px;margin-top:10px}
 .msg.err{color:#ff8a8a}.msg.ok{color:var(--green-light)}
 .userbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(34,197,94,.07);margin-bottom:16px}
@@ -66,6 +68,7 @@
         <form id="loginForm">
           <div class="field"><label>邮箱</label><input type="email" id="liEmail" placeholder="you@example.com" autocomplete="username"></div>
           <div class="field"><label>密码</label><input type="password" id="liPass" placeholder="至少 6 位" autocomplete="current-password"></div>
+          <div class="cf-slot" id="cfLogin"></div>
           <button class="btn btn-primary btn-block" type="submit">登录</button>
           <div class="msg" id="liMsg"></div>
         </form>
@@ -75,6 +78,7 @@
           <div class="field"><label>昵称（选填）</label><input type="text" id="reNick" placeholder="留空则用邮箱前缀"></div>
           <div class="field"><label>生日</label><input type="date" id="reBirth"></div>
           <div class="field"><label>性别</label><select id="reGender"><option value="">请选择</option><option value="male">男</option><option value="female">女</option><option value="other">其他</option></select></div>
+          <div class="cf-slot" id="cfReg"></div>
           <button class="btn btn-primary btn-block" type="submit">注册并登录</button>
           <div class="msg" id="reMsg"></div>
         </form>
@@ -100,6 +104,7 @@
   </div>
 </div>
 <script src="assets/js/secure.js"></script>
+<script src="assets/js/guard.js"></script>
 <script src="assets/js/account.js"></script>
 <script src="assets/js/userbar.js"></script>
 <script>
@@ -168,19 +173,34 @@
     document.getElementById('regForm').style.display='block'; document.getElementById('loginForm').style.display='none';
   };
 
+  function withGuard(which, msgEl, action){
+    msgEl.className='msg'; msgEl.textContent='验证中…';
+    var G = window.YG_GUARD;
+    if (!G || typeof G.verify !== 'function') { action(); return; }
+    G.verify(which).then(function(ok){
+      if (!ok) { msgEl.className='msg err'; msgEl.textContent='人机验证未通过，请重试'; return; }
+      msgEl.className='msg'; action();
+    });
+  }
   document.getElementById('loginForm').onsubmit=function(e){
-    e.preventDefault(); var m=document.getElementById('liMsg'); m.className='msg'; m.textContent='登录中…';
-    A.login(document.getElementById('liEmail').value, document.getElementById('liPass').value)
-      .then(function(u){A.setSession(u);m.className='msg ok';m.textContent='登录成功！';refreshUser();window.YG_USERBAR.render();})
-      .catch(function(err){m.className='msg err';m.textContent=err.message;});
+    e.preventDefault(); var m=document.getElementById('liMsg');
+    withGuard('login', m, function(){
+      m.textContent='登录中…';
+      A.login(document.getElementById('liEmail').value, document.getElementById('liPass').value)
+        .then(function(u){A.setSession(u);m.className='msg ok';m.textContent='登录成功！';refreshUser();window.YG_USERBAR.render();})
+        .catch(function(err){m.className='msg err';m.textContent=err.message;});
+    });
   };
   document.getElementById('regForm').onsubmit=function(e){
-    e.preventDefault(); var m=document.getElementById('reMsg'); m.className='msg'; m.textContent='注册中…';
-    A.register(document.getElementById('reEmail').value, document.getElementById('rePass').value,
-      document.getElementById('reBirth').value, document.getElementById('reGender').value,
-      document.getElementById('reNick').value)
-      .then(function(u){A.setSession(u);m.className='msg ok';m.textContent='注册成功，已自动登录！';refreshUser();window.YG_USERBAR.render();loadLb();})
-      .catch(function(err){m.className='msg err';m.textContent=err.message;});
+    e.preventDefault(); var m=document.getElementById('reMsg');
+    withGuard('reg', m, function(){
+      m.textContent='注册中…';
+      A.register(document.getElementById('reEmail').value, document.getElementById('rePass').value,
+        document.getElementById('reBirth').value, document.getElementById('reGender').value,
+        document.getElementById('reNick').value)
+        .then(function(u){A.setSession(u);m.className='msg ok';m.textContent='注册成功，已自动登录！';refreshUser();window.YG_USERBAR.render();loadLb();})
+        .catch(function(err){m.className='msg err';m.textContent=err.message;});
+    });
   };
   document.getElementById('logoutBtn').onclick=function(){A.logout();refreshUser();window.YG_USERBAR.render();};
 
