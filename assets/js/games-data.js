@@ -338,6 +338,31 @@
     { id: 'target-tap', name: '靶心速点', en: 'Target Tap', desc: '靶心随机闪现，命中得分、落空断连击。30 秒冲击最高连击与分数。', tags: ['瞄准', '手速', '连击'], cat: '反应', icon: '🎯', path: 'games/target-tap/index.html' },
     { id: 'optician-sim', name: '眼镜店大亨', en: 'Optician Tycoon', desc: '第一视角站进眼镜店：验光、选镜框、配镜片、加工、交付收银，30 天把小店做成全城信赖的配镜名店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '👓', path: 'games/optician-sim/index.html', big: true },
     { id: 'icecream-sim', name: '冰淇淋店大亨', en: 'Ice Cream Tycoon', desc: '第二视角走进冰淇淋店：接单、挖球、加配料、装杯、交付收银，30 天把街角小铺做成全城人气甜品店。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '🍦', path: 'games/icecream-sim/index.html', big: true },
+
+    /* ===== 自动新增 20 款小游戏 + 2 款第一视角经营大游戏（第六批） ===== */
+    { id: 'hex-fall', name: '六角坠落', en: 'Hex Fall', desc: '六边形棋盘上落下彩珠，三个同色相连即消除。合理规划落点，别让棋盘堆满。', tags: ['六边形', '消除', '策略'], cat: '消除', icon: '⬡', path: 'games/hex-fall/index.html' },
+    { id: 'orbit-defense', name: '轨道防御', en: 'Orbit Defense', desc: '驾驶环形炮台绕星球旋转，瞄准并击落逼近的陨石，守住核心能量。', tags: ['射击', '轨道', '反应'], cat: '经典', icon: '🛰️', path: 'games/orbit-defense/index.html' },
+    { id: 'color-bridge', name: '彩虹桥', en: 'Color Bridge', desc: '看准顺序铺出彩色桥段，同色相接才能通行，把小人送过河对岸。', tags: ['颜色', '排序', '益智'], cat: '益智', icon: '🌈', path: 'games/color-bridge/index.html' },
+    { id: 'frost-jump', name: '冰霜跳跃', en: 'Frost Jump', desc: '在湿滑的冰台上向上跳跃，落脚会打滑，稳住重心跳得越高越好。', tags: ['跳跃', '物理', '街机'], cat: '经典', icon: '❄️', path: 'games/frost-jump/index.html' },
+    { id: 'dice-path', name: '骰子探路', en: 'Dice Path', desc: '掷骰子决定步数，在棋盘上收集金币与星星，规划路线冲向终点。', tags: ['骰子', '策略', '棋盘'], cat: '休闲', icon: '🎲', path: 'games/dice-path/index.html' },
+    { id: 'word-wheel', name: '字母转盘', en: 'Word Wheel', desc: '转动字母转盘，用有限的字母拼出更多英文单词，词汇量决定分数。', tags: ['单词', '益智', '转盘'], cat: '益智', icon: '🔤', path: 'games/word-wheel/index.html' },
+    { id: 'star-merge', name: '星辰合成', en: 'Star Merge', desc: '合并相同等级的星星，一路合成出闪亮的超新星，别让棋盘塞满。', tags: ['合成', '策略', '数字'], cat: '数字', icon: '⭐', path: 'games/star-merge/index.html' },
+    { id: 'rocket-rush', name: '火箭突进', en: 'Rocket Rush', desc: '驾驶火箭穿过重重窄缝，左右微调航线，撞上岩壁就爆炸。', tags: ['躲避', '飞行', '反应'], cat: '反应', icon: '🚀', path: 'games/rocket-rush/index.html' },
+    { id: 'bug-blast', name: '灭虫行动', en: 'Bug Blast', desc: '害虫四处乱窜，限时内点击拍扁它们，连拍有加成，别漏网。', tags: ['手速', '连击', '限时'], cat: '反应', icon: '🐛', path: 'games/bug-blast/index.html' },
+    { id: 'coin-climb', name: '金币攀登', en: 'Coin Climb', desc: '在阶梯间跳跃向上，沿途收集金币，踩空就跌落，爬得越高分越多。', tags: ['跳跃', '收集', '街机'], cat: '经典', icon: '🪙', path: 'games/coin-climb/index.html' },
+    { id: 'meteor-miner', name: '陨石矿工', en: 'Meteor Miner', desc: '摆动钩爪抓取飘落的陨石矿石，抓金块得分、躲开不稳定的炸裂石。', tags: ['抓取', '时机', '街机'], cat: '经典', icon: '⛏️', path: 'games/meteor-miner/index.html' },
+    { id: 'balance-drop', name: '平衡投放', en: 'Balance Drop', desc: '把落下的砝码投到天平两侧，保持两端平衡不倾覆，投得越多分越高。', tags: ['平衡', '策略', '物理'], cat: '益智', icon: '⚖️', path: 'games/balance-drop/index.html' },
+    { id: 'tunnel-run', name: '隧道穿梭', en: 'Tunnel Run', desc: '操控飞船穿过不断移动的隧道缝隙，越飞越快，看你能撑多久。', tags: ['躲避', '飞行', '街机'], cat: '反应', icon: '🛸', path: 'games/tunnel-run/index.html' },
+    { id: 'bee-hive', name: '蜜蜂采蜜', en: 'Bee Hive', desc: '操纵小蜜蜂在花丛间穿梭采蜜，避开马蜂，把花蜜一趟趟运回蜂巢。', tags: ['收集', '躲避', '休闲'], cat: '休闲', icon: '🐝', path: 'games/bee-hive/index.html' },
+    { id: 'lava-jump', name: '熔岩跳台', en: 'Lava Jump', desc: '脚下熔岩不断上涨，踩着浮台向上跳，一步踏空就被吞没。', tags: ['跳跃', '逃生', '街机'], cat: '经典', icon: '🌋', path: 'games/lava-jump/index.html' },
+    { id: 'pulse-tap', name: '节奏脉冲', en: 'Pulse Tap', desc: '光环收缩到靶心的瞬间点击，越准连击越高，跟着节拍冲击高分。', tags: ['节奏', '时机', '连击'], cat: '反应', icon: '💓', path: 'games/pulse-tap/index.html' },
+    { id: 'grid-flip', name: '翻格迷阵', en: 'Grid Flip', desc: '点击格子会翻转它和相邻的格子，把整片棋盘翻成同一面即可过关。', tags: ['翻转', '推理', '关卡'], cat: '益智', icon: '🔲', path: 'games/grid-flip/index.html' },
+    { id: 'arrow-dash', name: '箭头疾走', en: 'Arrow Dash', desc: '只能沿箭头方向前进，切换箭头规划路线，收集星星抵达终点。', tags: ['路线', '解谜', '关卡'], cat: '益智', icon: '➡️', path: 'games/arrow-dash/index.html' },
+    { id: 'bubble-trap', name: '气泡陷阱', en: 'Bubble Trap', desc: '戳破上浮的气球拿分，黑色炸弹气球千万别碰，连戳有倍率奖励。', tags: ['手速', '连击', '限时'], cat: '休闲', icon: '🫧', path: 'games/bubble-trap/index.html' },
+    { id: 'shot-gallery', name: '射击训练场', en: 'Shot Gallery', desc: '靶子随机弹出，举枪瞄准射击，命中靶心高分、误伤平民扣分。', tags: ['射击', '瞄准', '限时'], cat: '反应', icon: '🎯', path: 'games/shot-gallery/index.html' },
+    { id: 'brewery-sim', name: '精酿啤酒厂大亨', en: 'Brewery Tycoon', desc: '第一视角走进酿造车间：取麦芽、糖化、煮沸、加酒花、发酵、灌装、贴标、交付，30 天把小作坊做成全城精酿名厂。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🍺', path: 'games/brewery-sim/index.html', big: true },
+    { id: 'nail-salon-sim', name: '美甲沙龙大亨', en: 'Nail Salon Tycoon', desc: '第一视角站进美甲台：接待、修形、打磨、上色、烤灯、装饰、收银，30 天把小摊位做成全城网红沙龙。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '💅', path: 'games/nail-salon-sim/index.html', big: true },
+
   ];
 
   global.YG_GAMES = G;
