@@ -314,6 +314,30 @@
     { id: 'circuit-connect2', name: '电路连接', en: 'Circuit Link', desc: '旋转线路块，把电源和所有灯泡连成通路，步骤越少评分越高。', tags: ['解谜', '旋转', '通路'], cat: '益智', icon: '🔌', path: 'games/circuit-connect2/index.html' },
     { id: 'vet-clinic-sim', name: '宠物医院大亨', en: 'Vet Clinic Tycoon', desc: '第一视角站进诊室：接诊、体检、诊断、治疗、喂药、收银，30 天把小诊所做成全城信赖的宠物医院。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🐾', path: 'games/vet-clinic-sim/index.html', big: true },
     { id: 'bike-shop-sim', name: '自行车店大亨', en: 'Bike Shop Tycoon', desc: '第一视角走进车行：接车、检修、换件、组装、调试、交车收银，30 天把小车铺做成全城骑友信赖的名店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🚲', path: 'games/bike-shop-sim/index.html', big: true },
+
+    /* ===== 自动新增 20 款小游戏 + 2 款第一/第二视角经营大游戏（第五批） ===== */
+    { id: 'lava-tiles', name: '岩浆地砖', en: 'Lava Tiles', desc: '脚下的地砖会不断塌陷成岩浆！用方向键或点击跳到相邻的安全砖上，撑得越久、踩得越多分越高。', tags: ['反应', '逃生', '街机'], cat: '反应', icon: '🌋', path: 'games/lava-tiles/index.html' },
+    { id: 'arrow-escape', name: '箭头迷阵', en: 'Arrow Escape', desc: '只能顺着脚下的箭头方向前进！旋转箭头规划路线，收集星星到达终点。', tags: ['解谜', '路线', '益智'], cat: '益智', icon: '➡️', path: 'games/arrow-escape/index.html' },
+    { id: 'ring-toss', name: '套圈达人', en: 'Ring Toss', desc: '左右移动瞄准，投出套圈圈住移动的瓶子。套中越多分越高，连中有额外奖励。', tags: ['瞄准', '时机', '连击'], cat: '休闲', icon: '🎯', path: 'games/ring-toss/index.html' },
+    { id: 'pixel-painter', name: '像素画师', en: 'Pixel Painter', desc: '按目标图案给像素格涂上对应颜色，涂对得分、涂错扣分，看谁还原得又快又准。', tags: ['涂色', '记忆', '休闲'], cat: '休闲', icon: '🎨', path: 'games/pixel-painter/index.html' },
+    { id: 'bubble-grid', name: '泡泡矩阵', en: 'Bubble Grid', desc: '点击相连的同色泡泡成片消除，一次消得越多分越高，清空整个矩阵。', tags: ['消除', '连击', '益智'], cat: '消除', icon: '🫧', path: 'games/bubble-grid/index.html' },
+    { id: 'coin-rush', name: '金币狂潮', en: 'Coin Rush', desc: '左右移动接住掉落的金币，避开炸药包。接得越多分越高，三条命撑满 60 秒。', tags: ['接物', '反应', '限时'], cat: '反应', icon: '🪙', path: 'games/coin-rush/index.html' },
+    { id: 'dodge-rain', name: '雨滴闪避', en: 'Dodge Rain', desc: '左右闪避不断落下的雨滴与冰雹，撑得越久分越高，速度会越来越快。', tags: ['躲避', '反应', '街机'], cat: '反应', icon: '🌧️', path: 'games/dodge-rain/index.html' },
+    { id: 'ice-slide', name: '冰面滑行', en: 'Ice Slide', desc: '在冰面上滑行，一旦出发就要撞到障碍才停。规划路线滑到金色终点。', tags: ['解谜', '滑行', '关卡'], cat: '益智', icon: '⛸️', path: 'games/ice-slide/index.html' },
+    { id: 'star-ladder', name: '摘星天梯', en: 'Star Ladder', desc: '左右移动踩着平台向上跳，收集星星。跳得越高、摘得越多分越高。', tags: ['跳跃', '收集', '街机'], cat: '经典', icon: '⭐', path: 'games/star-ladder/index.html' },
+    { id: 'meteor-dodge', name: '陨石闪避', en: 'Meteor Dodge', desc: '驾驶飞船在陨石带中穿梭，上下左右闪避来袭陨石，撑得越久分越高。', tags: ['躲避', '射击', '街机'], cat: '经典', icon: '🛸', path: 'games/meteor-dodge/index.html' },
+    { id: 'word-tap', name: '单词速点', en: 'Word Tap', desc: '按提示单词的顺序，快速点出字母。全部点对得分，限时挑战你的眼力。', tags: ['单词', '反应', '限时'], cat: '益智', icon: '🔤', path: 'games/word-tap/index.html' },
+    { id: 'torch-run', name: '火炬狂奔', en: 'Torch Run', desc: '在黑暗中左右奔跑收集火把维持光明，火把燃尽前继续冲刺，收集越多分越高。', tags: ['反应', '收集', '街机'], cat: '反应', icon: '🔥', path: 'games/torch-run/index.html' },
+    { id: 'color-tower', name: '色彩叠塔', en: 'Color Tower', desc: '让落下的色块叠成高塔，相邻同色三个即可消除。消得越多、叠得越高分越高。', tags: ['消除', '堆叠', '策略'], cat: '益智', icon: '🧱', path: 'games/color-tower/index.html' },
+    { id: 'bomb-defuse', name: '拆弹专家', en: 'Bomb Defuse', desc: '按屏幕提示的颜色顺序依次剪断线缆，剪错或超时即引爆。考验记忆与手感。', tags: ['记忆', '限时', '挑战'], cat: '记忆', icon: '💣', path: 'games/bomb-defuse/index.html' },
+    { id: 'hopper', name: '精准跳格', en: 'Hopper', desc: '按住蓄力松开起跳，稳稳落在目标格上。落点越准分越高，连续命中还有奖励。', tags: ['时机', '跳跃', '精准'], cat: '休闲', icon: '🦘', path: 'games/hopper/index.html' },
+    { id: 'diamond-dash', name: '钻石快跑', en: 'Diamond Dash', desc: '三车道无限狂奔，切换车道收集钻石、躲开障碍，跑得越远分越高。', tags: ['跑酷', '躲避', '街机'], cat: '经典', icon: '💎', path: 'games/diamond-dash/index.html' },
+    { id: 'paddle-hero', name: '挡板英雄', en: 'Paddle Hero', desc: '移动挡板反弹小球击碎上方砖块，别让球掉落。清空砖块过关。', tags: ['弹球', '打砖块', '关卡'], cat: '经典', icon: '🏓', path: 'games/paddle-hero/index.html' },
+    { id: 'penguin-slide', name: '企鹅滑行', en: 'Penguin Slide', desc: '操纵企鹅左右滑行躲避冰山，收集沿途的鱼。撞上冰山就结束。', tags: ['躲避', '收集', '街机'], cat: '经典', icon: '🐧', path: 'games/penguin-slide/index.html' },
+    { id: 'grid-runner', name: '方格快跑', en: 'Grid Runner', desc: '在网格中躲避追击的危险方块，收集能量块。撑得越久分越高。', tags: ['躲避', '网格', '街机'], cat: '反应', icon: '🏃', path: 'games/grid-runner/index.html' },
+    { id: 'target-tap', name: '靶心速点', en: 'Target Tap', desc: '靶心随机闪现，命中得分、落空断连击。30 秒冲击最高连击与分数。', tags: ['瞄准', '手速', '连击'], cat: '反应', icon: '🎯', path: 'games/target-tap/index.html' },
+    { id: 'optician-sim', name: '眼镜店大亨', en: 'Optician Tycoon', desc: '第一视角站进眼镜店：验光、选镜框、配镜片、加工、交付收银，30 天把小店做成全城信赖的配镜名店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '👓', path: 'games/optician-sim/index.html', big: true },
+    { id: 'icecream-sim', name: '冰淇淋店大亨', en: 'Ice Cream Tycoon', desc: '第二视角走进冰淇淋店：接单、挖球、加配料、装杯、交付收银，30 天把街角小铺做成全城人气甜品店。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '🍦', path: 'games/icecream-sim/index.html', big: true },
   ];
 
   global.YG_GAMES = G;
