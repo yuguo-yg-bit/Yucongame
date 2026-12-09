@@ -6,13 +6,25 @@
 <title>气球爆破 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-  .stage.wide{width:100%;display:block}
-  .mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px}
-  .mini-btn:hover{background:rgba(34,197,94,.16)}
-
-
-  #balloonCanvas{width:min(92vw,400px);aspect-ratio:400/520}
-
+.bp-wrap{max-width:760px;margin:0 auto}
+#balloonCanvas{width:min(92vw,400px);aspect-ratio:400/520;display:block;margin:0 auto}
+#garage{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;text-align:left}
+#lvInfo{font-size:14px;color:var(--soft);line-height:1.7}#lvInfo b{color:var(--lime)}
+#lvMap{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
+#lvMap span{width:24px;height:24px;display:grid;place-items:center;border-radius:6px;border:1px solid var(--line);font-size:11px;color:var(--muted)}
+#lvMap span.on{border-color:var(--gold);color:var(--gold)}#lvMap span.now{border-color:var(--lime);color:var(--lime)}
+#upList,#items{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#upList button,#items button{padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;cursor:pointer}
+#upList button small{display:block;color:var(--gold);font-size:10px}
+#orders{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.ord{position:relative;overflow:hidden;min-width:100px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;cursor:pointer;text-align:left}
+.ord.on{border-color:var(--lime);background:rgba(163,230,53,.14)}
+.ord i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.ord b{font-weight:700}.ord span{color:var(--muted);margin-left:5px}
+.ord em{position:absolute;left:0;bottom:0;height:3px;background:var(--lime);transition:width .2s}
+#combo{text-align:center;color:var(--gold);font-size:13px;margin-bottom:6px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(16px);background:rgba(10,30,20,.95);border:1px solid var(--lime);padding:9px 15px;border-radius:9px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:30}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -22,16 +34,30 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>气球爆破 <span>Balloon Pop</span></h1><p>点击飘起的气球，红色加分、黑色扣分，眼疾手快。</p></div>
+  <div class="ghead"><h1>气球爆破 <span>Sky Courier</span></h1><p>云端信使：12 段航线，跟着风向送完订单，避开雷暴，决战风筝王。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>时间</span><b id="time">60</b></div>
+    <div class="score-box"><span>剩余时间</span><b id="time">--</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+    <div class="score-box"><span>信誉/能量</span><b id="extra" style="font-size:13px">❤100 ⚡100</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap"><canvas id="balloonCanvas" width="400" height="520"></canvas>
-    <div class="overlay hidden" id="overlay"><div class="big">🎈</div><h2 id="ovTitle">气球爆破</h2><p id="ovText">60 秒内戳破彩色气球，别碰黑色气球！</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <div class="stage panel"><div class="canvas-wrap"><div class="bp-wrap">
+    <div id="garage">
+      <div id="lvInfo"></div><div id="lvMap"></div><div id="upList"></div>
+      <button class="gbtn primary" id="startBtn">🎈 起飞</button>
+    </div>
+    <div id="orders"></div><div id="combo">连击 ×1.00</div>
+    <canvas id="balloonCanvas" width="400" height="520"></canvas>
+    <div class="row" style="margin-top:8px"><div id="items"></div></div>
+    <div class="overlay" id="overlay">
+      <div class="big">🎈</div><h2 id="ovTitle">云端信使</h2><p id="ovText"></p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始旅程</button><button class="gbtn hidden" id="ovBtn2">返回</button></div>
+    </div>
+  </div></div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn" id="newBtn">重开旅程（清空进度）</button></div>
+  <p class="tips">点击气球收信 · 点订单切换优先目标 · 道具 <kbd>1</kbd>护盾 <kbd>2</kbd>磁吸 <kbd>3</kbd>时停。⚡金急件漏送扣信誉，🌑雷暴不要碰。</p>
 </div>
+<div id="toast"></div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>

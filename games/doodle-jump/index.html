@@ -6,7 +6,19 @@
 <title>弹跳大师 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-#djCanvas{width:min(92vw,360px);height:min(70vh,520px);touch-action:none;box-shadow:0 0 0 1px var(--line),0 20px 50px rgba(0,0,0,.4)}
+.dj-wrap{max-width:720px;margin:0 auto}
+#djCanvas{width:min(92vw,360px);height:min(70vh,520px);touch-action:none;box-shadow:0 0 0 1px var(--line),0 20px 50px rgba(0,0,0,.4);display:block;margin:0 auto}
+#camp,#mapBox{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;text-align:left}
+#campInfo,#mapInfo{font-size:14px;color:var(--soft);line-height:1.7;margin-bottom:8px}
+#campInfo b,#mapInfo b{color:var(--lime)}
+#campUp,#mapList{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#campUp button{padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;cursor:pointer}
+#campUp button small{display:block;color:var(--gold);font-size:10px}
+#mapList span{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+#mapList span.done{border-color:var(--gold);color:var(--gold)}#mapList span.now{border-color:var(--lime);color:var(--lime);background:rgba(163,230,53,.14)}
+#status{text-align:center;color:var(--gold);font-size:13px;margin-bottom:6px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(16px);background:rgba(10,30,20,.95);border:1px solid var(--lime);padding:9px 15px;border-radius:9px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:30}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -16,20 +28,26 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>弹跳大师 <span>Doodle Jump</span></h1><p>自动弹跳向上冲，左右移动踩准平台。跳得越高分数越高，掉出屏幕就结束。</p></div>
+  <div class="ghead"><h1>弹跳大师 <span>Sky Ladder</span></h1><p>天梯攀登者：12 段通天塔，营地永久升级，决战天空守卫。</p></div>
   <div class="scores">
-    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>总分</span><b id="score">0</b></div>
     <div class="score-box"><span>高度</span><b id="extra">0m</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+    <div class="score-box"><span>状态</span><b id="status" style="font-size:13px">❤100</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-<canvas id="djCanvas" width="360" height="520"></canvas><div class="overlay" id="overlay"><div class="big">🦘</div><h2 id="ovTitle">弹跳大师</h2><p id="ovText">角色会自动弹跳，左右键或触摸屏幕左右半边控制移动。踩上平台继续向上，掉出屏幕就结束。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div>
-  </div></div>
-  <div class="row" style="margin-top:12px">
-<button class="gbtn primary" id="newBtn">开始 / 重玩</button>
-  </div>
-  <p class="tips">键盘 <kbd>←</kbd><kbd>→</kbd> 或 <kbd>A</kbd><kbd>D</kbd> 移动 · 手机按住屏幕左/右半边移动。</p>
+  <div class="stage panel"><div class="canvas-wrap"><div class="dj-wrap">
+    <div id="mapBox"><div id="mapInfo"></div><div id="mapList"></div><button class="gbtn primary" id="mapStart">🦘 进入段位</button></div>
+    <div id="camp" class="hidden"><div id="campInfo"></div><div id="campUp"></div><button class="gbtn primary" id="nextBtn">⬆️ 继续攀登</button></div>
+    <div id="play" class="hidden"><canvas id="djCanvas" width="360" height="520"></canvas></div>
+    <div class="overlay" id="overlay">
+      <div class="big">🦘</div><h2 id="ovTitle">天梯攀登者</h2><p id="ovText"></p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始攀登</button><button class="gbtn hidden" id="ovBtn2">返回</button></div>
+    </div>
+  </div></div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn" id="newBtn">重开攀登（清空进度）</button></div>
+  <p class="tips"><kbd>←</kbd><kbd>→</kbd>/<kbd>A</kbd><kbd>D</kbd> 移动 · <kbd>空格</kbd> 二段跳（需升级）· 手机按住屏幕左右半边。⭐加体力，☠️毒刺扣体力。</p>
 </div>
+<div id="toast"></div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>
