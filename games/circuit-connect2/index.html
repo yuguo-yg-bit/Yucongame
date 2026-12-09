@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>电路连接 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+canvas { width: min(94vw, 560px); height: auto; margin: 0 auto; }
+.acts { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+.act { padding:9px 15px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
+.act:active { background:rgba(163,230,53,.28); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>电路连接 <span>Circuit Link</span></h1><p>旋转线路块，把电源和所有灯泡连成通路，步骤越少评分越高。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span id="exLabel">关卡</span><b id="extra">1</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+    <canvas id="cv" width="560" height="420"></canvas>
+    <div class="overlay" id="overlay">
+      <div class="big">🔌</div>
+      <h2 id="ovTitle">电路连接</h2>
+      <p id="ovText">旋转线路块，把电源和所有灯泡连成通路，步骤越少评分越高。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain" onclick="this.blur()">开始</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn" onclick="this.blur()">开始 / 重玩</button></div>
+  <p class="tips">点击方块旋转，让电流从电源连通所有灯泡。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

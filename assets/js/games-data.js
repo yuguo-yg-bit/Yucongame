@@ -290,6 +290,30 @@
     { id: 'wave-surfer', name: '冲浪达人', en: 'Wave Surfer', desc: '驾驶冲浪板在海面上飞驰，跳过海浪与障碍，冲得越远越好。', tags: ['跑酷', '躲避', '街机'], cat: '经典', icon: '🏄', path: 'games/wave-surfer/index.html' },
     { id: 'photo-studio-sim', name: '摄影工作室大亨', en: 'Photo Studio Tycoon', desc: '第一视角走进影棚：布景、打光、对焦、按下快门、修图交付，30 天把小工作室做成全城网红影楼。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '📸', path: 'games/photo-studio-sim/index.html', big: true },
     { id: 'tailor-sim', name: '裁缝铺大亨', en: 'Tailor Tycoon', desc: '第二视角经营裁缝铺：量体、选料、裁剪、缝纫、试衣、收银，30 天把小铺做成全城高定名店。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '🧵', path: 'games/tailor-sim/index.html', big: true },
+
+    /* ===== 自动新增 20 款小游戏 + 2 款第一视角经营大游戏（第四批） ===== */
+    { id: 'typing-rush2', name: '极速盲打', en: 'Typing Blitz', desc: '字母从上方掉落，敲对键就消除，连击越高分数越猛，90 秒挑战极限手速。', tags: ['手速', '打字', '限时'], cat: '休闲', icon: '⌨️', path: 'games/typing-rush2/index.html' },
+    { id: 'color-graph', name: '颜色领地', en: 'Color Realm', desc: '点击两种颜色让它们连成一片，用最少的连线次数把整张棋盘统一。', tags: ['颜色', '策略', '益智'], cat: '益智', icon: '🎨', path: 'games/color-graph/index.html' },
+    { id: 'kakuro-lite', name: '数谜入门', en: 'Kakuro Lite', desc: '根据行列的数字提示填格子，让每段数字之和恰好等于线索。', tags: ['数字', '推理', '益智'], cat: '数字', icon: '🔢', path: 'games/kakuro-lite/index.html' },
+    { id: 'memory-cards2', name: '翻牌记忆', en: 'Memory Match', desc: '翻开两张卡片找相同图案，用最少步数和时间完成全部配对。', tags: ['记忆', '配对', '休闲'], cat: '记忆', icon: '🃏', path: 'games/memory-cards2/index.html' },
+    { id: 'jump-bridge', name: '过河搭桥', en: 'Bridge Jump', desc: '踩着漂浮的木板过河，木板会下沉，跳得越远分数越高。', tags: ['敏捷', '跳跃', '街机'], cat: '反应', icon: '🌉', path: 'games/jump-bridge/index.html' },
+    { id: 'bubble-shooter2', name: '彩泡射击', en: 'Bubble Pop Shot', desc: '瞄准并发射彩泡，三个同色相连即可消除，别让泡泡压到底线。', tags: ['消除', '泡泡', '策略'], cat: '消除', icon: '🫧', path: 'games/bubble-shooter2/index.html' },
+    { id: 'number-rush2', name: '数字速点', en: 'Number Dash', desc: '乱序数字铺满屏幕，按从小到大依次点完，越快分数越高。', tags: ['数字', '反应', '限时'], cat: '数字', icon: '🔟', path: 'games/number-rush2/index.html' },
+    { id: 'laser-maze', name: '激光迷宫', en: 'Laser Maze', desc: '操控光点穿过旋转的激光束，触碰即失败，看你能闯到第几关。', tags: ['躲避', '反应', '闯关'], cat: '反应', icon: '⚡', path: 'games/laser-maze/index.html' },
+    { id: 'fruit-slice2', name: '水果连切', en: 'Fruit Slice', desc: '滑动切开飞起的水果，连切加分，千万别切到炸弹。', tags: ['切割', '反应', '连击'], cat: '反应', icon: '🍉', path: 'games/fruit-slice2/index.html' },
+    { id: 'tile-merge', name: '方块合成', en: 'Tile Merge', desc: '拖动方块到棋盘，相同的相邻自动合并，冲出更大的方块。', tags: ['合成', '益智', '策略'], cat: '益智', icon: '🧩', path: 'games/tile-merge/index.html' },
+    { id: 'reaction-race', name: '反应赛跑', en: 'Reaction Race', desc: '绿灯亮起立刻起跑，抢在对手前冲线，抢跑要罚时。', tags: ['反应', '手速', '对决'], cat: '反应', icon: '🏃', path: 'games/reaction-race/index.html' },
+    { id: 'shape-lock2', name: '图形解锁', en: 'Shape Unlock', desc: '记住图形亮起的顺序再依次点出，每关多一个，挑战你的记忆。', tags: ['记忆', '关卡', '挑战'], cat: '记忆', icon: '🔷', path: 'games/shape-lock2/index.html' },
+    { id: 'balloon-lift', name: '气球升空', en: 'Balloon Lift', desc: '控制气球穿过缝隙一路上升，收集金币，躲开尖刺云。', tags: ['躲避', '上升', '街机'], cat: '经典', icon: '🎈', path: 'games/balloon-lift/index.html' },
+    { id: 'sort-by-color', name: '颜色分拣', en: 'Color Sort', desc: '把落下的彩色球投进对应颜色的桶里，投错扣分。', tags: ['分类', '反应', '休闲'], cat: '休闲', icon: '🧺', path: 'games/sort-by-color/index.html' },
+    { id: 'mine-sweep2', name: '宝石矿洞', en: 'Gem Mine', desc: '根据周围数字推理宝石位置，把所有宝石挖出来，别踩到空坑。', tags: ['推理', '扫雷', '益智'], cat: '益智', icon: '💎', path: 'games/mine-sweep2/index.html' },
+    { id: 'stack-cup', name: '叠杯挑战', en: 'Cup Stack', desc: '把落下的杯子精准叠到前一只上，错位就倒，追求最高塔。', tags: ['堆叠', '精准', '休闲'], cat: '休闲', icon: '🥤', path: 'games/stack-cup/index.html' },
+    { id: 'whack-shape', name: '敲图形', en: 'Shape Whack', desc: '地鼠洞里冒出不同图形，按提示敲对应的那个，连击加分。', tags: ['反应', '手速', '连击'], cat: '反应', icon: '🔨', path: 'games/whack-shape/index.html' },
+    { id: 'dice-roll', name: '骰子对对碰', en: 'Dice Match', desc: '翻开两颗骰子比点数，猜大小赢筹码，连胜有翻倍奖励。', tags: ['骰子', '博弈', '休闲'], cat: '休闲', icon: '🎲', path: 'games/dice-roll/index.html' },
+    { id: 'frog-hop2', name: '青蛙过河', en: 'Frog Hop', desc: '三步一跳穿过车流与河流，安全到达对岸得分，闯关越多越难。', tags: ['街机', '跳跃', '闯关'], cat: '经典', icon: '🐸', path: 'games/frog-hop2/index.html' },
+    { id: 'circuit-connect2', name: '电路连接', en: 'Circuit Link', desc: '旋转线路块，把电源和所有灯泡连成通路，步骤越少评分越高。', tags: ['解谜', '旋转', '通路'], cat: '益智', icon: '🔌', path: 'games/circuit-connect2/index.html' },
+    { id: 'vet-clinic-sim', name: '宠物医院大亨', en: 'Vet Clinic Tycoon', desc: '第一视角站进诊室：接诊、体检、诊断、治疗、喂药、收银，30 天把小诊所做成全城信赖的宠物医院。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🐾', path: 'games/vet-clinic-sim/index.html', big: true },
+    { id: 'bike-shop-sim', name: '自行车店大亨', en: 'Bike Shop Tycoon', desc: '第一视角走进车行：接车、检修、换件、组装、调试、交车收银，30 天把小车铺做成全城骑友信赖的名店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🚲', path: 'games/bike-shop-sim/index.html', big: true },
   ];
 
   global.YG_GAMES = G;
