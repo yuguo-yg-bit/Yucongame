@@ -550,8 +550,9 @@
     this.glError = false;
     this.$ = function (id) { return document.getElementById(id); };
     try { this.r = new Renderer(this.canvas); }
-    catch (e) {
-      this.r = null;
+    catch (e) { this.r = null; }
+    if (!this.r || this.r.glError) {
+      this.glError = true;
       var hud = this.$('hudline');
       if (hud) hud.textContent = '当前浏览器未能启用三维显示，请开启图形加速后重试';
     }

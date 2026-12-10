@@ -462,6 +462,30 @@
     { id: 'coral-reef-3d', name: '珊瑚礁探秘', en: 'Coral Reef', desc: '潜入五彩立体珊瑚礁，采集珍贵的珍珠，躲开有毒的水母群。', tags: ["3D", "收集", "海洋"], cat: '休闲', icon: '🪸', path: 'games/coral-reef-3d/index.html' },
     { id: 'harbor-tycoon-3d', name: '港口码头大亨 3D', en: 'Harbor Tycoon 3D', desc: '第二视角亲手经营立体港口：售票、集装箱装卸、吊机吊运、仓储入库、船舶补给与通关查验，12 天做成繁忙大港。', tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: '经营', icon: '🚢', path: 'games/harbor-tycoon-3d/index.html', big: true },
     { id: 'chocolate-factory-3d', name: '巧克力工厂大亨 3D', en: 'Chocolate Factory Tycoon 3D', desc: '第二视角经营立体巧克力工厂：采购可可、研磨精炼、浇筑成型、冷却包装、品质质检与发货出库，12 天做成甜蜜帝国。', tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: '经营', icon: '🍫', path: 'games/chocolate-factory-3d/index.html', big: true },
+
+    /* ===== 自动新增 20 款可走动 WebGL 3D 小游戏 + 2 款 3D 经营大游戏（第三批） ===== */
+    { id: 'skate-park-3d', name: '滑板公园', en: 'Skate Park 3D', desc: '立体滑板公园里自由滑行，收集金币、绕过路障与保安，60 秒内冲高分。', tags: ["3D", "跑动", "收集"], cat: '休闲', icon: '🛹', path: 'games/skate-park-3d/index.html' },
+    { id: 'drone-delivery-3d', name: '无人机速递', en: 'Drone Delivery', desc: '第一人称驾驶无人机穿梭楼宇之间，收集包裹完成速递任务，避开巡航飞碟。', tags: ["3D", "第一人称", "收集"], cat: '经典', icon: '🚁', path: 'games/drone-delivery-3d/index.html' },
+    { id: 'ant-colony-3d', name: '蚂蚁王国', en: 'Ant Colony', desc: '化作小蚂蚁在草丛间搬运食物，躲开游荡的蜘蛛，把 20 份食物运回蚁巢。', tags: ["3D", "收集", "田园"], cat: '休闲', icon: '🐜', path: 'games/ant-colony-3d/index.html' },
+    { id: 'lighthouse-3d', name: '灯塔守望', en: 'Lighthouse Watch', desc: '第一人称登上灯塔，收集海面上闪烁的航标星光，为夜航的船只指引方向。', tags: ["3D", "第一人称", "探索"], cat: '经典', icon: '🗼', path: 'games/lighthouse-3d/index.html' },
+    { id: 'pumpkin-patch-3d', name: '南瓜田奇遇', en: 'Pumpkin Patch', desc: '走进月色下的立体南瓜田，抢收金黄南瓜，躲开吓人的稻草人。', tags: ["3D", "收集", "田园"], cat: '休闲', icon: '🎃', path: 'games/pumpkin-patch-3d/index.html' },
+    { id: 'gold-rush-3d', name: '西部淘金', en: 'Gold Rush 3D', desc: '在立体西部矿区挖掘金块，避开塌方的岩石与竞争对手，淘出属于自己的财富。', tags: ["3D", "寻宝", "西部"], cat: '经典', icon: '⛏️', path: 'games/gold-rush-3d/index.html' },
+    { id: 'circus-3d', name: '马戏奇遇', en: 'Circus Adventure', desc: '走进立体马戏团，穿越彩色的圆锥障碍，收集表演星星，避开捣乱的飞碟。', tags: ["3D", "收集", "梦幻"], cat: '休闲', icon: '🎪', path: 'games/circus-3d/index.html' },
+    { id: 'tree-house-3d', name: '树屋建造', en: 'Tree House Builder', desc: '在立体森林里收集木材与建材，规划自己的树屋，别惊动盘旋的乌鸦。', tags: ["3D", "收集", "森林"], cat: '休闲', icon: '🌳', path: 'games/tree-house-3d/index.html' },
+    { id: 'garden-watering-3d', name: '花园浇水', en: 'Garden Watering', desc: '在立体花园里收集晶莹的水滴，浇灌每一株花草，赶走偷吃花蜜的害虫。', tags: ["3D", "收集", "花园"], cat: '休闲', icon: '🌷', path: 'games/garden-watering-3d/index.html' },
+    { id: 'zoo-keeper-3d', name: '动物园饲养员', en: 'Zoo Keeper 3D', desc: '第一人称走进立体动物园，给动物们投喂饲料，避开调皮乱跑的猛兽。', tags: ["3D", "第一人称", "动物"], cat: '休闲', icon: '🦁', path: 'games/zoo-keeper-3d/index.html' },
+    { id: 'train-conductor-3d', name: '列车检票员', en: 'Train Conductor', desc: '在立体列车车厢里来回走动检票，收集车票，避开来回穿梭的乘客。', tags: ["3D", "第一人称", "调度"], cat: '休闲', icon: '🚂', path: 'games/train-conductor-3d/index.html' },
+    { id: 'space-miner-3d', name: '太空采矿', en: 'Space Miner', desc: '第一人称登上小行星采矿站，采集闪亮的水晶矿石，躲开失控的采矿无人机。', tags: ["3D", "第一人称", "科幻"], cat: '经典', icon: '🪨', path: 'games/space-miner-3d/index.html' },
+    { id: 'fishing-pier-3d', name: '码头垂钓', en: 'Fishing Pier', desc: '第一人称站在立体码头上，追着游动的鱼群撒网，避开四处漂动的水母。', tags: ["3D", "第一人称", "钓鱼"], cat: '休闲', icon: '🎣', path: 'games/fishing-pier-3d/index.html' },
+    { id: 'soccer-3d', name: '足球射门王', en: 'Soccer Shooter', desc: '在立体球场上带球突破守门员，收集射门机会，把球一次次送进球门。', tags: ["3D", "收集", "体育"], cat: '休闲', icon: '⚽', path: 'games/soccer-3d/index.html' },
+    { id: 'bowling-alley-3d', name: '保龄球馆', en: 'Bowling Alley 3D', desc: '第一人称走进立体保龄球馆，捡起球瓶完成全中，避开来回运作的回球机。', tags: ["3D", "第一人称", "体育"], cat: '休闲', icon: '🎳', path: 'games/bowling-alley-3d/index.html' },
+    { id: 'hot-air-balloon-3d', name: '热气球之旅', en: 'Hot Air Balloon', desc: '操控热气球在立体乡间飞行，追上飘荡的彩色气球，避开高空飞碟。', tags: ["3D", "飞行", "收集"], cat: '休闲', icon: '🎈', path: 'games/hot-air-balloon-3d/index.html' },
+    { id: 'subway-surf-3d', name: '地铁酷跑', en: 'Subway Surf 3D', desc: '第三视角在立体地铁站台飞奔，收集散落金币，躲开疾驰的巡检机器人。', tags: ["3D", "跑酷", "躲避"], cat: '经典', icon: '🚇', path: 'games/subway-surf-3d/index.html' },
+    { id: 'windmill-farm-3d', name: '风车农场', en: 'Windmill Farm', desc: '在立体风车农场收集金黄麦穗，赶走偷粮的乌鸦，体验丰收的喜悦。', tags: ["3D", "收集", "农场"], cat: '休闲', icon: '🌾', path: 'games/windmill-farm-3d/index.html' },
+    { id: 'ice-cave-3d', name: '冰晶洞窟', en: 'Ice Cave 3D', desc: '第一人称闯入晶莹的立体冰洞，采集冰晶宝石，小心游荡的冰霜水母。', tags: ["3D", "第一人称", "冰雪"], cat: '经典', icon: '🧊', path: 'games/ice-cave-3d/index.html' },
+    { id: 'toy-workshop-3d', name: '玩具工坊', en: 'Toy Workshop', desc: '走进立体玩具工坊，收集散落的零件，躲开发条失控的玩具机器人。', tags: ["3D", "收集", "工坊"], cat: '休闲', icon: '🧸', path: 'games/toy-workshop-3d/index.html' },
+    { id: 'night-market-sim-3d', name: '夜市大亨 3D', en: 'Night Market Tycoon 3D', desc: '第二视角亲手经营立体夜市：烧烤、小吃、饮品、玩具、套圈与舞台揽客，12 天做成全城最火的夜市地标。', tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: '经营', icon: '🌃', path: 'games/night-market-sim-3d/index.html', big: true },
+    { id: 'car-dealership-sim-3d', name: '汽车4S店大亨 3D', en: 'Car Dealership Tycoon 3D', desc: '第二视角经营立体汽车4S店：接待客户、车辆展示、试驾登记、配件销售、维修保养与签约交付，12 天做成全城名店。', tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: '经营', icon: '🚗', path: 'games/car-dealership-sim-3d/index.html', big: true },
   ];
 
   global.YG_GAMES = G;
