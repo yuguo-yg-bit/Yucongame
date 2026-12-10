@@ -413,6 +413,30 @@
     { id: 'flag-capital', name: '世界首都', en: 'World Capitals', desc: '看国旗猜首都，十五道题环游世界。', tags: ['地理', '问答', '国旗'], cat: '益智', icon: '🌍', path: 'games/flag-capital/index.html' },
     { id: 'pottery-sim', name: '陶艺坊大亨', en: 'Pottery Tycoon', desc: '第一视角站进陶艺坊：接客、选泥、拉坯、上釉、烧制、交付，30 天把小作坊做成全城闻名的陶艺名店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🏺', path: 'games/pottery-sim/index.html', big: true },
     { id: 'perfume-sim', name: '香水工坊大亨', en: 'Perfume Tycoon', desc: '第一视角走进香水工坊：接客、闻香、调配、装瓶、贴标、收银，30 天把小铺做成全城追捧的香氛名店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🌸', path: 'games/perfume-sim/index.html', big: true },
+
+    /* ===== 自动新增 20 款可走动 WebGL 3D 小游戏 + 2 款 3D 经营大游戏 ===== */
+    { id: 'gem-cavern-3d', name: '宝石洞窟', en: 'Gem Cavern', desc: '走进幽深洞窟，收集闪闪发光的宝石，躲开盘旋的蝙蝠。立体场景，主角自由走动。', tags: ['3D','探索','收集'], cat: '休闲', icon: '💎', path: 'games/gem-cavern-3d/index.html' },
+    { id: 'coin-rush-3d', name: '金币狂奔', en: 'Coin Rush 3D', desc: '在限时内跑遍场地收集金币，躲开巡逻的机器人与滚木，立体视角自由奔跑。', tags: ['3D','跑动','收集'], cat: '休闲', icon: '🪙', path: 'games/coin-rush-3d/index.html' },
+    { id: 'meteor-evade-3d', name: '陨石回避', en: 'Meteor Evade', desc: '陨石不断追来，在废土上奔跑躲避，坚持得越久分越高。', tags: ['3D','躲避','生存'], cat: '经典', icon: '☄️', path: 'games/meteor-evade-3d/index.html' },
+    { id: 'star-explorer-3d', name: '星际拾星', en: 'Star Explorer', desc: '第一人称登上太空站，收集散落的星辰，避开巡逻的飞碟。', tags: ['3D','探索','第一人称'], cat: '经典', icon: '⭐', path: 'games/star-explorer-3d/index.html' },
+    { id: 'target-shooter-3d', name: '靶场神枪', en: 'Target Shooter', desc: '第一人称举起枪，瞄准不断出现的彩色气球，命中越准得分越高。', tags: ['3D','射击','第一人称'], cat: '休闲', icon: '🎯', path: 'games/target-shooter-3d/index.html' },
+    { id: 'forest-escape-3d', name: '密林逃生', en: 'Forest Escape', desc: '第一人称被密林围住，沿林间空隙找到发光的传送门逃出迷宫。', tags: ['3D','迷宫','第一人称'], cat: '益智', icon: '🌲', path: 'games/forest-escape-3d/index.html' },
+    { id: 'ice-adventure-3d', name: '冰原探险', en: 'Ice Adventure', desc: '踏上立体冰原收集旗帜，小心四处晃悠的企鹅。', tags: ['3D','收集','探险'], cat: '休闲', icon: '❄️', path: 'games/ice-adventure-3d/index.html' },
+    { id: 'desert-treasure-3d', name: '沙漠寻宝', en: 'Desert Treasure', desc: '走进烈日下的立体沙丘，翻开一只只宝箱，挖出埋藏的财富。', tags: ['3D','寻宝','探险'], cat: '休闲', icon: '🏜️', path: 'games/desert-treasure-3d/index.html' },
+    { id: 'underwater-dive-3d', name: '深海潜航', en: 'Underwater Dive', desc: '第一人称潜入立体深海收集珍珠，避开有毒的水母。', tags: ['3D','探索','第一人称'], cat: '休闲', icon: '🤿', path: 'games/underwater-dive-3d/index.html' },
+    { id: 'robot-chase-3d', name: '机器人追逐', en: 'Robot Chase', desc: '工厂里的机器人失控了！在立体车间一边收集零件一边躲开追兵。', tags: ['3D','追逐','躲避'], cat: '经典', icon: '🤖', path: 'games/robot-chase-3d/index.html' },
+    { id: 'balloon-pop-3d', name: '气球爆破 3D', en: 'Balloon Pop 3D', desc: '满场彩色气球，在立体场景里冲上去一个个戳破，解压又考手速。', tags: ['3D','手速','收集'], cat: '反应', icon: '🎈', path: 'games/balloon-pop-3d/index.html' },
+    { id: 'lava-run-3d', name: '熔岩奔跑', en: 'Lava Run', desc: '岩浆在脚下流动，在立体火山地带踩着黑岩收集水晶，别碰到熔岩。', tags: ['3D','躲避','收集'], cat: '经典', icon: '🌋', path: 'games/lava-run-3d/index.html' },
+    { id: 'ufo-invasion-3d', name: 'UFO 入侵', en: 'UFO Invasion', desc: '飞碟低空掠过基地，第一人称瞄准开火，守住这片夜空。', tags: ['3D','射击','第一人称'], cat: '经典', icon: '🛸', path: 'games/ufo-invasion-3d/index.html' },
+    { id: 'candy-collect-3d', name: '糖果乐园', en: 'Candy Land', desc: '走进梦幻立体糖果乐园，收集满地糖果，别被巨大的蘑菇绊倒。', tags: ['3D','收集','休闲'], cat: '休闲', icon: '🍬', path: 'games/candy-collect-3d/index.html' },
+    { id: 'castle-knight-3d', name: '城堡骑士', en: 'Castle Knight', desc: '作为城堡骑士，在立体城堡中夺回散落的旗帜，避开巡逻的守卫。', tags: ['3D','收集','探险'], cat: '经典', icon: '🏰', path: 'games/castle-knight-3d/index.html' },
+    { id: 'mushroom-pick-3d', name: '蘑菇森林', en: 'Mushroom Forest', desc: '立体森林里长满蘑菇，采下红色好蘑菇，躲开紫色毒蘑菇。', tags: ['3D','采集','躲避'], cat: '休闲', icon: '🍄', path: 'games/mushroom-pick-3d/index.html' },
+    { id: 'snowball-fight-3d', name: '雪球大战 3D', en: 'Snowball Fight 3D', desc: '企鹅们在捣乱，第一人称抓起雪球把它们一个个砸中！', tags: ['3D','射击','第一人称'], cat: '休闲', icon: '⛄', path: 'games/snowball-fight-3d/index.html' },
+    { id: 'kite-fly-3d', name: '风筝飞舞', en: 'Kite Fly', desc: '第一人称迎着风跑起来，让风筝穿过一个个立体彩色光环。', tags: ['3D','第一人称','收集'], cat: '休闲', icon: '🪁', path: 'games/kite-fly-3d/index.html' },
+    { id: 'maze-racer-3d', name: '迷宫竞速', en: 'Maze Racer', desc: '被丢进立体石头迷宫，第一人称争分夺秒找到蓝色出口。', tags: ['3D','迷宫','第一人称'], cat: '益智', icon: '🌀', path: 'games/maze-racer-3d/index.html' },
+    { id: 'volcano-escape-3d', name: '火山逃生 3D', en: 'Volcano Escape 3D', desc: '火山即将喷发，在立体险境中收集水晶，避开熔岩冲出重围。', tags: ['3D','逃生','躲避'], cat: '经典', icon: '🌋', path: 'games/volcano-escape-3d/index.html' },
+    { id: 'amusement-park-sim-3d', name: '游乐园大亨 3D', en: 'Amusement Park Tycoon 3D', desc: '第二视角亲手经营立体游乐园：售票、检票、开动摩天轮与滑梯、小吃补货、设备检修，12 天做成城市地标。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🎡', path: 'games/amusement-park-sim-3d/index.html', big: true },
+    { id: 'swimming-pool-sim-3d', name: '游泳馆大亨 3D', en: 'Swimming Pool Tycoon 3D', desc: '第二视角走进立体游泳馆：售票、救生巡泳、清洁水质、储物柜补给、小卖部上货，12 天做成全城人气水上乐园。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🏊', path: 'games/swimming-pool-sim-3d/index.html', big: true },
   ];
 
   global.YG_GAMES = G;
