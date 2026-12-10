@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>鱼缸奇遇 · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; background:#0d1f16; border-radius:12px; }
+.canvas-wrap { position:relative; }
+#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.74); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
+.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
+.act:active { background:rgba(163,230,53,.28); }
+.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:rgba(163,230,53,.85); font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1c13; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>鱼缸奇遇 <span>Fish Tank 3D</span></h1><p>第一人称潜入巨型立体鱼缸，给小鱼喂食收集珍珠，躲开水母。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>收集进度</span><b id="extra">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel"><div class="canvas-wrap">
+    <canvas id="cv" width="900" height="560"></canvas>
+    <div id="hudline">走进场景，用键盘或屏幕摇杆控制主角</div>
+<div class="cross">✛</div>
+    <div class="dpads">
+      <button class="dpad" id="mLeft">◀</button>
+      <button class="dpad" id="mFwd">▲</button>
+      <button class="dpad" id="mRight">▶</button>
+      <button class="dpad" id="mBack">▼</button>
+    </div>
+    <div class="ctrl">
+      <button class="act" id="mAct">E 交互 / 操作</button>
+      <button class="act" id="mJump">J 跳跃</button>
+    </div>
+    <div class="overlay" id="overlay">
+      <div class="big">🐠</div>
+      <h2 id="ovTitle">鱼缸奇遇</h2>
+      <p id="ovText">走进第一人称立体场景，用键盘或屏幕摇杆自由走动，靠近物品自动收集，躲开障碍，在限定时间内收满 14 个物品即可过关。拖动画面可转视角。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    </div>
+  </div></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走动，拖动画面转视角；手机用屏幕摇杆，点交互键可跳跃。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="../../assets/js/m3d.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
