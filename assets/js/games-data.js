@@ -608,6 +608,31 @@
     { id: 'shopping-mall-tycoon-3d', name: '购物中心大亨 3D', en: 'Shopping Mall Tycoon 3D', desc: '第二视角亲手经营立体购物中心：招商入驻、店铺装修、美食广场、影院放映、活动促销与客服中心，12 天做成城市人气商圈。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🏬', path: 'games/shopping-mall-tycoon-3d/index.html', big: true },
     { id: 'spaceport-tycoon-3d', name: '航天发射中心大亨 3D', en: 'Spaceport Tycoon 3D', desc: '第二视角亲手经营立体航天发射中心：火箭总装、燃料加注、发射塔调试、载荷测试、科研合作与商业发射签约，12 天做成区域航天港。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🚀', path: 'games/spaceport-tycoon-3d/index.html', big: true },
 
+
+    /* ===== 自动新增 20 款可走动 WebGL 3D 小游戏 + 2 款 3D 经营大游戏（第九批） ===== */
+    { id: 'comet-chase-3d', name: '彗星追逐', en: 'Comet Chase', desc: '登上立体太空站，追逐划过夜空的彗星收集能量星，躲开游荡的飞碟，限时收满即过关。', tags: ["3D", "收集", "科幻"], cat: '经典', icon: '☄️', path: 'games/comet-chase-3d/index.html' },
+    { id: 'satellite-repair-3d', name: '卫星维修', en: 'Satellite Repair', desc: '第一人称巡视立体卫星维修站，回收散落的水晶零件，避开失控的巡逻机器人。', tags: ["3D", "收集", "第一人称"], cat: '经典', icon: '🛰️', path: 'games/satellite-repair-3d/index.html' },
+    { id: 'whale-watch-3d', name: '观鲸之旅', en: 'Whale Watch', desc: '乘船行驶在立体海面，追踪成群的鲸鱼与鱼群，躲开漂来的水母，完成观鲸记录。', tags: ["3D", "收集", "海洋"], cat: '休闲', icon: '🐋', path: 'games/whale-watch-3d/index.html' },
+    { id: 'pearl-diver-3d', name: '深海采珠', en: 'Pearl Diver', desc: '潜入立体深海，采集闪闪发光的珍珠，小心四处漂动的毒水母，别被蜇到。', tags: ["3D", "收集", "海洋"], cat: '休闲', icon: '🫧', path: 'games/pearl-diver-3d/index.html' },
+    { id: 'greenhouse-tend-3d', name: '温室护理', en: 'Greenhouse Tend', desc: '走进立体温室，照料花草、收集绽放的花朵，赶走偷吃花蜜的蝙蝠。', tags: ["3D", "收集", "田园"], cat: '休闲', icon: '🌿', path: 'games/greenhouse-tend-3d/index.html' },
+    { id: 'sunflower-field-3d', name: '向日葵田', en: 'Sunflower Field', desc: '漫步金色立体向日葵田，采摘盛开的向日葵，躲开看守的稻草机器人。', tags: ["3D", "收集", "田园"], cat: '休闲', icon: '🌻', path: 'games/sunflower-field-3d/index.html' },
+    { id: 'street-sweeper-3d', name: '街道清扫', en: 'Street Sweeper', desc: '驾驶清扫车穿梭立体街道，收走散落的垃圾，注意避让来回行驶的车辆与机器人。', tags: ["3D", "收集", "街道"], cat: '休闲', icon: '🧹', path: 'games/street-sweeper-3d/index.html' },
+    { id: 'taxi-driver-3d', name: '出租车司机', en: 'Taxi Driver', desc: '驾驶出租车穿梭立体街区接送乘客，收下车费，别撞到来往车辆与行人。', tags: ["3D", "收集", "驾驶"], cat: '经典', icon: '🚕', path: 'games/taxi-driver-3d/index.html' },
+    { id: 'crosswalk-guard-3d', name: '斑马线引导', en: 'Crosswalk Guard', desc: '第一人称站在立体路口，护送行人安全过马路，躲开疾驰而来的车辆。', tags: ["3D", "第一人称", "交通"], cat: '休闲', icon: '🚸', path: 'games/crosswalk-guard-3d/index.html' },
+    { id: 'sushi-chef-3d', name: '寿司大厨', en: 'Sushi Chef', desc: '第一人称站进立体寿司后厨，取食材、捏寿司完成订单，躲开忙碌的厨房机器人。', tags: ["3D", "第一人称", "美食"], cat: '休闲', icon: '🍣', path: 'games/sushi-chef-3d/index.html' },
+    { id: 'bbq-grill-3d', name: '烧烤大师', en: 'BBQ Grill', desc: '在立体烧烤广场翻转烤串、收集订单，躲开四处乱飞打扰你的苍蝇。', tags: ["3D", "收集", "美食"], cat: '休闲', icon: '🍢', path: 'games/bbq-grill-3d/index.html' },
+    { id: 'coffee-brew-3d', name: '咖啡冲煮', en: 'Coffee Brew', desc: '第一人称走进立体咖啡馆，取咖啡豆、冲煮香浓咖啡完成订单，别撞到服务员。', tags: ["3D", "第一人称", "美食"], cat: '休闲', icon: '☕', path: 'games/coffee-brew-3d/index.html' },
+    { id: 'science-lab-3d', name: '科学实验室', en: 'Science Lab', desc: '第一人称巡视立体科学实验室，回收彩色试剂晶体，避开失控的实验机器人。', tags: ["3D", "第一人称", "科幻"], cat: '经典', icon: '🧪', path: 'games/science-lab-3d/index.html' },
+    { id: 'playground-3d', name: '校园操场', en: 'Playground', desc: '在立体校园操场收集飘落的气球与彩色星星，躲开调皮乱跑的小企鹅。', tags: ["3D", "收集", "校园"], cat: '休闲', icon: '🎈', path: 'games/playground-3d/index.html' },
+    { id: 'arcade-3d', name: '电玩城', en: 'Arcade', desc: '第一人称走进霓虹立体电玩城，收集散落的游戏币，躲开四处游走的机器人。', tags: ["3D", "第一人称", "娱乐"], cat: '经典', icon: '🕹️', path: 'games/arcade-3d/index.html' },
+    { id: 'karaoke-3d', name: '欢唱时光', en: 'Karaoke', desc: '在立体欢唱广场收集跳动的音符星星，躲开捣乱的暗夜蝙蝠。', tags: ["3D", "收集", "娱乐"], cat: '休闲', icon: '🎤', path: 'games/karaoke-3d/index.html' },
+    { id: 'ice-sculpture-3d', name: '冰雕艺术', en: 'Ice Sculpture', desc: '漫步晶莹的立体冰雕展，采集闪耀冰晶，躲开横冲直撞的企鹅。', tags: ["3D", "收集", "冰雪"], cat: '休闲', icon: '🧊', path: 'games/ice-sculpture-3d/index.html' },
+    { id: 'jungle-trek-3d', name: '丛林穿越', en: 'Jungle Trek', desc: '第一人称穿越立体热带丛林，采集珍稀宝石标本，躲开盘旋的蝙蝠群。', tags: ["3D", "第一人称", "探险"], cat: '经典', icon: '🌴', path: 'games/jungle-trek-3d/index.html' },
+    { id: 'temple-run-3d', name: '神庙探险', en: 'Temple Run', desc: '闯入立体古老神庙，搜寻埋藏的宝箱与文物，躲开守护古墓的蝙蝠群。', tags: ["3D", "收集", "探险"], cat: '经典', icon: '🛕', path: 'games/temple-run-3d/index.html' },
+    { id: 'ocean-cleanup-3d', name: '海洋清洁', en: 'Ocean Cleanup', desc: '驾船穿梭立体海面打捞漂浮垃圾，清理海洋，躲开有毒的水母群。', tags: ["3D", "收集", "环保"], cat: '休闲', icon: '🌊', path: 'games/ocean-cleanup-3d/index.html' },
+    { id: 'stadium-tycoon-3d', name: '体育场馆大亨 3D', en: 'Stadium Tycoon 3D', desc: '第二视角亲手经营立体体育场馆：售票、赛事举办、设施维护、餐饮售卖、安保巡逻与球迷互动，12 天做成城市运动地标。', tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: '经营', icon: '🏟️', path: 'games/stadium-tycoon-3d/index.html', big: true },
+    { id: 'subway-tycoon-3d', name: '地铁运营大亨 3D', en: 'Subway Tycoon 3D', desc: '第二视角亲手经营立体地铁站：票务服务、列车调度、站台维护、安检服务、商业零售与乘客关怀，12 天做成城市通勤枢纽。', tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: '经营', icon: '🚇', path: 'games/subway-tycoon-3d/index.html', big: true },
+
   ];
 
   global.YG_GAMES = G;
