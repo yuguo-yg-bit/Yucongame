@@ -1,65 +1,79 @@
 (function () {
   'use strict';
-  var ID = 'chocolate-factory-3d';
-  var C = {
-    id: ID,
-    mode: 'third',
-    ground: '#3a2a22',
-    playerColor: '#f4c95d',
-    size: 22.0,
-    start: [0.0, 14.0],
-    speed: 5.0,
-    jump: false,
-    goal: 0,
-    timeLimit: 0,
-    camDist: 6.4,
-    build: function (g) {
-      var i,a,st,x,z;
-      var seed = 3011;
-      function rnd(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; }
-      st=function(model,x,z,name,color){var o=g.prop(model,x,z,{interact:true,radius:2.9,s:1.1,name:name,color:color});o.cool=0;return o;};
-      st('crate',-10,14,'采购可可豆','#8a6236');
-      st('machine',0,15,'研磨精炼','#427a5c');
-      st('oven',10,14,'浇筑成型','#6a4a3a');
-      st('cashier',-12,4,'冷却包装','#2f6a4a');
-      st('sink',12,4,'品质质检','#6d8a78');
-      st('counter',0,-14,'发货出库','#2f6a4a');
-      for(i=0;i<12;i++){ x=(rnd()*2-1)*20.0; z=(rnd()*2-1)*20.0; if(Math.hypot(x-0.0,z-14.0)<3.2){continue;} g.prop('machine',x,z,{"color": "#6a4a3a"}); }
-      for(i=0;i<10;i++){ x=(rnd()*2-1)*20.0; z=(rnd()*2-1)*20.0; if(Math.hypot(x-0.0,z-14.0)<3.2){continue;} g.prop('barrel',x,z,{"color": "#8a6236"}); }
-      for(i=0;i<6;i++){ x=(rnd()*2-1)*20.0; z=(rnd()*2-1)*20.0; if(Math.hypot(x-0.0,z-14.0)<3.2){continue;} g.prop('shelf',x,z,{}); }
-      for(i=0;i<6;i++){ x=(rnd()*2-1)*20.0; z=(rnd()*2-1)*20.0; if(Math.hypot(x-0.0,z-14.0)<3.2){continue;} g.prop('oven',x,z,{}); }
-      for(i=0;i<6;i++){ x=(rnd()*2-1)*20.0; z=(rnd()*2-1)*20.0; if(Math.hypot(x-0.0,z-14.0)<3.2){continue;} g.prop('lamp',x,z,{"color": "#f4c95d"}); }
-      for(i=0;i<4;i++){ x=(rnd()*2-1)*20.0; z=(rnd()*2-1)*20.0; if(Math.hypot(x-0.0,z-14.0)<3.2){continue;} g.prop('building',x,z,{"color": "#5a3a2a", "h": 3.2}); }
-      for(i=0;i<8;i++){var a=i/8*Math.PI*2; g.enemy('character',Math.cos(a)*9.6,Math.sin(a)*8.0,{color:["#f4c95d", "#f472b6", "#a3e635"][i%3],speed:1.1,r:.6,kind:'patrol',bx:Math.cos(a+1.5)*12.0,bz:Math.sin(a+1.5)*10.4}); }
-    },
-    sim: { days: 12, dayLength: 60, cash: 1300, rent: 90, rep: 50 },
-    extraText: function (g) { return '¥'+g.cash; },
-    update: function (g, dt) {
-      g.props.forEach(function(o){ if(o.cool>0) o.cool-=dt; });
-    },
-    onInteract: function (g, o) {
-      var cash=0,pt=0,msg='';
-      if(o.name==='采购可可豆'){if(o.cool>0){g.showMsg('采购可可豆冷却中 '+Math.ceil(o.cool)+'s');return;}cash=50;pt=8;o.cool=0;msg='采购一批可可豆';}
-      else if(o.name==='研磨精炼'){if(o.cool>0){g.showMsg('研磨精炼冷却中 '+Math.ceil(o.cool)+'s');return;}cash=85;pt=13;o.cool=6;msg='完成一轮研磨精炼';}
-      else if(o.name==='浇筑成型'){if(o.cool>0){g.showMsg('浇筑成型冷却中 '+Math.ceil(o.cool)+'s');return;}cash=90;pt=14;o.cool=7;msg='浇筑一批巧克力';}
-      else if(o.name==='冷却包装'){if(o.cool>0){g.showMsg('冷却包装冷却中 '+Math.ceil(o.cool)+'s');return;}cash=70;pt=11;o.cool=5;msg='包装一批巧克力';}
-      else if(o.name==='品质质检'){if(o.cool>0){g.showMsg('品质质检冷却中 '+Math.ceil(o.cool)+'s');return;}cash=45;pt=9;o.cool=4;msg='完成品质质检';}
-      else if(o.name==='发货出库'){if(o.cool>0){g.showMsg('发货出库冷却中 '+Math.ceil(o.cool)+'s');return;}cash=100;pt=16;o.cool=8;msg='发出一批订单';}
-      else { cash=20;pt=4;msg='日常维护'; }
-      g.cash+=cash; g.addScore(pt); g.rep=Math.min(100,g.rep+1);
-      g.showMsg(msg+'  +¥'+cash+'  +'+pt+'分');
-      if(window.YG)YG.good();
-    },
-    onHit: function (g) { g.showMsg('注意来往人员，注意安全'); },
-    onDayEnd: function (g) {
-      var bonus=Math.round(g.cash*.03+g.rep*.6);
-      g.addScore(bonus); g.showMsg('今日结算 +'+bonus+'分');
-    },
-    onNewDay: function (g) {
-      g.props.forEach(function(o){ o.cool=0; });
-      var a=Math.random()*Math.PI*2;
-      g.enemy('character',Math.cos(a)*7,Math.sin(a)*6,{color:'#a3e635',speed:1.1,r:.6,kind:'patrol',bx:Math.cos(a+1.2)*8,bz:Math.sin(a+1.2)*7});
-    },
-  };
-  new M3D.Runner(C);
+  /* 巧克力工厂大亨 3D · 可可帝国 —— 真实生产链 + 行情博弈 + 成长解锁 */
+  new Tycoon3D({
+    id: 'chocolate-factory-3d',
+    title: '巧克力工厂大亨 3D',
+    seed: 4242,
+    world: { mode: 'third', ground: '#3b2b22', playerColor: '#ffd9a8', size: 20, start: [0, 15], camDist: 6.6, fogStart: 30, fogEnd: 90 },
+    sim: { days: 12, dayLength: 70, cash: 1500, rent: 120, rep: 50 },
+
+    // 资源：原料(买) → 中间品 → 成品(卖)
+    res: [
+      { key: 'cocoa', name: '可可豆', ico: '🫘', base: 8 },
+      { key: 'sugar', name: '糖',     ico: '🍬', base: 4 },
+      { key: 'milk',  name: '牛奶',   ico: '🥛', base: 6 },
+      { key: 'nibs',  name: '可可碎', ico: '🟤', base: 0, buy: false },
+      { key: 'paste', name: '可可浆', ico: '🍥', base: 0, buy: false },
+      { key: 'bar',   name: '巧克力块', ico: '🍫', base: 26, sell: true },
+      { key: 'gift',  name: '礼盒巧克力', ico: '🎁', base: 68, sell: true }
+    ],
+    startInv: { cocoa: 6, sugar: 4, milk: 3 },
+
+    // 工位 = 生产链节点（走过去按 E 加工）
+    stations: [
+      { key: 'roast',  name: '烘焙炉',   model: 'oven',    x: -7, z: -7, color: '#a16207', s: 1.25, in: { cocoa: 2 },             out: { nibs: 2 },  cd: 2.4, equip: 'roast',  score: 6 },
+      { key: 'grind',  name: '研磨机',   model: 'machine', x:  0, z: -9, color: '#78716c', s: 1.3,  in: { nibs: 2, sugar: 1 },    out: { paste: 2 }, cd: 2.2, equip: 'grind',  score: 7 },
+      { key: 'refine', name: '精炼机',   model: 'machine', x:  7, z: -7, color: '#b45309', s: 1.3,  in: { paste: 2, milk: 1 },    out: { bar: 2 },   cd: 2.6, equip: 'refine', score: 9 },
+      { key: 'pack',   name: '包装台',   model: 'counter', x: -8, z:  2, color: '#be123c', s: 1.2,  in: { bar: 2 },              out: { gift: 1 },  cd: 2.2, equip: 'pack',   score: 8, reqResearch: 'giftbox' }
+    ],
+
+    equipList: [
+      { key: 'roast',  name: '烘焙炉',  ico: '🔥', cost: 120, max: 4 },
+      { key: 'grind',  name: '研磨机',  ico: '⚙️', cost: 160, max: 4 },
+      { key: 'refine', name: '精炼机',  ico: '🥣', cost: 220, max: 4 },
+      { key: 'pack',   name: '包装台',  ico: '🎀', cost: 180, max: 4 }
+    ],
+    equipGain: 0.35,
+
+    researchList: [
+      { key: 'giftbox',    name: '礼盒工艺', ico: '🎁', cost: 500,  desc: '解锁包装工位' },
+      { key: 'conching',   name: '精研工艺', ico: '✨', cost: 700,  yield: 0.15 },
+      { key: 'branding',   name: '品牌营销', ico: '📣', cost: 900,  price: { bar: 1.25, gift: 1.25 }, req: 'conching' },
+      { key: 'automation', name: '自动化产线', ico: '🤖', cost: 1300, yield: 0.25, req: 'branding' }
+    ],
+
+    quota: { base: 180, grow: 55, bonus: 90, boss: 400 },
+    maxWorkers: 3, hireCost: 240, workerWage: 35,
+    spoilRes: 'bar', hazards: 3, hazardColor: '#cbd5e1',
+    decorCount: 18, decorModels: ['tree', 'barrel', 'lamp', 'crate'], decorColors: ['#1f7a43', '#8a6236', '#f4c95d', '#a16207'],
+    bonusModel: 'coin', bonusRes: null,
+
+    phases: [
+      { p: 1, day: 1,  name: '手工作坊' },
+      { p: 2, day: 4,  name: '标准车间' },
+      { p: 3, day: 8,  name: '精品工坊', research: 'giftbox', desc: '礼盒产线投产' },
+      { p: 4, day: 11, name: '可可帝国', research: 'automation', desc: '全自动化生产' }
+    ],
+
+    events: [
+      { text: '节日订单暴增！今日巧克力售价走高', priceMul: { bar: 1.3, gift: 1.3 } },
+      { text: '供应商让利促销，现金 +¥150', cash: 150 },
+      { text: '锅炉过热，全员疲劳 +20', fatigue: 20 },
+      { text: '网红探店直播，礼盒热卖售价 +40%', priceMul: { gift: 1.4 } },
+      { text: '质检抽检通过，品牌现金奖励 +¥100', cash: 100 },
+      { text: '设备小故障，维修支出 −¥120', cash: -120 }
+    ],
+
+    achievements: [
+      { key: 'first',  name: '首批生产', ico: '🍫', desc: '累计产出 10 件', test: function (s) { return s.totalProduced >= 10; } },
+      { key: 'seller', name: '出货达人', ico: '📤', desc: '累计出售 20 件', test: function (s) { return s.totalSold >= 20; } },
+      { key: 'rich',   name: '日营收破500', ico: '💰', desc: '单日营收 ≥500', test: function (s) { return s.maxDayRev >= 500; } },
+      { key: 'tech',   name: '研发全开', ico: '🔬', desc: '完成全部 4 项研发', test: function (s) { return Object.keys(s.research).length >= 4; } },
+      { key: 'staff',  name: '员工满员', ico: '👷', desc: '雇佣 3 名员工', test: function (s) { return s.workers >= 3; } },
+      { key: 'fame',   name: '口碑大师', ico: '⭐', desc: '口碑达到 90', test: function (s, g) { return g.rep >= 90; } },
+      { key: 'empire', name: '可可帝国', ico: '👑', desc: '进入阶段 4', test: function (s) { return s.phase >= 4; } },
+      { key: 'boss',   name: '终局大单', ico: '🏆', desc: '第 12 天达成终局配额', test: function (s) { return s.day >= 12 && s.today.rev >= s.quota; } }
+    ]
+  });
 })();

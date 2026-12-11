@@ -1,65 +1,74 @@
 (function () {
   'use strict';
-  var ID = 'harbor-tycoon-3d';
-  var C = {
-    id: ID,
-    mode: 'third',
-    ground: '#2b3a42',
-    playerColor: '#f4c95d',
-    size: 22.0,
-    start: [0.0, 14.0],
-    speed: 5.0,
-    jump: false,
-    goal: 0,
-    timeLimit: 0,
-    camDist: 6.4,
-    build: function (g) {
-      var i,a,st,x,z;
-      var seed = 3001;
-      function rnd(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; }
-      st=function(model,x,z,name,color){var o=g.prop(model,x,z,{interact:true,radius:2.9,s:1.1,name:name,color:color});o.cool=0;return o;};
-      st('cashier',-10,14,'码头售票','#2f6a4a');
-      st('crate',0,15,'集装箱装卸','#8a6236');
-      st('machine',10,14,'吊机吊运','#427a5c');
-      st('shelf',-12,4,'仓储入库','#7a5a3c');
-      st('barrel',12,4,'船舶补给','#3f7f5f');
-      st('sign',0,-14,'通关查验','#1f6b45');
-      for(i=0;i<4;i++){ x=(rnd()*2-1)*20.0; z=(rnd()*2-1)*20.0; if(Math.hypot(x-0.0,z-14.0)<3.2){continue;} g.prop('water',x,z,{"w": 12, "d": 12, "color": "#1e5a78"}); }
-      for(i=0;i<10;i++){ x=(rnd()*2-1)*20.0; z=(rnd()*2-1)*20.0; if(Math.hypot(x-0.0,z-14.0)<3.2){continue;} g.prop('crate',x,z,{}); }
-      for(i=0;i<8;i++){ x=(rnd()*2-1)*20.0; z=(rnd()*2-1)*20.0; if(Math.hypot(x-0.0,z-14.0)<3.2){continue;} g.prop('barrel',x,z,{}); }
-      for(i=0;i<6;i++){ x=(rnd()*2-1)*20.0; z=(rnd()*2-1)*20.0; if(Math.hypot(x-0.0,z-14.0)<3.2){continue;} g.prop('building',x,z,{"color": "#3a5a6a", "h": 3.5}); }
-      for(i=0;i<6;i++){ x=(rnd()*2-1)*20.0; z=(rnd()*2-1)*20.0; if(Math.hypot(x-0.0,z-14.0)<3.2){continue;} g.prop('lamp',x,z,{"color": "#f4c95d"}); }
-      for(i=0;i<4;i++){ x=(rnd()*2-1)*20.0; z=(rnd()*2-1)*20.0; if(Math.hypot(x-0.0,z-14.0)<3.2){continue;} g.prop('car',x,z,{"color": "#e05a5a"}); }
-      for(i=0;i<8;i++){var a=i/8*Math.PI*2; g.enemy('character',Math.cos(a)*9.6,Math.sin(a)*8.0,{color:["#7dd3fc", "#a3e635", "#f4c95d"][i%3],speed:1.1,r:.6,kind:'patrol',bx:Math.cos(a+1.5)*12.0,bz:Math.sin(a+1.5)*10.4}); }
-    },
-    sim: { days: 12, dayLength: 60, cash: 1200, rent: 95, rep: 50 },
-    extraText: function (g) { return '¥'+g.cash; },
-    update: function (g, dt) {
-      g.props.forEach(function(o){ if(o.cool>0) o.cool-=dt; });
-    },
-    onInteract: function (g, o) {
-      var cash=0,pt=0,msg='';
-      if(o.name==='码头售票'){if(o.cool>0){g.showMsg('码头售票冷却中 '+Math.ceil(o.cool)+'s');return;}cash=45;pt=8;o.cool=0;msg='售出一张船票';}
-      else if(o.name==='集装箱装卸'){if(o.cool>0){g.showMsg('集装箱装卸冷却中 '+Math.ceil(o.cool)+'s');return;}cash=80;pt=12;o.cool=6;msg='装卸一组集装箱';}
-      else if(o.name==='吊机吊运'){if(o.cool>0){g.showMsg('吊机吊运冷却中 '+Math.ceil(o.cool)+'s');return;}cash=95;pt=14;o.cool=7;msg='吊机完成一次吊运';}
-      else if(o.name==='仓储入库'){if(o.cool>0){g.showMsg('仓储入库冷却中 '+Math.ceil(o.cool)+'s');return;}cash=55;pt=10;o.cool=5;msg='货物入库完成';}
-      else if(o.name==='船舶补给'){if(o.cool>0){g.showMsg('船舶补给冷却中 '+Math.ceil(o.cool)+'s');return;}cash=70;pt=11;o.cool=6;msg='一艘船补给完毕';}
-      else if(o.name==='通关查验'){if(o.cool>0){g.showMsg('通关查验冷却中 '+Math.ceil(o.cool)+'s');return;}cash=40;pt=9;o.cool=4;msg='完成一次通关查验';}
-      else { cash=20;pt=4;msg='日常维护'; }
-      g.cash+=cash; g.addScore(pt); g.rep=Math.min(100,g.rep+1);
-      g.showMsg(msg+'  +¥'+cash+'  +'+pt+'分');
-      if(window.YG)YG.good();
-    },
-    onHit: function (g) { g.showMsg('注意来往人员，注意安全'); },
-    onDayEnd: function (g) {
-      var bonus=Math.round(g.cash*.03+g.rep*.6);
-      g.addScore(bonus); g.showMsg('今日结算 +'+bonus+'分');
-    },
-    onNewDay: function (g) {
-      g.props.forEach(function(o){ o.cool=0; });
-      var a=Math.random()*Math.PI*2;
-      g.enemy('character',Math.cos(a)*7,Math.sin(a)*6,{color:'#a3e635',speed:1.1,r:.6,kind:'patrol',bx:Math.cos(a+1.2)*8,bz:Math.sin(a+1.2)*7});
-    },
-  };
-  new M3D.Runner(C);
+  /* 港口码头大亨 3D · 深水大港 —— 货物流 + 瓶颈管理 + 行情博弈 */
+  new Tycoon3D({
+    id: 'harbor-tycoon-3d',
+    title: '港口码头大亨 3D',
+    seed: 5150,
+    world: { mode: 'third', ground: '#12333f', playerColor: '#7dd3fc', size: 20, start: [0, 15], camDist: 6.8, fogStart: 30, fogEnd: 92 },
+    sim: { days: 12, dayLength: 70, cash: 2000, rent: 150, rep: 50 },
+
+    res: [
+      { key: 'slot',    name: '到港舱位', ico: '🚢', base: 10 },
+      { key: 'cntr',    name: '集装箱',   ico: '📦', base: 0, buy: false },
+      { key: 'stack',   name: '堆存箱',   ico: '🏗️', base: 0, buy: false },
+      { key: 'waybill', name: '发运单',   ico: '🚚', base: 30, sell: true },
+      { key: 'cold',    name: '冷链箱',   ico: '❄️', base: 72, sell: true }
+    ],
+    startInv: { slot: 8 },
+
+    stations: [
+      { key: 'crane',  name: '岸桥卸货', model: 'crane',   x: -7, z: -8, color: '#0e7490', s: 1.35, in: { slot: 1 },      out: { cntr: 2 },   cd: 2.3, equip: 'crane',  score: 7 },
+      { key: 'yard',   name: '堆场堆存', model: 'shelf',   x:  6, z: -8, color: '#b45309', s: 1.3,  in: { cntr: 2 },      out: { stack: 2 },  cd: 2.2, equip: 'yard',   score: 7 },
+      { key: 'truck',  name: '装车发运', model: 'car',     x:  8, z:  3, color: '#1d4ed8', s: 1.2,  in: { stack: 2 },     out: { waybill: 2 },cd: 2.5, equip: 'truck',  score: 9 },
+      { key: 'coldcar',name: '冷链装车', model: 'car',     x: -8, z:  3, color: '#0891b2', s: 1.2,  in: { stack: 2 },     out: { cold: 1 },   cd: 2.6, equip: 'truck',  score: 10, reqResearch: 'coldchain' }
+    ],
+
+    equipList: [
+      { key: 'crane', name: '岸桥',   ico: '🏗️', cost: 180, max: 4 },
+      { key: 'yard',  name: '堆场',   ico: '📚', cost: 160, max: 4 },
+      { key: 'truck', name: '车队',   ico: '🚛', cost: 220, max: 4 }
+    ],
+    equipGain: 0.35,
+
+    researchList: [
+      { key: 'coldchain',   name: '冷链物流', ico: '❄️', cost: 500,  desc: '解锁冷链装车(高价)' },
+      { key: 'inspect',     name: '智能查验', ico: '🔍', cost: 650,  yield: 0.12 },
+      { key: 'auto',        name: '自动化码头', ico: '🤖', cost: 900,  yield: 0.22, req: 'inspect' },
+      { key: 'deepberth',   name: '深水泊位', ico: '⚓', cost: 1300, price: { waybill: 1.2, cold: 1.25 }, req: 'coldchain' }
+    ],
+
+    quota: { base: 220, grow: 62, bonus: 100, boss: 500 },
+    maxWorkers: 3, hireCost: 260, workerWage: 40,
+    spoilRes: 'waybill', hazards: 4, hazardColor: '#facc15',
+    decorCount: 16, decorModels: ['crate', 'barrel', 'lamp', 'building'], decorColors: ['#8a6236', '#334155', '#f4c95d', '#1e3a5f'],
+    bonusModel: 'coin', bonusRes: null,
+
+    phases: [
+      { p: 1, day: 1,  name: '小码头' },
+      { p: 2, day: 4,  name: '内河港' },
+      { p: 3, day: 8,  name: '深水港', research: 'coldchain', desc: '冷链航线开通' },
+      { p: 4, day: 11, name: '国际枢纽', research: 'deepberth', desc: '深水泊位投用' }
+    ],
+
+    events: [
+      { text: '外贸旺季！发运运价上涨', priceMul: { waybill: 1.3, cold: 1.25 } },
+      { text: '航司返点，现金 +¥180', cash: 180 },
+      { text: '台风预警，作业疲劳 +20', fatigue: 20 },
+      { text: '生鲜订单激增，冷链箱售价 +45%', priceMul: { cold: 1.45 } },
+      { text: '通关绿色通道奖励 +¥120', cash: 120 },
+      { text: '油价上涨，运营成本 −¥130', cash: -130 }
+    ],
+
+    achievements: [
+      { key: 'first',  name: '首柜卸货', ico: '📦', desc: '累计产出 10 件', test: function (s) { return s.totalProduced >= 10; } },
+      { key: 'seller', name: '发运能手', ico: '🚚', desc: '累计发运 20 单', test: function (s) { return s.totalSold >= 20; } },
+      { key: 'rich',   name: '日营收破600', ico: '💰', desc: '单日营收 ≥600', test: function (s) { return s.maxDayRev >= 600; } },
+      { key: 'tech',   name: '研发全开', ico: '🔬', desc: '完成全部 4 项研发', test: function (s) { return Object.keys(s.research).length >= 4; } },
+      { key: 'staff',  name: '车队满员', ico: '👷', desc: '雇佣 3 名员工', test: function (s) { return s.workers >= 3; } },
+      { key: 'fame',   name: '口碑大师', ico: '⭐', desc: '口碑达到 90', test: function (s, g) { return g.rep >= 90; } },
+      { key: 'hub',    name: '国际枢纽', ico: '🌐', desc: '进入阶段 4', test: function (s) { return s.phase >= 4; } },
+      { key: 'boss',   name: '超级货轮', ico: '🏆', desc: '第 12 天达成终局配额', test: function (s) { return s.day >= 12 && s.today.rev >= s.quota; } }
+    ]
+  });
 })();
