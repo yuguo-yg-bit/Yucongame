@@ -559,6 +559,30 @@
     { id: 'bakery-worker-3d', name: '面包出炉', en: 'Bakery Worker 3D', desc: '第一人称走进立体面包房，端出刚烤好的面包收集订单，小心别撞到忙碌的烤箱机器人。', tags: ['3D', '第一人称', '甜品'], cat: '休闲', icon: '🥐', path: 'games/bakery-worker-3d/index.html' },
     { id: 'car-factory-tycoon-3d', name: '汽车制造厂大亨 3D', en: 'Car Factory Tycoon 3D', desc: '第二视角亲手经营立体汽车制造厂：冲压车间、车身焊接、喷漆涂装、总装线、质检下线与整车交付，12 天做成全城车企标杆。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🏭', path: 'games/car-factory-tycoon-3d/index.html', big: true },
     { id: 'pharma-factory-tycoon-3d', name: '制药厂大亨 3D', en: 'Pharma Factory Tycoon 3D', desc: '第二视角亲手经营立体制药厂：原料入库、合成反应、提纯结晶、压片成型、包装贴标与质检发货，12 天做成信赖的制药企业。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '💊', path: 'games/pharma-factory-tycoon-3d/index.html', big: true },
+
+    /* ===== 自动新增 20 款可走动 WebGL 3D 小游戏 + 2 款 3D 经营大游戏（第七批） ===== */
+    { id: 'grocery-run-3d', name: '超市抢购', en: 'Grocery Run 3D', desc: '第一人称穿梭立体超市，推着购物车抢购货架上的商品，躲开乱窜的理货机器人，60 秒装满购物车。', tags: ['3D', '第一人称', '收集'], cat: '休闲', icon: '🛒', path: 'games/grocery-run-3d/index.html' },
+    { id: 'dog-walk-3d', name: '遛狗公园', en: 'Dog Walk 3D', desc: '第三人称漫步立体公园，捡起散落的狗骨头投喂小狗，避开四处乱跑的大狗，做最受欢迎的铲屎官。', tags: ['3D', '收集', '公园'], cat: '休闲', icon: '🐕', path: 'games/dog-walk-3d/index.html' },
+    { id: 'flower-delivery-3d', name: '鲜花速递', en: 'Flower Delivery 3D', desc: '骑着小车穿梭立体街区，把新鲜花束送到指定花瓶，躲开匆忙的行人，限时完成一整天的订单。', tags: ['3D', '收集', '送货'], cat: '休闲', icon: '💐', path: 'games/flower-delivery-3d/index.html' },
+    { id: 'noodle-delivery-3d', name: '拉面速递', en: 'Noodle Rush 3D', desc: '端着热腾腾的拉面穿过立体美食街，把面送到顾客桌上，别撞翻餐桌或撞上送餐机器人，趁热送达。', tags: ['3D', '收集', '跑动'], cat: '休闲', icon: '🍜', path: 'games/noodle-delivery-3d/index.html' },
+    { id: 'toy-pick-3d', name: '玩具拾趣', en: 'Toy Pick 3D', desc: '走进五彩立体玩具乐园，收集散落的玩具星星，躲开横冲直撞的玩具机器人，装满你的玩具箱。', tags: ['3D', '收集', '乐园'], cat: '休闲', icon: '🧸', path: 'games/toy-pick-3d/index.html' },
+    { id: 'gift-wrap-3d', name: '礼物工坊', en: 'Gift Wrap 3D', desc: '第一人称走进圣诞礼物工坊，快速点击包装好的礼物盒打上蝴蝶结，手速越快得分越高，60 秒冲刺。', tags: ['3D', '第一人称', '手速'], cat: '休闲', icon: '🎁', path: 'games/gift-wrap-3d/index.html' },
+    { id: 'fish-market-3d', name: '鱼市分拣', en: 'Fish Market 3D', desc: '在立体海鲜市场里分拣活蹦乱跳的鲜鱼，躲开滑溜溜的水母和送货机器人，把鱼货收进筐里换金币。', tags: ['3D', '收集', '市集'], cat: '休闲', icon: '🐟', path: 'games/fish-market-3d/index.html' },
+    { id: 'pharmacy-helper-3d', name: '药房配药', en: 'Pharmacy Helper 3D', desc: '第一人称站进立体药房，按处方抓取正确的药瓶与药盒，避开忙碌的配药机器人，争分夺秒配齐订单。', tags: ['3D', '第一人称', '收集'], cat: '休闲', icon: '💊', path: 'games/pharmacy-helper-3d/index.html' },
+    { id: 'book-shelf-3d', name: '图书归位', en: 'Book Shelf 3D', desc: '在立体图书馆的书架迷宫间归位散落的图书，躲开来回移动的书车，做一名手脚麻利的管理员。', tags: ['3D', '收集', '阅读'], cat: '休闲', icon: '📚', path: 'games/book-shelf-3d/index.html' },
+    { id: 'station-guard-3d', name: '车站安检', en: 'Station Guard 3D', desc: '第一人称化身车站安检员，快速点击出现的可疑行李进行检查，别放过危险品，60 秒守住安全关。', tags: ['3D', '第一人称', '反应'], cat: '经典', icon: '🚨', path: 'games/station-guard-3d/index.html' },
+    { id: 'kitchen-chef-3d', name: '后厨大厨', en: 'Kitchen Chef 3D', desc: '在立体餐厅后厨收集食材、端出料理，躲开忙碌的烤箱与送菜机器人，60 秒满足更多食客订单。', tags: ['3D', '收集', '厨房'], cat: '休闲', icon: '👨‍🍳', path: 'games/kitchen-chef-3d/index.html' },
+    { id: 'coin-vault-3d', name: '金库夺宝', en: 'Coin Vault 3D', desc: '潜入立体金库，第一人称疯狂收集散落的金币与宝石，躲开巡逻的机械守卫，60 秒卷走最多财富。', tags: ['3D', '第一人称', '夺宝'], cat: '经典', icon: '💰', path: 'games/coin-vault-3d/index.html' },
+    { id: 'arrow-range-3d', name: '射箭场', en: 'Arrow Range 3D', desc: '第一人称站在立体射箭场，瞄准不断出现的环形箭靶射击，命中越准得分越高，60 秒刷新纪录。', tags: ['3D', '第一人称', '射击'], cat: '经典', icon: '🏹', path: 'games/arrow-range-3d/index.html' },
+    { id: 'bubble-blast-3d', name: '泡泡大作战', en: 'Bubble Blast 3D', desc: '第一人称走进梦幻泡泡房，快速戳破满天飞舞的彩色泡泡，越戳越爽，60 秒挑战你的手速极限。', tags: ['3D', '第一人称', '手速'], cat: '休闲', icon: '🫧', path: 'games/bubble-blast-3d/index.html' },
+    { id: 'monster-hunt-3d', name: '怪兽猎手', en: 'Monster Hunt 3D', desc: '第一人称深入立体暗夜森林，瞄准出没的小怪兽与蝙蝠射击，别让它们靠近，60 秒守住阵地。', tags: ['3D', '第一人称', '射击'], cat: '经典', icon: '👾', path: 'games/monster-hunt-3d/index.html' },
+    { id: 'traffic-cop-3d', name: '交通指挥', en: 'Traffic Cop 3D', desc: '站在立体十字路口中央，收集乱穿马路的行人并引导他们到安全区，躲开疾驰而来的车辆。', tags: ['3D', '收集', '交通'], cat: '休闲', icon: '👮', path: 'games/traffic-cop-3d/index.html' },
+    { id: 'helicopter-pilot-3d', name: '直升机救援', en: 'Helicopter Rescue 3D', desc: '驾驶立体直升机在灾区上空悬停，放下救援绳索接起被困人员，避开乱流的信号塔与无人机。', tags: ['3D', '收集', '救援'], cat: '休闲', icon: '🚁', path: 'games/helicopter-pilot-3d/index.html' },
+    { id: 'speedboat-3d', name: '快艇竞速', en: 'Speedboat Race 3D', desc: '驾驶立体快艇在碧蓝水面飞驰，穿越沿途的浮标与检查点，躲开露出水面的礁石，冲向终点。', tags: ['3D', '收集', '竞速'], cat: '经典', icon: '🚤', path: 'games/speedboat-3d/index.html' },
+    { id: 'vineyard-3d', name: '葡萄园采摘', en: 'Vineyard 3D', desc: '走进阳光下的立体葡萄园，采摘一串串紫红葡萄装满竹篓，躲开看守的稻草人，做最棒的采摘工。', tags: ['3D', '收集', '田园'], cat: '休闲', icon: '🍇', path: 'games/vineyard-3d/index.html' },
+    { id: 'bird-feed-3d', name: '喂鸟乐园', en: 'Bird Feed 3D', desc: '在立体花园里撒下鸟食，吸引成群的小鸟前来觅食，躲开偷吃的蝙蝠，看谁能引来最多的鸟儿。', tags: ['3D', '收集', '花园'], cat: '休闲', icon: '🐦', path: 'games/bird-feed-3d/index.html' },
+    { id: 'data-center-tycoon-3d', name: '数据中心大亨 3D', en: 'Data Center Tycoon 3D', desc: '第二视角亲手经营立体数据中心：机柜上架、散热调控、电力扩容、网络安全、客户服务与云计算调度，12 天做成区域算力枢纽。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🖥️', path: 'games/data-center-tycoon-3d/index.html', big: true },
+    { id: 'film-studio-tycoon-3d', name: '影视基地大亨 3D', en: 'Film Studio Tycoon 3D', desc: '第二视角亲手经营立体影视基地：搭景布光、演员试镜、开机拍摄、后期剪辑、宣发造势与院线发行，12 天拍出爆款大片。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🎬', path: 'games/film-studio-tycoon-3d/index.html', big: true },
   ];
 
   global.YG_GAMES = G;
