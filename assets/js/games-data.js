@@ -535,6 +535,30 @@
     { id: 'logistics-hub-3d', name: '物流中心大亨 3D', en: 'Logistics Hub Tycoon 3D', desc: '第二视角亲手经营立体物流中心：包裹收件、智能分拣、装车发运、客户下单、路线调度与仓储入库，12天做成区域物流枢纽。', tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: '经营', icon: '📦', path: 'games/logistics-hub-3d/index.html', big: true },
     { id: 'ice-cream-tycoon-3d', name: '冰淇淋大亨 3D', en: 'Ice Cream Tycoon 3D', desc: '第二视角经营立体冰淇淋王国：原料采购、冰淇淋制作、冷冻成型、门店售卖、新品推广与外卖配送，12天做成全城甜蜜品牌。', tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: '经营', icon: '🍨', path: 'games/ice-cream-tycoon-3d/index.html', big: true },
 
+
+    /* ===== 自动新增 20 款可走动 WebGL 3D 小游戏 + 2 款 3D 经营大游戏（第六批） ===== */
+    { id: 'pyramid-tomb-3d', name: '金字塔探宝', en: 'Pyramid Tomb 3D', desc: '第一人称闯入立体金字塔古墓，刷开尘封的文物，避开游荡的木乃伊守卫，60 秒内带走最多宝藏。', tags: ['3D', '第一人称', '探险'], cat: '休闲', icon: '🏺', path: 'games/pyramid-tomb-3d/index.html' },
+    { id: 'tea-garden-3d', name: '茶园采茶', en: 'Tea Garden 3D', desc: '走进层层叠叠的立体茶园，采摘最嫩的茶芽，别惊动看守的稻草人，限时收满一篓好茶。', tags: ['3D', '收集', '田园'], cat: '休闲', icon: '🍃', path: 'games/tea-garden-3d/index.html' },
+    { id: 'dairy-farm-3d', name: '牧场挤奶', en: 'Dairy Farm 3D', desc: '在立体牧场里给奶牛挤奶、收集新鲜奶瓶，动作要快，还要躲开横冲直撞的公牛。', tags: ['3D', '收集', '农场'], cat: '休闲', icon: '🥛', path: 'games/dairy-farm-3d/index.html' },
+    { id: 'parcel-run-3d', name: '快递分拣', en: 'Parcel Runner 3D', desc: '化身立体仓库的分拣员，抱着包裹穿梭货架，避开来回行驶的叉车，把快件送上传送带。', tags: ['3D', '跑动', '分拣'], cat: '休闲', icon: '📦', path: 'games/parcel-run-3d/index.html' },
+    { id: 'archaeology-dig-3d', name: '考古挖掘', en: 'Archaeology Dig 3D', desc: '第一人称走进立体考古现场，挥动刷子挖出埋藏的化石与陶片，留意随时可能塌方的坑壁。', tags: ['3D', '第一人称', '考古'], cat: '休闲', icon: '🦴', path: 'games/archaeology-dig-3d/index.html' },
+    { id: 'forklift-driver-3d', name: '叉车司机', en: 'Forklift Driver 3D', desc: '第三人称驾驶叉车在立体仓库里搬运货物，稳稳叉起货箱送到指定区，别撞翻货架。', tags: ['3D', '驾驶', '搬运'], cat: '休闲', icon: '🚜', path: 'games/forklift-driver-3d/index.html' },
+    { id: 'excavator-site-3d', name: '挖掘机工地', en: 'Excavator Site 3D', desc: '在立体建筑工地上驾驶挖掘机挖取土石方，避开来回作业的工程机器人，限时完成工程量。', tags: ['3D', '驾驶', '工地'], cat: '休闲', icon: '🏗️', path: 'games/excavator-site-3d/index.html' },
+    { id: 'bus-driver-3d', name: '公交司机', en: 'Bus Driver 3D', desc: '第一人称坐在立体公交车的驾驶位上，沿站台接送乘客，注意避让行人，准点到达终点。', tags: ['3D', '第一人称', '驾驶'], cat: '休闲', icon: '🚌', path: 'games/bus-driver-3d/index.html' },
+    { id: 'mars-colony-3d', name: '火星基地', en: 'Mars Colony 3D', desc: '第一人称踏上红色火星表面，为基地采集稀有的水冰晶矿，小心失控的探测机器人。', tags: ['3D', '第一人称', '科幻'], cat: '休闲', icon: '🪐', path: 'games/mars-colony-3d/index.html' },
+    { id: 'rainbow-cloud-3d', name: '云端彩虹', en: 'Rainbow Cloud 3D', desc: '驾驭立体云朵在彩虹之路上滑翔，收集流失的彩色光球，躲开扰乱天空的飞碟。', tags: ['3D', '飞行', '梦幻'], cat: '休闲', icon: '🌈', path: 'games/rainbow-cloud-3d/index.html' },
+    { id: 'shipwreck-dive-3d', name: '沉船打捞', en: 'Shipwreck Dive 3D', desc: '第一人称潜入立体海底沉船，打捞散落的金币与宝箱，留意四处游荡的水母群。', tags: ['3D', '第一人称', '海洋'], cat: '休闲', icon: '🤿', path: 'games/shipwreck-dive-3d/index.html' },
+    { id: 'rock-climbing-3d', name: '攀岩挑战', en: 'Rock Climbing 3D', desc: '在立体岩壁上向上攀爬，抓牢每一个岩点，躲开滚落的碎石，冲向崖顶终点。', tags: ['3D', '攀爬', '挑战'], cat: '休闲', icon: '🧗', path: 'games/rock-climbing-3d/index.html' },
+    { id: 'scooter-rush-3d', name: '滑板车', en: 'Scooter Rush 3D', desc: '踩着滑板车穿梭立体街区，收集沿途金币，灵活避开行人与路障，冲出最高分。', tags: ['3D', '跑动', '街头'], cat: '休闲', icon: '🛴', path: 'games/scooter-rush-3d/index.html' },
+    { id: 'surf-rider-3d', name: '逐浪冲浪', en: 'Surf Rider 3D', desc: '站在冲浪板上追着立体海浪飞驰，收集浪花水晶，躲开露出水面的礁石。', tags: ['3D', '冲浪', '海洋'], cat: '休闲', icon: '🏄', path: 'games/surf-rider-3d/index.html' },
+    { id: 'apple-orchard-3d', name: '苹果采摘', en: 'Apple Orchard 3D', desc: '走进硕果累累的立体苹果园，摘下通红的苹果装满竹篓，别被看守的稻草人发现。', tags: ['3D', '采摘', '田园'], cat: '休闲', icon: '🍎', path: 'games/apple-orchard-3d/index.html' },
+    { id: 'snowman-build-3d', name: '堆雪人', en: 'Snowman Build 3D', desc: '在晶莹的立体雪原上滚出雪球、收齐装饰，赶在融化前堆好雪人，小心捣乱的企鹅。', tags: ['3D', '冰雪', '收集'], cat: '休闲', icon: '⛄', path: 'games/snowman-build-3d/index.html' },
+    { id: 'canoe-river-3d', name: '独木舟', en: 'Canoe River 3D', desc: '划着独木舟顺流而下，收集漂浮的漂流瓶，灵活避开河道中突起的礁石。', tags: ['3D', '漂流', '收集'], cat: '休闲', icon: '🛶', path: 'games/canoe-river-3d/index.html' },
+    { id: 'magic-show-3d', name: '魔术舞台', en: 'Magic Show 3D', desc: '第一人称登上立体魔术舞台，收集散落的星光与魔术帽，躲开旋转的机关道具。', tags: ['3D', '第一人称', '梦幻'], cat: '休闲', icon: '🎩', path: 'games/magic-show-3d/index.html' },
+    { id: 'car-wash-worker-3d', name: '洗车工', en: 'Car Wash Worker 3D', desc: '在立体洗车场里给来车冲洗打蜡，收集清洁完成的水花，注意避让进出的车辆。', tags: ['3D', '收集', '车辆'], cat: '休闲', icon: '🧽', path: 'games/car-wash-worker-3d/index.html' },
+    { id: 'bakery-worker-3d', name: '面包出炉', en: 'Bakery Worker 3D', desc: '第一人称走进立体面包房，端出刚烤好的面包收集订单，小心别撞到忙碌的烤箱机器人。', tags: ['3D', '第一人称', '甜品'], cat: '休闲', icon: '🥐', path: 'games/bakery-worker-3d/index.html' },
+    { id: 'car-factory-tycoon-3d', name: '汽车制造厂大亨 3D', en: 'Car Factory Tycoon 3D', desc: '第二视角亲手经营立体汽车制造厂：冲压车间、车身焊接、喷漆涂装、总装线、质检下线与整车交付，12 天做成全城车企标杆。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🏭', path: 'games/car-factory-tycoon-3d/index.html', big: true },
+    { id: 'pharma-factory-tycoon-3d', name: '制药厂大亨 3D', en: 'Pharma Factory Tycoon 3D', desc: '第二视角亲手经营立体制药厂：原料入库、合成反应、提纯结晶、压片成型、包装贴标与质检发货，12 天做成信赖的制药企业。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '💊', path: 'games/pharma-factory-tycoon-3d/index.html', big: true },
   ];
 
   global.YG_GAMES = G;
