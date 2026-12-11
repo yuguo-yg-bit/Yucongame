@@ -583,6 +583,31 @@
     { id: 'bird-feed-3d', name: '喂鸟乐园', en: 'Bird Feed 3D', desc: '在立体花园里撒下鸟食，吸引成群的小鸟前来觅食，躲开偷吃的蝙蝠，看谁能引来最多的鸟儿。', tags: ['3D', '收集', '花园'], cat: '休闲', icon: '🐦', path: 'games/bird-feed-3d/index.html' },
     { id: 'data-center-tycoon-3d', name: '数据中心大亨 3D', en: 'Data Center Tycoon 3D', desc: '第二视角亲手经营立体数据中心：机柜上架、散热调控、电力扩容、网络安全、客户服务与云计算调度，12 天做成区域算力枢纽。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🖥️', path: 'games/data-center-tycoon-3d/index.html', big: true },
     { id: 'film-studio-tycoon-3d', name: '影视基地大亨 3D', en: 'Film Studio Tycoon 3D', desc: '第二视角亲手经营立体影视基地：搭景布光、演员试镜、开机拍摄、后期剪辑、宣发造势与院线发行，12 天拍出爆款大片。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🎬', path: 'games/film-studio-tycoon-3d/index.html', big: true },
+
+    /* ===== 自动新增 20 款可走动 WebGL 3D 小游戏 + 2 款 3D 经营大游戏（第八批） ===== */
+    { id: 'parking-guard-3d', name: '停车场引导', en: 'Parking Guard 3D', desc: '第三视角穿梭立体停车场，收妥违停车辆留下的停车单，躲开来回进出的汽车，80 秒清理整座车场。', tags: ['3D', '收集', '车辆'], cat: '休闲', icon: '🅿️', path: 'games/parking-guard-3d/index.html' },
+    { id: 'school-canteen-3d', name: '食堂打饭', en: 'Canteen Server 3D', desc: '第一人称走进立体学校食堂，端走一份份餐盘，躲开奔跑赶时间的同学，趁热把餐送到手。', tags: ['3D', '第一人称', '校园'], cat: '休闲', icon: '🍱', path: 'games/school-canteen-3d/index.html' },
+    { id: 'sheep-shearing-3d', name: '剪羊毛', en: 'Sheep Shearing 3D', desc: '第二视角漫步立体牧场，剪下一团团蓬松羊毛，躲开忙碌的机械助手，装满你的羊毛袋。', tags: ['3D', '收集', '牧场'], cat: '休闲', icon: '🐑', path: 'games/sheep-shearing-3d/index.html' },
+    { id: 'tree-planting-3d', name: '植树造林', en: 'Tree Planting 3D', desc: '走进立体荒山，抱起一棵棵树苗种进土里，躲开来回作业的割草机器人，80 秒绿化整片山坡。', tags: ['3D', '收集', '环保'], cat: '休闲', icon: '🌱', path: 'games/tree-planting-3d/index.html' },
+    { id: 'carrot-harvest-3d', name: '拔萝卜', en: 'Carrot Harvest 3D', desc: '第二视角穿行立体菜地，拔出一根根水灵的胡萝卜，躲开偷菜的小田鼠，把竹篓装得满满当当。', tags: ['3D', '收集', '田园'], cat: '休闲', icon: '🥕', path: 'games/carrot-harvest-3d/index.html' },
+    { id: 'window-cleaner-3d', name: '高楼擦玻璃', en: 'Window Cleaner 3D', desc: '第一人称登上立体高楼，擦掉一块块蒙尘的玻璃，躲开巡逻的清洁无人机，还城市一片透亮。', tags: ['3D', '第一人称', '清洁'], cat: '休闲', icon: '🧽', path: 'games/window-cleaner-3d/index.html' },
+    { id: 'seashell-collect-3d', name: '海边拾贝', en: 'Seashell Collect 3D', desc: '第二视角漫步立体海滩，捡起一枚枚漂亮的贝壳，躲开横行的小螃蟹，在潮水退去前装满篮子。', tags: ['3D', '收集', '海边'], cat: '休闲', icon: '🐚', path: 'games/seashell-collect-3d/index.html' },
+    { id: 'sandcastle-3d', name: '沙滩堆堡', en: 'Sandcastle Builder 3D', desc: '走进阳光下的立体沙滩，收集一桶桶细沙堆起城堡，躲开偷捣乱的海鸥，筑起最壮观的沙堡。', tags: ['3D', '收集', '沙滩'], cat: '休闲', icon: '🏖️', path: 'games/sandcastle-3d/index.html' },
+    { id: 'seagull-feed-3d', name: '喂食海鸥', en: 'Seagull Feed 3D', desc: '第二视角来到立体海滨，捡起一条条小鱼撒向空中喂食海鸥，躲开贪吃的大鸟，引来最多的鸟群。', tags: ['3D', '收集', '海边'], cat: '休闲', icon: '🕊️', path: 'games/seagull-feed-3d/index.html' },
+    { id: 'sled-dog-3d', name: '雪橇犬', en: 'Sled Dog 3D', desc: '第二视角奔走在立体雪原，收集一路散落的雪橇铃铛，躲开调皮的企鹅，做最棒的雪橇手。', tags: ['3D', '收集', '冰雪'], cat: '休闲', icon: '🛷', path: 'games/sled-dog-3d/index.html' },
+    { id: 'paramedic-3d', name: '急救医生', en: 'Paramedic Rescue 3D', desc: '第二视角化身急救医生，在立体街区收集一个个急救箱，躲开慌乱的人流，争分夺秒奔向现场。', tags: ['3D', '收集', '救援'], cat: '休闲', icon: '🚑', path: 'games/paramedic-3d/index.html' },
+    { id: 'trash-sort-3d', name: '分类回收站', en: 'Trash Sort 3D', desc: '第一人称站进立体回收站，把一件件可回收物送进正确的桶，躲开忙碌的分拣机器人，做好垃圾分类。', tags: ['3D', '第一人称', '环保'], cat: '休闲', icon: '♻️', path: 'games/trash-sort-3d/index.html' },
+    { id: 'veggie-market-3d', name: '菜市场', en: 'Veggie Market 3D', desc: '第二视角穿梭热闹的立体菜市场，挑起新鲜蔬菜装筐，躲开横冲直撞的购物推车，做个麻利的买菜人。', tags: ['3D', '收集', '市集'], cat: '休闲', icon: '🥬', path: 'games/veggie-market-3d/index.html' },
+    { id: 'breakfast-stall-3d', name: '早餐摊', en: 'Breakfast Stall 3D', desc: '第一人称走进立体早餐街，端起一份份热气腾腾的早点，躲开匆匆赶路的上班族，把早餐准时送出。', tags: ['3D', '第一人称', '美食'], cat: '休闲', icon: '🥟', path: 'games/breakfast-stall-3d/index.html' },
+    { id: 'fried-chicken-3d', name: '炸鸡店', en: 'Fried Chicken 3D', desc: '第二视角走进立体炸鸡店，取出一篮篮金黄酥脆的炸鸡，躲开忙碌的油炸机器人，满足排队食客。', tags: ['3D', '收集', '美食'], cat: '休闲', icon: '🍗', path: 'games/fried-chicken-3d/index.html' },
+    { id: 'popcorn-stand-3d', name: '爆米花摊', en: 'Popcorn Stand 3D', desc: '第二视角经营立体影院爆米花摊，抱起一桶桶爆米花送给观众，躲开散场时匆忙的人流。', tags: ['3D', '收集', '影院'], cat: '休闲', icon: '🍿', path: 'games/popcorn-stand-3d/index.html' },
+    { id: 'vacuum-robot-3d', name: '扫地机器人', en: 'Vacuum Robot 3D', desc: '第一人称化身立体房间里的扫地机器人，吸走一团团灰尘毛絮，躲开乱跑的伙伴，把地板打扫干净。', tags: ['3D', '第一人称', '清洁'], cat: '休闲', icon: '🧹', path: 'games/vacuum-robot-3d/index.html' },
+    { id: 'mosquito-zapper-3d', name: '灭蚊行动', en: 'Mosquito Zapper 3D', desc: '第一人称走进立体夏夜庭院，拍打一只只飞舞的蚊子，躲开成团的蚊群，守护宁静的夜晚。', tags: ['3D', '第一人称', '反应'], cat: '休闲', icon: '🦟', path: 'games/mosquito-zapper-3d/index.html' },
+    { id: 'elevator-repair-3d', name: '电梯维修', en: 'Elevator Repair 3D', desc: '第二视角走进立体写字楼，收集散落的维修零件，躲开来回运行的电梯，把故障设备一台台修好。', tags: ['3D', '收集', '维修'], cat: '休闲', icon: '🛠️', path: 'games/elevator-repair-3d/index.html' },
+    { id: 'horse-stable-3d', name: '马场喂养', en: 'Horse Stable 3D', desc: '第二视角漫步立体马场，抱起一捆捆干草喂马，躲开四处奔跑的骏马，做最受马儿欢迎的饲养员。', tags: ['3D', '收集', '牧场'], cat: '休闲', icon: '🐎', path: 'games/horse-stable-3d/index.html' },
+    { id: 'shopping-mall-tycoon-3d', name: '购物中心大亨 3D', en: 'Shopping Mall Tycoon 3D', desc: '第二视角亲手经营立体购物中心：招商入驻、店铺装修、美食广场、影院放映、活动促销与客服中心，12 天做成城市人气商圈。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🏬', path: 'games/shopping-mall-tycoon-3d/index.html', big: true },
+    { id: 'spaceport-tycoon-3d', name: '航天发射中心大亨 3D', en: 'Spaceport Tycoon 3D', desc: '第二视角亲手经营立体航天发射中心：火箭总装、燃料加注、发射塔调试、载荷测试、科研合作与商业发射签约，12 天做成区域航天港。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🚀', path: 'games/spaceport-tycoon-3d/index.html', big: true },
+
   ];
 
   global.YG_GAMES = G;
