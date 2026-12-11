@@ -3,18 +3,46 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>点击大师 · 玉国游戏</title>
+<title>烘焙工坊帝国 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-.clk{width:min(94vw,520px);margin:0 auto;text-align:center}
-.big-cookie{font-size:110px;line-height:1;cursor:pointer;user-select:none;touch-action:manipulation;filter:drop-shadow(0 10px 18px rgba(244,201,93,.25));transition:transform .08s}
-.big-cookie:active{transform:scale(.9)}
-.upgrades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
-.up{padding:10px 6px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;cursor:pointer;touch-action:manipulation}
-.up:hover{background:rgba(34,197,94,.16)}
-.up b{display:block;font-size:14px;color:var(--lime);margin-bottom:2px}
-.up.poor{opacity:.45}
-
+  .sub{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0}
+  .inglist,.reclist{display:grid;gap:6px;margin:10px 0}
+  .ing{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:13px}
+  .ing b{color:var(--gold);min-width:74px}
+  .ing b small{font-size:10px}
+  .ing .hold{color:var(--muted);font-size:12px;flex:1;text-align:right}
+  .ing button{padding:5px 12px;border-radius:7px;border:1px solid var(--line-strong);background:rgba(34,197,94,.14);color:var(--lime);cursor:pointer;font-size:12px;touch-action:manipulation}
+  .rec{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);cursor:pointer;text-align:left}
+  .rec:hover{background:rgba(34,197,94,.14)}
+  .rec b{font-size:14px;color:var(--soft)}
+  .rec small{font-size:11px;color:var(--muted)}
+  .ovenlist{margin:8px 0}
+  .oven{display:flex;align-items:center;gap:8px;font-size:12px;padding:5px 0}
+  .oven .bar{flex:1;height:8px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
+  .oven .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--gold));transition:width .1s}
+  .bigcookie{font-size:64px;text-align:center;cursor:pointer;user-select:none;touch-action:manipulation;margin:14px 0;filter:drop-shadow(0 8px 14px rgba(244,201,93,.2))}
+  .bigcookie small{display:block;font-size:11px;color:var(--muted)}
+  .bigcookie:active{transform:scale(.94)}
+  .tiers{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+  .tier{padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;cursor:pointer;text-align:left}
+  .tier small{display:block;color:var(--muted);font-size:10px}
+  .tier.on{border-color:var(--lime);background:rgba(34,197,94,.2);color:var(--lime)}
+  .customers{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0;min-height:70px}
+  .cust{position:relative;display:flex;align-items:center;gap:8px;padding:8px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;cursor:pointer;text-align:left;flex-wrap:wrap}
+  .cust:hover{background:rgba(34,197,94,.14)}
+  .cust .face{font-size:26px}
+  .cust .pat{flex-basis:100%;height:6px;width:100%;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:4px}
+  .cust .pat i{display:block;height:100%;background:var(--lime);transition:width .1s}
+  .settle{margin:10px 0}
+  .srow{display:flex;justify-content:space-between;padding:7px 4px;border-bottom:1px solid var(--line);font-size:13px}
+  .srow b{color:var(--gold)}
+  .event{padding:9px 12px;border-radius:9px;background:rgba(34,197,94,.1);font-size:12px;margin-top:10px;line-height:1.6}
+  .toast{position:absolute;left:50%;top:12px;transform:translateX(-50%) translateY(-16px);background:rgba(8,20,14,.92);border:1px solid var(--lime);color:var(--lime);padding:7px 14px;border-radius:9px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:5;white-space:nowrap}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .phasebox{padding:6px 2px}
+  .toplinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .toplinks button{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--soft);font-size:12px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -24,26 +52,52 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>点击大师 <span>Click Master</span></h1><p>点饼干、攒分数、买升级，从手动点击一路进化到全自动流水线。</p></div>
+  <div class="ghead"><h1>烘焙工坊帝国 <span>Click Master</span></h1><p>30 天经营烘焙坊：看行情进货、排产烤饼干、定价卖顾客，撑过破产危机做成全城名店。</p></div>
   <div class="scores">
-    <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>每秒</span><b id="extra">0</b></div>
+    <div class="score-box"><span>日期</span><b id="day">1/30</b></div>
+    <div class="score-box"><span>现金</span><b id="cash">¥200</b></div>
+    <div class="score-box"><span>口碑</span><b id="rep">50</b></div>
+    <div class="score-box"><span>营收/目标</span><b id="revenue">¥0/90</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
   <div class="stage panel"><div class="canvas-wrap">
-<div class="clk">
-      <div class="big-cookie" id="bigCookie">🍪</div>
-      <div class="upgrades" id="upgrades"></div>
+    <div class="toplinks">
+      <button id="upBtn">🔧 升级设备（¥150 累计金币）</button>
+      <button id="hireBtn">👨‍🍳 雇员（¥200 累计金币）</button>
     </div>
+    <div class="phasebox" id="menu" style="text-align:center;padding:20px">
+      <div style="font-size:56px">🍪</div>
+      <div class="sub">点「开始经营」进入烘焙工坊</div>
+    </div>
+    <div class="phasebox hidden" id="phase-morning">
+      <h3>🌅 第 1 阶段 · 清晨采购</h3>
+      <div id="morningBody"></div>
+      <div class="row"><button class="gbtn primary" id="toProdBtn">进货完成 → 进入工坊</button></div>
+    </div>
+    <div class="phasebox hidden" id="phase-production">
+      <h3>🔥 第 2 阶段 · 生产排程</h3>
+      <div id="productionBody"></div>
+      <div class="row"><button class="gbtn primary" id="toSalesBtn">开门营业 →</button></div>
+    </div>
+    <div class="phasebox hidden" id="phase-sales">
+      <h3>🔔 第 3 阶段 · 营业售卖（30 秒）</h3>
+      <div id="salesBody"></div>
+    </div>
+    <div class="phasebox hidden" id="phase-dayend">
+      <h3>📊 第 4 阶段 · 日终结算</h3>
+      <div id="dayendBody"></div>
+      <div class="row"><button class="gbtn primary" id="nextDayBtn">进入下一天</button></div>
+    </div>
+    <div class="toast" id="toast"></div>
     <div class="overlay hidden" id="overlay">
       <div class="big">🍪</div>
-      <h2 id="ovTitle">点击大师</h2>
-      <p id="ovText">点大饼干得分。用分数购买升级：强力点击、自动点击、自动工厂。60 秒内冲出最高分。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+      <h2 id="ovTitle">烘焙工坊帝国</h2>
+      <p id="ovText">开始经营。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button><button class="gbtn hidden" id="ovBtn2">返回</button></div>
     </div>
   </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>空格</kbd> 点击饼干 · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 购买升级 · 手机点按钮。</p>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">重新开始</button></div>
+  <p class="tips">全流程鼠标/触屏点击即可 · 配方越高级客单价越高但耗料更多 · 现金为负破产，撑过第 30 天获胜</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

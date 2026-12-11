@@ -3,20 +3,30 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>记忆序列 · 玉国游戏</title>
+<title>记忆神殿 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
   .stage.wide{width:100%;display:block}
-  .mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px}
-  .mini-btn:hover{background:rgba(34,197,94,.16)}
-
-
   .simon-pads{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:min(86vw,360px);margin:0 auto}
-  .simon-pad{aspect-ratio:1;border-radius:18px;border:2px solid rgba(255,255,255,.12);cursor:pointer;transition:filter .12s,transform .12s;user-select:none}
+  .simon-pad{aspect-ratio:1;border-radius:18px;border:2px solid rgba(255,255,255,.12);cursor:pointer;transition:filter .12s,transform .12s;user-select:none;touch-action:manipulation}
   .simon-pad:active{transform:scale(.96)}
-  .simon-pad.lit{filter:brightness(2.1)}
+  .simon-pad.lit{filter:brightness(2.1);transform:scale(1.03)}
+  .simon-pad.ghost{filter:brightness(1.5) saturate(.3);box-shadow:0 0 18px rgba(255,255,255,.5)}
   .sp0{background:#16a34a}.sp1{background:#dc2626}.sp2{background:#2563eb}.sp3{background:#ca8a04}
-
+  .itembar{display:flex;gap:8px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+  .itembar button{padding:8px 12px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(34,197,94,.12);color:var(--soft);font-size:13px;cursor:pointer;touch-action:manipulation}
+  .itembar button:disabled{opacity:.35;cursor:not-allowed}
+  .garage{padding:14px;max-width:520px;margin:0 auto}
+  .garage .lv{font-size:14px;line-height:1.8;margin-bottom:12px}
+  #upList{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+  #upList button{padding:10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-size:13px;cursor:pointer;text-align:left}
+  #upList button small{display:block;color:var(--gold);margin-top:3px}
+  #upList button:disabled{opacity:.4;cursor:not-allowed}
+  #lvMap span{display:inline-grid;place-items:center;width:30px;height:30px;margin:3px;border-radius:7px;border:1px solid var(--line);font-size:12px}
+  #lvMap span.on{background:rgba(34,197,94,.3);color:var(--lime);border-color:var(--lime)}
+  #lvMap span.now{outline:2px solid var(--gold)}
+  .toast{position:absolute;left:50%;top:12px;transform:translateX(-50%) translateY(-16px);background:rgba(8,20,14,.92);border:1px solid var(--lime);color:var(--lime);padding:7px 14px;border-radius:9px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:5;white-space:nowrap}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -26,18 +36,33 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>记忆序列 <span>Simon</span></h1><p>记住灯光闪烁顺序并复述，每过一关多亮一步。</p></div>
+  <div class="ghead"><h1>记忆神殿 <span>Simon</span></h1><p>四座回廊、四种符文脾性，凭记忆复现序列，终章对决遗忘之影。</p></div>
   <div class="scores">
-    <div class="score-box"><span>关卡</span><b id="level">0</b></div>
+    <div class="score-box"><span>专注</span><b id="focus">🧠3/3</b></div>
+    <div class="score-box"><span>连击</span><b id="combo">x1</b></div>
     <div class="score-box"><span>进度</span><b id="progress">0/0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="simon-pads" id="simonPads">
-    <div class="simon-pad sp0" data-i="0"></div><div class="simon-pad sp1" data-i="1"></div>
-    <div class="simon-pad sp2" data-i="2"></div><div class="simon-pad sp3" data-i="3"></div>
-  </div>
-  <div class="overlay hidden" id="overlay"><div class="big" id="ovIcon">💡</div><h2 id="ovTitle">准备开始</h2><p id="ovText">记住灯光顺序，再依次点出来。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div>
-  <div class="row" style="margin-top:14px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <div class="stage panel"><div class="canvas-wrap">
+    <div class="hidden" id="hud" style="font-size:12px;color:var(--muted);text-align:center;padding:6px">第 <b id="level">1</b> 关</div>
+    <div class="simon-pads" id="simonPads">
+      <div class="simon-pad sp0" data-i="0"></div><div class="simon-pad sp1" data-i="1"></div>
+      <div class="simon-pad sp2" data-i="2"></div><div class="simon-pad sp3" data-i="3"></div>
+    </div>
+    <div class="itembar hidden" id="itembar"></div>
+    <div class="toast" id="toast"></div>
+    <div class="garage hidden" id="garage">
+      <div class="lv" id="lvInfo"></div>
+      <div style="font-size:12px;color:var(--muted)">关卡地图</div>
+      <div id="lvMap"></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:12px">永久强化 · 用累计金币购买</div>
+      <div id="upList"></div>
+      <div class="row"><button class="gbtn primary" id="startBtn">开始当前关</button></div>
+    </div>
+    <div class="overlay hidden" id="overlay"><div class="big" id="ovIcon">💡</div><h2 id="ovTitle">准备开始</h2><p id="ovText">记住灯光顺序，再依次点出来。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button><button class="gbtn hidden" id="ovBtn2">返回</button></div></div>
+  </div></div>
+  <div class="row" style="margin-top:14px"><button class="gbtn primary" id="newBtn">重新开始（清空存档）</button></div>
+  <p class="tips">点按符文复现顺序 · 疾风回廊越闪越快 · 残影回廊有干扰闪光 · 双生回廊要连点两次 · 道具栏在符文下方</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

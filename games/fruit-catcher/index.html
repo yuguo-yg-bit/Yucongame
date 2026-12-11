@@ -3,16 +3,30 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>接水果 · 玉国游戏</title>
+<title>果园丰收 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-  .stage.wide{width:100%;display:block}
-  .mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px}
-  .mini-btn:hover{background:rgba(34,197,94,.16)}
-
-
-  #fruitCanvas{width:min(92vw,400px);aspect-ratio:400/520}
-
+  #fruitCanvas{width:min(92vw,400px);aspect-ratio:400/520;display:block;margin:0 auto;border-radius:12px}
+  .orders{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px auto;max-width:420px}
+  .ord{display:flex;gap:8px;align-items:center;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:12px}
+  .ord b{color:var(--gold)}
+  .ord.done{border-color:var(--lime);background:rgba(34,197,94,.16)}
+  .ord.done b{color:var(--lime)}
+  .ord.boss{border-color:#f43f5e;background:rgba(244,63,94,.12)}
+  .items{display:flex;gap:8px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+  .items button{padding:8px 12px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(34,197,94,.12);color:var(--soft);font-size:13px;cursor:pointer;touch-action:manipulation}
+  .items button:active{background:rgba(163,230,53,.26)}
+  .garage{padding:14px}
+  .garage .lv{font-size:14px;line-height:1.8;margin-bottom:12px}
+  #upList{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}
+  #upList button{padding:10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-size:13px;cursor:pointer;text-align:left}
+  #upList button small{display:block;color:var(--gold);margin-top:3px}
+  #upList button:disabled{opacity:.4;cursor:not-allowed}
+  #lvMap span{display:inline-grid;place-items:center;width:30px;height:30px;margin:3px;border-radius:7px;border:1px solid var(--line);font-size:12px}
+  #lvMap span.on{background:rgba(34,197,94,.3);color:var(--lime);border-color:var(--lime)}
+  #lvMap span.now{outline:2px solid var(--gold)}
+  .toast{position:absolute;left:50%;top:14px;transform:translateX(-50%) translateY(-16px);background:rgba(8,20,14,.92);border:1px solid var(--lime);color:var(--lime);padding:7px 14px;border-radius:9px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:5;white-space:nowrap}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -22,16 +36,40 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>接水果 <span>Fruit Catcher</span></h1><p>移动篮子接住掉落的水果，躲开炸弹，连击越高分越多。</p></div>
+  <div class="ghead"><h1>果园丰收 <span>Fruit Catcher</span></h1><p>四季果园的订单守卫战：看准果实、应对天气、连击赚金币，决战鼹鼠王。</p></div>
   <div class="scores">
-    <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>连击</span><b id="combo">0</b></div>
+    <div class="score-box"><span>本局得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>剩余秒数</span><b id="time">--</b></div>
+    <div class="score-box"><span>连击</span><b id="combo">x1</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap"><canvas id="fruitCanvas" width="400" height="520"></canvas>
-    <div class="overlay hidden" id="overlay"><div class="big">🍎</div><h2 id="ovTitle">接水果</h2><p id="ovText">移动篮子接水果，躲开炸弹！</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div></div>
+  <div class="stage panel"><div class="canvas-wrap">
+    <div class="orders" id="orders"></div>
+    <div class="items hidden" id="items">
+      <button data-k="magnet">🧲 磁吸 <b id="item-magnet">0</b></button>
+      <button data-k="slow">🐢 慢化 <b id="item-slow">0</b></button>
+      <button data-k="shield">🛡️ 护盾 <b id="item-shield">0</b></button>
+    </div>
+    <canvas id="fruitCanvas" width="400" height="520"></canvas>
+    <div class="toast" id="toast"></div>
+    <div class="garage hidden" id="garage">
+      <div class="lv" id="lvInfo"></div>
+      <div style="font-size:12px;color:var(--muted)">关卡地图（点击「开始当前关」进入）</div>
+      <div id="lvMap"></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:12px">永久升级 · 用累计金币购买</div>
+      <div id="upList"></div>
+      <div class="row"><button class="gbtn primary" id="startBtn">开始当前关</button></div>
+    </div>
+    <div class="overlay hidden" id="overlay">
+      <div class="big">🍎</div>
+      <h2 id="ovTitle">果园丰收</h2>
+      <p id="ovText">四季订单等你完成。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button><button class="gbtn hidden" id="ovBtn2">返回</button></div>
+    </div>
+  </div></div>
   <div class="dpads"><button class="dpad" data-dir="left">←</button><button class="dpad" data-dir="right">→</button></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">重新开始（清空存档）</button></div>
+  <p class="tips">鼠标/手指在画布上横向移动，或 <kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> 移动篮子 · <kbd>1</kbd>磁吸 <kbd>2</kbd>慢化 <kbd>3</kbd>护盾</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

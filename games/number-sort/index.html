@@ -3,17 +3,30 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>数字速排 · 玉国游戏</title>
+<title>数字特工 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-
-.ns{max-width:640px;margin:0 auto;text-align:center}
-.ns-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:min(94vw,560px);margin:0 auto}
-.ns-cell{aspect-ratio:1;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.05);display:grid;place-items:center;font-size:clamp(16px,4vw,26px);font-weight:800;cursor:pointer;transition:background .15s,transform .1s}
-.ns-cell:active{transform:scale(.93)}
-.ns-cell.done{background:rgba(34,197,94,.18);color:var(--lime);opacity:.4}
-.ns-msg{color:var(--gold);font-size:13px;margin-top:10px;min-height:20px}
-
+  .ns{max-width:640px;margin:0 auto;text-align:center}
+  .ns-grid{display:grid;gap:6px;width:min(94vw,560px);margin:0 auto}
+  .ns-cell{aspect-ratio:1;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.05);display:grid;place-items:center;font-size:clamp(16px,4vw,26px);font-weight:800;cursor:pointer;transition:background .15s,transform .1s;user-select:none;touch-action:manipulation}
+  .ns-cell:active{transform:scale(.93)}
+  .ns-cell.done{background:rgba(34,197,94,.18);color:var(--lime);opacity:.4}
+  .ns-cell.fog{background:rgba(120,90,40,.28);color:var(--gold)}
+  .ns-cell.decoy{color:#fbbf24}
+  .itembar{display:flex;gap:8px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+  .itembar button{padding:8px 12px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(34,197,94,.12);color:var(--soft);font-size:13px;cursor:pointer;touch-action:manipulation}
+  .itembar button:disabled{opacity:.35;cursor:not-allowed}
+  .garage{padding:14px;max-width:520px;margin:0 auto}
+  .garage .lv{font-size:14px;line-height:1.8;margin-bottom:12px}
+  #upList{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}
+  #upList button{padding:10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-size:13px;cursor:pointer;text-align:left}
+  #upList button small{display:block;color:var(--gold);margin-top:3px}
+  #upList button:disabled{opacity:.4;cursor:not-allowed}
+  #lvMap span{display:inline-grid;place-items:center;width:30px;height:30px;margin:3px;border-radius:7px;border:1px solid var(--line);font-size:12px}
+  #lvMap span.on{background:rgba(34,197,94,.3);color:var(--lime);border-color:var(--lime)}
+  #lvMap span.now{outline:2px solid var(--gold)}
+  .toast{position:absolute;left:50%;top:12px;transform:translateX(-50%) translateY(-16px);background:rgba(8,20,14,.92);border:1px solid var(--lime);color:var(--lime);padding:7px 14px;border-radius:9px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:5;white-space:nowrap}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -23,27 +36,38 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>数字速排 <span>Number Sort</span></h1><p>按从小到大顺序快速点完所有数字，考验眼力与手速。</p></div>
+  <div class="ghead"><h1>数字特工 <span>Number Sort</span></h1><p>破译数字矩阵，识破诱饵、应对重组与迷雾，终章对决零号首脑。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>进度</span><b id="extra">0/25</b></div>
+    <div class="score-box"><span>进度</span><b id="progress">0/0</b></div>
+    <div class="score-box"><span>剩余</span><b id="time">--</b></div>
+    <div class="score-box"><span>连击</span><b id="combo">x1</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
   <div class="stage panel"><div class="canvas-wrap">
-
-<div class="ns">
-  <div class="ns-msg" id="nsMsg">从 1 开始依次点击</div>
-  <div class="ns-grid" id="nsGrid"></div>
-</div>
+    <div class="hidden" id="hud" style="font-size:12px;color:var(--muted);text-align:center;padding:6px">按从小到大依次破译</div>
+    <div class="ns">
+      <div class="itembar hidden" id="itembar"></div>
+      <div class="ns-grid" id="nsGrid"></div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="garage hidden" id="garage">
+      <div class="lv" id="lvInfo"></div>
+      <div style="font-size:12px;color:var(--muted)">关卡地图</div>
+      <div id="lvMap"></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:12px">装备升级 · 用累计金币购买</div>
+      <div id="upList"></div>
+      <div class="row"><button class="gbtn primary" id="startBtn">开始当前关</button></div>
+    </div>
     <div class="overlay hidden" id="overlay">
       <div class="big">🔢</div>
-      <h2 id="ovTitle">数字速排</h2>
-      <p id="ovText">25 个数字打乱铺在屏幕上。从 1 开始，按顺序一个一个点出来。点错会扣时间或分数，点完 25 个即通关，用时越短分越高。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+      <h2 id="ovTitle">数字特工</h2>
+      <p id="ovText">按顺序破译数字节点。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button><button class="gbtn hidden" id="ovBtn2">返回</button></div>
     </div>
   </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>1</kbd>~<kbd>9</kbd> 可直接选对应数字 · 手机直接点数字块。</p>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">重新开始（清空存档）</button></div>
+  <p class="tips">点击数字按从小到大破译 · <kbd>1</kbd>透视 <kbd>2</kbd>冻结 <kbd>3</kbd>纠错 · 黄色数字可能是诱饵，? 是迷雾格</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
