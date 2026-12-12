@@ -3,11 +3,32 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>节拍大师 · 玉国游戏</title>
+<title>节拍大师 · 鼓魂试炼 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { width: min(94vw, 640px); height: auto; margin: 0 auto; }
-
+  .tb-wrap{display:grid;grid-template-columns:1fr 260px;gap:14px}
+  @media(max-width:820px){.tb-wrap{grid-template-columns:1fr}}
+  #cv{width:min(100%,640px);height:auto;display:block;margin:0 auto;touch-action:manipulation}
+  .lv-tag{padding:5px 12px;border-radius:999px;background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.4);color:var(--lime);font-size:12px;font-weight:800}
+  .lv-tag.boss{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.5);color:#fca5a5}
+  .tb-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .tb-bar .info{flex:1;min-width:150px;font-size:12px;color:var(--muted)}
+  .tb-bar .info b{color:var(--soft)}
+  .side{display:flex;flex-direction:column;gap:10px}
+  .side-card{padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .side-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .song{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;margin-bottom:4px;border-radius:8px;border:1px solid var(--line);font-size:11px;cursor:pointer;background:rgba(255,255,255,.02)}
+  .song:hover{border-color:var(--line-strong)}
+  .song.cur{border-color:var(--lime);background:rgba(163,230,53,.12)}
+  .song.lock{opacity:.45;cursor:not-allowed}
+  .song.boss{border-color:rgba(248,113,113,.4)}
+  .song .st{color:var(--gold);font-size:10px}
+  .talent{width:100%;display:flex;justify-content:space-between;padding:6px 8px;margin-bottom:5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);font-size:11px;cursor:pointer}
+  .talent:hover{border-color:var(--line-strong)}
+  .talent b{color:var(--lime)}
+  .banner{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 24px;border-radius:12px;background:rgba(4,20,12,.92);border:1px solid var(--line-strong);font-size:20px;font-weight:900;color:var(--lime);opacity:0;transition:opacity .2s;white-space:nowrap}
+  .banner.show{opacity:1}
+  .tip-line{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.8}
 </style>
 </head>
 <body>
@@ -17,23 +38,37 @@ canvas { width: min(94vw, 640px); height: auto; margin: 0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>节拍大师 <span>Beat Master</span></h1><p>指针来回扫动，在正中间的一瞬间敲下去。越准连击越高，分数越猛。</p></div>
+  <div class="ghead"><h1>节拍大师 <span>Beat Master · 鼓魂试炼</span></h1><p>天音阁十二段鼓魂试炼：音符判定、连击倍率、体力与 S~D 评级，最终对决鼓魔。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>连击</span><b id="extra">0</b></div>
-    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+    <div class="score-box"><span>连击</span><b id="combo">0</b></div>
+    <div class="score-box"><span>体力</span><b id="life">100</b></div>
+    <div class="score-box"><span>天赋点</span><b id="tp">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">0</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-<canvas id="cv" width="640" height="480"></canvas>
-    <div class="overlay hidden" id="overlay">
-      <div class="big">🥁</div>
-      <h2 id="ovTitle">节拍大师</h2>
-      <p id="ovText">指针扫到中央高亮区时按空格或点画面。正中靶心 PERFECT +15 分，稍偏 GOOD +8 分，打偏则中断连击。共 20 拍，速度会逐渐加快。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+  <div class="stage panel wide" id="stage">
+    <div class="tb-bar"><span class="lv-tag" id="lvTag">第 1 曲 · 初鼓入门</span><span class="info" id="songInfo">BPM 80 · 16 音符</span><span class="mini-btn" id="rankTag">评级 --</span></div>
+    <div class="tb-wrap">
+      <div style="position:relative"><canvas id="cv" width="640" height="560"></canvas><div class="banner" id="banner"></div></div>
+      <div class="side">
+        <div class="side-card"><h4>🎵 曲目（点击已解锁曲目）</h4><div id="songList"></div></div>
+        <div class="side-card"><h4>✨ 天赋（消耗天赋点 · 永久）</h4>
+          <button class="talent" data-t="judge"><span>⏱ 宽判 <b id="lvJudge">Lv0</b></span><span>+判定窗</span></button>
+          <button class="talent" data-t="hp"><span>❤ 强体 <b id="lvHp">Lv0</b></span><span>+体力</span></button>
+          <button class="talent" data-t="inspire"><span>🌟 灵感 <b id="lvInspire">Lv0</b></span><span>+得分</span></button>
+          <button class="talent" data-t="echo"><span>🌀 回响 <b id="lvEcho">Lv0</b></span><span>快速回连</span></button>
+        </div>
+        <div class="side-card"><h4>📖 判定说明</h4><div class="legend" style="font-size:10px;color:var(--muted);line-height:1.9">PERFECT 满分 · GREAT 70%<br>GOOD 40% · MISS 断连扣体力<br>准确度 ≥95% 得 S 评级<br>通关得星星，星星换天赋点</div></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>空格</kbd> 打拍子 · 手机点画面打拍子。</p>
+    <div class="overlay" id="overlay">
+      <div class="big">🥁</div><h2 id="ovTitle">鼓魂试炼</h2>
+      <p id="ovText">音符落到判定线时按 <b>空格</b> 或点击对应轨道。PERFECT/GREAT/GOOD 判定决定准确度与评级，MISS 会断连并扣体力。十二段曲目逐级解锁，最终对决鼓魔。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始试炼</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="gbtn primary" id="newBtn">重新开始</button><span class="mini-btn">🎯 12 曲 · 第 12 曲 BOSS</span></div>
+  <p class="tip-line">键盘 <kbd>空格</kbd> 击打最近音符，或 <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd> / <kbd>1</kbd>~<kbd>4</kbd> 击打对应轨道；手机点击轨道底部。曲目通关的星星可在左侧兑换永久天赋。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

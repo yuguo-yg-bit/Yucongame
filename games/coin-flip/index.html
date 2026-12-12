@@ -3,18 +3,34 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>猜硬币 · 玉国游戏</title>
+<title>猜硬币 · 财运赌坊 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { width: min(94vw, 680px); height: auto; margin: 0 auto; }
-.acts { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
-.act { padding:9px 15px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
-.act:active { background:rgba(163,230,53,.28); }
-.act.on { background:rgba(163,230,53,.3); border-color:var(--lime); color:#eafff2; }
-.opts { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
-.opt { padding:7px 13px; border-radius:9px; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--text); font-size:12px; font-weight:600; touch-action:manipulation; }
-.opt.sel { background:rgba(163,230,53,.28); border-color:var(--lime); }
-
+  .cf-wrap{display:grid;grid-template-columns:1fr 250px;gap:14px}
+  @media(max-width:820px){.cf-wrap{grid-template-columns:1fr}}
+  #cv{width:min(100%,680px);height:auto;display:block;margin:0 auto;touch-action:manipulation}
+  .lv-tag{padding:5px 12px;border-radius:999px;background:rgba(244,201,93,.14);border:1px solid rgba(244,201,93,.4);color:var(--gold);font-size:12px;font-weight:800}
+  .lv-tag.boss{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.5);color:#fca5a5}
+  .cf-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .cf-bar .info{flex:1;min-width:150px;font-size:12px;color:var(--muted)}
+  .cf-bar .info b{color:var(--soft)}
+  .side{display:flex;flex-direction:column;gap:10px}
+  .side-card{padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .side-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .item{width:100%;display:flex;justify-content:space-between;align-items:center;padding:7px 8px;margin-bottom:5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);font-size:11px;cursor:pointer}
+  .item:hover{border-color:var(--line-strong)}
+  .item b{color:var(--gold)}
+  .item small{color:var(--muted);font-size:10px}
+  .item:disabled{opacity:.4;cursor:not-allowed}
+  .legend{font-size:10px;color:var(--muted);line-height:1.9}
+  .legend b{color:var(--soft)}
+  .ctrl-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .chip{padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--soft);font-weight:700;font-size:13px;cursor:pointer;touch-action:manipulation}
+  .chip.sel{background:rgba(244,201,93,.24);border-color:var(--gold);color:#fff3d0}
+  .chip:active{transform:scale(.96)}
+  .banner{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 24px;border-radius:12px;background:rgba(4,20,12,.94);border:1px solid var(--line-strong);font-size:20px;font-weight:900;color:var(--gold);opacity:0;transition:opacity .2s;white-space:nowrap}
+  .banner.show{opacity:1}
+  .tip-line{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.8}
 </style>
 </head>
 <body>
@@ -24,24 +40,45 @@ canvas { width: min(94vw, 680px); height: auto; margin: 0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>猜硬币 <span>Coin Flip</span></h1><p>猜正面还是反面，连对倍率一路翻倍，12 轮定胜负。</p></div>
+  <div class="ghead"><h1>猜硬币 <span>Coin Flip · 财运赌坊</span></h1><p>观察庄家出币规律，押注筹码猜正反。十二张赌桌逐级解锁，终局挑战赌圣·金手。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span id="exLabel">连胜</span><b id="extra">0</b></div>
-    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+    <div class="score-box"><span>筹码</span><b id="coins">20</b></div>
+    <div class="score-box"><span>连胜</span><b id="extra">0</b></div>
+    <div class="score-box"><span>目标</span><b id="target">60</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">0</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="680" height="480"></canvas>
-    
-    <div class="overlay" id="overlay">
-      <div class="big">🪙</div>
-      <h2 id="ovTitle">猜硬币</h2>
-      <p id="ovText">每轮选正面或反面，猜对按当前倍率得分，连胜倍率最高 ×8，十二轮后结算。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+  <div class="stage panel wide" id="stage">
+    <div class="cf-bar"><span class="lv-tag" id="lvTag">第 1 桌 · 街边小摊</span><span class="info" id="dealerInfo">庄家规律：连正偏斜</span><span class="mini-btn" id="multTag">倍率 ×1</span></div>
+    <div class="cf-wrap">
+      <div style="position:relative"><canvas id="cv" width="680" height="440"></canvas><div class="banner" id="banner"></div></div>
+      <div class="side">
+        <div class="side-card"><h4>🎒 道具（点击使用/购买）</h4>
+          <button class="item" data-item="mirror"><span>🔍 窥币镜 <small id="nMirror">0</small></span><b>¥30</b></button>
+          <button class="item" data-item="shield"><span>🛡 护身符 <small id="nShield">0</small></span><b>¥40</b></button>
+          <button class="item" data-item="scale"><span>⚖ 天平 <small id="nScale">0</small></span><b>¥50</b></button>
+          <button class="item" data-item="memory"><span>📜 记忆帖 <small id="nMemory">0</small></span><b>¥60</b></button>
+        </div>
+        <div class="side-card"><h4>📖 赌坊规则</h4><div class="legend">庄家各有出币规律，观察历史推理下一把。<br><b>连正</b>偏正面 · <b>交替</b>正反轮替<br><b>三连</b>三正三反 · <b>偏斜</b>概率失衡<br>连胜越高倍率越高（最高 ×5）。<br>筹码达目标过关，输光则失败。</div></div>
+        <div class="side-card"><h4>🏆 赌桌进度</h4><div id="tableMap" style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px"></div></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">点击「正面/反面」下注 · 键盘 <kbd>A</kbd> 正面、<kbd>D</kbd> 反面。</p>
+    <div class="ctrl-row" id="ctrlRow">
+      <span style="font-size:12px;color:var(--muted);align-self:center">押注</span>
+      <span class="chip sel" data-bet="1">1 枚</span><span class="chip" data-bet="2">2 枚</span><span class="chip" data-bet="3">3 枚</span>
+    </div>
+    <div class="ctrl-row">
+      <span class="chip guess sel" data-g="正">正面 A</span><span class="chip guess" data-g="反">反面 D</span>
+      <button class="gbtn primary" id="flipBtn" style="padding:8px 22px">下注开币</button>
+    </div>
+    <div class="overlay" id="overlay">
+      <div class="big">🪙</div><h2 id="ovTitle">财运赌坊</h2>
+      <p id="ovText">观察庄家最近出币，推理下一把的正反。押注越多赢得越多，但猜错也亏得越多。连胜提升倍率，攒筹码买道具，打穿十二桌击败赌圣·金手。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始赌局</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="gbtn primary" id="newBtn">重新开始</button><span class="mini-btn">🎯 12 桌 · 第 12 桌 BOSS</span></div>
+  <p class="tip-line">键盘 <kbd>A</kbd> 选正面、<kbd>D</kbd> 选反面、<kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 选押注、<kbd>空格</kbd> 下注。道具在透视/保本/翻倍时扭转局势。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

@@ -3,22 +3,51 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>电梯调度师 · 玉国游戏</title>
+<title>电梯调度师 · 摩天调度局 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-
-.el{max-width:560px;margin:0 auto;text-align:center}
-.el-shaft{display:flex;flex-direction:column-reverse;gap:3px;width:min(90vw,420px);margin:0 auto}
-.el-floor{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:5px 8px;min-height:46px;background:rgba(255,255,255,.03)}
-.el-floor.cur{border-color:var(--lime);background:rgba(163,230,53,.1)}
-.el-num{width:24px;font-weight:800;color:var(--muted)}
-.el-car{width:46px;height:32px;border-radius:6px;background:linear-gradient(135deg,#3b9e5f,#1a5d37);display:grid;place-items:center;color:#eafff2;font-size:18px}
-.el-wait{flex:1;display:flex;gap:5px;flex-wrap:wrap}
-.el-pax{border-radius:14px;padding:2px 8px;font-size:12px;background:rgba(244,201,93,.15);color:var(--gold)}
-.el-msg{color:var(--gold);font-size:13px;margin-top:10px;min-height:20px}
-.el-ctrl{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.el-ctrl button{width:40px;height:38px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--soft);font-weight:800}
-
+  .es-wrap{display:grid;grid-template-columns:1fr 300px;gap:14px}
+  @media(max-width:860px){.es-wrap{grid-template-columns:1fr}}
+  .lv-tag{padding:5px 12px;border-radius:999px;background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.4);color:var(--lime);font-size:12px;font-weight:800}
+  .lv-tag.boss{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.5);color:#fca5a5}
+  .es-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .es-bar .info{flex:1;min-width:150px;font-size:12px;color:var(--muted)}
+  .es-bar .info b{color:var(--soft)}
+  .bar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:4px}
+  .bar i{display:block;height:100%;border-radius:99px;transition:width .25s}
+  .es{max-width:640px;margin:0 auto}
+  .es-shaft{display:flex;flex-direction:column-reverse;gap:3px;width:100%;margin:0 auto}
+  .es-floor{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:4px 7px;min-height:42px;background:rgba(255,255,255,.025);position:relative}
+  .es-floor.cur{border-color:var(--lime);background:rgba(163,230,53,.1)}
+  .es-num{width:24px;font-weight:800;color:var(--muted);font-size:12px}
+  .es-cars{display:flex;gap:3px;min-width:38px}
+  .es-car{width:17px;height:26px;border-radius:4px;background:linear-gradient(135deg,#3b9e5f,#1a5d37);display:grid;place-items:center;font-size:11px;color:#eafff2;cursor:pointer;border:1px solid transparent}
+  .es-car.sel{border-color:#f4c95d;box-shadow:0 0 8px rgba(244,201,93,.5)}
+  .es-car.fault{background:linear-gradient(135deg,#7f1d1d,#450a0a);opacity:.7}
+  .es-wait{flex:1;display:flex;gap:4px;flex-wrap:wrap;min-height:24px;align-items:center}
+  .es-pax{border-radius:12px;padding:2px 6px;font-size:10px;background:rgba(244,201,93,.14);color:var(--gold);white-space:nowrap}
+  .es-pax.urgent{background:rgba(248,113,113,.18);color:#fca5a5}
+  .es-pax.vip{background:rgba(167,139,250,.18);color:#c4b5fd}
+  .es-pax.elder{background:rgba(125,211,252,.16);color:#7dd3fc}
+  .es-pax .pat{display:inline-block;height:3px;background:rgba(255,255,255,.15);border-radius:2px;margin-left:3px;vertical-align:middle;width:16px}
+  .es-pax .pat i{display:block;height:100%;background:#a3e635;border-radius:2px}
+  .es-msg{color:var(--gold);font-size:12px;margin:8px 0;min-height:18px;text-align:center}
+  .es-ctrl{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .es-ctrl button{width:34px;height:32px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--soft);font-weight:800;font-size:12px;cursor:pointer}
+  .es-ctrl button.tgt{border-color:var(--lime);background:rgba(163,230,53,.18)}
+  .side{display:flex;flex-direction:column;gap:10px}
+  .side-card{padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .side-card h4{margin:0 0 7px;font-size:12px;color:var(--soft)}
+  .up-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:6px 8px;margin-bottom:5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);font-size:11px;cursor:pointer}
+  .up-btn:hover{border-color:var(--line-strong)}
+  .up-btn b{color:var(--gold)}
+  .legend{font-size:10px;color:var(--muted);line-height:1.9}
+  .legend b{color:var(--soft)}
+  .stat-line{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px}
+  .stat-line b{color:var(--soft)}
+  .banner{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 20px;border-radius:12px;background:rgba(4,20,12,.94);border:1px solid var(--line-strong);font-size:18px;font-weight:900;color:var(--lime);opacity:0;transition:opacity .2s;white-space:nowrap}
+  .tip-line{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.8}
+  .act-btn{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--soft);font-size:12px;font-weight:700;cursor:pointer;margin:2px}
 </style>
 </head>
 <body>
@@ -28,29 +57,52 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>电梯调度师 <span>Elevator Dispatch</span></h1><p>调度电梯接送乘客，把每个人送到目标楼层。</p></div>
+  <div class="ghead"><h1>电梯调度师 <span>Elevator Dispatch · 摩天调度局</span></h1><p>调度电梯队接送形形色色的乘客：车费、支出、口碑、疲劳与维保，12 天经营成全城标杆。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>送达</span><b id="extra">0</b></div>
-    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+    <div class="score-box"><span>资金</span><b id="money">0</b></div>
+    <div class="score-box"><span>口碑</span><b id="rep">70</b></div>
+    <div class="score-box"><span>送达</span><b id="delivered">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">0</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-
-<div class="el">
-  <div class="el-msg" id="elMsg">调度电梯，接送乘客</div>
-  <div class="el-shaft" id="elShaft"></div>
-  <div class="el-ctrl" id="elCtrl"></div>
-  <div class="row" style="margin-top:10px"><button class="gbtn" id="elDoor">开关门 (空格)</button></div>
-</div>
-    <div class="overlay hidden" id="overlay">
-      <div class="big">🛗</div>
-      <h2 id="ovTitle">电梯调度师</h2>
-      <p id="ovText">一座 6 层楼的电梯，乘客在各层呼叫并要去往不同楼层。点击楼层按钮或使用键盘调度电梯上去接人、送人。每送达一人得分，等待太久乘客会离开并扣分。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+  <div class="stage panel wide" id="stage">
+    <div class="es-bar"><span class="lv-tag" id="lvTag">第 1 天 · 试营业</span><span class="info" id="dayInfo">目标 送达 8 / 资金 60</span><span class="mini-btn" id="timeTag">45s</span></div>
+    <div class="es-bar"><span class="info">今日送达 <b id="dayDelivered">0</b>/<b id="dayGoal">8</b><div class="bar"><i id="goalBar" style="background:var(--lime);width:0"></i></div></span><span class="info">口碑 <b id="repNum">70</b>/100<div class="bar"><i id="repBar" style="background:var(--gold);width:70%"></i></div></span><span class="info">时段 <b id="phaseTag">清晨</b></span></div>
+    <div class="es-wrap">
+      <div style="position:relative">
+        <div class="es-msg" id="msg">先选中电梯，再点楼层派遣；到站后开车门上下客</div>
+        <div class="es-shaft" id="shaft"></div>
+        <div class="es-ctrl" id="floorCtrl"></div>
+        <div class="row" style="margin-top:8px;justify-content:center">
+          <button class="act-btn" id="doorBtn">🚪 开/关门（空格）</button>
+          <button class="act-btn" id="maintBtn">🔧 维保选中电梯 ¥40</button>
+        </div>
+        <div class="banner" id="banner"></div>
+      </div>
+      <div class="side">
+        <div class="side-card"><h4>⚙ 电梯升级（永久）</h4>
+          <button class="up-btn" data-up="speed"><span>⚡ 高速电梯 <b id="lvSpeed">Lv1</b></span><b>¥<span id="costSpeed">80</span></b></button>
+          <button class="up-btn" data-up="cap"><span>🛗 扩容轿厢 <b id="lvCap">Lv1</b></span><b>¥<span id="costCap">90</span></b></button>
+          <button class="up-btn" data-up="maint"><span>🔧 自动维保 <b id="lvMaint">Lv0</b></span><b>¥<span id="costMaint">120</span></b></button>
+          <button class="up-btn" data-up="staff"><span>👷 雇调度员 <b id="lvStaff">Lv0</b></span><b>¥<span id="costStaff">150</span></b></button>
+        </div>
+        <div class="side-card"><h4>📊 运营账目</h4>
+          <div class="stat-line"><span>今日车费收入</span><b id="income">0</b></div>
+          <div class="stat-line"><span>今日电费支出</span><b id="expense">0</b></div>
+          <div class="stat-line"><span>雇员日薪</span><b id="wage">0</b></div>
+          <div class="stat-line"><span>连送加成</span><b id="comboTag">×1</b></div>
+        </div>
+        <div class="side-card"><h4>📖 乘客图鉴</h4><div class="legend"><b>普通</b> 车费=楼层差×5<br><b>急件</b> 耐心短、车费×2<br><b>老人</b> 上下慢、车费×1<br><b>VIP</b> 车费×3、耐心最短<br>漏接投诉口碑 −3，口碑过低客流锐减。</div></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>1</kbd>~<kbd>6</kbd> 选择目标楼层 · <kbd>空格</kbd> 开关门 · 手机点楼层按钮。</p>
+    <div class="overlay" id="overlay">
+      <div class="big">🛗</div><h2 id="ovTitle">摩天调度局</h2>
+      <p id="ovText">选中电梯→点楼层派遣→到站开门上下客。送达赚车费，等太久乘客投诉掉口碑。电费、维保、薪水都要花钱。用收入升级电梯、雇调度员，12 天经营成标杆，最后迎接摩天考核日。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始营业</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="gbtn primary" id="newBtn">重新开始</button><span class="mini-btn">🎯 12 天 · 第 12 天 BOSS 考核</span></div>
+  <p class="tip-line">键盘 <kbd>1</kbd>~<kbd>9</kbd> 选楼层派遣选中电梯，<kbd>空格</kbd> 开门，<kbd>Q</kbd><kbd>E</kbd> 切换电梯。调度员会自动接送部分乘客。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

@@ -3,17 +3,35 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>火眼金睛 · 玉国游戏</title>
+<title>火眼金睛 · 神探寻异录 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-  .stage.wide{width:100%;display:block}
-  #game{width:min(94vw,480px);aspect-ratio:480/560;touch-action:none;cursor:pointer}
-  .ctrl{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-  .ctrl button{min-width:54px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--soft);font-size:15px;font-weight:700;touch-action:manipulation}
-  .ctrl button:active{background:rgba(34,197,94,.28)}
-  .ctrl button.act{background:rgba(163,230,53,.16);border-color:var(--line-strong);color:var(--lime)}
-  .hint{margin-top:10px;text-align:center;color:var(--muted);font-size:12px;min-height:16px}
-  .overlay .big{font-size:44px}
+  .oo-wrap{display:grid;grid-template-columns:1fr 240px;gap:14px}
+  @media(max-width:820px){.oo-wrap{grid-template-columns:1fr}}
+  #game{width:min(100%,480px);aspect-ratio:480/560;display:block;margin:0 auto;touch-action:none;cursor:pointer}
+  .lv-tag{padding:5px 12px;border-radius:999px;background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.4);color:var(--lime);font-size:12px;font-weight:800}
+  .lv-tag.boss{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.5);color:#fca5a5}
+  .oo-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .oo-bar .info{flex:1;min-width:140px;font-size:12px;color:var(--muted)}
+  .oo-bar .info b{color:var(--soft)}
+  .side{display:flex;flex-direction:column;gap:10px}
+  .side-card{padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .side-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .item{width:100%;display:flex;justify-content:space-between;padding:7px 8px;margin-bottom:5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);font-size:11px;cursor:pointer}
+  .item:hover{border-color:var(--line-strong)}
+  .item b{color:var(--gold)}
+  .item:disabled{opacity:.4;cursor:not-allowed}
+  .legend{font-size:10px;color:var(--muted);line-height:1.9}
+  .legend b{color:var(--soft)}
+  .chapter{font-size:11px;padding:4px 7px;margin:3px 0;border-radius:6px;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--muted)}
+  .chapter.cur{background:rgba(163,230,53,.12);border-color:var(--lime);color:var(--lime)}
+  .chapter.boss{border-color:rgba(248,113,113,.45);color:#fca5a5}
+  .banner{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 22px;border-radius:12px;background:rgba(4,20,12,.94);border:1px solid var(--line-strong);font-size:19px;font-weight:900;color:var(--lime);opacity:0;transition:opacity .2s;white-space:nowrap}
+  .banner.show{opacity:1}
+  .clue-bar{display:flex;gap:4px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+  .clue{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+  .clue.got{background:var(--gold);border-color:var(--gold)}
+  .tip-line{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.8}
 </style>
 </head>
 <body>
@@ -23,20 +41,41 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>火眼金睛 <span>Odd One Out</span></h1><p>在一堆图标中找出唯一的异类，越快分越高。</p></div>
+  <div class="ghead"><h1>火眼金睛 <span>Odd One Out · 神探寻异录</span></h1><p>追查千面幻影：十二桩案件、四章剧情、网格递进、线索收集，终局对决幻影。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
     <div class="score-box"><span>连对</span><b id="extra">0</b></div>
-    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+    <div class="score-box"><span>金币</span><b id="coins">0</b></div>
+    <div class="score-box"><span>线索</span><b id="clues">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">0</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap"><canvas id="game" width="480" height="560"></canvas>
-    <div class="overlay hidden" id="overlay"><div class="big">🔍</div><h2 id="ovTitle">火眼金睛</h2><p id="ovText">点击那个和其他图标不一样的图标。连续答对有加成，答错会扣时间。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div></div></div></div>
-  <div class="ctrl hidden" id="ctrl">
-    <button data-key="ArrowLeft">←</button><button data-key="ArrowUp">↑</button><button data-key="ArrowDown">↓</button><button data-key="ArrowRight">→</button><button class="act" data-key="a">确定</button>
+  <div class="stage panel wide" id="stage">
+    <div class="oo-bar"><span class="lv-tag" id="lvTag">第 1 案 · 市井失窃</span><span class="info" id="caseInfo">3×3 · 形状破绽</span><span class="mini-btn" id="timeTag">8.0s</span></div>
+    <div class="oo-wrap">
+      <div style="position:relative"><canvas id="game" width="480" height="560"></canvas><div class="banner" id="banner"></div><div class="clue-bar" id="clueBar"></div></div>
+      <div class="side">
+        <div class="side-card"><h4>🎒 破案道具</h4>
+          <button class="item" data-item="zoom"><span>🔍 放大镜</span><b>¥30</b></button>
+          <button class="item" data-item="time"><span>⏱ 加时沙漏</span><b>¥35</b></button>
+          <button class="item" data-item="insight"><span>🌀 洞察符</span><b>¥55</b></button>
+        </div>
+        <div class="side-card"><h4>🗂 案件章节</h4>
+          <div class="chapter" data-ch="0">第一章 · 市井（案 1-3）</div>
+          <div class="chapter" data-ch="1">第二章 · 宫廷（案 4-6）</div>
+          <div class="chapter" data-ch="2">第三章 · 山林（案 7-9）</div>
+          <div class="chapter boss" data-ch="3">终章 · 幻境（案 10-12）</div>
+        </div>
+        <div class="side-card"><h4>📖 探案守则</h4><div class="legend">找出唯一的异类图标。<br>连对越多倍率越高（最高 ×3）。<br>点错扣时间、断连对。<br>剩余时间越多得分越高，集齐线索解锁剧情。</div></div>
+      </div>
+    </div>
+    <div class="overlay" id="overlay">
+      <div class="big">🔍</div><h2 id="ovTitle">神探寻异录</h2>
+      <p id="ovText">千面幻影在玉国作案。找出每幅证物图中唯一的异类，识破伪装、收集线索。十二桩案件分四章，越往后破绽越细微，还有动态干扰。终局直面幻影。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始调查</button></div>
+    </div>
   </div>
-  <div class="hint" id="hint">点击不同的那个图标</div>
-  <div class="row" style="margin-top:10px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘：鼠标点击 / 触摸。手机可直接点按画面按钮。</p>
+  <div class="row" style="margin-top:14px"><button class="gbtn primary" id="newBtn">重新开始</button><span class="mini-btn">🎯 12 案 · 第 12 案 BOSS</span></div>
+  <p class="tip-line">鼠标点击或触摸异类图标。卡关时用道具：放大镜高亮区域、加时沙续命、洞察符直接标出答案。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
