@@ -435,7 +435,7 @@
     { id: 'kite-fly-3d', name: '风筝飞舞', en: 'Kite Fly', desc: '第一人称迎着风跑起来，让风筝穿过一个个立体彩色光环。', tags: ['3D','第一人称','收集'], cat: '休闲', icon: '🪁', path: 'games/kite-fly-3d/index.html' },
     { id: 'maze-racer-3d', name: '迷宫竞速', en: 'Maze Racer', desc: '被丢进立体石头迷宫，第一人称争分夺秒找到蓝色出口。', tags: ['3D','迷宫','第一人称'], cat: '益智', icon: '🌀', path: 'games/maze-racer-3d/index.html' },
     { id: 'volcano-escape-3d', name: '火山逃生 3D', en: 'Volcano Escape 3D', desc: '火山即将喷发，在立体险境中收集水晶，避开熔岩冲出重围。', tags: ['3D','逃生','躲避'], cat: '经典', icon: '🌋', path: 'games/volcano-escape-3d/index.html' },
-    { id: 'amusement-park-sim-3d', name: '游乐园大亨 3D', en: 'Amusement Park Tycoon 3D', desc: '第二视角亲手经营立体游乐园：售票、检票、开动摩天轮与滑梯、小吃补货、设备检修，12 天做成城市地标。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🎡', path: 'games/amusement-park-sim-3d/index.html', big: true },
+    { id: 'amusement-park-sim-3d', name: '游乐园大亨 3D', en: 'Amusement Park Tycoon 3D', desc: '第二视角亲手经营立体游乐园：招揽游客团、开动设施产出欢乐值、美食纪念品二次消费，节假日行情博弈，12 天做成欢乐帝国。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🎡', path: 'games/amusement-park-sim-3d/index.html', big: true },
     { id: 'swimming-pool-sim-3d', name: '游泳馆大亨 3D', en: 'Swimming Pool Tycoon 3D', desc: '第二视角走进立体游泳馆：售票、救生巡泳、清洁水质、储物柜补给、小卖部上货，12 天做成全城人气水上乐园。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🏊', path: 'games/swimming-pool-sim-3d/index.html', big: true },
 
 
@@ -484,7 +484,7 @@
     { id: 'windmill-farm-3d', name: '风车农场', en: 'Windmill Farm', desc: '在立体风车农场收集金黄麦穗，赶走偷粮的乌鸦，体验丰收的喜悦。', tags: ["3D", "收集", "农场"], cat: '休闲', icon: '🌾', path: 'games/windmill-farm-3d/index.html' },
     { id: 'ice-cave-3d', name: '冰晶洞窟', en: 'Ice Cave 3D', desc: '第一人称闯入晶莹的立体冰洞，采集冰晶宝石，小心游荡的冰霜水母。', tags: ["3D", "第一人称", "冰雪"], cat: '经典', icon: '🧊', path: 'games/ice-cave-3d/index.html' },
     { id: 'toy-workshop-3d', name: '玩具工坊', en: 'Toy Workshop', desc: '走进立体玩具工坊，收集散落的零件，躲开发条失控的玩具机器人。', tags: ["3D", "收集", "工坊"], cat: '休闲', icon: '🧸', path: 'games/toy-workshop-3d/index.html' },
-    { id: 'night-market-sim-3d', name: '夜市大亨 3D', en: 'Night Market Tycoon 3D', desc: '第二视角亲手经营立体夜市：烧烤、小吃、饮品、玩具、套圈与舞台揽客，12 天做成全城最火的夜市地标。', tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: '经营', icon: '🌃', path: 'games/night-market-sim-3d/index.html', big: true },
+    { id: 'night-market-sim-3d', name: '夜市大亨 3D', en: 'Night Market Tycoon 3D', desc: '第二视角亲手经营立体夜市：采购食材、烧烤小吃饮品、打包套餐、网红营销与舞台揽客，行情博弈，12 晚从路边摊做成不夜食街。', tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: '经营', icon: '🌃', path: 'games/night-market-sim-3d/index.html', big: true },
     { id: 'car-dealership-sim-3d', name: '汽车4S店大亨 3D', en: 'Car Dealership Tycoon 3D', desc: '第二视角经营立体汽车4S店：接待客户、车辆展示、试驾登记、配件销售、维修保养与签约交付，12 天做成全城名店。', tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: '经营', icon: '🚗', path: 'games/car-dealership-sim-3d/index.html', big: true },
 
     /* ===== 自动新增 20 款可走动 WebGL 3D 小游戏 + 2 款 3D 经营大游戏（第四批） ===== */
@@ -557,7 +557,7 @@
     { id: 'magic-show-3d', name: '魔术舞台', en: 'Magic Show 3D', desc: '第一人称登上立体魔术舞台，收集散落的星光与魔术帽，躲开旋转的机关道具。', tags: ['3D', '第一人称', '梦幻'], cat: '休闲', icon: '🎩', path: 'games/magic-show-3d/index.html' },
     { id: 'car-wash-worker-3d', name: '洗车工', en: 'Car Wash Worker 3D', desc: '在立体洗车场里给来车冲洗打蜡，收集清洁完成的水花，注意避让进出的车辆。', tags: ['3D', '收集', '车辆'], cat: '休闲', icon: '🧽', path: 'games/car-wash-worker-3d/index.html' },
     { id: 'bakery-worker-3d', name: '面包出炉', en: 'Bakery Worker 3D', desc: '第一人称走进立体面包房，端出刚烤好的面包收集订单，小心别撞到忙碌的烤箱机器人。', tags: ['3D', '第一人称', '甜品'], cat: '休闲', icon: '🥐', path: 'games/bakery-worker-3d/index.html' },
-    { id: 'car-factory-tycoon-3d', name: '汽车制造厂大亨 3D', en: 'Car Factory Tycoon 3D', desc: '第二视角亲手经营立体汽车制造厂：冲压车间、车身焊接、喷漆涂装、总装线、质检下线与整车交付，12 天做成全城车企标杆。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🏭', path: 'games/car-factory-tycoon-3d/index.html', big: true },
+    { id: 'car-factory-tycoon-3d', name: '汽车制造厂大亨 3D', en: 'Car Factory Tycoon 3D', desc: '第二视角亲手经营立体汽车厂：钢板到整车流水线逐道工序、研发 SUV 与新能源车、车市行情博弈，12 天做成智造王朝。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🏭', path: 'games/car-factory-tycoon-3d/index.html', big: true },
     { id: 'pharma-factory-tycoon-3d', name: '制药厂大亨 3D', en: 'Pharma Factory Tycoon 3D', desc: '第二视角亲手经营立体制药厂：原料入库、合成反应、提纯结晶、压片成型、包装贴标与质检发货，12 天做成信赖的制药企业。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '💊', path: 'games/pharma-factory-tycoon-3d/index.html', big: true },
 
     /* ===== 自动新增 20 款可走动 WebGL 3D 小游戏 + 2 款 3D 经营大游戏（第七批） ===== */
@@ -582,7 +582,7 @@
     { id: 'vineyard-3d', name: '葡萄园采摘', en: 'Vineyard 3D', desc: '走进阳光下的立体葡萄园，采摘一串串紫红葡萄装满竹篓，躲开看守的稻草人，做最棒的采摘工。', tags: ['3D', '收集', '田园'], cat: '休闲', icon: '🍇', path: 'games/vineyard-3d/index.html' },
     { id: 'bird-feed-3d', name: '喂鸟乐园', en: 'Bird Feed 3D', desc: '在立体花园里撒下鸟食，吸引成群的小鸟前来觅食，躲开偷吃的蝙蝠，看谁能引来最多的鸟儿。', tags: ['3D', '收集', '花园'], cat: '休闲', icon: '🐦', path: 'games/bird-feed-3d/index.html' },
     { id: 'data-center-tycoon-3d', name: '数据中心大亨 3D', en: 'Data Center Tycoon 3D', desc: '第二视角亲手经营立体数据中心：机柜上架、散热调控、电力扩容、网络安全、客户服务与云计算调度，12 天做成区域算力枢纽。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🖥️', path: 'games/data-center-tycoon-3d/index.html', big: true },
-    { id: 'film-studio-tycoon-3d', name: '影视基地大亨 3D', en: 'Film Studio Tycoon 3D', desc: '第二视角亲手经营立体影视基地：搭景布光、演员试镜、开机拍摄、后期剪辑、宣发造势与院线发行，12 天拍出爆款大片。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🎬', path: 'games/film-studio-tycoon-3d/index.html', big: true },
+    { id: 'film-studio-tycoon-3d', name: '影视基地大亨 3D', en: 'Film Studio Tycoon 3D', desc: '第二视角亲手经营立体影视基地：搭景拍摄剪辑发行制片流水线、流媒体版权与冲奖博弈、档期行情，12 天做成票房帝国。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🎬', path: 'games/film-studio-tycoon-3d/index.html', big: true },
 
     /* ===== 自动新增 20 款可走动 WebGL 3D 小游戏 + 2 款 3D 经营大游戏（第八批） ===== */
     { id: 'parking-guard-3d', name: '停车场引导', en: 'Parking Guard 3D', desc: '第三视角穿梭立体停车场，收妥违停车辆留下的停车单，躲开来回进出的汽车，80 秒清理整座车场。', tags: ['3D', '收集', '车辆'], cat: '休闲', icon: '🅿️', path: 'games/parking-guard-3d/index.html' },

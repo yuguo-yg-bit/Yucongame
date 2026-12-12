@@ -1,47 +1,82 @@
 (function () {
   'use strict';
-  var ID = 'night-market-sim-3d';
-  var C = {
-    id: ID,
-    mode: 'third',
-    ground: '#2a2340',
-    playerColor: '#f4c95d',
-    size: 20,
-    start: [0, 14],
-    speed: 5.4,
-    jump: false,
-    goal: 0,
-    timeLimit: 0,
-    camDist: 6.4,
-    
-    build: function (g) {
-      var i,a,x,z; var seed = 9001; function rnd(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; }
-      function st(model,x,z,name,color,rad){var o=g.prop(model,x,z,{interact:true,radius:rad||3.0,s:1.15,name:name,color:color});o.cool=0;return o;}
-      st('counter',-12,14,'烧烤摊','#b45309');
-      st('table',-6,16,'小吃摊','#a16207');
-      st('barrel',0,16,'鲜榨饮品','#0e7490');
-      st('shelf',7,15,'玩具杂货','#7c3aed');
-      st('ring',13,13,'幸运套圈','#db2777',3.4);
-      st('sign',0,-13,'舞台揽客','#be123c');
-      for(i=0;i<14;i++){ x=(rnd()*2-1)*19; z=(rnd()*2-1)*19; if(Math.hypot(x,z-14)<3.2){continue;} g.prop('lamp',x,z,{color:'#fde68a'}); }
-      for(i=0;i<8;i++){ x=(rnd()*2-1)*19; z=(rnd()*2-1)*19; if(Math.hypot(x,z-14)<3.2){continue;} g.prop('building',x,z,{color:'#3a2f5a',h:3.2}); }
-      for(i=0;i<8;i++){ x=(rnd()*2-1)*19; z=(rnd()*2-1)*19; if(Math.hypot(x,z-14)<3.2){continue;} g.prop('crate',x,z,{}); }
-      for(i=0;i<4;i++){var a=i/4*Math.PI*2; g.prop('car',Math.cos(a)*12,Math.sin(a)*10,{color:'#e05a5a'});}
-      for(i=0;i<8;i++){var a=i/8*Math.PI*2; g.enemy('character',Math.cos(a)*9,Math.sin(a)*8,{color:['#f472b6','#67e8f9','#a3e635'][i%3],speed:1.1,r:.6,kind:'patrol',bx:Math.cos(a+1.4)*12,bz:Math.sin(a+1.4)*10}); }
-    },
-    onInteract: function (g, o) {
-      var table = {'烧烤摊':[55,10,5,'烤串飘香'], '小吃摊':[42,8,4,'小吃出餐'], '鲜榨饮品':[38,8,4,'饮品售出'],
-        '玩具杂货':[45,9,5,'玩具热卖'], '幸运套圈':[60,12,6,'套圈中奖'], '舞台揽客':[35,10,7,'舞台表演']};
-      var v = table[o.name] || [20,4,3,'日常维护'];
-      if(o.cool>0){ g.showMsg(o.name+'冷却中 '+Math.ceil(o.cool)+'s'); return; }
-      o.cool = v[2];
-      g.cash += v[0]; g.addScore(v[1]); g.rep = Math.min(100, g.rep + 1);
-      g.showMsg(v[3]+'  +¥'+v[0]+'  +'+v[1]+'分');
-      if(window.YG)YG.good();
-    },
-    onHit: function (g) { g.showMsg('注意来往顾客，小心碰撞'); },
-    onDayEnd: function (g) { var bonus=Math.round(g.cash*.04+g.rep*.8); g.addScore(bonus); g.showMsg('今日结算 +'+bonus+'分'); },
-    onNewDay: function (g) { g.props.forEach(function(o){ o.cool=0; }); var a=Math.random()*Math.PI*2; g.enemy('character',Math.cos(a)*7,Math.sin(a)*6,{color:'#f472b6',speed:1.1,r:.6,kind:'patrol',bx:Math.cos(a+1.2)*9,bz:Math.sin(a+1.2)*8}); },
-  };
-  new M3D.Runner(C);
+  /* 夜市大亨 3D · 不夜食街 —— 食材供应链 + 翻台经营 + 网红营销博弈 */
+  new Tycoon3D({
+    id: 'night-market-sim-3d',
+    title: '夜市大亨 3D',
+    seed: 3131,
+    world: { mode: 'third', ground: '#2a2340', playerColor: '#f4c95d', size: 20, start: [0, 14], camDist: 6.4, fogStart: 30, fogEnd: 90 },
+    sim: { days: 12, dayLength: 70, cash: 1600, rent: 110, rep: 50 },
+
+    res: [
+      { key: 'produce', name: '食材筐',   ico: '🥬', base: 6 },
+      { key: 'meat',    name: '鲜肉',     ico: '🥩', base: 10 },
+      { key: 'spice',   name: '秘制调料', ico: '🧂', base: 4 },
+      { key: 'skewer',  name: '烤串',     ico: '🍢', base: 0, buy: false },
+      { key: 'snack',   name: '风味小吃', ico: '🥟', base: 0, buy: false },
+      { key: 'drink',   name: '现调饮品', ico: '🥤', base: 0, buy: false },
+      { key: 'combo',   name: '烧烤套餐', ico: '🍱', base: 30, sell: true },
+      { key: 'star',    name: '网红小吃', ico: '🌟', base: 68, sell: true }
+    ],
+    startInv: { produce: 8, meat: 6, spice: 6 },
+
+    stations: [
+      { key: 'grill',  name: '烧烤炉',   model: 'oven',    x: -12, z: 14, color: '#b45309', s: 1.25, in: { meat: 1, produce: 1 },  out: { skewer: 2 }, cd: 2.4, equip: 'grill', score: 6 },
+      { key: 'snack',  name: '小吃摊',   model: 'table',   x: -6,  z: 16, color: '#a16207', s: 1.2,  in: { produce: 2, spice: 1 }, out: { snack: 2 },  cd: 2.2, equip: 'snackstall', score: 6 },
+      { key: 'drinkbar', name: '饮品台', model: 'barrel',  x: 0,   z: 16, color: '#0e7490', s: 1.2,  in: { spice: 1, produce: 1 }, out: { drink: 2 },  cd: 2.0, equip: 'drinkbar', score: 5 },
+      { key: 'pack',   name: '套餐台',   model: 'counter', x: 7,   z: 15, color: '#be123c', s: 1.2,  in: { skewer: 2, drink: 1 }, out: { combo: 2 },  cd: 2.5, equip: 'pack', score: 9 },
+      { key: 'netceleb', name: '网红档', model: 'machine', x: 13,  z: 13, color: '#7c3aed', s: 1.25, in: { snack: 2, drink: 1 },  out: { star: 2 },   cd: 2.6, equip: 'netceleb', score: 11, reqResearch: 'netceleb' },
+      { key: 'stage',  name: '招牌舞台', model: 'sign',    x: 0,   z: -13, color: '#db2777', s: 1.35, in: { combo: 2 },           out: { star: 2 },   cd: 3.0, equip: 'stage', score: 12, reqResearch: 'stage' }
+    ],
+
+    equipList: [
+      { key: 'grill',      name: '烧烤炉',   ico: '🔥', cost: 120, max: 4 },
+      { key: 'snackstall', name: '小吃摊',   ico: '🥟', cost: 110, max: 4 },
+      { key: 'drinkbar',   name: '饮品台',   ico: '🥤', cost: 100, max: 4 },
+      { key: 'pack',       name: '套餐台',   ico: '🍱', cost: 180, max: 4 },
+      { key: 'netceleb',   name: '网红档',   ico: '🌟', cost: 220, max: 4 },
+      { key: 'stage',      name: '招牌舞台', ico: '🎤', cost: 260, max: 4 }
+    ],
+    equipGain: 0.35,
+
+    researchList: [
+      { key: 'netceleb', name: '网红营销', ico: '📱', cost: 500,  desc: '解锁网红档' },
+      { key: 'stage',    name: '招牌舞台', ico: '🎤', cost: 650,  desc: '解锁揽客舞台' },
+      { key: 'smart',    name: '智能烤炉', ico: '🤖', cost: 800,  yield: 0.15 },
+      { key: 'alliance', name: '夜市联盟', ico: '🏙️', cost: 1200, price: { combo: 1.25, star: 1.25 }, req: 'netceleb' }
+    ],
+
+    quota: { base: 180, grow: 55, bonus: 90, boss: 400 },
+    maxWorkers: 3, hireCost: 240, workerWage: 35,
+    spoilRes: 'combo', hazards: 4, hazardColor: '#f472b6',
+    decorCount: 16, decorModels: ['lamp', 'building', 'crate', 'barrel'], decorColors: ['#fde68a', '#3a2f5a', '#8a6236', '#0e7490'],
+    bonusModel: 'coin', bonusRes: null,
+
+    phases: [
+      { p: 1, day: 1,  name: '路边摊' },
+      { p: 2, day: 4,  name: '人气夜市' },
+      { p: 3, day: 8,  name: '网红街区', research: 'netceleb', desc: '网红档开业' },
+      { p: 4, day: 11, name: '不夜城', research: 'alliance', desc: '夜市联盟成立' }
+    ],
+
+    events: [
+      { text: '美食节开幕！套餐售价走高', priceMul: { combo: 1.3, star: 1.2 } },
+      { text: '网红探店直播，小吃全线热卖', priceMul: { star: 1.4, combo: 1.15 } },
+      { text: '暴雨突袭，客流减少，疲劳 +18', fatigue: 18 },
+      { text: '食材涨价，应急补贴 +¥120', cash: 120 },
+      { text: '城管检查，卫生整改支出 −¥110', cash: -110 },
+      { text: '隔壁夜市停业，今晚生意火爆', priceMul: { combo: 1.25, star: 1.3 } }
+    ],
+
+    achievements: [
+      { key: 'first',  name: '开张大吉', ico: '🍢', desc: '累计产出 12 件', test: function (s) { return s.totalProduced >= 12; } },
+      { key: 'seller', name: '夜市红人', ico: '📤', desc: '累计出售 20 件', test: function (s) { return s.totalSold >= 20; } },
+      { key: 'rich',   name: '日营收破500', ico: '💰', desc: '单日营收 ≥500', test: function (s) { return s.maxDayRev >= 500; } },
+      { key: 'tech',   name: '营销全开', ico: '📱', desc: '完成全部 4 项研发', test: function (s) { return Object.keys(s.research).length >= 4; } },
+      { key: 'staff',  name: '帮手满员', ico: '👥', desc: '雇佣 3 名帮手', test: function (s) { return s.workers >= 3; } },
+      { key: 'fame',   name: '口碑大师', ico: '⭐', desc: '口碑达到 90', test: function (s, g) { return g.rep >= 90; } },
+      { key: 'city',   name: '不夜城',   ico: '🌃', desc: '进入阶段 4', test: function (s) { return s.phase >= 4; } },
+      { key: 'boss',   name: '终局大单', ico: '🏆', desc: '第 12 晚达成终局配额', test: function (s) { return s.day >= 12 && s.today.rev >= s.quota; } }
+    ]
+  });
 })();
