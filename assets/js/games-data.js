@@ -633,6 +633,31 @@
     { id: 'stadium-tycoon-3d', name: '体育场馆大亨 3D', en: 'Stadium Tycoon 3D', desc: '第二视角亲手经营立体体育场馆：售票、赛事举办、设施维护、餐饮售卖、安保巡逻与球迷互动，12 天做成城市运动地标。', tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: '经营', icon: '🏟️', path: 'games/stadium-tycoon-3d/index.html', big: true },
     { id: 'subway-tycoon-3d', name: '地铁运营大亨 3D', en: 'Subway Tycoon 3D', desc: '第二视角亲手经营立体地铁站：票务服务、列车调度、站台维护、安检服务、商业零售与乘客关怀，12 天做成城市通勤枢纽。', tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: '经营', icon: '🚇', path: 'games/subway-tycoon-3d/index.html', big: true },
 
+
+    /* ===== 自动新增 20 款可走动 WebGL 3D 小游戏 + 2 款 3D 经营大游戏（第十批） ===== */
+    { id: 'moon-base-3d', name: '月球基地', en: 'Moon Base', desc: '第一人称巡视立体月球基地，采集月岩与能量晶体，躲开失控的巡检机器人。', tags: ["3D","第一人称","科幻"], cat: '经典', icon: '🌕', path: 'games/moon-base-3d/index.html' },
+    { id: 'lighthouse-keeper-3d', name: '灯塔守护', en: 'Lighthouse Keeper', desc: '第二视角攀上立体海岸灯塔，收集灯油与火种点亮航灯，躲开横行的水母群。', tags: ["3D","收集","海洋"], cat: '休闲', icon: '🗼', path: 'games/lighthouse-keeper-3d/index.html' },
+    { id: 'fire-station-3d', name: '消防出勤', en: 'Fire Station', desc: '第二视角冲进立体消防站，取回灭火器与装备赶赴火场，躲开失控的救援机器人。', tags: ["3D","收集","救援"], cat: '经典', icon: '🚒', path: 'games/fire-station-3d/index.html' },
+    { id: 'police-patrol-3d', name: '街区巡逻', en: 'Police Patrol', desc: '第一人称巡逻立体街区，收集遗失的证物与线索，避开横冲直撞的失控车辆。', tags: ["3D","第一人称","交通"], cat: '经典', icon: '🚓', path: 'games/police-patrol-3d/index.html' },
+    { id: 'postman-3d', name: '邮差送信', en: 'Postman', desc: '第二视角奔跑在立体社区，把包裹投递到信箱，躲开四处乱窜的快递机器人。', tags: ["3D","收集","生活"], cat: '休闲', icon: '📮', path: 'games/postman-3d/index.html' },
+    { id: 'snow-plow-3d', name: '铲雪清道', en: 'Snow Plow', desc: '第二视角驾驶立体铲雪车，清理道路上的积雪冰块，躲开来往车辆与企鹅。', tags: ["3D","收集","冰雪"], cat: '休闲', icon: '❄️', path: 'games/snow-plow-3d/index.html' },
+    { id: 'beach-cleanup-3d', name: '海滩清洁', en: 'Beach Cleanup', desc: '第二视角漫步立体沙滩，捡拾散落的贝壳与漂流瓶，躲开有毒的水母群。', tags: ["3D","收集","环保"], cat: '休闲', icon: '🏖️', path: 'games/beach-cleanup-3d/index.html' },
+    { id: 'vineyard-harvest-3d', name: '葡萄园丰收', en: 'Vineyard Harvest', desc: '第一人称穿过立体葡萄园，采摘晶莹的紫葡萄串，躲开偷吃的蝙蝠群。', tags: ["3D","第一人称","田园"], cat: '休闲', icon: '🍇', path: 'games/vineyard-harvest-3d/index.html' },
+    { id: 'goat-ranch-3d', name: '山羊牧场', en: 'Goat Ranch', desc: '第二视角走进立体山羊牧场，收集新鲜的牧草与羊奶，躲开乱跑的牧羊机器人。', tags: ["3D","收集","牧场"], cat: '休闲', icon: '🐐', path: 'games/goat-ranch-3d/index.html' },
+    { id: 'fish-farm-3d', name: '鱼塘喂食', en: 'Fish Farm', desc: '第二视角巡视立体鱼塘，投喂鱼群收集跃动的金鱼，躲开搅局的水母。', tags: ["3D","收集","渔业"], cat: '休闲', icon: '🐟', path: 'games/fish-farm-3d/index.html' },
+    { id: 'sandwich-run-3d', name: '三明治快送', en: 'Sandwich Run', desc: '第一人称奔走立体美食街，取送三明治订单，躲开匆忙的上班族与机器人。', tags: ["3D","第一人称","美食"], cat: '休闲', icon: '🥪', path: 'games/sandwich-run-3d/index.html' },
+    { id: 'coffee-run-3d', name: '咖啡快送', en: 'Coffee Run', desc: '第一人称穿梭立体咖啡街区，端起香浓咖啡完成订单，别撞上忙碌的服务机器人。', tags: ["3D","第一人称","美食"], cat: '休闲', icon: '☕', path: 'games/coffee-run-3d/index.html' },
+    { id: 'newspaper-boy-3d', name: '晨报投递', en: 'Newspaper Boy', desc: '第二视角奔走立体街区，把晨报投进每家信箱，躲开清晨乱跑的邮差机器人。', tags: ["3D","收集","生活"], cat: '休闲', icon: '📰', path: 'games/newspaper-boy-3d/index.html' },
+    { id: 'tram-driver-3d', name: '有轨电车', en: 'Tram Driver', desc: '第二视角驾驶立体有轨电车，沿轨道收集乘客与车票，躲开横穿马路的行人车辆。', tags: ["3D","收集","驾驶"], cat: '经典', icon: '🚋', path: 'games/tram-driver-3d/index.html' },
+    { id: 'ferry-captain-3d', name: '渡轮船长', en: 'Ferry Captain', desc: '第二视角掌舵立体渡轮，接送乘客收集船票，避开漂浮的水母与礁石。', tags: ["3D","收集","海洋"], cat: '经典', icon: '⛴️', path: 'games/ferry-captain-3d/index.html' },
+    { id: 'airport-ground-3d', name: '机场地勤', en: 'Airport Ground', desc: '第二视角指挥立体机场，收集行李与引导锥桶，躲开滑行的牵引车与机器人。', tags: ["3D","收集","交通"], cat: '经典', icon: '🛫', path: 'games/airport-ground-3d/index.html' },
+    { id: 'cargo-loader-3d', name: '货场装卸', en: 'Cargo Loader', desc: '第二视角穿梭立体货运场，搬运集装箱与货物箱，躲开来回行驶的叉车机器人。', tags: ["3D","收集","物流"], cat: '经典', icon: '📦', path: 'games/cargo-loader-3d/index.html' },
+    { id: 'construction-worker-3d', name: '建筑工地', en: 'Construction Worker', desc: '第二视角走进立体建筑工地，收集建材与工具包，躲开吊运货物与巡逻机器人。', tags: ["3D","收集","建筑"], cat: '经典', icon: '🏗️', path: 'games/construction-worker-3d/index.html' },
+    { id: 'forest-ranger-3d', name: '森林巡护', en: 'Forest Ranger', desc: '第一人称巡护立体森林，采集珍稀蘑菇与植物标本，躲开盘旋的蝙蝠群。', tags: ["3D","第一人称","探险"], cat: '经典', icon: '🌲', path: 'games/forest-ranger-3d/index.html' },
+    { id: 'museum-guard-3d', name: '博物馆夜巡', en: 'Museum Guard', desc: '第一人称夜巡立体博物馆，回收散落的珍贵展品，避开游荡的安保机器人。', tags: ["3D","第一人称","解谜"], cat: '经典', icon: '🏛️', path: 'games/museum-guard-3d/index.html' },
+    { id: 'expo-center-tycoon-3d', name: '会展中心大亨 3D', en: 'Expo Center Tycoon 3D', desc: '第二视角亲手经营立体会展中心：展位招商、现场布置、安保巡逻、餐饮供应、贵宾接待与宣传推广，12 天做成城市会展地标。', tags: ["经营","模拟","大游戏","第二视角","3D"], cat: '经营', icon: '🏢', path: 'games/expo-center-tycoon-3d/index.html', big: true },
+    { id: 'music-festival-tycoon-3d', name: '音乐节大亨 3D', en: 'Music Festival Tycoon 3D', desc: '第二视角亲手经营立体音乐节：舞台搭建、艺人签约、票务销售、餐饮摊位、安保疏导与周边售卖，12 天做成年度音乐盛典。', tags: ["经营","模拟","大游戏","第二视角","3D"], cat: '经营', icon: '🎵', path: 'games/music-festival-tycoon-3d/index.html', big: true },
+
   ];
 
   global.YG_GAMES = G;
