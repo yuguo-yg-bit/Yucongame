@@ -683,6 +683,31 @@
     { id: 'university-tycoon-3d', name: '大学城大亨 3D', en: 'University Tycoon 3D', desc: '第二视角亲手经营立体大学城：教学楼建设、师资招聘、招生宣传、科研实验、食堂运营与宿舍管理，12 天打造知名学府。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🎓', path: 'games/university-tycoon-3d/index.html', big: true },
     { id: 'water-park-tycoon-3d', name: '水上乐园大亨 3D', en: 'Water Park Tycoon 3D', desc: '第二视角亲手经营立体水上乐园：水滑梯建设、泳池维护、售票服务、餐饮摊位、救生巡逻与清洁保洁，12 天做成消暑胜地。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🌊', path: 'games/water-park-tycoon-3d/index.html', big: true },
 
+
+    /* ===== 自动新增 20 款可走动 WebGL 3D 小游戏 + 2 款 3D 经营大游戏（第十二批） ===== */
+    { id: 'polar-station-3d', name: '极地科考站', en: 'Polar Station', desc: '第一人称巡视立体极地科考站，采集闪耀冰晶与样本，躲开四处游荡的企鹅。', tags: ['3D','第一人称','冰雪'], cat: '经典', icon: '🧊', path: 'games/polar-station-3d/index.html' },
+    { id: 'dinosaur-valley-3d', name: '恐龙谷', en: 'Dinosaur Valley', desc: '第二视角穿越立体恐龙谷，收集远古化石与琥珀，躲开巡逻的迅猛龙。', tags: ['3D','第二视角','探险'], cat: '经典', icon: '🦖', path: 'games/dinosaur-valley-3d/index.html' },
+    { id: 'underwater-ruins-3d', name: '海底遗迹', en: 'Underwater Ruins', desc: '第一人称潜入立体海底遗迹，打捞沉没宝箱与珍珠，避开漂动的水母群。', tags: ['3D','第一人称','海洋'], cat: '休闲', icon: '🏛️', path: 'games/underwater-ruins-3d/index.html' },
+    { id: 'desert-expedition-3d', name: '沙漠远征', en: 'Desert Expedition', desc: '第二视角穿越立体沙漠，收集遗失金币与文物，躲开机械蝎子的追击。', tags: ['3D','第二视角','探险'], cat: '经典', icon: '🐪', path: 'games/desert-expedition-3d/index.html' },
+    { id: 'winter-carnival-3d', name: '冰雪嘉年华', en: 'Winter Carnival', desc: '第二视角漫步立体冰雪嘉年华，收集闪耀星星，躲开调皮乱窜的企鹅。', tags: ['3D','第二视角','冰雪'], cat: '休闲', icon: '⛄', path: 'games/winter-carnival-3d/index.html' },
+    { id: 'mushroom-forest-3d', name: '蘑菇森林', en: 'Mushroom Forest', desc: '第一人称走进立体蘑菇森林，采摘奇异蘑菇，躲开盘旋的蝙蝠群。', tags: ['3D','第一人称','森林'], cat: '休闲', icon: '🍄', path: 'games/mushroom-forest-3d/index.html' },
+    { id: 'star-circus-3d', name: '星空马戏团', en: 'Star Circus', desc: '第二视角漫步立体星空马戏团，收集闪耀的星星，躲开四处乱飞的蝙蝠。', tags: ['3D','第二视角','娱乐'], cat: '休闲', icon: '🎪', path: 'games/star-circus-3d/index.html' },
+    { id: 'pumpkin-farm-3d', name: '南瓜农场', en: 'Pumpkin Farm', desc: '第二视角巡视立体南瓜农场，收获金黄南瓜，躲开来袭的蝙蝠。', tags: ['3D','第二视角','田园'], cat: '休闲', icon: '🎃', path: 'games/pumpkin-farm-3d/index.html' },
+    { id: 'cloud-castle-3d', name: '云端城堡', en: 'Cloud Castle', desc: '第一人称漫步立体云端城堡，收集漂浮的宝石，躲开巡逻的飞碟。', tags: ['3D','第一人称','天空'], cat: '经典', icon: '☁️', path: 'games/cloud-castle-3d/index.html' },
+    { id: 'halloween-night-3d', name: '万圣之夜', en: 'Halloween Night', desc: '第一人称穿行立体万圣夜小镇，收集糖果宝石，躲开四处盘旋的蝙蝠。', tags: ['3D','第一人称','节日'], cat: '休闲', icon: '🎃', path: 'games/halloween-night-3d/index.html' },
+    { id: 'train-yard-3d', name: '火车货场', en: 'Train Yard', desc: '第二视角穿梭立体火车货场，搬运货箱与零件，躲开巡逻的搬运机器人。', tags: ['3D','第二视角','物流'], cat: '经典', icon: '🚂', path: 'games/train-yard-3d/index.html' },
+    { id: 'tea-hills-3d', name: '茶山采摘', en: 'Tea Hills', desc: '第二视角漫步立体茶山梯田，采摘鲜嫩茶芽，躲开巡视的采摘机器人。', tags: ['3D','第二视角','田园'], cat: '休闲', icon: '🍃', path: 'games/tea-hills-3d/index.html' },
+    { id: 'cherry-blossom-3d', name: '樱花公园', en: 'Cherry Park', desc: '第一人称漫步立体樱花公园，收集飘落的花瓣星星，躲开捣乱的蝙蝠。', tags: ['3D','第一人称','公园'], cat: '休闲', icon: '🌸', path: 'games/cherry-blossom-3d/index.html' },
+    { id: 'deep-sea-fishing-3d', name: '深海垂钓', en: 'Deep Sea Fishing', desc: '第二视角驾驶立体小船，追逐成群的鱼群收集渔获，避开有毒的水母。', tags: ['3D','第二视角','海洋'], cat: '休闲', icon: '🎣', path: 'games/deep-sea-fishing-3d/index.html' },
+    { id: 'lava-temple-3d', name: '熔岩神殿', en: 'Lava Temple', desc: '第一人称闯入立体熔岩神殿，收集能量水晶，躲开守护神殿的蝙蝠群。', tags: ['3D','第一人称','探险'], cat: '经典', icon: '🌋', path: 'games/lava-temple-3d/index.html' },
+    { id: 'witch-forest-3d', name: '女巫森林', en: 'Witch Forest', desc: '第一人称深入立体女巫森林，采集魔法蘑菇与草药，躲开盘旋的蝙蝠。', tags: ['3D','第一人称','魔法'], cat: '经典', icon: '🧙', path: 'games/witch-forest-3d/index.html' },
+    { id: 'dragon-lair-3d', name: '巨龙巢穴', en: 'Dragon Lair', desc: '第二视角潜入立体巨龙巢穴，搜集散落的宝箱与金币，躲开巡逻的飞龙。', tags: ['3D','第二视角','探险'], cat: '经典', icon: '🐉', path: 'games/dragon-lair-3d/index.html' },
+    { id: 'goblin-mine-3d', name: '哥布林矿洞', en: 'Goblin Mine', desc: '第一人称深入立体哥布林矿洞，开采闪亮宝石，躲开巡逻的矿工机器人。', tags: ['3D','第一人称','矿洞'], cat: '经典', icon: '⛏️', path: 'games/goblin-mine-3d/index.html' },
+    { id: 'pirate-cove-3d', name: '海盗海湾', en: 'Pirate Cove', desc: '第二视角探索立体海盗海湾，打捞埋藏的宝箱，避开有毒的水母群。', tags: ['3D','第二视角','海洋'], cat: '休闲', icon: '🏴', path: 'games/pirate-cove-3d/index.html' },
+    { id: 'sunken-ship-3d', name: '沉船探秘', en: 'Sunken Ship', desc: '第一人称潜入立体沉船遗址，回收散落的宝箱与文物，躲开游荡的水母。', tags: ['3D','第一人称','海洋'], cat: '休闲', icon: '🚢', path: 'games/sunken-ship-3d/index.html' },
+    { id: 'circus-tycoon-3d', name: '马戏团大亨 3D', en: 'Circus Tycoon 3D', desc: '第二视角亲手经营立体马戏团：票务销售、节目排练、动物护理、舞台搭建、餐饮供应与安保巡逻，12 天打造成明星马戏团。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🤹', path: 'games/circus-tycoon-3d/index.html', big: true },
+    { id: 'cruise-tycoon-3d', name: '邮轮大亨 3D', en: 'Cruise Tycoon 3D', desc: '第二视角亲手经营立体豪华邮轮：客房服务、餐厅运营、甲板娱乐、航道管理、港口对接与救生安全，12 天做成海上度假王国。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🚢', path: 'games/cruise-tycoon-3d/index.html', big: true },
+
   ];
 
   global.YG_GAMES = G;
