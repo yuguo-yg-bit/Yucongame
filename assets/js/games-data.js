@@ -27,12 +27,12 @@
     { id: 'maze', name: '迷宫逃脱', en: 'Maze Escape', desc: '在限时内找到出口，方向键或滑动操控，别走进死胡同。', tags: ['迷宫', '探索', '计时'], cat: '益智', icon: '🌀', path: 'games/maze/index.html' },
     { id: 'fruit-catcher', name: '果园丰收', en: 'Fruit Catcher', desc: '四季果园订单守卫战：按订单接果、应对雷雨大风天气、连击道具，决战贪吃鼹鼠王。', tags: ['休闲', '闯关', '订单', 'BOSS'], cat: '休闲', icon: '🍎', path: 'games/fruit-catcher/index.html' },
     { id: 'balloon-pop', name: '气球爆破', en: 'Sky Courier', desc: '云端信使：12段航线，跟着风向收信送订单，雷暴与急件取舍，磁吸护盾时停升级，决战风筝王。', tags: ['闯关', '订单', '成长', 'BOSS'], cat: '反应', icon: '🎈', path: 'games/balloon-pop/index.html' },
-    { id: 'merge-drop', name: '数字合成', en: 'Merge Drop', desc: '把相同数字落下合并，越大越高。比 2048 更讲究落点。', tags: ['数字', '策略', '合成'], cat: '数字', icon: '⬇️', path: 'games/merge-drop/index.html' },
+    { id: 'merge-drop', name: '炼金工坊 · 数字合成', en: 'Alchemy Works', desc: '数字合成升级！九张炼金订单、炸弹冰冻封印干扰、连锁合并、金币升级，终极合成贤者之石2048。', tags: ['数字', '策略', '合成', '闯关', 'BOSS'], cat: '数字', icon: '⚗️', path: 'games/merge-drop/index.html' },
     { id: 'match3', name: '果园物语', en: 'Orchard Tales', desc: '12关三消冒险！收集果实、破冰除藤、火箭炸弹彩虹连击，星星装修荒废果园。', tags: ['消除', '闯关', '装修'], cat: '消除', icon: '🍎', path: 'games/match3/index.html' },
     { id: 'spot-difference', name: '找不同', en: 'Spot Difference', desc: '两幅图藏着若干处不同，用鼠标或手指圈出来，考验眼力。', tags: ['观察', '休闲', '找茬'], cat: '休闲', icon: '🔍', path: 'games/spot-difference/index.html' },
     { id: 'dice-duel', name: '骰子对决', en: 'Dice Duel', desc: '15 层骰子塔爬塔：进攻/蓄力/防御/加注的策略博弈，道具构筑与三阶段 BOSS。', tags: ['策略', '爬塔', '对战'], cat: '对战', icon: '🎲', path: 'games/dice-duel/index.html' },
-    { id: 'jump-game', name: '跳一跳', en: 'Jump', desc: '按住蓄力松开起跳，稳稳落在下一个平台上，越跳越远。', tags: ['反应', '节奏', '魔性'], cat: '反应', icon: '🦘', path: 'games/jump-game/index.html' },
-    { id: 'pong', name: '像素乒乓', en: 'Pong', desc: '经典双人乒乓，移动球板接球，先得 11 分者获胜。', tags: ['对战', '经典', '双人'], cat: '对战', icon: '🏓', path: 'games/pong/index.html' },
+    { id: 'jump-game', name: '云端天梯 · 跳一跳', en: 'Sky Ladder', desc: '跳一跳升级！五大高度带、移动/易碎/弹射平台、星辰养成、护盾磁吸火箭道具，登顶对决天空守卫。', tags: ['跳跃', '闯关', '成长', 'BOSS', '魔性'], cat: '反应', icon: '🦘', path: 'games/jump-game/index.html' },
+    { id: 'pong', name: '乒乓联赛 · 像素乒乓', en: 'Glory League', desc: '像素乒乓升级！12位对手逐级挑战，蓄力扣杀与体力博弈、击球旋转、训练点升级，终局击败球王·无影。', tags: ['对战', '闯关', '成长', 'BOSS', '经典'], cat: '对战', icon: '🏓', path: 'games/pong/index.html' },
 
     /* ===== 新增 4 款大游戏 ===== */
     { id: 'hospital-sim', name: '医院模拟', en: 'Hospital Sim', desc: '从社区诊所到三甲名院：分诊病人、管理医生疲劳、扩建科室，每一次取舍都影响医院的命运。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏥', path: 'games/hospital-sim/index.html', big: true },
@@ -55,7 +55,7 @@
     /* ===== 自动新增 10 款小游戏 ===== */
     { id: 'space-shooter', name: '星际射击', en: 'Space Shooter', desc: '驾驶战机穿梭星海，击落来袭敌舰，守住最后防线。', tags: ['射击', '街机', '手速'], cat: '经典', icon: '🚀', path: 'games/space-shooter/index.html' },
     { id: 'slide-puzzle', name: '数字华容道', en: 'Slide Puzzle', desc: '滑动方块，把 1 到 8 依次归位。步数越少、用时越短，分数越高。', tags: ['滑块', '推理', '益智'], cat: '益智', icon: '🔢', path: 'games/slide-puzzle/index.html' },
-    { id: 'type-rush', name: '极速打字', en: 'Type Rush', desc: '单词不断落下，敲对就消除。连击越高，得分越猛，90 秒挑战你的手速。', tags: ['打字', '手速', '挑战'], cat: '休闲', icon: '⌨️', path: 'games/type-rush/index.html' },
+    { id: 'type-rush', name: '符文远征 · 极速打字', en: 'Rune Expedition', desc: '极速打字升级！九章词林、护盾/炸弹/金词优先级、连击法力技能、符文养成，终局对决词魔·墨渊。', tags: ['打字', '手速', '闯关', '成长', 'BOSS'], cat: '休闲', icon: '⌨️', path: 'games/type-rush/index.html' },
     { id: 'color-rush', name: '色彩风暴', en: 'Spectrum Atelier', desc: '光谱工坊：按委托书配方顺序调色，12关动态色阵，彩虹万能格与污渍格，道具和调色台升级。', tags: ['解谜', '闯关', '配方', '成长'], cat: '反应', icon: '🎨', path: 'games/color-rush/index.html' },
     { id: 'racing', name: '狂飙赛车', en: 'Neon Racing', desc: '车队生涯：12站拉力赛，改装引擎轮胎、应对天气、管理燃油轮胎并进站，决战车神赤焰。', tags: ['赛车', '闯关', '改装', 'BOSS'], cat: '经典', icon: '🏎️', path: 'games/racing/index.html' },
     { id: 'bubble-shooter', name: '泡泡龙', en: 'Bubble Shooter', desc: '发射彩泡，三个同色相连就能消除。别让泡泡压到底线。', tags: ['消除', '泡泡', '策略'], cat: '消除', icon: '🫧', path: 'games/bubble-shooter/index.html' },

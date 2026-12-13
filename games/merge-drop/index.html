@@ -3,16 +3,28 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>数字合成 · 玉国游戏</title>
+<title>炼金工坊 · 元素合成 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-  .stage.wide{width:100%;display:block}
-  .mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px}
-  .mini-btn:hover{background:rgba(34,197,94,.16)}
-
-
-  #mergeCanvas{width:min(92vw,400px);aspect-ratio:400/500}
-
+.md-wrap{display:grid;grid-template-columns:1fr 220px;gap:14px}
+@media(max-width:840px){.md-wrap{grid-template-columns:1fr}}
+#mergeCanvas{width:min(100%,400px);height:auto;display:block;margin:0 auto;touch-action:manipulation}
+.order-tag{padding:5px 12px;border-radius:999px;background:rgba(244,201,93,.14);border:1px solid rgba(244,201,93,.4);color:var(--gold);font-size:12px;font-weight:800}
+.prog{height:8px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--green));transition:width .2s}
+.side{display:flex;flex-direction:column;gap:10px}
+.side-card{padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.side-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+.item{width:100%;display:flex;justify-content:space-between;align-items:center;padding:7px 8px;margin-bottom:5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);font-size:11px;cursor:pointer}
+.item:hover:not(:disabled){border-color:var(--line-strong)} .item:disabled{opacity:.4;cursor:not-allowed} .item b{color:var(--lime)}
+.up{width:100%;display:flex;justify-content:space-between;align-items:center;padding:7px 8px;margin-bottom:5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);font-size:11px;cursor:pointer;text-align:left}
+.up:hover:not(:disabled){border-color:var(--line-strong)} .up b{color:var(--gold)}
+.up small{display:block;color:var(--muted);font-size:10px;margin-top:2px} .up:disabled{opacity:.45;cursor:not-allowed}
+.legend{font-size:10px;color:var(--muted);line-height:1.9} .legend b{color:var(--soft)}
+.ach{font-size:10px;color:var(--muted);line-height:1.9} .ach .got{color:var(--lime)}
+.banner{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:9px 20px;border-radius:12px;background:rgba(4,20,12,.94);border:1px solid var(--line-strong);font-size:17px;font-weight:900;color:var(--gold);opacity:0;transition:opacity .2s;white-space:nowrap}
+.banner.show{opacity:1}
+.tip-line{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.8}
 </style>
 </head>
 <body>
@@ -22,16 +34,49 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>数字合成 <span>Merge Drop</span></h1><p>把相同数字落下合并，越大越高。比 2048 更讲究落点。</p></div>
+  <div class="ghead"><h1>炼金工坊 <span>Alchemy Works</span></h1><p>完成九张合成订单，化解炸弹/冰冻/封印干扰，合成贤者之石。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
     <div class="score-box"><span>最大块</span><b id="maxTile">2</b></div>
+    <div class="score-box"><span>剩余步数</span><b id="moves">0</b></div>
+    <div class="score-box"><span>金币</span><b id="coins">0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap"><canvas id="mergeCanvas" width="400" height="500"></canvas>
-    <div class="overlay hidden" id="overlay"><div class="big">⬇️</div><h2 id="ovTitle"></h2><p id="ovText"></p><div class="row"><button class="gbtn primary" id="ovAgain">再玩一次</button></div></div></div></div>
-  <div class="tips">点击某一列落下数字，相同数字相邻自动合并。堆到顶部就结束。</div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">新游戏</button></div>
+  <div class="stage panel wide" id="stage">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="order-tag" id="orderTag">订单 1 · 合成 32</span>
+      <span style="font-size:11px;color:var(--muted)" id="orderDesc">目标：32 级结晶</span>
+    </div>
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="md-wrap">
+      <div style="position:relative">
+        <canvas id="mergeCanvas" width="400" height="500"></canvas>
+        <div class="banner" id="banner"></div>
+      </div>
+      <div class="side">
+        <div class="side-card"><h4>🧪 道具（点击使用）</h4>
+          <button class="item" data-item="undo"><span>↩️ 撤销 <small id="nUndo">0</small></span><b>退回一步</b></button>
+          <button class="item" data-item="recast"><span>🔄 重铸 <small id="nRecast">0</small></span><b>换当前元素</b></button>
+          <button class="item" data-item="blast"><span>💣 爆破 <small id="nBlast">0</small></span><b>清空一列</b></button>
+        </div>
+        <div class="side-card"><h4>🔨 金币升级（点击购买）</h4>
+          <button class="up" data-up="craft"><span>🔨 精工<small>合成额外得分</small></span><b id="cCraft">0/4</b></button>
+          <button class="up" data-up="catalyst"><span>🧪 催化剂<small>炸弹范围更小</small></span><b id="cCatalyst">0/3</b></button>
+          <button class="up" data-up="bag"><span>🎒 道具袋<small>每单送道具</small></span><b id="cBag">0/3</b></button>
+          <button class="up" data-up="preview"><span>📐 预判<small>显示合成预览</small></span><b id="cPreview">0/2</b></button>
+        </div>
+        <div class="side-card"><h4>📖 炼金图鉴</h4><div class="legend"><b>炸弹格</b>碰到清周围 · <b>冰冻格</b>相邻合并2次解冻<br><b>锁定格</b>不可落 · 连锁越长倍率越高<br>点击列落下，相同数字相邻自动合并。</div></div>
+        <div class="side-card"><h4>🎖 成就</h4><div class="ach" id="achList"></div></div>
+      </div>
+    </div>
+    <div class="overlay" id="overlay">
+      <div class="big">⚗️</div><h2 id="ovTitle">炼金工坊</h2>
+      <p id="ovText">点击列落下元素，相同数字相邻合并翻倍。连锁越长分数越高。在步数内完成订单，化解干扰格，最终合成贤者之石。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">接受订单</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">重新开始</button><span class="mini-btn">⚗️ 9 单 · 第 9 单 BOSS</span></div>
+  <p class="tip-line">点击列或按 <kbd>1</kbd>-<kbd>5</kbd> 落下元素，<kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd> 使用道具。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

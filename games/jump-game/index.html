@@ -3,16 +3,26 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>跳一跳 · 玉国游戏</title>
+<title>云端天梯 · 登顶试炼 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-  .stage.wide{width:100%;display:block}
-  .mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px}
-  .mini-btn:hover{background:rgba(34,197,94,.16)}
-
-
-  #jumpCanvas{width:min(92vw,400px);aspect-ratio:400/520}
-
+  .jg-wrap{display:grid;grid-template-columns:1fr 220px;gap:14px}
+  @media(max-width:840px){.jg-wrap{grid-template-columns:1fr}}
+  #jumpCanvas{width:min(100%,400px);height:auto;display:block;margin:0 auto;touch-action:none}
+  .zone-tag{padding:5px 12px;border-radius:999px;background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.4);color:var(--lime);font-size:12px;font-weight:800}
+  .side{display:flex;flex-direction:column;gap:10px}
+  .side-card{padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .side-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .up{width:100%;display:flex;justify-content:space-between;align-items:center;padding:7px 8px;margin-bottom:5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);font-size:11px;cursor:pointer;text-align:left}
+  .up:hover{border-color:var(--line-strong)} .up b{color:var(--gold)}
+  .up small{display:block;color:var(--muted);font-size:10px;margin-top:2px} .up:disabled{opacity:.45;cursor:not-allowed}
+  .item{width:100%;display:flex;justify-content:space-between;align-items:center;padding:7px 8px;margin-bottom:5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);font-size:11px;cursor:pointer}
+  .item:hover{border-color:var(--line-strong)} .item:disabled{opacity:.4;cursor:not-allowed} .item b{color:var(--lime)}
+  .legend{font-size:10px;color:var(--muted);line-height:1.9} .legend b{color:var(--soft)}
+  .ach{font-size:10px;color:var(--muted);line-height:1.9} .ach .got{color:var(--lime)}
+  .banner{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 22px;border-radius:12px;background:rgba(4,20,12,.94);border:1px solid var(--line-strong);font-size:18px;font-weight:900;color:var(--gold);opacity:0;transition:opacity .2s;white-space:nowrap}
+  .banner.show{opacity:1}
+  .tip-line{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.8}
 </style>
 </head>
 <body>
@@ -22,16 +32,48 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>跳一跳 <span>Jump</span></h1><p>按住蓄力松开起跳，稳稳落在下一个平台上，越跳越远。</p></div>
+  <div class="ghead"><h1>云端天梯 <span>Sky Ladder</span></h1><p>穿越五大高度带，收集星辰升级能力，登顶天宫对决天空守卫。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>高度</span><b id="height">0</b></div>
     <div class="score-box"><span>连击</span><b id="combo">0</b></div>
+    <div class="score-box"><span>星辰</span><b id="stars">0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap"><canvas id="jumpCanvas" width="400" height="520"></canvas>
-    <div class="overlay hidden" id="overlay"><div class="big">🦘</div><h2 id="ovTitle">跳一跳</h2><p id="ovText">按住鼠标/空格蓄力，松开起跳，稳稳落在平台上。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div></div>
-  <div class="tips">按住 <kbd>空格</kbd> 或触摸画面蓄力，松开起跳。落点越接近中心得分越高。</div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <div class="stage panel wide" id="stage">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <span class="zone-tag" id="zoneTag">第 1 带 · 苔藓森林</span>
+      <span style="font-size:11px;color:var(--muted)" id="zoneDesc">普通平台，熟悉蓄力跳跃</span>
+    </div>
+    <div class="jg-wrap">
+      <div style="position:relative">
+        <canvas id="jumpCanvas" width="400" height="520"></canvas>
+        <div class="banner" id="banner"></div>
+      </div>
+      <div class="side">
+        <div class="side-card"><h4>🎒 道具（局内可用）</h4>
+          <button class="item" data-item="shield"><span>🛡 护盾 <small id="nShield">0</small></span><b>抵1次坠落</b></button>
+          <button class="item" data-item="magnet"><span>🧲 磁吸 <small id="nMagnet">0</small></span><b>吸附近星</b></button>
+          <button class="item" data-item="rocket"><span>🚀 火箭 <small id="nRocket">0</small></span><b>超远跳</b></button>
+        </div>
+        <div class="side-card"><h4>⭐ 星辰升级（点击购买）</h4>
+          <button class="up" data-up="legs"><span>🦵 腿力<small>跳跃更远</small></span><b id="cLegs">0/4</b></button>
+          <button class="up" data-up="guard"><span>🛡 护体<small>每局送护盾</small></span><b id="cGuard">0/3</b></button>
+          <button class="up" data-up="magnet"><span>🧲 引力<small>磁吸范围/星价</small></span><b id="cMagnet">0/3</b></button>
+          <button class="up" data-up="feather"><span>🪶 轻盈<small>下落更慢</small></span><b id="cFeather">0/3</b></button>
+        </div>
+        <div class="side-card"><h4>📖 天梯图鉴</h4><div class="legend"><b>普通</b>基础 · <b>移动</b>左右滑 · <b>易碎</b>踩1次碎<br><b>弹射</b>高弹 · <b>传送</b>送高处 · <b>BOSS</b>天空守卫<br>中心落点 +3 且连击，连击每 5 级加成。</div></div>
+        <div class="side-card"><h4>🎖 成就</h4><div class="ach" id="achList"></div></div>
+      </div>
+    </div>
+    <div class="overlay" id="overlay">
+      <div class="big">🦘</div><h2 id="ovTitle">云端天梯</h2>
+      <p id="ovText">按住空格/画面蓄力，松开起跳。落在平台中心连击翻倍，收集星辰在营地永久升级，登顶对决天空守卫。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始攀登</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">重新开始</button><span class="mini-btn">🗼 5 带 · 120 层 · BOSS</span></div>
+  <p class="tip-line">按住 <kbd>空格</kbd> 或触摸画面蓄力，松开起跳。落点越接近中心分越高。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

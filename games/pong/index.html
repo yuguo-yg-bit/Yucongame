@@ -3,16 +3,39 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>像素乒乓 · 玉国游戏</title>
+<title>乒乓联赛 · 荣耀之路 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-  .stage.wide{width:100%;display:block}
-  .mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px}
-  .mini-btn:hover{background:rgba(34,197,94,.16)}
-
-
-  #pongCanvas{width:min(94vw,480px);aspect-ratio:480/320}
-
+  .pw-wrap{display:grid;grid-template-columns:1fr 230px;gap:14px}
+  @media(max-width:840px){.pw-wrap{grid-template-columns:1fr}}
+  #cv{width:min(100%,600px);height:auto;display:block;margin:0 auto;touch-action:none}
+  .lv-tag{padding:5px 12px;border-radius:999px;background:rgba(244,201,93,.14);border:1px solid rgba(244,201,93,.4);color:var(--gold);font-size:12px;font-weight:800}
+  .lv-tag.boss{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.5);color:#fca5a5}
+  .pbar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:11px;color:var(--muted)}
+  .pbar span{width:34px;flex:none}
+  .pbar .track{flex:1;height:10px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden;border:1px solid var(--line)}
+  .pbar .fill{height:100%;width:100%;border-radius:6px;transition:width .1s linear}
+  .pbar .sta{background:linear-gradient(90deg,#22c55e,#a3e635)}
+  .pbar .sta.low{background:linear-gradient(90deg,#ef4444,#f97316)}
+  .pbar .chg{background:linear-gradient(90deg,#f4c95d,#fb923c);width:0}
+  .side{display:flex;flex-direction:column;gap:10px}
+  .side-card{padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .side-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .up{width:100%;display:flex;justify-content:space-between;align-items:center;padding:7px 8px;margin-bottom:5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);font-size:11px;cursor:pointer;text-align:left}
+  .up:hover{border-color:var(--line-strong);background:rgba(34,197,94,.08)}
+  .up b{color:var(--gold)} .up small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+  .up:disabled{opacity:.45;cursor:not-allowed}
+  .lvmap{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  .lvcell{padding:7px 0;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);font-size:11px;font-weight:800;text-align:center;cursor:pointer}
+  .lvcell.done{background:rgba(34,197,94,.18);border-color:var(--line-strong);color:var(--soft)}
+  .lvcell.cur{background:rgba(244,201,93,.24);border-color:var(--gold);color:#fff3d0}
+  .lvcell.boss{background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.4);color:#fca5a5}
+  .lvcell.lock{opacity:.35;cursor:not-allowed}
+  .ach{font-size:10px;color:var(--muted);line-height:1.9}
+  .ach .got{color:var(--lime)}
+  .banner{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 22px;border-radius:12px;background:rgba(4,20,12,.94);border:1px solid var(--line-strong);font-size:19px;font-weight:900;color:var(--gold);opacity:0;transition:opacity .2s;white-space:nowrap}
+  .banner.show{opacity:1}
+  .tip-line{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.8}
 </style>
 </head>
 <body>
@@ -22,15 +45,46 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>像素乒乓 <span>Pong</span></h1><p>经典双人乒乓，移动球板接球，先得 11 分者获胜。</p></div>
+  <div class="ghead"><h1>乒乓联赛 <span>Glory League</span></h1><p>12 位对手逐级挑战，蓄力扣杀与体力博弈，打穿联赛击败球王·无影。</p></div>
   <div class="scores">
     <div class="score-box"><span>你</span><b id="myScore">0</b></div>
-    <div class="score-box"><span>电脑</span><b id="cpuScore">0</b></div>
-    <div class="score-box hi"><span>最佳分差</span><b id="best">--</b></div>
+    <div class="score-box"><span>对手</span><b id="cpuScore">0</b></div>
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>训练点</span><b id="tp">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap"><canvas id="pongCanvas" width="480" height="320"></canvas>
-    <div class="overlay hidden" id="overlay"><div class="big">🏓</div><h2 id="ovTitle">像素乒乓</h2><p id="ovText">移动鼠标或按 W/S 控制左侧球板，先得 11 分获胜。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <div class="stage panel wide" id="stage">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <span class="lv-tag" id="lvTag">第 1 关 · 街球新手</span>
+      <span style="font-size:11px;color:var(--muted)" id="oppDesc">对手打法：只会平推，失误多</span>
+    </div>
+    <div class="pw-wrap">
+      <div style="position:relative">
+        <canvas id="cv" width="600" height="400"></canvas>
+        <div class="banner" id="banner"></div>
+        <div class="pbar"><span>体力</span><div class="track"><div class="fill sta" id="staBar"></div></div></div>
+        <div class="pbar"><span>蓄力</span><div class="track"><div class="fill chg" id="chgBar"></div></div></div>
+      </div>
+      <div class="side">
+        <div class="side-card"><h4>🏋️ 训练点升级（点击购买）</h4>
+          <button class="up" data-up="paddle"><span>🏓 球板加长<small>接球范围 +</small></span><b id="cPaddle">0/4</b></button>
+          <button class="up" data-up="legs"><span>⚡ 腿脚功夫<small>移速与体力恢复 +</small></span><b id="cLegs">0/4</b></button>
+          <button class="up" data-up="smash"><span>💥 铁腕扣杀<small>扣杀球速 +</small></span><b id="cSmash">0/4</b></button>
+          <button class="up" data-up="eye"><span>🎯 鹰眼<small>落点提示更清晰</small></span><b id="cEye">0/2</b></button>
+        </div>
+        <div class="side-card"><h4>📖 打法提示</h4><div class="ach">按住 <b>空格</b>/画面蓄力，松开扣杀。球板上/下缘击球制造旋转骗对手。体力低于 25 扣不动，注意留力。每关先得 7 分（需领先 2 分）。</div></div>
+        <div class="side-card"><h4>🏆 联赛进度（点击已解锁关）</h4><div class="lvmap" id="lvMap"></div></div>
+        <div class="side-card"><h4>🎖 成就</h4><div class="ach" id="achList"></div></div>
+      </div>
+    </div>
+    <div class="overlay" id="overlay">
+      <div class="big">🏓</div><h2 id="ovTitle">乒乓联赛</h2>
+      <p id="ovText">你是一名街头球房练出的新秀。移动球板接球，蓄力扣杀打穿 12 位对手，最终击败球王·无影。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始联赛</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">重新开始</button><span class="mini-btn">🏓 12 关 · 第 12 关 BOSS</span></div>
+  <p class="tip-line">键盘 <kbd>空格</kbd> 蓄力/扣杀、<kbd>W</kbd><kbd>S</kbd> 或 <kbd>↑</kbd><kbd>↓</kbd> 移动；手机按住画面蓄力、拖动移动。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
