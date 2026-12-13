@@ -756,6 +756,30 @@
     { id: "fossil-beach-3d", name: "化石海滩", en: "Fossil Beach", desc: "第二视角探索立体化石海滩，挖掘埋藏的化石宝箱，躲开横行的寄居蟹机器人。", tags: ['3D','第二视角','海滩','收集'], cat: "休闲", icon: "🐚", path: "games/fossil-beach-3d/index.html" },
     { id: "nursing-home-tycoon-3d", name: "养老院大亨 3D", en: "Nursing Home Tycoon 3D", desc: "第二视角亲手经营立体养老院：接待登记、健康咨询、康复理疗、营养餐厅、文娱活动与护理巡查，12 天打造成暖心颐养家园。", tags: ['经营','模拟','大游戏','第二视角','3D'], cat: "经营", icon: "🏡", path: "games/nursing-home-tycoon-3d/index.html", big: true },
     { id: "botanical-garden-tycoon-3d", name: "植物园大亨 3D", en: "Botanical Garden Tycoon 3D", desc: "第二视角亲手经营立体植物园：票务销售、温室培育、珍稀植物、科普讲解、纪念品店与园区维护，12 天打造成城市绿肺地标。", tags: ['经营','模拟','大游戏','第二视角','3D'], cat: "经营", icon: "🌿", path: "games/botanical-garden-tycoon-3d/index.html", big: true },
+
+    /* ===== 自动新增 20 款可走动 3D 小游戏 + 2 款 3D 经营大游戏（第十五批） ===== */
+    { id: 'paraglider-3d', name: '滑翔山谷', en: 'Paraglider Valley', desc: '登上立体山脊，收集漂浮的风晶，躲开盘旋的飞碟，做山谷里的滑翔高手。', tags: ['3D','第二视角','收集','山谷'], cat: '经典', icon: '🪂', path: 'games/paraglider-3d/index.html' },
+    { id: 'baseball-field-3d', name: '棒球乐园', en: 'Baseball Field', desc: '走进立体棒球场，捡起散落的棒球，躲开守场的机器人，60 秒刷新纪录。', tags: ['3D','第二视角','收集','体育'], cat: '休闲', icon: '⚾', path: 'games/baseball-field-3d/index.html' },
+    { id: 'volleyball-court-3d', name: '沙滩排球', en: 'Volleyball Court', desc: '在立体沙滩排球场捡排球，避开乱跑的机器守卫，趁热把球收集齐。', tags: ['3D','第二视角','收集','沙滩'], cat: '休闲', icon: '🏐', path: 'games/volleyball-court-3d/index.html' },
+    { id: 'tennis-court-3d', name: '网球对决', en: 'Tennis Court', desc: '穿梭立体网球场，拾取一颗颗网球，躲开来回巡场的蝙蝠，限时收满一筐。', tags: ['3D','第二视角','收集','体育'], cat: '休闲', icon: '🎾', path: 'games/tennis-court-3d/index.html' },
+    { id: 'badminton-hall-3d', name: '羽毛球馆', en: 'Badminton Hall', desc: '在立体羽毛球馆捡起散落的羽毛球，避开乱窜的机器人，做最麻利的场馆管理员。', tags: ['3D','第二视角','收集','室内'], cat: '休闲', icon: '🏸', path: 'games/badminton-hall-3d/index.html' },
+    { id: 'ferris-wheel-park-3d', name: '摩天轮乐园', en: 'Ferris Wheel Park', desc: '漫步立体游乐园，收集满地游乐币，躲开捣乱的企鹅，把欢乐值装满。', tags: ['3D','第二视角','收集','乐园'], cat: '休闲', icon: '🎡', path: 'games/ferris-wheel-park-3d/index.html' },
+    { id: 'carousel-garden-3d', name: '旋转木马', en: 'Carousel Garden', desc: '走进梦幻立体旋转木马花园，收集彩球，躲开飞舞的蝙蝠，装满你的快乐罐。', tags: ['3D','第二视角','收集','梦幻'], cat: '休闲', icon: '🎠', path: 'games/carousel-garden-3d/index.html' },
+    { id: 'roller-coaster-3d', name: '过山车', en: 'Roller Coaster', desc: '穿越立体过山车乐园，收集沿途轨道星，躲开失控的飞碟，刺激又紧张。', tags: ['3D','第二视角','收集','乐园'], cat: '经典', icon: '🎢', path: 'games/roller-coaster-3d/index.html' },
+    { id: 'cotton-candy-fair-3d', name: '棉花糖集市', en: 'Cotton Candy Fair', desc: '逛立体棉花糖集市，收集甜甜的棉花糖，躲开四处游荡的水母精灵。', tags: ['3D','第二视角','收集','集市'], cat: '休闲', icon: '🍭', path: 'games/cotton-candy-fair-3d/index.html' },
+    { id: 'spinning-top-arena-3d', name: '陀螺竞技场', en: 'Spinning Top Arena', desc: '进入立体陀螺竞技场，收集悬浮的陀螺晶，躲开旋转巡逻的机器人。', tags: ['3D','第二视角','收集','竞技'], cat: '经典', icon: '🌀', path: 'games/spinning-top-arena-3d/index.html' },
+    { id: 'rugby-field-3d', name: '橄榄球场', en: 'Rugby Field', desc: '冲进立体橄榄球场，捡起散落的橄榄球，躲开守场机器人，达阵得分。', tags: ['3D','第二视角','收集','体育'], cat: '休闲', icon: '🏉', path: 'games/rugby-field-3d/index.html' },
+    { id: 'cricket-ground-3d', name: '板球场', en: 'Cricket Ground', desc: '在立体板球场拾取红皮板球，躲开盘旋的蝙蝠，限时收满投球篮。', tags: ['3D','第二视角','收集','体育'], cat: '休闲', icon: '🏏', path: 'games/cricket-ground-3d/index.html' },
+    { id: 'marble-run-3d', name: '弹珠跑道', en: 'Marble Run', desc: '第一人称冲进立体弹珠跑道，收集五彩弹珠，躲开游荡的水母，跑出最高分。', tags: ['3D','第一视角','收集','跑道'], cat: '经典', icon: '🔮', path: 'games/marble-run-3d/index.html' },
+    { id: 'bubble-carnival-3d', name: '泡泡嘉年华', en: 'Bubble Carnival', desc: '走进立体泡泡嘉年华，戳破漫天彩色泡泡，躲开飞舞的蝙蝠，解压又考手速。', tags: ['3D','第二视角','收集','嘉年华'], cat: '休闲', icon: '🫧', path: 'games/bubble-carnival-3d/index.html' },
+    { id: 'flag-capture-3d', name: '夺旗战场', en: 'Flag Capture', desc: '第一人称潜入立体夺旗战场，抢回散落的军旗，躲开巡逻的机器哨兵，限时完成夺旗。', tags: ['3D','第一视角','收集','战场'], cat: '经典', icon: '🚩', path: 'games/flag-capture-3d/index.html' },
+    { id: 'lantern-festival-3d', name: '元宵灯会', en: 'Lantern Festival', desc: '漫步立体元宵灯会，收集点亮的花灯，躲开夜行的蝙蝠，把整条街照亮。', tags: ['3D','第二视角','收集','节日'], cat: '休闲', icon: '🏮', path: 'games/lantern-festival-3d/index.html' },
+    { id: 'fireworks-night-3d', name: '烟花之夜', en: 'Fireworks Night', desc: '第一人称站在立体夜空下，收集绽放的烟火星，躲开盘旋的飞碟，点亮整片夜幕。', tags: ['3D','第一视角','收集','夜空'], cat: '经典', icon: '🎆', path: 'games/fireworks-night-3d/index.html' },
+    { id: 'dragon-parade-3d', name: '舞龙大会', en: 'Dragon Parade', desc: '穿梭立体舞龙大会，收集闪闪的龙珠，躲开捣乱的机器人，舞出最长的一条龙。', tags: ['3D','第二视角','收集','节日'], cat: '休闲', icon: '🐉', path: 'games/dragon-parade-3d/index.html' },
+    { id: 'mini-golf-3d', name: '迷你高尔夫', en: 'Mini Golf', desc: '在立体迷你高尔夫球场捡回小球，绕过沙坑与旗杆，躲开看场的企鹅，凑满杆数。', tags: ['3D','第二视角','收集','体育'], cat: '休闲', icon: '⛳', path: 'games/mini-golf-3d/index.html' },
+    { id: 'obstacle-course-3d', name: '障碍闯关', en: 'Obstacle Course', desc: '冲进立体障碍训练场，收集一路的能量环，躲开巡逻的机器人，闯过所有关卡。', tags: ['3D','第二视角','收集','闯关'], cat: '经典', icon: '🏃', path: 'games/obstacle-course-3d/index.html' },
+    { id: 'driving-school-tycoon-3d', name: '驾校大亨 3D', en: 'Driving School Tycoon 3D', desc: '第二视角亲手经营立体驾校：招生报名、理论教学、教练路训、科目考试、VIP速成，12 天从小驾校做成金牌驾培集团。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🚗', path: 'games/driving-school-tycoon-3d/index.html', big: true },
+    { id: 'recycling-station-tycoon-3d', name: '回收站大亨 3D', en: 'Recycling Station Tycoon 3D', desc: '第二视角亲手经营立体回收站：收货过磅、分类分拣、破碎处理、再生出售、金属冶炼，12 天把社区回收点做成循环产业园。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '♻️', path: 'games/recycling-station-tycoon-3d/index.html', big: true },
   ];
 
   global.YG_GAMES = G;
