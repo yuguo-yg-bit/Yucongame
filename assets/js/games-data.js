@@ -829,6 +829,32 @@
     { id: 'windmill-meadow-3d', name: '风车草甸', en: 'Windmill Meadow', desc: '第二视角奔跑风车草甸，收集金色麦星，躲开草场上作业的割草机器人。', tags: ['3D','第二视角','收集','走动'], cat: '休闲', icon: '🌾', path: 'games/windmill-meadow-3d/index.html' },
     { id: 'escape-room-tycoon-3d', name: '密室逃脱大亨 3D', en: 'Escape Room Tycoon 3D', desc: '第二视角亲手经营立体密室逃脱馆：编剧创作、机关加工、演员排练、主题密室、文创周边，12 天把小密室做成全城沉浸娱乐地标。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🎭', path: 'games/escape-room-tycoon-3d/index.html', big: true },
     { id: 'pet-hotel-tycoon-3d', name: '宠物寄养酒店大亨 3D', en: 'Pet Hotel Tycoon 3D', desc: '第二视角亲手经营立体宠物寄养酒店：前台登记、宠物餐食、洗护美容、陪玩乐园、结账收银，12 天把小寄养点做成全城萌宠度假酒店。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🐾', path: 'games/pet-hotel-tycoon-3d/index.html', big: true },
+
+
+
+    /* ===== 自动新增 20 款可走动 3D 小游戏 + 2 款 3D 经营大游戏（第十八批） ===== */
+    { id: 'bakery-workshop-3d', name: '面包工坊', en: 'Bakery Workshop', desc: '第二视角走进立体面包工坊，收集新鲜出炉的面包，躲开乱窜的蟑螂机器人。', tags: ['3D','第二视角','收集','走动'], cat: '休闲', icon: '🍞', path: 'games/bakery-workshop-3d/index.html' },
+    { id: 'neon-carwash-3d', name: '霓虹洗车行', en: 'Neon Car Wash', desc: '第一视角穿梭立体霓虹洗车行，收集飞溅的泡沫水晶，躲开乱窜的洗车机器人。', tags: ['3D','第一视角','收集','走动'], cat: '经典', icon: '🚗', path: 'games/neon-carwash-3d/index.html' },
+    { id: 'pet-grooming-3d', name: '宠物美容院', en: 'Pet Grooming', desc: '第二视角漫步立体宠物美容院，收集散落的宠物玩具球，躲开追人的吹风机机器人。', tags: ['3D','第二视角','收集','走动'], cat: '休闲', icon: '🐾', path: 'games/pet-grooming-3d/index.html' },
+    { id: 'rose-garden-3d', name: '玫瑰园', en: 'Rose Garden', desc: '第二视角漫步立体玫瑰园，采摘盛放的玫瑰，躲开花间飞舞的蜜蜂。', tags: ['3D','第二视角','收集','走动'], cat: '休闲', icon: '🌹', path: 'games/rose-garden-3d/index.html' },
+    { id: 'lemon-orchard-3d', name: '柠檬园', en: 'Lemon Orchard', desc: '第一视角穿行立体柠檬园，采摘金黄柠檬，躲开枝头俯冲的小鸟。', tags: ['3D','第一视角','收集','走动'], cat: '休闲', icon: '🍋', path: 'games/lemon-orchard-3d/index.html' },
+    { id: 'honey-farm-3d', name: '蜂蜜农场', en: 'Honey Farm', desc: '第二视角巡视立体蜂蜜农场，收集一罐罐蜂蜜，躲开护蜜的小熊机器人。', tags: ['3D','第二视角','收集','走动'], cat: '休闲', icon: '🍯', path: 'games/honey-farm-3d/index.html' },
+    { id: 'tea-plantation-3d', name: '茶园', en: 'Tea Plantation', desc: '第一视角穿行层叠立体茶园，采摘嫩绿茶叶，躲开自动采茶机器人。', tags: ['3D','第一视角','收集','走动'], cat: '休闲', icon: '🍵', path: 'games/tea-plantation-3d/index.html' },
+    { id: 'moon-cafe-3d', name: '月光咖啡屋', en: 'Moonlight Cafe', desc: '第二视角走进立体月光咖啡屋，收集飘浮的咖啡杯，躲开游荡的暗影幽灵。', tags: ['3D','第二视角','收集','走动'], cat: '经典', icon: '🌙', path: 'games/moon-cafe-3d/index.html' },
+    { id: 'star-station-3d', name: '星空驿站', en: 'Star Station', desc: '第一视角巡视立体星空驿站，回收散落的能量星星，躲开巡逻的飞碟。', tags: ['3D','第一视角','收集','走动'], cat: '经典', icon: '🌟', path: 'games/star-station-3d/index.html' },
+    { id: 'oyster-bay-3d', name: '牡蛎海湾', en: 'Oyster Bay', desc: '第一视角潜入立体牡蛎海湾，采集闪亮珍珠，躲开漂动的水母。', tags: ['3D','第一视角','收集','走动'], cat: '休闲', icon: '🦪', path: 'games/oyster-bay-3d/index.html' },
+    { id: 'lavender-bloom-3d', name: '薰衣草花海', en: 'Lavender Bloom', desc: '第二视角漫步紫色立体薰衣草田，收集摇曳的薰衣草束，躲开花丛里的蝴蝶。', tags: ['3D','第二视角','收集','走动'], cat: '休闲', icon: '💜', path: 'games/lavender-bloom-3d/index.html' },
+    { id: 'snow-farm-3d', name: '雪原牧场', en: 'Snow Farm', desc: '第二视角跋涉立体雪原牧场，收集晶莹雪球，躲开巡山的雪怪机器人。', tags: ['3D','第二视角','收集','走动'], cat: '经典', icon: '❄️', path: 'games/snow-farm-3d/index.html' },
+    { id: 'turtle-beach-3d', name: '海龟沙滩', en: 'Turtle Beach', desc: '第二视角漫步立体海龟沙滩，收集埋藏的海龟蛋，躲开横行的螃蟹机器人。', tags: ['3D','第二视角','收集','走动'], cat: '休闲', icon: '🐢', path: 'games/turtle-beach-3d/index.html' },
+    { id: 'mushroom-grove-3d', name: '蘑菇林', en: 'Mushroom Grove', desc: '第一视角深入立体蘑菇谷，采摘彩色蘑菇，躲开跳动的史莱姆。', tags: ['3D','第一视角','收集','走动'], cat: '经典', icon: '🍄', path: 'games/mushroom-grove-3d/index.html' },
+    { id: 'kite-field-3d', name: '风筝原野', en: 'Kite Field', desc: '第二视角奔跑立体风筝原野，收集漫天飞舞的风筝，躲开盘旋的老鹰。', tags: ['3D','第二视角','收集','走动'], cat: '休闲', icon: '🪁', path: 'games/kite-field-3d/index.html' },
+    { id: 'strawberry-patch-3d', name: '草莓园', en: 'Strawberry Patch', desc: '第二视角穿行立体草莓田，采摘红艳草莓，躲开偷果的小麻雀。', tags: ['3D','第二视角','收集','走动'], cat: '休闲', icon: '🍓', path: 'games/strawberry-patch-3d/index.html' },
+    { id: 'grape-vineyard-3d', name: '葡萄园', en: 'Grape Vineyard', desc: '第一视角漫步立体葡萄园，采摘紫玉葡萄，躲开巡逻的稻草人。', tags: ['3D','第一视角','收集','走动'], cat: '休闲', icon: '🍇', path: 'games/grape-vineyard-3d/index.html' },
+    { id: 'sunflower-hill-3d', name: '向日葵山丘', en: 'Sunflower Hill', desc: '第二视角奔跑金色立体向日葵山丘，收集饱满瓜子，躲开花田里的蜜蜂。', tags: ['3D','第二视角','收集','走动'], cat: '休闲', icon: '🌻', path: 'games/sunflower-hill-3d/index.html' },
+    { id: 'ice-cream-land-3d', name: '冰淇淋乐园', en: 'Ice Cream Land', desc: '第二视角逛立体冰淇淋乐园，收集甜筒冰淇淋，躲开融化的软泥怪。', tags: ['3D','第二视角','收集','走动'], cat: '休闲', icon: '🍦', path: 'games/ice-cream-land-3d/index.html' },
+    { id: 'lantern-port-3d', name: '灯笼港湾', en: 'Lantern Port', desc: '第二视角夜巡立体灯笼港湾，点亮一盏盏花灯，躲开盘旋的蝙蝠。', tags: ['3D','第二视角','收集','走动'], cat: '经典', icon: '🏮', path: 'games/lantern-port-3d/index.html' },
+    { id: 'museum-tycoon-3d', name: '博物馆大亨 3D', en: 'Museum Tycoon 3D', desc: '第二视角亲手经营立体博物馆：考古发掘、文物修复、策展布展、讲解导览、文创周边，12 天把小展馆做成城市文化地标。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🏛️', path: 'games/museum-tycoon-3d/index.html', big: true },
+    { id: 'logistics-park-tycoon-3d', name: '物流园大亨 3D', en: 'Logistics Park Tycoon 3D', desc: '第二视角亲手经营立体物流园：收货入库、自动分拣、仓储管理、配送发车、财务结算，12 天把小站点做成全城物流枢纽。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🚚', path: 'games/logistics-park-tycoon-3d/index.html', big: true },
   ];
 
   global.YG_GAMES = G;
