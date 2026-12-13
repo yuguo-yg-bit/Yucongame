@@ -733,6 +733,29 @@
     { id: "planetarium-tycoon-3d", name: "天文馆大亨 3D", en: "Planetarium Tycoon 3D", desc: "第二视角亲手经营立体天文馆：票务销售、宇宙展厅、星空观测、科普课堂、设备维护与文创商店，12 天打造成明星天文馆。", tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: "🔭", path: "games/planetarium-tycoon-3d/index.html", big: true },
     { id: "marina-tycoon-3d", name: "游艇港大亨 3D", en: "Marina Tycoon 3D", desc: "第二视角亲手经营立体游艇港：码头游乐、游艇租赁、航线调度、燃料补给、港口服务与船只维护，12 天做成滨海度假胜地。", tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: "🛥️", path: "games/marina-tycoon-3d/index.html", big: true },
 
+    /* ===== 自动新增 20 款可走动 WebGL 3D 小游戏 + 2 款 3D 经营大游戏（第十四批） ===== */
+    { id: "aurora-village-3d", name: "极光小镇", en: "Aurora Village", desc: "第二视角漫步立体极光小镇，收集绚烂的星光宝石，躲开巡视的机械守卫。", tags: ['3D','第二视角','极光','收集'], cat: "休闲", icon: "🌌", path: "games/aurora-village-3d/index.html" },
+    { id: "bubble-grotto-3d", name: "泡泡岩洞", en: "Bubble Grotto", desc: "第一人称潜入立体泡泡岩洞，打捞漂浮的珍珠，躲开有毒的水母。", tags: ['3D','第一人称','岩洞','收集'], cat: "休闲", icon: "🫧", path: "games/bubble-grotto-3d/index.html" },
+    { id: "dragon-boat-3d", name: "龙舟竞渡", en: "Dragon Boat", desc: "第二视角泛舟立体河道，追逐江面的祥云宝石，避开横冲的飞鱼。", tags: ['3D','第二视角','端午','收集'], cat: "休闲", icon: "🐉", path: "games/dragon-boat-3d/index.html" },
+    { id: "mooncake-festival-3d", name: "中秋灯会", en: "Mooncake Festival", desc: "第二视角漫步立体中秋灯会，收集闪耀的灯月，躲开四处乱窜的蝙蝠。", tags: ['3D','第二视角','节日','收集'], cat: "休闲", icon: "🏮", path: "games/mooncake-festival-3d/index.html" },
+    { id: "santa-workshop-3d", name: "圣诞工坊", en: "Santa Workshop", desc: "第一人称巡视立体圣诞工坊，收集散落的礼物盒，躲开失控的搬运机器人。", tags: ['3D','第一人称','节日','收集'], cat: "休闲", icon: "🎁", path: "games/santa-workshop-3d/index.html" },
+    { id: "pinecone-forest-3d", name: "松果森林", en: "Pinecone Forest", desc: "第二视角走进立体松果森林，收集掉落的松果，躲开盘旋的蝙蝠。", tags: ['3D','第二视角','森林','收集'], cat: "休闲", icon: "🌲", path: "games/pinecone-forest-3d/index.html" },
+    { id: "oyster-bed-3d", name: "珍珠贝床", en: "Oyster Bed", desc: "第一人称潜入立体珍珠贝床，采撷温润的珍珠，躲开游荡的水母。", tags: ['3D','第一人称','海洋','收集'], cat: "休闲", icon: "🦪", path: "games/oyster-bed-3d/index.html" },
+    { id: "poppy-field-3d", name: "虞美人花田", en: "Poppy Field", desc: "第二视角漫步立体花田，采摘火红的虞美人，躲开偷花的蝙蝠。", tags: ['3D','第二视角','花田','收集'], cat: "休闲", icon: "🌺", path: "games/poppy-field-3d/index.html" },
+    { id: "glowshroom-cave-3d", name: "荧光菌洞", en: "Glowshroom Cave", desc: "第一人称深入立体荧光菌洞，采集发光蘑菇，躲开成群的蝙蝠。", tags: ['3D','第一人称','洞窟','收集'], cat: "经典", icon: "🍄", path: "games/glowshroom-cave-3d/index.html" },
+    { id: "glacier-crevasse-3d", name: "冰川裂缝", en: "Glacier Crevasse", desc: "第一人称穿越立体冰川裂缝，采集透亮的冰晶，躲开巡逻的企鹅。", tags: ['3D','第一人称','冰雪','收集'], cat: "休闲", icon: "🧊", path: "games/glacier-crevasse-3d/index.html" },
+    { id: "peach-orchard-3d", name: "蜜桃果园", en: "Peach Orchard", desc: "第二视角巡视立体蜜桃果园，采摘粉嫩蜜桃，躲开来偷果的蝙蝠。", tags: ['3D','第二视角','田园','收集'], cat: "休闲", icon: "🍑", path: "games/peach-orchard-3d/index.html" },
+    { id: "lavender-field-3d", name: "薰衣草田", en: "Lavender Field", desc: "第二视角漫步立体薰衣草田，采集紫色花穗，躲开捣乱的果冻精。", tags: ['3D','第二视角','花田','收集'], cat: "休闲", icon: "💜", path: "games/lavender-field-3d/index.html" },
+    { id: "starfruit-grove-3d", name: "杨桃林", en: "Starfruit Grove", desc: "第二视角走入立体杨桃林，收集金黄的杨桃星，躲开盘旋的蝙蝠。", tags: ['3D','第二视角','田园','收集'], cat: "休闲", icon: "⭐", path: "games/starfruit-grove-3d/index.html" },
+    { id: "amethyst-mine-3d", name: "紫水晶矿", en: "Amethyst Mine", desc: "第一人称深入立体紫水晶矿，开采闪耀的紫水晶，躲开巡逻的矿工机器人。", tags: ['3D','第一人称','矿洞','收集'], cat: "经典", icon: "💜", path: "games/amethyst-mine-3d/index.html" },
+    { id: "cloud-ranch-3d", name: "云端牧场", en: "Cloud Ranch", desc: "第二视角漫步立体云端牧场，收集漂浮的云朵宝石，躲开游荡的飞碟。", tags: ['3D','第二视角','天空','收集'], cat: "休闲", icon: "☁️", path: "games/cloud-ranch-3d/index.html" },
+    { id: "jellyfish-lagoon-3d", name: "水母泻湖", en: "Jellyfish Lagoon", desc: "第一人称潜入立体水母泻湖，打捞闪烁的珍珠，躲开有毒的水母群。", tags: ['3D','第一人称','海洋','收集'], cat: "休闲", icon: "🪼", path: "games/jellyfish-lagoon-3d/index.html" },
+    { id: "golden-wheat-3d", name: "金色麦田", en: "Golden Wheat", desc: "第二视角穿行立体金色麦田，收割麦穗宝石，躲开偷粮的机械守卫。", tags: ['3D','第二视角','田园','收集'], cat: "休闲", icon: "🌾", path: "games/golden-wheat-3d/index.html" },
+    { id: "strawberry-field-3d", name: "草莓田", en: "Strawberry Field", desc: "第二视角漫步立体草莓田，采摘鲜红草莓，躲开偷吃的企鹅。", tags: ['3D','第二视角','田园','收集'], cat: "休闲", icon: "🍓", path: "games/strawberry-field-3d/index.html" },
+    { id: "plum-garden-3d", name: "梅花园林", en: "Plum Garden", desc: "第一人称穿行立体梅花园林，收集飘落的梅花，躲开盘旋的蝙蝠。", tags: ['3D','第一人称','园林','收集'], cat: "经典", icon: "🌸", path: "games/plum-garden-3d/index.html" },
+    { id: "fossil-beach-3d", name: "化石海滩", en: "Fossil Beach", desc: "第二视角探索立体化石海滩，挖掘埋藏的化石宝箱，躲开横行的寄居蟹机器人。", tags: ['3D','第二视角','海滩','收集'], cat: "休闲", icon: "🐚", path: "games/fossil-beach-3d/index.html" },
+    { id: "nursing-home-tycoon-3d", name: "养老院大亨 3D", en: "Nursing Home Tycoon 3D", desc: "第二视角亲手经营立体养老院：接待登记、健康咨询、康复理疗、营养餐厅、文娱活动与护理巡查，12 天打造成暖心颐养家园。", tags: ['经营','模拟','大游戏','第二视角','3D'], cat: "经营", icon: "🏡", path: "games/nursing-home-tycoon-3d/index.html", big: true },
+    { id: "botanical-garden-tycoon-3d", name: "植物园大亨 3D", en: "Botanical Garden Tycoon 3D", desc: "第二视角亲手经营立体植物园：票务销售、温室培育、珍稀植物、科普讲解、纪念品店与园区维护，12 天打造成城市绿肺地标。", tags: ['经营','模拟','大游戏','第二视角','3D'], cat: "经营", icon: "🌿", path: "games/botanical-garden-tycoon-3d/index.html", big: true },
   ];
 
   global.YG_GAMES = G;
