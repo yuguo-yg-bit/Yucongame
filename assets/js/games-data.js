@@ -1097,6 +1097,30 @@
     { id: 'lunar-outpost-3d', name: '月面哨站', en: 'Moon Base', desc: '第一视角踏访立体月球基地，收集月岩晶与氦币，躲开巡航的探测飞碟。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '经典', icon: '🌕', path: 'games/lunar-outpost-3d/index.html' },
     { id: 'hot-spring-resort-tycoon-3d', name: '温泉度假村大亨 3D', en: 'Hot Spring Resort Tycoon 3D', desc: '第二视角亲手经营立体温泉度假村：钻井引泉、加热调汤、客房与服务，12 天把山间汤铺做成远近闻名的温泉度假胜地。', tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: '经营', icon: '♨️', path: 'games/hot-spring-resort-tycoon-3d/index.html', big: true },
     { id: 'furniture-factory-tycoon-3d', name: '家具制造厂大亨 3D', en: 'Furniture Factory Tycoon 3D', desc: '第一视角亲手经营立体家具制造厂：伐木运料、切割成板、打磨组装、上漆成品，12 天把小木工作坊做成城市家具名厂。', tags: ["经营", "模拟", "大游戏", "第一视角", "3D"], cat: '经营', icon: '🪑', path: 'games/furniture-factory-tycoon-3d/index.html', big: true },
+
+    /* ===== 自动增游戏 · 20款3D小游戏 + 2款3D经营大游戏（第六批） ===== */
+    { id: 'marble-atelier-3d', name: '弹珠工坊', en: 'Marble Atelier', desc: '第一视角走进立体弹珠工坊，收集玻璃弹珠，躲开滚来的机械弹珠。', tags: ["3D","立体","第一视角","收集","走动"], cat: '休闲', icon: '🎯', path: 'games/marble-atelier-3d/index.html' },
+    { id: 'candle-loft-3d', name: '烛光阁楼', en: 'Candle Loft', desc: '第二视角漫步立体烛光阁楼，收集跳跃烛火，躲开飞舞的火蝙蝠。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🕯️', path: 'games/candle-loft-3d/index.html' },
+    { id: 'origami-hill-3d', name: '折纸山谷', en: 'Origami Hill', desc: '第一视角穿梭立体折纸山谷，收集千纸鹤，躲开盘旋的纸飞机。', tags: ["3D","立体","第一视角","收集","走动"], cat: '休闲', icon: '🕊️', path: 'games/origami-hill-3d/index.html' },
+    { id: 'clockwork-bazaar-3d', name: '发条集市', en: 'Clockwork Bazaar', desc: '第二视角闲逛立发条集市，收集黄铜齿轮，躲开巡逻的发条卫士。', tags: ["3D","立体","第二视角","收集","走动"], cat: '经典', icon: '⚙️', path: 'games/clockwork-bazaar-3d/index.html' },
+    { id: 'fossil-quarry-3d', name: '化石采掘场', en: 'Fossil Quarry', desc: '第一视角探索立体化石采掘场，挖取恐龙化石，躲开踱步的机械恐龙。', tags: ["3D","立体","第一视角","收集","走动"], cat: '经典', icon: '🦴', path: 'games/fossil-quarry-3d/index.html' },
+    { id: 'glassblowing-studio-3d', name: '吹玻璃工坊', en: 'Glassblowing Studio', desc: '第二视角走进立体吹玻璃工坊，收集琉璃晶，躲开飘浮的火花精灵。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🔮', path: 'games/glassblowing-studio-3d/index.html' },
+    { id: 'typewriter-cafe-3d', name: '打字机咖啡屋', en: 'Typewriter Cafe', desc: '第一视角坐在立体打字机咖啡屋，收集字母铜块，躲开送餐的小机器人。', tags: ["3D","立体","第一视角","收集","走动"], cat: '休闲', icon: '⌨️', path: 'games/typewriter-cafe-3d/index.html' },
+    { id: 'puppet-stage-3d', name: '木偶戏台', en: 'Puppet Stage', desc: '第二视角登台立体木偶戏院，收集戏偶金币，躲开提线木偶守卫。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🎭', path: 'games/puppet-stage-3d/index.html' },
+    { id: 'kite-atelier-3d', name: '风筝作坊', en: 'Kite Atelier', desc: '第一视角走进立体风筝作坊，收集彩纸风筝，躲开飞舞的纸蝙蝠。', tags: ["3D","立体","第一视角","收集","走动"], cat: '休闲', icon: '🪁', path: 'games/kite-atelier-3d/index.html' },
+    { id: 'lantern-loft-3d', name: '花灯阁', en: 'Lantern Loft', desc: '第二视角穿行立体花灯阁楼，收集灯火宝石，躲开灯影蝙蝠。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🏮', path: 'games/lantern-loft-3d/index.html' },
+    { id: 'pottery-kiln-3d', name: '陶艺窑火', en: 'Pottery Kiln', desc: '第一视角探访立体陶艺窑场，收集陶罐珍品，躲开巡逻的机械窑工。', tags: ["3D","立体","第一视角","收集","走动"], cat: '休闲', icon: '🏺', path: 'games/pottery-kiln-3d/index.html' },
+    { id: 'bookbinder-loft-3d', name: '古籍装订坊', en: 'Bookbinder Loft', desc: '第二视角走进立体古籍装订坊，收集金页书签，躲开蛀书的机械小虫。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '📖', path: 'games/bookbinder-loft-3d/index.html' },
+    { id: 'watchmaker-den-3d', name: '钟表匠小铺', en: 'Watchmaker Den', desc: '第一视角潜入立体钟表匠小铺，收集精密齿轮，躲开发条机械鼠。', tags: ["3D","立体","第一视角","收集","走动"], cat: '经典', icon: '⏱️', path: 'games/watchmaker-den-3d/index.html' },
+    { id: 'soap-atelier-3d', name: '手工皂坊', en: 'Soap Atelier', desc: '第二视角漫游立体手工皂坊，收集芳香皂块，躲开飘浮的泡泡精灵。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🧼', path: 'games/soap-atelier-3d/index.html' },
+    { id: 'jam-kitchen-3d', name: '果酱小厨房', en: 'Jam Kitchen', desc: '第一视角闯入立体果酱厨房，收集果酱罐，躲开偷吃的小机械鼠。', tags: ["3D","立体","第一视角","收集","走动"], cat: '休闲', icon: '🍓', path: 'games/jam-kitchen-3d/index.html' },
+    { id: 'cheese-cellar-3d', name: '奶酪地窖', en: 'Cheese Cellar', desc: '第二视角深入立体奶酪地窖，收集陈年奶酪，躲开偷嘴的机械鼠。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🧀', path: 'games/cheese-cellar-3d/index.html' },
+    { id: 'apiary-hill-3d', name: '养蜂山场', en: 'Apiary Hill', desc: '第一视角走进立体养蜂山场，采集蜂蜜宝石，躲开盘旋的马蜂无人机。', tags: ["3D","立体","第一视角","收集","走动"], cat: '休闲', icon: '🐝', path: 'games/apiary-hill-3d/index.html' },
+    { id: 'train-museum-3d', name: '蒸汽火车博物馆', en: 'Train Museum', desc: '第二视角参观立体蒸汽火车博物馆，收集铁道纪念币，躲开巡逻的检票机器人。', tags: ["3D","立体","第二视角","收集","走动"], cat: '经典', icon: '🚂', path: 'games/train-museum-3d/index.html' },
+    { id: 'deep-lab-3d', name: '深海实验室', en: 'Deep Lab', desc: '第一视角潜行立体深海实验室，采集发光样本，躲开游动的机械水母。', tags: ["3D","立体","第一视角","收集","走动"], cat: '经典', icon: '🧪', path: 'games/deep-lab-3d/index.html' },
+    { id: 'robot-lab-3d', name: '机器人实验室', en: 'Robot Lab', desc: '第二视角巡视立体机器人实验室，收集零件晶核，躲开失控的巡逻机甲。', tags: ["3D","立体","第二视角","收集","走动"], cat: '经典', icon: '🤖', path: 'games/robot-lab-3d/index.html' },
+    { id: 'candle-factory-tycoon-3d', name: '蜡烛工厂大亨 3D', en: 'Candle Factory Tycoon 3D', desc: '第二视角亲手经营立体蜡烛工厂：熔蜡、调香、灌装、礼盒包装，12 天把家庭小作坊做成城市香氛名厂。', tags: ["经营","模拟","大游戏","第二视角","3D"], cat: '经营', icon: '🕯️', path: 'games/candle-factory-tycoon-3d/index.html', big: true },
+    { id: 'toy-factory-tycoon-3d', name: '玩具制造大亨 3D', en: 'Toy Factory Tycoon 3D', desc: '第一视角亲手经营立体玩具工厂：切割木料、喷漆上色、装配齿轮、包装出货，12 天把小作坊做成知名玩具厂。', tags: ["经营","模拟","大游戏","第一视角","3D"], cat: '经营', icon: '🧸', path: 'games/toy-factory-tycoon-3d/index.html', big: true },
   ];
 
   global.YG_GAMES = G;
