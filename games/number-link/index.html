@@ -3,13 +3,37 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>数字连线 · 玉国游戏</title>
+<title>数字连线 · 时序解码局 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
-.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.act{padding:10px 18px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(34,197,94,.12);color:var(--soft);font-weight:700;font-size:13px;touch-action:manipulation}
-.act:active{background:rgba(163,230,53,.28)}
+canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; display:block; }
+.canvas-wrap{position:relative}
+.deckbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:8px auto;max-width:800px;font-size:12px;color:var(--soft)}
+.deckbar b{color:#a3e635}
+.status{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:8px auto;max-width:800px;font-size:12px}
+.status span{background:rgba(192,132,252,.08);border:1px solid var(--line-strong);border-radius:8px;padding:4px 10px}
+#targetBar{height:8px;background:rgba(192,132,252,.18);border-radius:6px;overflow:hidden;margin-top:4px}
+#targetBar>div{height:100%;width:0;background:linear-gradient(90deg,#c084fc,#a3e635);transition:width .15s}
+.hall,.deck{display:none}
+.hall.show,.deck.show{display:block}
+.sec-title{color:#c084fc;font-weight:700;font-size:13px;margin:14px 0 8px;border-left:3px solid #c084fc;padding-left:8px}
+#map{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.map-cell{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(192,132,252,.08);color:var(--soft);cursor:pointer}
+.map-cell b{font-size:18px}.map-cell span{font-size:11px;color:#facc15}.map-cell.done{background:rgba(74,222,128,.18)}.map-cell.boss{background:rgba(239,68,68,.16);border-color:#ef4444}
+.map-cell.locked{opacity:.4;cursor:not-allowed}
+.shop-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(192,132,252,.06);margin-bottom:6px}
+.shop-info b{font-size:13px;color:var(--soft)}.shop-info small{display:block;color:var(--muted,#8fae9e);font-size:11px}
+.shop-buy{padding:6px 12px;border-radius:8px;border:1px solid #c084fc;background:rgba(192,132,252,.16);color:#eaffd0;font-weight:700;font-size:12px;cursor:pointer}
+.shop-buy:disabled{opacity:.4;cursor:not-allowed}
+.items{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px auto}
+.item-btn{padding:8px 12px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(192,132,252,.1);color:var(--soft);font-size:12px;cursor:pointer}
+.item-btn:disabled{opacity:.45;cursor:not-allowed}
+.ach{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;border:1px solid var(--line-strong);font-size:12px;color:var(--muted,#8fae9e);margin-bottom:5px}
+.ach.got{color:#eaffd0;border-color:#facc15;background:rgba(250,204,21,.08)}.ach b{color:inherit}.ach small{margin-left:auto;opacity:.75}
+#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.float{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:16px;animation:fl .78s ease-out forwards;text-shadow:0 2px 6px #000}
+@keyframes fl{0%{opacity:1;transform:translate(-50%,-50%) scale(.7)}30%{transform:translate(-50%,-90%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-160%) scale(1)}}
+#lvTagLive.boss{color:#ef4444}
 </style>
 </head>
 <body>
@@ -19,24 +43,51 @@ canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>数字连线 <span>Number Link</span></h1><p>按从小到大的顺序依次点完所有数字，越快分数越高。</p></div>
+  <div class="ghead"><h1>数字连线 <span>Cipher Sequence</span></h1><p>十二份密电：按序解码、避开红色诱饵、识破迷雾，连击倍率与金币装备助你成为首席解码官。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>连击</span><b id="extra">--</b></div>
+    <div class="score-box"><span>泄密</span><b id="extra">🔒0/3</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+    <div class="score-box"><span>金币</span><b id="coins">0</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="800" height="480"></canvas>
 
-    <div class="overlay" id="overlay">
-      <div class="big">🔢</div>
-      <h2 id="ovTitle">数字连线</h2>
-      <p id="ovText">按从小到大的顺序依次点完所有数字，越快分数越高。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+  <div id="hall" class="hall show panel">
+    <div class="deckbar"><span id="lvTag">选择密电</span><button class="act" id="resetSave">清空进度</button></div>
+    <div class="sec-title">🔐 密电档案（逐份解锁）</div>
+    <div id="map"></div>
+    <div class="sec-title">🛠 解码装备（金币永久升级）</div>
+    <div id="shop"></div>
+    <div class="sec-title">🏅 成就</div>
+    <div id="achList"></div>
+    <div class="row" style="margin-top:14px"><button class="gbtn primary" id="newBtn">进入密电档案</button></div>
+  </div>
+
+  <div id="deck" class="deck panel">
+    <div class="status">
+      <span id="lvTagLive">第 1 关</span>
+      <span><b id="progText">解码 0/0</b></span>
+      <span>目标 <b id="targetText">0/0</b><div id="targetBar"><div></div></div></span>
+      <span>剩余 <b id="timeText">0s</b></span>
+      <span>连击 <b id="comboText">0 ×1.0</b></span>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">鼠标/触屏依次点数字。</p>
+    <div class="items">
+      <button class="item-btn" id="buy_time">⏱ 延时 ¥40 <b id="itTime">×0</b></button>
+      <button class="item-btn" id="buy_reveal">🔍 显影 ¥55 <b id="itReveal">×0</b></button>
+      <button class="item-btn" id="buy_guard">🛡 防泄密 ¥45 <b id="itGuard">×0</b></button>
+      <button class="item-btn" id="buy_double">⭐ 双倍 ¥55 <b id="itDouble">×0</b></button>
+    </div>
+    <div class="stage panel"><div class="canvas-wrap">
+      <canvas id="cv" width="800" height="480"></canvas>
+      <div id="fx"></div>
+      <div class="overlay" id="overlay">
+        <div class="big">🔐</div>
+        <h2 id="ovTitle">时序解码局</h2>
+        <p id="ovText">从 1 开始依次点出数字。红色 ✕ 是诱饵，别点；"?" 是迷雾数字。泄密 3 次即失败。</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开始</button> <button class="gbtn" id="ovSub">返回档案</button></div>
+      </div>
+    </div></div>
+    <p class="tips">按 1→2→3… 顺序点击数字。红色 ✕ 诱饵会泄密，"?" 迷雾需推断。连击越高倍率越高。</p>
+  </div>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

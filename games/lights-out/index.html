@@ -3,14 +3,33 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>灭灯行动 · 玉国游戏</title>
+<title>灭灯行动 · 灯塔守望者 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-  .stage.fit{width:auto}
-.lo-board{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:min(88vw,340px)}
-.lo-cell{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:#0c2016;cursor:pointer;position:relative;transition:background .12s}
-.lo-cell.on{background:radial-gradient(circle,#fef9c3,#f4c95d);box-shadow:0 0 18px rgba(244,201,93,.5)}
-.lo-cell.off::after{content:'';position:absolute;inset:30%;border-radius:50%;background:rgba(255,255,255,.05)}
+canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; display:block; }
+.canvas-wrap{position:relative}
+.deckbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:8px auto;max-width:800px;font-size:12px;color:var(--soft)}
+.deckbar b{color:#a3e635}
+.status{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:8px auto;max-width:800px;font-size:12px}
+.status span{background:rgba(253,230,138,.08);border:1px solid var(--line-strong);border-radius:8px;padding:4px 10px}
+.hall,.deck{display:none}
+.hall.show,.deck.show{display:block}
+.sec-title{color:#7dd3fc;font-weight:700;font-size:13px;margin:14px 0 8px;border-left:3px solid #7dd3fc;padding-left:8px}
+#map{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.map-cell{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(253,230,138,.08);color:var(--soft);cursor:pointer}
+.map-cell b{font-size:18px}.map-cell span{font-size:11px;color:#facc15}.map-cell.done{background:rgba(74,222,128,.18)}.map-cell.boss{background:rgba(239,68,68,.16);border-color:#ef4444}
+.map-cell.locked{opacity:.4;cursor:not-allowed}
+.shop-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(253,230,138,.06);margin-bottom:6px}
+.shop-info b{font-size:13px;color:var(--soft)}.shop-info small{display:block;color:var(--muted,#8fae9e);font-size:11px}
+.shop-buy{padding:6px 12px;border-radius:8px;border:1px solid #facc15;background:rgba(250,204,21,.14);color:#eaffd0;font-weight:700;font-size:12px;cursor:pointer}
+.shop-buy:disabled{opacity:.4;cursor:not-allowed}
+.items{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px auto}
+.item-btn{padding:8px 12px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(253,230,138,.1);color:var(--soft);font-size:12px;cursor:pointer}
+.item-btn:disabled{opacity:.45;cursor:not-allowed}
+.item-btn.use{border-color:#a3e635;background:rgba(163,230,53,.12)}
+.ach{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;border:1px solid var(--line-strong);font-size:12px;color:var(--muted,#8fae9e);margin-bottom:5px}
+.ach.got{color:#eaffd0;border-color:#facc15;background:rgba(250,204,21,.08)}.ach b{color:inherit}.ach small{margin-left:auto;opacity:.75}
+#lvTagLive.boss{color:#ef4444}
 </style>
 </head>
 <body>
@@ -20,16 +39,49 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>灭灯行动 <span>Lights Out</span></h1><p>点击灯泡会同时翻转它和上下左右的灯，把整片灯阵全部熄灭即可过关。</p></div>
+  <div class="ghead"><h1>灭灯行动 <span>Lighthouse Keeper</span></h1><p>十二座灯塔的逻辑守望：点灯翻转十字相邻，锁灯石灯添难，步数越少星越高。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>步数</span><b id="moves">0</b></div>
+    <div class="score-box"><span>步数</span><b id="extra">步 0/0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+    <div class="score-box"><span>金币</span><b id="coins">0</b></div>
   </div>
-  <div class="stage panel"><div id="loBoard" class="lo-board"></div>
-  <div class="overlay hidden" id="overlay"><div class="big">💡</div><h2 id="ovTitle">灭灯行动</h2><p id="ovText">点击一个灯，它和上下左右的灯都会亮暗翻转。用最少的步数熄灭全部灯。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">点击灯泡翻转十字区域 · 键盘 <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 移动，<kbd>空格</kbd> 翻转</p>
+
+  <div id="hall" class="hall show panel">
+    <div class="deckbar"><span id="lvTag">选择灯塔</span><button class="act" id="resetSave">清空进度</button></div>
+    <div class="sec-title">💡 海岸灯塔（逐座解锁）</div>
+    <div id="map"></div>
+    <div class="sec-title">🛠 守望补给（金币永久升级）</div>
+    <div id="shop"></div>
+    <div class="sec-title">🏅 成就</div>
+    <div id="achList"></div>
+    <div class="row" style="margin-top:14px"><button class="gbtn primary" id="newBtn">进入灯塔地图</button></div>
+  </div>
+
+  <div id="deck" class="deck panel">
+    <div class="status">
+      <span id="lvTagLive">第 1 关</span>
+      <span>步数 <b id="stepText">0 / 0 步</b></span>
+    </div>
+    <div class="items">
+      <button class="item-btn use" id="useHint">💡 提示</button>
+      <button class="item-btn use" id="useReset">↺ 重置</button>
+      <button class="item-btn use" id="useSingle">🔆 单点</button>
+      <button class="item-btn" id="buy_hint">购提示 ¥30 <b id="itHint">×1</b></button>
+      <button class="item-btn" id="buy_reset">购重置 ¥40 <b id="itReset">×1</b></button>
+      <button class="item-btn" id="buy_single">购单点 ¥45 <b id="itSingle">×1</b></button>
+    </div>
+    <div class="stage panel"><div class="canvas-wrap">
+      <canvas id="cv" width="800" height="480"></canvas>
+      <div class="overlay" id="overlay">
+        <div class="big">💡</div>
+        <h2 id="ovTitle">灯塔守望者</h2>
+        <p id="ovText">点亮所有灯！点击一盏会翻转它与上下左右的灯。🔒锁灯不可点，🪨石灯只翻自己。步数越少星级越高。</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开始</button> <button class="gbtn" id="ovSub">返回地图</button></div>
+      </div>
+    </div></div>
+    <p class="tips">点击灯格翻转十字相邻灯。目标是把全部灯点亮，用尽量少的步数拿三星。卡住时用💡提示。</p>
+  </div>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
