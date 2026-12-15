@@ -1073,6 +1073,30 @@
     { id: 'starlight-greenhouse-3d', name: '星光温室', en: 'Starlight Greenhouse', desc: '第二视角走进立体星光温室，采集星光花蜜，躲开夜行蝙蝠。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🌱', path: 'games/starlight-greenhouse-3d/index.html' },
     { id: 'glassworks-tycoon-3d', name: '玻璃工坊大亨 3D', en: 'Glassworks Tycoon 3D', desc: '第一视角亲手经营立体玻璃工坊：熔炼石英、吹制成型、退火打磨、镀膜雕花，12 天把家庭小作坊做成城市玻璃艺术名坊。', tags: ["经营","模拟","大游戏","第一视角","3D"], cat: '经营', icon: '🔮', path: 'games/glassworks-tycoon-3d/index.html', big: true },
     { id: 'weather-station-tycoon-3d', name: '气象台大亨 3D', en: 'Weather Station Tycoon 3D', desc: '第二视角亲手经营立体气象台：观测天气、采集数据、绘制图表、发布预报，12 天把山顶小观测站做成城市气象服务中心。', tags: ["经营","模拟","大游戏","第二视角","3D"], cat: '经营', icon: '🌦️', path: 'games/weather-station-tycoon-3d/index.html', big: true },
+
+    /* ===== 自动增游戏 · 20款3D小游戏 + 2款3D经营大游戏（第五批） ===== */
+    { id: 'toy-train-3d', name: '玩具火车国', en: 'Toy Train Land', desc: '第二视角漫游立体玩具火车国，收集彩色车厢金币，躲开发条机械鼠。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '休闲', icon: '🚂', path: 'games/toy-train-3d/index.html' },
+    { id: 'candy-factory-3d', name: '糖果工厂奇旅', en: 'Candy Factory', desc: '第一视角闯入立体糖果工厂，收集棒棒糖与糖霜宝石，躲开巡逻的糖霜守卫。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '休闲', icon: '🍭', path: 'games/candy-factory-3d/index.html' },
+    { id: 'sky-castle-3d', name: '云上城堡', en: 'Cloud Castle', desc: '第二视角漫步立体云端城堡，拾取云朵星辉，躲开巡航的飞碟哨兵。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '休闲', icon: '☁️', path: 'games/sky-castle-3d/index.html' },
+    { id: 'neon-arcade-3d', name: '霓虹电玩城', en: 'Neon Arcade', desc: '第一视角穿梭立体霓虹电玩城，收集游戏币与能量晶，躲开巡逻机甲。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '经典', icon: '🕹️', path: 'games/neon-arcade-3d/index.html' },
+    { id: 'dino-canyon-3d', name: '恐龙峡谷', en: 'Dinosaur Valley', desc: '第二视角探索立体恐龙峡谷，采集恐龙蛋晶石，躲开踱步的机械恐龙。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '经典', icon: '🦕', path: 'games/dino-canyon-3d/index.html' },
+    { id: 'pirate-harbor-3d', name: '宝藏海盗湾', en: 'Pirate Cove', desc: '第一视角探寻立体海盗海湾，拾取金币与藏宝箱，躲开巡逻的海盗机器人。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '经典', icon: '🏴‍☠️', path: 'games/pirate-harbor-3d/index.html' },
+    { id: 'orbital-station-3d', name: '轨道空间站', en: 'Orbital Station', desc: '第二视角巡视立体轨道空间站，收集能量晶核，躲开漂游的维修无人机。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '经典', icon: '🛰️', path: 'games/orbital-station-3d/index.html' },
+    { id: 'gingerbread-town-3d', name: '姜饼小镇', en: 'Gingerbread Town', desc: '第一视角漫步立体姜饼小镇，收集糖果金币，躲开飞舞的糖霜蝙蝠。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '休闲', icon: '🍪', path: 'games/gingerbread-town-3d/index.html' },
+    { id: 'koi-garden-3d', name: '锦鲤荷塘', en: 'Koi Pond', desc: '第二视角漫游立体锦鲤荷塘，采集珍珠与睡莲晶，躲开游动的机械水母。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '休闲', icon: '🐟', path: 'games/koi-garden-3d/index.html' },
+    { id: 'lantern-night-3d', name: '花灯灯会', en: 'Lantern Festival', desc: '第一视角穿行立体花灯灯会，收集灯火与灯谜宝石，躲开巡游的灯影蝙蝠。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '休闲', icon: '🏮', path: 'games/lantern-night-3d/index.html' },
+    { id: 'toy-block-city-3d', name: '积木城市', en: 'Toy Block City', desc: '第二视角闲逛立体积木城市，收集彩色积木币，躲开发条巡逻车。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '休闲', icon: '🧱', path: 'games/toy-block-city-3d/index.html' },
+    { id: 'honey-bee-3d', name: '甜蜜蜂园', en: 'Bee Garden', desc: '第一视角走进立体蜜蜂花园，采集花蜜宝石，躲开盘旋的马蜂无人机。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '休闲', icon: '🐝', path: 'games/honey-bee-3d/index.html' },
+    { id: 'crystal-cave-3d', name: '水晶秘洞', en: 'Crystal Cave', desc: '第二视角深入立体水晶秘洞，采集晶簇宝石，躲开洞中的巡逻机甲。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '经典', icon: '💎', path: 'games/crystal-cave-3d/index.html' },
+    { id: 'xmas-toy-shop-3d', name: '圣诞玩具铺', en: 'Santa Workshop', desc: '第一视角探访立体圣诞工坊，收集礼物与铃铛宝石，躲开调皮的机械小精灵。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '休闲', icon: '🎅', path: 'games/xmas-toy-shop-3d/index.html' },
+    { id: 'sunken-ruins-3d', name: '沉没遗迹', en: 'Sunken Ruins', desc: '第二视角潜入立体沉没遗迹，拾取海底金币与珊瑚晶，躲开游动的水母。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '经典', icon: '🌊', path: 'games/sunken-ruins-3d/index.html' },
+    { id: 'enchant-library-3d', name: '符文秘典馆', en: 'Magic Library', desc: '第一视角穿行立体魔法图书馆，收集符文星与智慧晶，躲开游荡的守护机偶。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '经典', icon: '📚', path: 'games/enchant-library-3d/index.html' },
+    { id: 'harvest-farm-3d', name: '丰收农场', en: 'Harvest Farm', desc: '第二视角漫步立体丰收农场，采摘金色麦穗币，躲开偷吃的机械田鼠。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '休闲', icon: '🌾', path: 'games/harvest-farm-3d/index.html' },
+    { id: 'mech-plant-3d', name: '机械工厂', en: 'Robot Factory', desc: '第一视角巡视立体机器人工厂，收集零件齿轮币，躲开流水线上的巡逻机甲。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '经典', icon: '🤖', path: 'games/mech-plant-3d/index.html' },
+    { id: 'butterfly-vale-3d', name: '彩蝶幽谷', en: 'Butterfly Garden', desc: '第二视角漫游立体蝴蝶花园，采集花蜜晶与彩翼星，躲开飞舞的夜行蝙蝠。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '休闲', icon: '🦋', path: 'games/butterfly-vale-3d/index.html' },
+    { id: 'lunar-outpost-3d', name: '月面哨站', en: 'Moon Base', desc: '第一视角踏访立体月球基地，收集月岩晶与氦币，躲开巡航的探测飞碟。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '经典', icon: '🌕', path: 'games/lunar-outpost-3d/index.html' },
+    { id: 'hot-spring-resort-tycoon-3d', name: '温泉度假村大亨 3D', en: 'Hot Spring Resort Tycoon 3D', desc: '第二视角亲手经营立体温泉度假村：钻井引泉、加热调汤、客房与服务，12 天把山间汤铺做成远近闻名的温泉度假胜地。', tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: '经营', icon: '♨️', path: 'games/hot-spring-resort-tycoon-3d/index.html', big: true },
+    { id: 'furniture-factory-tycoon-3d', name: '家具制造厂大亨 3D', en: 'Furniture Factory Tycoon 3D', desc: '第一视角亲手经营立体家具制造厂：伐木运料、切割成板、打磨组装、上漆成品，12 天把小木工作坊做成城市家具名厂。', tags: ["经营", "模拟", "大游戏", "第一视角", "3D"], cat: '经营', icon: '🪑', path: 'games/furniture-factory-tycoon-3d/index.html', big: true },
   ];
 
   global.YG_GAMES = G;
