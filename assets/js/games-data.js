@@ -1025,6 +1025,30 @@
     { id: 'mossy-cave-3d', name: '苔藓洞窟', en: 'Mossy Cave', desc: '第二视角深入苔藓洞窟，采集青玉，避开巡逻机械。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '经典', icon: '🕯️', path: 'games/mossy-cave-3d/index.html' },
     { id: 'fish-farm-tycoon-3d', name: '生态渔场大亨 3D', en: 'Fish Farm Tycoon 3D', desc: '第二视角亲手经营立体生态渔场：孵鱼苗、配饲料、生态养殖、礼盒打包，12 天把小渔塘做成城市海鲜供应基地。', tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: '经营', icon: '🐟', path: 'games/fish-farm-tycoon-3d/index.html', big: true },
     { id: 'observatory-tycoon-3d', name: '天文台大亨 3D', en: 'Observatory Tycoon 3D', desc: '第一视角亲手经营立体天文台：天文观测、绘制星图、撰写论文、科普研学，12 天把山顶小台做成城市天文科普中心。', tags: ["经营", "模拟", "大游戏", "第一视角", "3D"], cat: '经营', icon: '🔭', path: 'games/observatory-tycoon-3d/index.html', big: true },
+
+    /* ===== 自动增游戏 · 20款3D小游戏 + 2款3D经营大游戏（第三批） ===== */
+    { id: 'stardust-wasteland-3d', name: '星尘荒原', en: 'Stardust Wasteland', desc: '第一视角漫步立体星尘荒原，收集闪烁星尘，躲开巡航飞碟。', tags: ["3D","立体","第一视角","收集","走动"], cat: '经典', icon: '🌌', path: 'games/stardust-wasteland-3d/index.html' },
+    { id: 'emerald-oasis-3d', name: '翡翠绿洲', en: 'Emerald Oasis', desc: '第二视角探索立体翡翠绿洲，采集翡翠宝石，躲开巡逻机械。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🌴', path: 'games/emerald-oasis-3d/index.html' },
+    { id: 'sakura-stream-3d', name: '樱花溪谷', en: 'Sakura Stream', desc: '第一视角漫步立体樱花溪谷，追逐飘落花瓣，躲开夜行蝙蝠。', tags: ["3D","立体","第一视角","收集","走动"], cat: '休闲', icon: '🌸', path: 'games/sakura-stream-3d/index.html' },
+    { id: 'mushroom-kingdom-3d', name: '蘑菇王国', en: 'Mushroom Kingdom', desc: '第二视角漫游立体蘑菇王国，收集金币，躲开漂浮水母。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🍄', path: 'games/mushroom-kingdom-3d/index.html' },
+    { id: 'sea-glass-shore-3d', name: '海玻璃海滩', en: 'Sea Glass Shore', desc: '第一视角漫步立体海玻璃海滩，拾取彩色海玻璃，躲开游动水母。', tags: ["3D","立体","第一视角","收集","走动"], cat: '休闲', icon: '🏖️', path: 'games/sea-glass-shore-3d/index.html' },
+    { id: 'fluorite-mine-3d', name: '萤石矿洞', en: 'Fluorite Mine', desc: '第二视角深入立体萤石矿洞，采集萤石晶簇，避开巡逻机械。', tags: ["3D","立体","第二视角","收集","走动"], cat: '经典', icon: '💠', path: 'games/fluorite-mine-3d/index.html' },
+    { id: 'maple-woods-3d', name: '枫叶密林', en: 'Maple Woods', desc: '第一视角穿行立体枫叶密林，收集秋日金币，躲开飞舞蝙蝠。', tags: ["3D","立体","第一视角","收集","走动"], cat: '休闲', icon: '🍁', path: 'games/maple-woods-3d/index.html' },
+    { id: 'violet-valley-3d', name: '紫罗兰谷', en: 'Violet Valley', desc: '第二视角漫游立体紫罗兰谷，采集紫水晶，躲开巡航飞碟。', tags: ["3D","立体","第二视角","收集","走动"], cat: '经典', icon: '🟣', path: 'games/violet-valley-3d/index.html' },
+    { id: 'red-rock-canyon-3d', name: '红岩峡谷', en: 'Red Rock Canyon', desc: '第一视角穿越立体红岩峡谷，采集橙色晶石，避开巡逻机械。', tags: ["3D","立体","第一视角","收集","走动"], cat: '经典', icon: '🏜️', path: 'games/red-rock-canyon-3d/index.html' },
+    { id: 'banana-rainforest-3d', name: '香蕉雨林', en: 'Banana Rainforest', desc: '第二视角穿行立体香蕉雨林，收集金黄金币，躲开夜行蝙蝠。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🍌', path: 'games/banana-rainforest-3d/index.html' },
+    { id: 'pine-ridge-3d', name: '松林山脊', en: 'Pine Ridge', desc: '第一视角攀登立体松林山脊，收集松果星，躲开踱步企鹅。', tags: ["3D","立体","第一视角","收集","走动"], cat: '经典', icon: '🌲', path: 'games/pine-ridge-3d/index.html' },
+    { id: 'obsidian-cave-3d', name: '黑曜洞窟', en: 'Obsidian Cave', desc: '第二视角深入立体黑曜洞窟，采集黑曜宝石，躲开盘旋蝙蝠。', tags: ["3D","立体","第二视角","收集","走动"], cat: '经典', icon: '⬛', path: 'games/obsidian-cave-3d/index.html' },
+    { id: 'wind-chime-hill-3d', name: '风铃山丘', en: 'Wind Chime Hill', desc: '第一视角攀登立体风铃山丘，追逐风铃气球，躲开巡航飞碟。', tags: ["3D","立体","第一视角","收集","走动"], cat: '休闲', icon: '🎐', path: 'games/wind-chime-hill-3d/index.html' },
+    { id: 'glacier-trail-3d', name: '冰川小径', en: 'Glacier Trail', desc: '第二视角踏上立体冰川小径，采集冰晶，避开踱步企鹅。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🧊', path: 'games/glacier-trail-3d/index.html' },
+    { id: 'quartz-canyon-3d', name: '石英峡谷', en: 'Quartz Canyon', desc: '第一视角穿越立体石英峡谷，采集石英宝石，避开巡逻机械。', tags: ["3D","立体","第一视角","收集","走动"], cat: '经典', icon: '💎', path: 'games/quartz-canyon-3d/index.html' },
+    { id: 'stargazer-hill-3d', name: '观星山丘', en: 'Stargazer Hill', desc: '第二视角漫步立体观星山丘，收集落星，躲开巡航飞碟。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🔭', path: 'games/stargazer-hill-3d/index.html' },
+    { id: 'mangrove-swamp-3d', name: '红树林沼泽', en: 'Mangrove Swamp', desc: '第一视角穿行立体红树林沼泽，采摘荧光菇，躲开漂浮水母。', tags: ["3D","立体","第一视角","收集","走动"], cat: '经典', icon: '🌿', path: 'games/mangrove-swamp-3d/index.html' },
+    { id: 'pebble-beach-3d', name: '卵石海滩', en: 'Pebble Beach', desc: '第二视角漫步立体卵石海滩，拾取彩石，躲开漂浮水母。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🪨', path: 'games/pebble-beach-3d/index.html' },
+    { id: 'clover-field-3d', name: '三叶草田', en: 'Clover Field', desc: '第一视角漫步立体三叶草田，寻找四叶星，躲开飞舞蝙蝠。', tags: ["3D","立体","第一视角","收集","走动"], cat: '休闲', icon: '🍀', path: 'games/clover-field-3d/index.html' },
+    { id: 'driftwood-bay-3d', name: '浮木海湾', en: 'Driftwood Bay', desc: '第二视角漫步立体浮木海湾，拾取海贝金币，躲开漂浮水母。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🐚', path: 'games/driftwood-bay-3d/index.html' },
+    { id: 'camping-ground-tycoon-3d', name: '露营营地大亨 3D', en: 'Camping Ground Tycoon 3D', desc: '第二视角亲手经营立体露营营地：搭帐篷、生火烧烤、接待游客、升级营地，12 天把林间小营地做成城市网红度假地。', tags: ["经营","模拟","大游戏","第二视角","3D"], cat: '经营', icon: '⛺', path: 'games/camping-ground-tycoon-3d/index.html', big: true },
+    { id: 'winery-tycoon-3d', name: '酒庄大亨 3D', en: 'Winery Tycoon 3D', desc: '第一视角亲手经营立体葡萄酒庄：种葡萄、压榨取汁、发酵酿制、陈酿装瓶，12 天把家庭小酒坊做成国际知名酒庄。', tags: ["经营","模拟","大游戏","第一视角","3D"], cat: '经营', icon: '🍷', path: 'games/winery-tycoon-3d/index.html', big: true },
   ];
 
   global.YG_GAMES = G;
