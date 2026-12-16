@@ -3,13 +3,19 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>颜色排序 · 玉国游戏</title>
+<title>光谱回廊 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
-.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.act{padding:10px 18px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(34,197,94,.12);color:var(--soft);font-weight:700;font-size:13px;touch-action:manipulation}
-.act:active{background:rgba(163,230,53,.28)}
+canvas { width:min(94vw,800px); height:auto; margin:0 auto; display:block; }
+.hidden { display:none !important; }
+#overlay { position:fixed; }
+.toolbar { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:10px 0; }
+.toolbar .act { padding:8px 12px; font-size:12px; }
+.hudbar { display:flex; gap:16px; justify-content:center; font-size:13px; color:#7dd3fc; margin:8px 0; }
+#hudstars { color:#fbbf24; } #hudstreak { color:#c084fc; }
+#toolshop { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+#toolshop .act { padding:6px 10px; font-size:11px; }
+#lvmsg { font-size:12px; color:#fbbf24; min-height:16px; text-align:center; }
 </style>
 </head>
 <body>
@@ -19,25 +25,34 @@ canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>颜色排序 <span>Color Order</span></h1><p>记住颜色闪烁顺序，再依次点出来。每关多一格，挑战记忆力。</p></div>
+  <div class="ghead"><h1>光谱回廊 <span>Prism Corridor</span></h1><p>记住棱镜刻印再复现，闯过 20 关与残影/加速/镜像干扰，挑战连击与 4 位回廊守望者。</p></div>
   <div class="scores">
-    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>总分</span><b id="score">0</b></div>
     <div class="score-box"><span>关卡</span><b id="extra">--</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
+  <div class="hudbar"><span id="hudstars">★0</span><span id="hudstreak">连击 ×1.0</span></div>
+  <div class="stage panel">
     <canvas id="cv" width="800" height="480"></canvas>
-
-    <div class="overlay" id="overlay">
-      <div class="big">🎨</div>
-      <h2 id="ovTitle">颜色排序</h2>
-      <p id="ovText">记住颜色闪烁顺序，再依次点出来。每关多一格，挑战记忆力。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
-    </div>
-  </div></div>
+  </div>
+  <div class="toolbar">
+    <button class="act" id="tool-freeze">❄️ 定格符 ×1</button>
+    <button class="act" id="tool-remove">✂️ 剔除符 ×0</button>
+    <button class="act" id="tool-replay">🔁 复看符 ×0</button>
+  </div>
+  <div class="toolbar" id="toolshop"></div>
+  <p id="lvmsg"></p>
+  <p class="tips">记住色块亮起顺序再依次点出（也可按数字 1~6）。👻残影 ⚡加速 🪞镜像 🎭伪装 会逐渐加入。R 键重播。</p>
   <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">按提示顺序点击色块；也可用键盘 1~9。</p>
 </div>
+
+<div class="overlay" id="overlay">
+  <div class="big">🎨</div>
+  <h2 id="ovTitle">光谱回廊</h2>
+  <p id="ovText">记住棱镜刻印的顺序，熄灭后依次复现。闯过 20 关，破解干扰，挑战连击与守望者。</p>
+  <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+</div>
+
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>

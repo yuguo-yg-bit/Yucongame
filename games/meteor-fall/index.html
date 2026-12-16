@@ -3,13 +3,25 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>陨石雨 · 玉国游戏</title>
+<title>星陨防线 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
-.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.act{padding:10px 18px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(34,197,94,.12);color:var(--soft);font-weight:700;font-size:13px;touch-action:manipulation}
-.act:active{background:rgba(163,230,53,.28)}
+canvas { width:min(94vw,800px); height:auto; margin:0 auto; display:block; }
+.hidden { display:none !important; }
+#overlay { position:fixed; overflow-y:auto; }
+.up-row { display:grid; grid-template-columns:auto 1fr auto; gap:4px 10px; align-items:center; width:min(92vw,520px); padding:4px 0; border-bottom:1px dashed rgba(255,255,255,.1); font-size:13px; text-align:left; }
+.up-row .upn { color:#a3e635; font-weight:700; white-space:nowrap; }
+.up-row .upn small { color:#7dd3fc; font-size:11px; }
+.up-row .upd { opacity:.65; font-size:11px; }
+.up-row .act { padding:5px 10px; font-size:12px; }
+.buy-row { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-top:10px; }
+.buy-row .act { padding:6px 10px; font-size:12px; }
+.hudbar { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; align-items:center; font-size:13px; color:#7dd3fc; margin:8px 0; }
+.hudbar b { color:#fbbf24; }
+.items { display:flex; gap:8px; justify-content:center; margin-top:8px; }
+.items .act { padding:8px 14px; font-size:12px; }
+#hudcombo { color:#c084fc; font-weight:700; }
+#wavemsg { font-size:12px; color:#fbbf24; min-height:16px; text-align:center; }
 </style>
 </head>
 <body>
@@ -19,25 +31,36 @@ canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>陨石雨 <span>Meteor Fall</span></h1><p>驾驶飞船左右躲闪陨石雨，撑得越久分越高，三命挑战。</p></div>
+  <div class="ghead"><h1>星陨防线 <span>Meteor Breaker</span></h1><p>12 波星际防线：射击击碎陨石、拾取能量升级武器，每 4 波迎战陨石王。火力流还是生存流，由你决定。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>生命</span><b id="extra">--</b></div>
+    <div class="score-box"><span>波次</span><b id="extra">--</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="800" height="480"></canvas>
-
-    <div class="overlay" id="overlay">
-      <div class="big">☄️</div>
-      <h2 id="ovTitle">陨石雨</h2>
-      <p id="ovText">驾驶飞船左右躲闪陨石雨，撑得越久分越高，三命挑战。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+  <div id="wavebar">
+    <div class="hudbar"><span id="hudlives">❤❤❤</span><span id="hudenergy">⚡0</span><span id="hudcombo"></span><span id="huditems">脉冲×2 护盾×1 时缓×1</span></div>
+    <div class="stage panel">
+      <canvas id="cv" width="800" height="480"></canvas>
     </div>
-  </div></div>
+    <div class="items">
+      <button class="act" id="btnPulse">💥 清屏脉冲 (Q)</button>
+      <button class="act" id="btnShield">🛡️ 护盾 (E)</button>
+      <button class="act" id="btnSlow">⏳ 时缓 (F)</button>
+    </div>
+    <p id="wavemsg"></p>
+  </div>
+  <p class="tips">← → 或 A / D 移动，空格齐射（默认自动开火），触屏拖动战机。躲开陨石，击碎它们攒能量。</p>
   <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">← → 或 A / D 移动；触屏拖动飞船。</p>
 </div>
+
+<div class="overlay" id="overlay">
+  <div class="big">☄️</div>
+  <h2 id="ovTitle">星陨防线</h2>
+  <p id="ovText">驾驶曲率战机守住空间站，击碎陨石攒能量升级武器，每 4 波迎战陨石王。撑过全部 12 波！</p>
+  <div id="upgrades"></div>
+  <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+</div>
+
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>

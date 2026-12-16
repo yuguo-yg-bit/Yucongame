@@ -3,13 +3,34 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>捕鱼达人 · 玉国游戏</title>
+<title>深蓝渔港 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
-.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.act{padding:10px 18px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(34,197,94,.12);color:var(--soft);font-weight:700;font-size:13px;touch-action:manipulation}
-.act:active{background:rgba(163,230,53,.28)}
+canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; display:block; }
+.panel-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+.port-card { background:rgba(6,26,40,.62); border:1px solid var(--line-strong); border-radius:12px; padding:12px 14px; }
+.port-card h3 { margin:0 0 8px; font-size:14px; color:#7dd3fc; }
+.mkt-row { display:flex; justify-content:space-between; font-size:13px; padding:3px 0; border-bottom:1px dashed rgba(255,255,255,.08); }
+.mkt-row b.up { color:#ef6a5b; } .mkt-row b.down { color:#4ade80; } .arw{font-size:10px;}
+.ordt { color:#fbbf24; font-weight:700; margin-bottom:4px; } .ordr { font-size:12px; opacity:.85; margin:4px 0; }
+.ordr .ok { color:#4ade80; font-weight:700; }
+.shop-row { display:grid; grid-template-columns:1fr auto; gap:2px 8px; align-items:center; padding:5px 0; border-bottom:1px dashed rgba(255,255,255,.08); }
+.shl { font-size:13px; } .lv { color:#a3e635; font-size:11px; } .shd { font-size:11px; opacity:.6; grid-column:1; }
+.shop-row .act { grid-column:2; grid-row:1/3; padding:6px 12px; } .max { font-size:11px; opacity:.5; }
+.fish-chip { display:inline-flex; flex-direction:column; align-items:center; font-size:20px; margin:2px 4px; }
+.fish-chip small { font-size:9px; color:#7dd3fc; } .empty { font-size:12px; opacity:.5; }
+.holdmeta { font-size:11px; color:#7dd3fc; margin-top:4px; }
+.ach { font-size:20px; opacity:.3; } .ach.on { opacity:1; color:#fbbf24; }
+.areas { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.area { padding:7px 12px; border-radius:9px; border:1px solid var(--line-strong); background:rgba(34,197,94,.08); color:var(--soft); font-size:12px; font-weight:700; }
+.area.sel { background:rgba(125,211,252,.22); border-color:#7dd3fc; }
+.area.lock { opacity:.4; }
+.actionbar { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin:14px 0; }
+#daylabel { font-size:13px; color:#fbbf24; font-weight:700; }
+#portlog { font-size:12px; color:#a3e635; min-height:18px; text-align:center; }
+.sea-hud { display:flex; gap:14px; justify-content:center; font-size:13px; color:#7dd3fc; margin:8px 0; }
+.hidden { display:none !important; }
+#overlay { position:fixed; }
 </style>
 </head>
 <body>
@@ -19,25 +40,50 @@ canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>捕鱼达人 <span>Fish Catch</span></h1><p>移动渔网捞起游鱼，别捞到水母。金币鱼分值翻倍。</p></div>
+  <div class="ghead"><h1>深蓝渔港 <span>Blue Harbor Tycoon</span></h1><p>30 天从破船到远洋船队：看海况、赌行情、交订单、升级船队，把小渔港经营成渔业帝国。</p></div>
   <div class="scores">
-    <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>连击</span><b id="extra">--</b></div>
+    <div class="score-box"><span>净资产</span><b id="score">0</b></div>
+    <div class="score-box"><span>天数</span><b id="extra">--</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="800" height="480"></canvas>
+  <p id="daylabel" style="text-align:center;margin:6px 0">第 1 天</p>
 
-    <div class="overlay" id="overlay">
-      <div class="big">🐟</div>
-      <h2 id="ovTitle">捕鱼达人</h2>
-      <p id="ovText">移动渔网捞起游鱼，别捞到水母。金币鱼分值翻倍。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+  <div id="portView">
+    <div class="panel-grid">
+      <div class="port-card"><h3>📈 鱼市行情（今日）</h3><div id="market"></div></div>
+      <div class="port-card"><h3>🍺 酒馆订单</h3><div id="orderbox"></div></div>
+      <div class="port-card"><h3>🛠️ 船队升级</h3><div id="shop"></div></div>
+      <div class="port-card"><h3>🧊 冷库存货</h3><div id="hold"></div></div>
+      <div class="port-card"><h3>🗺️ 出海海域</h3><div class="areas" id="areas"></div></div>
+      <div class="port-card"><h3>🏆 成就墙</h3><div id="achbox"></div></div>
     </div>
-  </div></div>
+    <div class="actionbar">
+      <button class="gbtn primary" id="sailBtn">⚓ 出海捕鱼</button>
+      <button class="gbtn" id="sellBtn">💰 卖掉全部</button>
+      <button class="gbtn" id="nextBtn">🌅 进入下一天</button>
+    </div>
+    <p id="portlog"></p>
+  </div>
+
+  <div id="seaView" class="hidden">
+    <div class="sea-hud"><span id="seacat">捕获 0</span><span id="seastam">体力 20</span><span id="seatime">34s</span></div>
+    <div class="stage panel">
+      <canvas id="cv" width="800" height="480"></canvas>
+    </div>
+    <div class="actionbar"><button class="gbtn primary" id="backBtn">⚓ 提前返航</button></div>
+    <p class="tips">← → 或 A / D 移动，触屏拖动渔网。冷库满了要回港卖鱼。</p>
+  </div>
+
   <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">← → 或 A / D 移动；触屏拖动渔网。</p>
 </div>
+
+<div class="overlay" id="overlay">
+  <div class="big">🎣</div>
+  <h2 id="ovTitle">深蓝渔港</h2>
+  <p id="ovText">移动渔网捞鱼，躲开水母。回港后看行情卖鱼、交订单、升级船队。</p>
+  <div class="row"><button class="gbtn primary" id="ovAgain">开始经营</button></div>
+</div>
+
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>
