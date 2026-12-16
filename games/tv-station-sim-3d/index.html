@@ -6,13 +6,16 @@
 <title>电视台大亨 3D · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; background:#0d1f16; border-radius:12px; }
+canvas { display:block; width:100%; height:auto; margin:0 auto; background:#26233a; border-radius:12px; }
 .canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.74); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
+#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.78); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
 .ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
 .act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
 .act:active { background:rgba(163,230,53,.28); }
-.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:rgba(163,230,53,.85); font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1c13; }
+.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:rgba(244,197,93,.85); font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1c13; }
+.play-wrap { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr); gap:14px; align-items:start; }
+@media(max-width:900px){ .play-wrap{ grid-template-columns:1fr; } }
+.side-panel { max-height:78vh; overflow:auto; }
 </style>
 </head>
 <body>
@@ -22,41 +25,44 @@ canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; back
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>电视台大亨 3D <span>TV Station Tycoon 3D</span></h1><p>第二视角亲手经营立体电视台：新闻采编、节目录制、演播室、后期剪辑、广告招商与节目播出，12天做成收视冠军。</p></div>
+  <div class="ghead"><h1>电视台大亨 3D <span>TV Station Tycoon 3D</span></h1><p>第二视角俯视走动经营立体电视台：看行情采购原料，走到工位按 E 逐步完成采编→录制→演播→招商→播出→黄金大剧的完整产业链，研发高清制播与黄金大剧，12 天把地方台做成收视帝国。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>现金</span><b id="extra">0</b></div>
+    <div class="score-box"><span>经营进度</span><b id="extra">0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="900" height="560"></canvas>
-    <div id="hudline">走进场景，用键盘或屏幕摇杆控制主角</div>
-
-    <div class="dpads">
-      <button class="dpad" id="mLeft">◀</button>
-      <button class="dpad" id="mFwd">▲</button>
-      <button class="dpad" id="mRight">▶</button>
-      <button class="dpad" id="mBack">▼</button>
-    </div>
-    <div class="ctrl">
-      <button class="act" id="mAct">E 交互 / 操作</button>
-      <button class="act" id="mJump">J 跳跃</button>
-    </div>
-    <div class="overlay" id="overlay">
-      <div class="big">📺</div>
-      <h2 id="ovTitle">电视台大亨 3D</h2>
-      <p id="ovText">你就是电视台台长。走到设施旁按 E 操作：新闻采编、节目录制、演播室、后期剪辑、广告招商、节目播出。每天60秒营业，按 N 结束当天，12天结算得分。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
-    </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 在场景中走动，靠近设施按 <kbd>E</kbd>/空格 操作，<kbd>N</kbd> 结束当天；手机用屏幕摇杆与交互键。</p>
+  <div class="play-wrap">
+    <div class="stage panel"><div class="canvas-wrap">
+      <canvas id="cv" width="900" height="560"></canvas>
+      <div id="hudline">走进立体电视台，用键盘或屏幕摇杆控制主角</div>
+      <div class="cross">＋</div>
+      <div class="dpads">
+        <button class="dpad" id="mLeft">◀</button>
+        <button class="dpad" id="mFwd">▲</button>
+        <button class="dpad" id="mRight">▶</button>
+        <button class="dpad" id="mBack">▼</button>
+      </div>
+      <div class="ctrl">
+        <button class="act" id="mAct">E 加工/交互</button>
+        <button class="act" id="newBtn">开始 / 重玩</button>
+      </div>
+      <div class="overlay" id="overlay">
+        <div class="big">📺</div>
+        <h2 id="ovTitle">电视台大亨 3D · 收视帝国</h2>
+        <p id="ovText">你接手收视低迷的地方台。看行情采购新闻线索、摄制器材、嘉宾、广告位与播出时段，走到采编台/录制间/演播室/招商部/播出台按 E 造出新闻采编、节目录制、演播制作与广告招商，再变现为新闻栏目与综艺节目。研发黄金大剧解锁黄金档，打包终局大剧大单，躲开摄制事故，12 天做成收视帝国！</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开始经营</button></div>
+      </div>
+    </div></div>
+    <div class="panel" id="panel"></div>
+  </div>
+  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走动，靠近工位按 <kbd>E</kbd>/空格 加工；鼠标拖动画面转向、<kbd>Q</kbd><kbd>R</kbd> 旋转视角；<kbd>N</kbd> 结束当天。右侧面板采购原料、出售成品、升级工位、研发与雇员工。手机用屏幕摇杆与交互键。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>
 <script src="../../assets/js/userbar.js"></script>
 <script src="../../assets/js/m3d.js"></script>
+<script src="../../assets/js/tycoon3d.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
