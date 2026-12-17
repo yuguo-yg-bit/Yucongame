@@ -1240,6 +1240,31 @@
     { id: 'real-estate-tycoon-3d', name: '房地产大亨 3D', en: 'Real Estate Tycoon 3D', desc: '第二视角亲手经营立体房地产帝国：设计、施工、装修、售楼，12 天把一间小事务所做成城市地标开发商。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🏗️', path: 'games/real-estate-tycoon-3d/index.html', big: true },
     { id: 'game-studio-tycoon-3d', name: '游戏工作室大亨 3D', en: 'Game Studio Tycoon 3D', desc: '第二视角亲手经营立体游戏工作室：策划、美术、编程、测试、发行，12 天把一间独立小队做成业界王牌工作室。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🎮', path: 'games/game-studio-tycoon-3d/index.html', big: true },
 
+
+    /* ===== 自动增游戏 · 第十二批 20款3D立体小游戏 + 2款3D经营大游戏 ===== */
+{ id: 'hyacinth-valley-3d', name: '风信子谷', en: 'Hyacinth Valley', desc: '第一人称漫步立体风信子谷，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '经典', icon: '🪻', path: 'games/hyacinth-valley-3d/index.html' },
+    { id: 'iris-meadow-3d', name: '鸢尾草甸', en: 'Iris Meadow', desc: '第二视角巡视立体鸢尾草甸，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '休闲', icon: '🌸', path: 'games/iris-meadow-3d/index.html' },
+    { id: 'lilac-hill-3d', name: '丁香坡', en: 'Lilac Hill', desc: '第一人称漫步立体丁香坡，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '休闲', icon: '💜', path: 'games/lilac-hill-3d/index.html' },
+    { id: 'wisteria-garden-3d', name: '紫藤园', en: 'Wisteria Garden', desc: '第二视角巡视立体紫藤园，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '经典', icon: '🌺', path: 'games/wisteria-garden-3d/index.html' },
+    { id: 'magnolia-grove-3d', name: '玉兰林', en: 'Magnolia Grove', desc: '第一人称漫步立体玉兰林，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '经典', icon: '🌷', path: 'games/magnolia-grove-3d/index.html' },
+    { id: 'gardenia-court-3d', name: '栀子庭院', en: 'Gardenia Court', desc: '第二视角巡视立体栀子庭院，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '休闲', icon: '🤍', path: 'games/gardenia-court-3d/index.html' },
+    { id: 'jasmine-vale-3d', name: '茉莉谷', en: 'Jasmine Vale', desc: '第一人称漫步立体茉莉谷，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '休闲', icon: '🌼', path: 'games/jasmine-vale-3d/index.html' },
+    { id: 'violet-hollow-3d', name: '紫罗兰幽谷', en: 'Violet Hollow', desc: '第二视角巡视立体紫罗兰幽谷，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '经典', icon: '🟣', path: 'games/violet-hollow-3d/index.html' },
+    { id: 'peony-hill-3d', name: '牡丹坡', en: 'Peony Hill', desc: '第一人称漫步立体牡丹坡，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '经典', icon: '🌸', path: 'games/peony-hill-3d/index.html' },
+    { id: 'rose-terrace-3d', name: '玫瑰梯田', en: 'Rose Terrace', desc: '第二视角巡视立体玫瑰梯田，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '休闲', icon: '🌹', path: 'games/rose-terrace-3d/index.html' },
+    { id: 'lavender-hillside-3d', name: '薰衣草坡', en: 'Lavender Hillside', desc: '第一人称漫步立体薰衣草坡，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '休闲', icon: '💜', path: 'games/lavender-hillside-3d/index.html' },
+    { id: 'sea-buckthorn-3d', name: '沙棘林', en: 'Sea Buckthorn', desc: '第二视角巡视立体沙棘林，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '经典', icon: '🫐', path: 'games/sea-buckthorn-3d/index.html' },
+    { id: 'goji-berry-3d', name: '枸杞园', en: 'Goji Berry', desc: '第一人称漫步立体枸杞园，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '休闲', icon: '🔴', path: 'games/goji-berry-3d/index.html' },
+    { id: 'persimmon-terrace-3d', name: '柿子梯田', en: 'Persimmon Terrace', desc: '第二视角巡视立体柿子梯田，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '经典', icon: '🍊', path: 'games/persimmon-terrace-3d/index.html' },
+    { id: 'date-palm-grove-3d', name: '椰枣林', en: 'Date Palm Grove', desc: '第一人称漫步立体椰枣林，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '经典', icon: '🌴', path: 'games/date-palm-grove-3d/index.html' },
+    { id: 'fig-garden-3d', name: '无花果庄园', en: 'Fig Garden', desc: '第二视角巡视立体无花果庄园，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '休闲', icon: '🌿', path: 'games/fig-garden-3d/index.html' },
+    { id: 'pomegranate-court-3d', name: '石榴庭院', en: 'Pomegranate Court', desc: '第一人称漫步立体石榴庭院，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '经典', icon: '🍎', path: 'games/pomegranate-court-3d/index.html' },
+    { id: 'citrus-terrace-3d', name: '柑橘梯田', en: 'Citrus Terrace', desc: '第二视角巡视立体柑橘梯田，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '经典', icon: '🍊', path: 'games/citrus-terrace-3d/index.html' },
+    { id: 'kumquat-grove-3d', name: '金桔林', en: 'Kumquat Grove', desc: '第一人称漫步立体金桔林，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '休闲', icon: '🍊', path: 'games/kumquat-grove-3d/index.html' },
+    { id: 'osmanthus-grove-3d', name: '桂花林', en: 'Osmanthus Grove', desc: '第二视角巡视立体桂花林，收集发光宝物与金币，躲开巡逻的敌人。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '经典', icon: '🌼', path: 'games/osmanthus-grove-3d/index.html' },
+{ id: 'insurance-tycoon-3d', name: '保险公司大亨 3D', en: 'Insurance Tycoon 3D', desc: '第二视角亲手经营立体保险公司：获客、核保、承保、理赔、投资，12 天把一间小营业部做成城市保险巨头。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🛡️', path: 'games/insurance-tycoon-3d/index.html', big: true },
+    { id: 'hotpot-chain-tycoon-3d', name: '火锅连锁大亨 3D', en: 'Hotpot Chain Tycoon 3D', desc: '第二视角亲手经营立体火锅连锁：采购食材、炒制底料、备菜摆盘、门店营业、开放加盟，12 天把一家小火锅店做成全国连锁名牌。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🍲', path: 'games/hotpot-chain-tycoon-3d/index.html', big: true },
+
   ];
 
   global.YG_GAMES = G;
