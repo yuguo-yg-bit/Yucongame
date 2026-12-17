@@ -1265,6 +1265,30 @@
 { id: 'insurance-tycoon-3d', name: '保险公司大亨 3D', en: 'Insurance Tycoon 3D', desc: '第二视角亲手经营立体保险公司：获客、核保、承保、理赔、投资，12 天把一间小营业部做成城市保险巨头。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🛡️', path: 'games/insurance-tycoon-3d/index.html', big: true },
     { id: 'hotpot-chain-tycoon-3d', name: '火锅连锁大亨 3D', en: 'Hotpot Chain Tycoon 3D', desc: '第二视角亲手经营立体火锅连锁：采购食材、炒制底料、备菜摆盘、门店营业、开放加盟，12 天把一家小火锅店做成全国连锁名牌。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🍲', path: 'games/hotpot-chain-tycoon-3d/index.html', big: true },
 
+
+    /* ===== 自动增游戏 · 第十三批 20款3D立体小游戏 + 2款3D经营大游戏 ===== */
+    { id: 'candy-town-3d', name: '糖果小镇', en: 'Candy Town', desc: '第一视角漫步立体糖果小镇，收集棒棒糖与糖币，躲开巡逻的糖果机甲。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '休闲', icon: '🍬', path: 'games/candy-town-3d/index.html' },
+    { id: 'cedar-forest-3d', name: '雪松森林', en: 'Cedar Forest', desc: '第二视角巡视立体雪松森林，收集松果与金币，躲开穿梭的雪貂。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '经典', icon: '🌲', path: 'games/cedar-forest-3d/index.html' },
+    { id: 'sky-city-3d', name: '天空之城', en: 'Sky City', desc: '第一视角漫游立体天空之城，收集云晶与星币，躲开巡逻的浮空机械。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '经典', icon: '☁️', path: 'games/sky-city-3d/index.html' },
+    { id: 'starlight-ranch-3d', name: '星光牧场', en: 'Starlight Ranch', desc: '第二视角经营立体星光牧场，收集星光与金币，躲开乱窜的小牛。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '休闲', icon: '🌟', path: 'games/starlight-ranch-3d/index.html' },
+    { id: 'dolphin-bay-3d', name: '海豚湾', en: 'Dolphin Bay', desc: '第一视角潜行立体海豚湾，收集珍珠与贝币，躲开巡游的电水母。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '休闲', icon: '🐬', path: 'games/dolphin-bay-3d/index.html' },
+    { id: 'frost-canyon-3d', name: '冰霜峡谷', en: 'Frost Canyon', desc: '第二视角穿行立体冰霜峡谷，收集冰晶与银币，躲开峡谷间的雪怪。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '经典', icon: '❄️', path: 'games/frost-canyon-3d/index.html' },
+    { id: 'beehive-garden-3d', name: '蜂巢花园', en: 'Beehive Garden', desc: '第一视角漫步立体蜂巢花园，采集花蜜与蜜币，躲开飞舞的马蜂。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '休闲', icon: '🐝', path: 'games/beehive-garden-3d/index.html' },
+    { id: 'rainbow-clouds-3d', name: '彩虹云端', en: 'Rainbow Clouds', desc: '第二视角踏访立体彩虹云端，收集虹光与星币，躲开云间穿梭的风精灵。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '休闲', icon: '🌈', path: 'games/rainbow-clouds-3d/index.html' },
+    { id: 'dragon-ridge-3d', name: '龙眠山脊', en: 'Dragon Ridge', desc: '第一视角攀登立体龙眠山脊，收集龙鳞与金币，躲开盘旋的幼龙。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '经典', icon: '🐉', path: 'games/dragon-ridge-3d/index.html' },
+    { id: 'pearl-beach-3d', name: '珍珠海滩', en: 'Pearl Beach', desc: '第二视角漫步立体珍珠海滩，拾取珍珠与贝币，躲开横行的寄居蟹机器人。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '休闲', icon: '🏖️', path: 'games/pearl-beach-3d/index.html' },
+    { id: 'glacier-pass-3d', name: '冰川隘口', en: 'Glacier Pass', desc: '第一视角穿越立体冰川隘口，采集冰核与银币，躲开巡逻的冰原巡逻机。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '经典', icon: '🧊', path: 'games/glacier-pass-3d/index.html' },
+    { id: 'firework-harbor-3d', name: '烟花港湾', en: 'Firework Harbor', desc: '第二视角巡视立体烟花港湾，收集焰火与金币，躲开乱窜的运输车。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '休闲', icon: '🎆', path: 'games/firework-harbor-3d/index.html' },
+    { id: 'teapot-hill-3d', name: '茶壶山', en: 'Teapot Hill', desc: '第一视角攀登立体茶壶山，采摘茶叶与茶币，躲开山间飞舞的茶精灵。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '休闲', icon: '🫖', path: 'games/teapot-hill-3d/index.html' },
+    { id: 'mooncake-court-3d', name: '月饼庭院', en: 'Mooncake Court', desc: '第二视角漫游立体月饼庭院，收集月饼与金币，躲开巡逻的玉兔机甲。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '经典', icon: '🥮', path: 'games/mooncake-court-3d/index.html' },
+    { id: 'dinosaur-park-3d', name: '恐龙公园', en: 'Dinosaur Park', desc: '第一视角探险立体恐龙公园，收集琥珀与金币，躲开游荡的小恐龙。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '经典', icon: '🦕', path: 'games/dinosaur-park-3d/index.html' },
+    { id: 'maple-sugar-3d', name: '枫糖森林', en: 'Maple Sugar Forest', desc: '第二视角穿行立体枫糖森林，采集枫糖与金币，躲开林间飞舞的糖蝠。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '休闲', icon: '🍁', path: 'games/maple-sugar-3d/index.html' },
+    { id: 'cloudberry-bog-3d', name: '云莓泽国', en: 'Cloudberry Bog', desc: '第一视角涉水立体云莓泽国，采摘云莓与宝币，躲开漂浮的沼泽精灵。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '休闲', icon: '🫐', path: 'games/cloudberry-bog-3d/index.html' },
+    { id: 'nebula-garden-3d', name: '星云花园', en: 'Nebula Garden', desc: '第二视角漫游立体星云花园，收集星尘与星币，躲开盘旋的星云守卫。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '经典', icon: '🌌', path: 'games/nebula-garden-3d/index.html' },
+    { id: 'sunstone-desert-3d', name: '日曜荒漠', en: 'Sunstone Desert', desc: '第一视角穿越立体日曜荒漠，采集日曜石与金币，躲开沙中潜行的机械蝎。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '经典', icon: '🏜️', path: 'games/sunstone-desert-3d/index.html' },
+    { id: 'mist-harbor-3d', name: '薄雾港湾', en: 'Mist Harbor', desc: '第二视角漫步立体薄雾港湾，收集航灯与银币，躲开巡逻的搬运机器人。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '休闲', icon: '🌫️', path: 'games/mist-harbor-3d/index.html' },
+    { id: 'coffee-roastery-tycoon-3d', name: '咖啡烘焙坊大亨 3D', en: 'Coffee Roastery Tycoon 3D', desc: '第二视角亲手经营立体咖啡烘焙坊：采购生豆、烘焙研磨、萃取调配、包装售卖，12 天把一间街角小店做成城市精品咖啡品牌。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '☕', path: 'games/coffee-roastery-tycoon-3d/index.html', big: true },
+    { id: 'robot-factory-tycoon-3d', name: '机器人制造大亨 3D', en: 'Robot Factory Tycoon 3D', desc: '第二视角亲手经营立体机器人制造厂：采购零件、焊接机架、装配核心、喷涂外壳、检测出厂，12 天把一间小作坊做成智能机器人巨头。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🤖', path: 'games/robot-factory-tycoon-3d/index.html', big: true },
   ];
 
   global.YG_GAMES = G;
