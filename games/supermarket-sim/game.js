@@ -1,239 +1,76 @@
-/* 超市经营 · 货架补货 / 定价 / 收银经营模拟 */
 (function () {
   'use strict';
-  var $ = function (id) { return document.getElementById(id); };
-  var PROD = [
-    { name: '牛奶', icon: '🥛', cost: 2, price: 5, lv: 1 },
-    { name: '面包', icon: '🍞', cost: 3, price: 7, lv: 1 },
-    { name: '水果', icon: '🍎', cost: 4, price: 9, lv: 1 },
-    { name: '饮料', icon: '🧃', cost: 5, price: 12, lv: 1 },
-    { name: '零食', icon: '🍫', cost: 6, price: 15, lv: 2 },
-    { name: '肉类', icon: '🍖', cost: 9, price: 22, lv: 2 },
-    { name: '礼盒', icon: '🎁', cost: 14, price: 35, lv: 3 }
-  ];
-  var SLOTS = 12, CAP = 12, MAX_DAY = 30, KEY = 'supermarket_best';
-  var S = {};
-
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-
-  function reset(started) {
-    S = {
-      coins: 800, day: 1, rep: 50, level: 1, sel: 0, cursor: 0, cashiers: 1,
-      shelves: [], revenue: 0, sold: 0, restockMult: 1, holiday: false,
-      over: false, started: !!started
-    };
-    for (var i = 0; i < SLOTS; i++) S.shelves.push(null);
-    $('overlay').classList.add('hidden');
-    if (started) $('startOverlay').classList.add('hidden');
-    else $('startOverlay').classList.remove('hidden');
-    $('simLog').innerHTML = '';
-    log('🛒 <b>小店开张</b>：先选商品点空位开架，再点货架补货，然后营业下一天。');
-    render();
-  }
-
-  function log(html) {
-    var el = $('simLog');
-    el.insertAdjacentHTML('afterbegin', '<div>' + html + '</div>');
-    while (el.children.length > 24) el.removeChild(el.lastChild);
-  }
-  function warn(msg) { log('<span class="warn">⚠ ' + msg + '</span>'); YG.bad(); }
-
-  function buildCost(p) { return 30 + PROD[p].cost * 3; }
-  function score() {
-    return Math.max(0, Math.round(S.coins + S.rep * 8 + S.revenue * 0.3 + S.sold * 2 + (S.level - 1) * 150));
-  }
-
-  function finish(title, text, good) {
-    if (S.over) return;
-    S.over = true;
-    var sc = score();
-    var isNew = YG.best(KEY, sc);
-    $('ovTitle').textContent = title;
-    $('ovText').textContent = text + ' 最终得分 ' + sc + '（累计营收 ¥' + S.revenue + '，口碑 ' + S.rep + '）' + (isNew ? ' 🎉 新纪录！' : '');
-    $('overlay').classList.remove('hidden');
-    good ? YG.good() : YG.bad();
-    render();
-  }
-
-  function render() {
-    $('coins').textContent = '¥' + S.coins;
-    $('day').textContent = S.day + '/' + MAX_DAY;
-    $('rep').textContent = S.rep;
-    $('level').textContent = S.level;
-    $('best').textContent = YG.best(KEY) || 0;
-
-    $('prodBar').innerHTML = PROD.map(function (p, i) {
-      var locked = p.lv > S.level;
-      return '<button class="prod-btn' + (i === S.sel ? ' sel' : '') + (locked ? ' locked' : '') + '" data-p="' + i + '">' +
-        p.icon + ' ' + p.name + '<small>' + (locked ? S.level + ' 级解锁' : '进价 ¥' + p.cost + ' · 建议 ¥' + p.price) + '</small></button>';
-    }).join('');
-
-    $('storeGrid').innerHTML = S.shelves.map(function (sh, i) {
-      var cls = 'slot' + (i === S.cursor ? ' cursor' : '') + (sh ? '' : ' empty');
-      if (!sh) return '<div class="' + cls + '" data-i="' + i + '">＋</div>';
-      var p = PROD[sh.p];
-      var pct = Math.round(sh.stock / CAP * 100);
-      return '<div class="' + cls + '" data-i="' + i + '">' +
-        '<span class="price">¥' + sh.price + '</span>' +
-        '<span class="ico">' + p.icon + '</span>' +
-        '<span class="num">' + sh.stock + ' 件</span>' +
-        '<span class="stock"><i style="width:' + pct + '%"></i></span></div>';
-    }).join('');
-
-    var cur = S.shelves[S.cursor];
-    $('priceVal').textContent = cur ? '¥' + cur.price : '—';
-    var opened = S.shelves.filter(Boolean).length;
-    $('status').innerHTML = '已开货架 <b>' + opened + '/' + SLOTS + '</b> · 收银员 <b>' + S.cashiers + '</b> 人（每日可接待 ' + (S.cashiers * 8) + ' 人）' +
-      ' · 日均成本 <b>¥' + (25 + S.level * 15 + S.cashiers * 12) + '</b>' +
-      (S.holiday ? ' · 🎊 <b>节假日客流翻倍</b>' : '') +
-      (S.restockMult < 1 ? ' · 🏷️ <b>供应商折扣 补货 ' + Math.round(S.restockMult * 10) + ' 折</b>' : '');
-    $('hireBtn').disabled = S.coins < 120;
-  }
-
-  function select(p) {
-    if (!S.started || S.over) return;
-    if (PROD[p].lv > S.level) return warn('该商品需要超市 ' + PROD[p].lv + ' 级');
-    S.sel = p; YG.click(); render();
-  }
-
-  function act(i) {
-    if (!S.started || S.over) return;
-    S.cursor = i;
-    var sh = S.shelves[i];
-    if (!sh) {
-      var p = S.sel;
-      if (PROD[p].lv > S.level) return warn('该商品需要超市 ' + PROD[p].lv + ' 级');
-      var cost = buildCost(p);
-      if (S.coins < cost) return warn('资金不足，开架需要 ¥' + cost);
-      S.coins -= cost;
-      S.shelves[i] = { p: p, stock: 0, price: PROD[p].price };
-      log('🧱 新开 <b>' + PROD[p].name + '</b> 货架，花费 ¥' + cost + '。再点一次补货。');
-      YG.good(); render(); return;
-    }
-    var need = CAP - sh.stock;
-    if (need <= 0) return warn('货架已经满了');
-    var unit = Math.max(1, Math.round(PROD[sh.p].cost * S.restockMult));
-    var total = need * unit;
-    if (S.coins < total) return warn('资金不足，补满需要 ¥' + total);
-    S.coins -= total;
-    sh.stock = CAP;
-    log('📦 <b>' + PROD[sh.p].name + '</b> 补货 ' + need + ' 件，花费 ¥' + total);
-    YG.good(); render();
-  }
-
-  function adjustPrice(d) {
-    if (!S.started || S.over) return;
-    var sh = S.shelves[S.cursor];
-    if (!sh) return warn('请先选中一个已开货架');
-    var np = clamp(sh.price + d, 1, PROD[sh.p].price * 3);
-    if (np === sh.price) return warn(d > 0 ? '已达最高定价' : '已达最低定价');
-    sh.price = np; YG.click(); render();
-  }
-
-  function hire() {
-    if (!S.started || S.over) return;
-    if (S.coins < 120) return warn('雇收银需要 ¥120');
-    S.coins -= 120; S.cashiers++;
-    log('👩‍💼 新聘收银员，当前 <b>' + S.cashiers + '</b> 人，日接待上限 ' + S.cashiers * 8);
-    YG.good(); render();
-  }
-
-  function nextDay() {
-    if (!S.started || S.over) return;
-    var stocked = S.shelves.map(function (sh, i) { return sh && sh.stock > 0 ? i : -1; }).filter(function (i) { return i >= 0; });
-    var traffic = Math.round(4 + S.rep / 6 + S.level * 2 + YG.randInt(5));
-    if (S.holiday) traffic = Math.round(traffic * 1.7);
-    var capacity = S.cashiers * 8;
-    var revenue = 0, served = 0, lost = 0;
-
-    if (!stocked.length) {
-      lost = traffic;
-      log('😶 货架空空如也，' + traffic + ' 位顾客空手而归。');
-    } else {
-      var weights = stocked.map(function (i) {
-        var sh = S.shelves[i], base = PROD[sh.p].price;
-        return clamp(2 - sh.price / base, 0.08, 1.8);
-      });
-      var totalW = weights.reduce(function (a, b) { return a + b; }, 0);
-      for (var c = 0; c < traffic; c++) {
-        var r = Math.random() * totalW, pick = stocked[stocked.length - 1], acc = 0;
-        for (var k = 0; k < stocked.length; k++) { acc += weights[k]; if (r <= acc) { pick = stocked[k]; break; } }
-        if (served >= capacity) { lost++; continue; }
-        var sh = S.shelves[pick];
-        if (sh.stock <= 0) { lost++; continue; }
-        sh.stock--; revenue += sh.price; served++; S.sold++;
-        if (sh.stock === 0) {
-          stocked.splice(stocked.indexOf(pick), 1);
-          weights.splice(k, 1); totalW = weights.reduce(function (a, b) { return a + b; }, 0);
-          if (!stocked.length) { lost += traffic - c - 1; break; }
-        }
-      }
-    }
-
-    var expenses = 25 + S.level * 15 + S.cashiers * 12;
-    S.revenue += revenue;
-    S.coins += revenue - expenses;
-
-    var ratios = S.shelves.filter(Boolean).map(function (sh) { return sh.price / PROD[sh.p].price; });
-    var avg = ratios.length ? ratios.reduce(function (a, b) { return a + b; }, 0) / ratios.length : 1;
-    var delta = avg <= 1 ? 2 : (avg <= 1.3 ? 0 : -3);
-    delta -= Math.min(4, Math.floor(lost / 2));
-    S.rep = clamp(S.rep + delta, 0, 100);
-
-    log('📅 <b>第 ' + S.day + ' 天</b>：客流 ' + traffic + '，成交 ' + served + ' 单，营收 <b>¥' + revenue + '</b>，支出 ¥' + expenses + '，口碑 ' + (delta >= 0 ? '+' : '') + delta);
-
-    var ev = YG.randInt(10);
-    S.holiday = false; S.restockMult = 1;
-    if (ev === 0) { S.holiday = true; log('🎊 明天是节假日，客流将大幅增加！'); }
-    else if (ev === 1) { S.restockMult = 0.6; log('🏷️ 供应商促销，明天补货 <b>6 折</b>！'); }
-    else if (ev === 2) { var f = S.shelves.filter(Boolean); if (f.length) { var t = f[YG.randInt(f.length)]; var lostN = Math.min(t.stock, 3); t.stock -= lostN; log('🦹 商品被顺手牵羊，损失 <b>' + lostN + '</b> 件库存。'); } }
-    else if (ev === 3) { S.rep = clamp(S.rep + 3, 0, 100); log('🌟 服务获顾客好评，口碑 <b>+3</b>'); }
-    else if (ev === 4) { S.rep = clamp(S.rep - 2, 0, 100); log('📢 有顾客投诉价格偏高，口碑 <b>-2</b>'); }
-
-    if (S.rep >= 65 && S.sold >= 30 && S.level < 2) { S.level = 2; log('🌟 升级 <b>2 级超市</b>，解锁零食与肉类！'); YG.good(); }
-    else if (S.rep >= 82 && S.sold >= 110 && S.level < 3) { S.level = 3; log('🌟 升级 <b>3 级超市</b>，礼盒上架！'); YG.good(); }
-
-    if (S.coins < 0) { finish('资金链断裂', '入不敷出，超市被迫停业。', false); return; }
-    S.day++;
-    if (S.day > MAX_DAY) {
-      var win = S.rep >= 60 && S.coins >= 500;
-      finish(win ? '连锁超市！' : '经营结束',
-        win ? '口碑与利润双丰收，你的小铺已经小有名气！' : '一个月过去，试着多开货架、勤补货、控制定价。', win);
-      return;
-    }
-    render();
-  }
-
-  $('prodBar').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-p]'); if (b) select(Number(b.getAttribute('data-p')));
+  /* 超市经营 · 社区连锁帝国 —— 收货仓储上架促销收银总部产业链 + 连锁终局大单 */
+  new Tycoon3D({
+    id: 'supermarket-sim', title: '超市经营 3D', seed: 3303,
+    world: { mode: 'third', ground: '#26414f', playerColor: '#4ade80', size: 22, start: [0, 16], camDist: 6.6, fogStart: 34, fogEnd: 96 },
+    sim: { days: 30, dayLength: 66, cash: 2800, rent: 220, rep: 50 },
+    res: [
+      { key: 'contract', name: '供货合同', ico: '📄', base: 10 },
+      { key: 'cold',    name: '冷链设备', ico: '🧊', base: 9 },
+      { key: 'slot',    name: '货架位',   ico: '🗄️', base: 7 },
+      { key: 'promo',   name: '促销物料', ico: '📢', base: 11 },
+      { key: 'pos',     name: '收银能力', ico: '💳', base: 12 },
+      { key: 'goods',   name: '进货商品', ico: '📦', base: 0, buy: false },
+      { key: 'sorted',  name: '分拣货品', ico: '🧺', base: 0, buy: false },
+      { key: 'display', name: '陈列商品', ico: '🛒', base: 0, buy: false },
+      { key: 'revenue', name: '营业收入', ico: '💵', base: 42, sell: true },
+      { key: 'member',  name: '会员订单', ico: '💳', base: 66, sell: true },
+      { key: 'store',   name: '社区门店', ico: '🏪', base: 0, buy: false },
+      { key: 'chain',   name: '连锁加盟', ico: '🏆', base: 112, sell: true }
+    ],
+    startInv: { contract: 10, cold: 8, slot: 10, promo: 6, pos: 6 },
+    stations: [
+      { key: 'receive', name: '收货区',   model: 'crate',   x: -9,   z: -6,  color: '#2f6a7a', s: 1.15, in: { contract: 2, cold: 1 },        out: { goods: 2 },             cd: 2.0, equip: 'receive', score: 6 },
+      { key: 'store',   name: '仓储区',   model: 'shelf',   x: -5.5, z: -9,  color: '#3b7a8a', s: 1.15, in: { goods: 1, cold: 2 },           out: { sorted: 2 },            cd: 2.2, equip: 'store',   score: 8 },
+      { key: 'shelf',   name: '货架区',   model: 'shelf',   x: -2,   z: -10, color: '#4ade80', s: 1.2,  in: { sorted: 1, slot: 2 },          out: { display: 2 },           cd: 2.4, equip: 'shelf',   score: 9 },
+      { key: 'promo',   name: '促销台',   model: 'sign',    x: 2,    z: -10, color: '#f472b6', s: 1.2,  in: { display: 2, promo: 1 },        out: { revenue: 2, member: 1 },cd: 2.4, equip: 'promo',   score: 10 },
+      { key: 'checkout',name: '收银台',   model: 'cashier', x: 5.5,  z: -9,  color: '#fbbf24', s: 1.2,  in: { member: 2, pos: 1 },           out: { store: 2 },             cd: 2.6, equip: 'checkout',score: 12 },
+      { key: 'hq',      name: '连锁总部', model: 'building', x: 0,   z: -3,  color: '#facc15', s: 1.3,  in: { revenue: 2, member: 1, store: 2 }, out: { chain: 2 },          cd: 3.0, equip: 'hq',      score: 16, reqResearch: 'ownbrand' }
+    ],
+    equipList: [
+      { key: 'receive', name: '收货月台', ico: '🚚', cost: 120, max: 4 },
+      { key: 'store',   name: '冷链仓库', ico: '🧊', cost: 140, max: 4 },
+      { key: 'shelf',   name: '黄金货架', ico: '🗄️', cost: 150, max: 4 },
+      { key: 'promo',   name: '促销舞台', ico: '📢', cost: 170, max: 4 },
+      { key: 'checkout',name: '自助收银', ico: '💳', cost: 190, max: 4 },
+      { key: 'hq',      name: '连锁总部', ico: '🏢', cost: 300, max: 4 }
+    ],
+    equipGain: 0.35,
+    researchList: [
+      { key: 'coldchain',name: '冷链升级', ico: '🧊', cost: 460,  desc: '各工序产量 +12%', yield: 0.12 },
+      { key: 'member', name: '会员体系', ico: '💳', cost: 640,  desc: '促销/收银产量再 +12%', yield: 0.12, req: 'coldchain' },
+      { key: 'logis',  name: '智慧物流', ico: '🚛', cost: 820,  desc: '营业收入售价 ×1.25', price: { revenue: 1.25 }, req: 'member' },
+      { key: 'ownbrand',name: '自有品牌', ico: '🏷️', cost: 1180, desc: '解锁连锁总部与加盟大单', price: { chain: 1.3 }, req: 'logis' }
+    ],
+    quota: { base: 250, grow: 50, bonus: 105, boss: 500 },
+    maxWorkers: 3, hireCost: 260, workerWage: 44,
+    spoilRes: 'member', hazards: 5, hazardColor: '#f87171',
+    decorCount: 18, decorModels: ['crate', 'bin', 'lamp', 'chair', 'cart'], decorColors: ['#2f6a7a', '#4ade80', '#f4c95d'],
+    bonusModel: 'coin', bonusRes: 'contract',
+    phases: [
+      { p: 1, day: 1,  name: '社区小铺' },
+      { p: 2, day: 8,  name: '标准超市', research: 'coldchain', desc: '冷链升级完成' },
+      { p: 3, day: 16, name: '精品生活超市', research: 'member', desc: '会员体系上线' },
+      { p: 4, day: 24, name: '人气连锁超市', research: 'ownbrand', desc: '自有品牌挂牌' }
+    ],
+    events: [
+      { text: '节庆抢购！营业收入走俏', priceMul: { revenue: 1.3 } },
+      { text: '供货商促销，会员订单溢价', priceMul: { member: 1.3 } },
+      { text: '冷链故障，疲劳 +20', fatigue: 20 },
+      { text: '社区补贴到账 +¥150', cash: 150 },
+      { text: '粮油涨价，维护支出 −¥130', cash: -130 },
+      { text: '商业考察团来访，连锁加盟高价', priceMul: { chain: 1.4, member: 1.15 } }
+    ],
+    achievements: [
+      { key: 'first', name: '开张', ico: '🛒', desc: '累计产出 12 件', test: function (s) { return s.totalProduced >= 12; } },
+      { key: 'sale',  name: '首单', ico: '💵', desc: '累计产出 22 件', test: function (s) { return s.totalProduced >= 22; } },
+      { key: 'rich',  name: '单日破650', ico: '💰', desc: '单日营收 ≥650', test: function (s) { return s.maxDayRev >= 650; } },
+      { key: 'tech',  name: '研发全开', ico: '🔬', desc: '完成全部 4 项研发', test: function (s) { return Object.keys(s.research).length >= 4; } },
+      { key: 'staff', name: '员工满员', ico: '👷', desc: '雇佣 3 名员工', test: function (s) { return s.workers >= 3; } },
+      { key: 'fame',  name: '口碑大师', ico: '⭐', desc: '口碑达到 90', test: function (s, g) { return g.rep >= 90; } },
+      { key: 'chain', name: '连锁门店', ico: '🏪', desc: '进入阶段 4', test: function (s) { return s.phase >= 4; } },
+      { key: 'boss',  name: '连锁加盟大单', ico: '🎉', desc: '第 30 天达成终局配额', test: function (s) { return s.day >= 30 && s.today.rev >= s.quota; } }
+    ]
   });
-  $('storeGrid').addEventListener('click', function (e) {
-    var c = e.target.closest('[data-i]'); if (c) act(Number(c.getAttribute('data-i')));
-  });
-  $('priceDown').addEventListener('click', function () { adjustPrice(-1); });
-  $('priceUp').addEventListener('click', function () { adjustPrice(1); });
-  $('stockBtn').addEventListener('click', function () { act(S.cursor); });
-  $('hireBtn').addEventListener('click', hire);
-  $('nextBtn').addEventListener('click', nextDay);
-  $('startBtn').addEventListener('click', function () { reset(true); YG.click(); });
-  $('newBtn').addEventListener('click', function () { reset(true); YG.click(); });
-  $('ovAgain').addEventListener('click', function () { reset(true); YG.click(); });
-
-  document.addEventListener('keydown', function (e) {
-    var k = e.key;
-    if (k === 'r' || k === 'R') { reset(true); return; }
-    if (!S.started || S.over) return;
-    if (k >= '1' && k <= '7') { select(Number(k) - 1); e.preventDefault(); return; }
-    if (k === 'ArrowLeft') { S.cursor = Math.max(0, S.cursor - 1); render(); e.preventDefault(); }
-    else if (k === 'ArrowRight') { S.cursor = Math.min(SLOTS - 1, S.cursor + 1); render(); e.preventDefault(); }
-    else if (k === 'ArrowUp') { S.cursor = Math.max(0, S.cursor - 4); render(); e.preventDefault(); }
-    else if (k === 'ArrowDown') { S.cursor = Math.min(SLOTS - 1, S.cursor + 4); render(); e.preventDefault(); }
-    else if (k === ' ' || k === 'Enter') { act(S.cursor); e.preventDefault(); }
-    else if (k === '[') { adjustPrice(-1); e.preventDefault(); }
-    else if (k === ']') { adjustPrice(1); e.preventDefault(); }
-    else if (k === 'h' || k === 'H') hire();
-    else if (k === 'n' || k === 'N') nextDay();
-  });
-
-  reset(false);
 })();

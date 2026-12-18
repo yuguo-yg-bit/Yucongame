@@ -1,161 +1,76 @@
 (function () {
   'use strict';
-  var ID = 'zoo-sim';
-  var $ = function (id) { return document.getElementById(id); };
-  var MAXDAY = 30, SLOTS = 20;
-  var BUILDS = [
-    { n: '狮虎山', icon: '🦁', cost: 1200, attr: 18, up: 90, tag: '猛兽' },
-    { n: '熊猫馆', icon: '🐼', cost: 1500, attr: 24, up: 110, tag: '国宝' },
-    { n: '长颈鹿园', icon: '🦒', cost: 1000, attr: 15, up: 70, tag: '草食' },
-    { n: '企鹅馆', icon: '🐧', cost: 900, attr: 14, up: 80, tag: '极地' },
-    { n: '儿童乐园', icon: '🎠', cost: 700, attr: 10, up: 50, tag: '亲子' },
-    { n: '便利店', icon: '🏪', cost: 500, attr: 4, up: 20, tag: '二消' },
-    { n: '兽医站', icon: '🩺', cost: 600, attr: 2, up: 40, tag: '健康' },
-    { n: '停车场', icon: '🅿️', cost: 400, attr: 6, up: 15, tag: '客流' }
-  ];
-  var grid = [], sel = 0, cursor = 0, demo = false;
-  var coins = 2000, day = 1, rep = 55, visitors = 0, price = 30, staff = 0, health = 85, totalVisitors = 0;
-  var started = false, over = false;
-
-  function count(i) { var n = 0; for (var k = 0; k < SLOTS; k++) if (grid[k] === i) n++; return n; }
-  function hud() {
-    $('coins').textContent = '¥' + Math.round(coins);
-    $('day').textContent = day + '/' + MAXDAY;
-    $('visitors').textContent = visitors;
-    $('rep').textContent = Math.round(rep);
-    $('best').textContent = YG.best(ID) || '0';
-  }
-  function renderBuild() {
-    $('buildBar').innerHTML = '';
-    for (var i = 0; i < BUILDS.length; i++) {
-      (function (idx) {
-        var b = BUILDS[idx], el = document.createElement('div');
-        el.className = 'build-btn' + (idx === sel && !demo ? ' sel' : '') + (coins < b.cost ? ' locked' : '');
-        el.innerHTML = b.icon + ' ' + b.n + '<small>¥' + b.cost + ' · 吸引' + b.attr + '</small>';
-        el.addEventListener('click', function () { sel = idx; demo = false; renderBuild(); renderGrid(); YG.click(); });
-        $('buildBar').appendChild(el);
-      })(i);
-    }
-  }
-  function renderGrid() {
-    $('simGrid').innerHTML = '';
-    for (var i = 0; i < SLOTS; i++) {
-      var d = document.createElement('div');
-      if (grid[i] < 0) { d.className = 'slot empty'; d.textContent = '+'; }
-      else {
-        d.className = 'slot'; d.textContent = BUILDS[grid[i]].icon;
-        var t = document.createElement('span'); t.className = 'tag'; t.textContent = BUILDS[grid[i]].n; d.appendChild(t);
-      }
-      if (i === cursor) d.className += ' cursor';
-      d.setAttribute('data-i', i);
-      $('simGrid').appendChild(d);
-    }
-  }
-  function renderStatus() {
-    $('priceVal').textContent = '¥' + price;
-    $('staffVal').textContent = staff + ' 人';
-    $('demoBtn').classList.toggle('on', demo);
-    var built = 0, attract = 0;
-    for (var i = 0; i < SLOTS; i++) if (grid[i] >= 0) { built++; attract += BUILDS[grid[i]].attr; }
-    $('status').innerHTML = '展区 <b>' + built + '</b> · 吸引力 <b>' + attract + '</b> · 动物健康 <b>' + Math.round(health) + '</b> · 累计游客 <b>' + totalVisitors + '</b>';
-  }
-  function log(html) { var el = $('simLog'); el.innerHTML = '<div>' + html + '</div>' + el.innerHTML; }
-  function reset() {
-    grid = []; for (var i = 0; i < SLOTS; i++) grid.push(-1);
-    sel = 0; cursor = 0; demo = false; coins = 2000; day = 1; rep = 55; visitors = 0;
-    price = 30; staff = 0; health = 85; totalVisitors = 0; started = false; over = false;
-    $('simLog').innerHTML = '';
-    $('startOverlay').classList.remove('hidden'); $('overlay').classList.add('hidden');
-    hud(); renderBuild(); renderGrid(); renderStatus();
-  }
-  function begin() {
-    started = true; over = false;
-    $('startOverlay').classList.add('hidden'); $('overlay').classList.add('hidden');
-    log('🦁 动物园开园，先建展区吸引游客吧。');
-  }
-  function build(i) {
-    if (!started || over) return;
-    cursor = i;
-    if (demo) {
-      if (grid[i] >= 0) { coins += Math.round(BUILDS[grid[i]].cost * .5); log('拆除 ' + BUILDS[grid[i]].n + '，回收一半成本。'); grid[i] = -1; YG.click(); }
-      hud(); renderBuild(); renderGrid(); renderStatus(); return;
-    }
-    if (grid[i] >= 0) return;
-    var b = BUILDS[sel];
-    if (coins < b.cost) { log('<span class="warn">资金不足，无法建造' + b.n + '。</span>'); YG.bad(); return; }
-    coins -= b.cost; grid[i] = sel;
-    log('建成 <b>' + b.n + '</b>，花费 ¥' + b.cost + '。');
-    YG.tone(560, .08, 'sine', .05);
-    hud(); renderBuild(); renderGrid(); renderStatus();
-  }
-  function hire() {
-    if (!started || over) return;
-    if (coins < 300) { log('<span class="warn">资金不足，雇不起饲养员。</span>'); YG.bad(); return; }
-    coins -= 300; staff++;
-    log('雇佣 1 名饲养员，日薪 ¥60。');
-    YG.click(); hud(); renderStatus();
-  }
-  function settle() {
-    if (!started || over) return;
-    var cnt = [], i, attr = 0, upkeep = staff * 60, shops = 0, vets = 0;
-    for (i = 0; i < BUILDS.length; i++) { cnt[i] = count(i); attr += cnt[i] * BUILDS[i].attr; upkeep += cnt[i] * BUILDS[i].up; }
-    shops = cnt[5]; vets = cnt[6];
-    var wr = Math.random(), weather = '晴朗', wmul = 1;
-    if (wr < .18) { weather = '小雨'; wmul = .65; }
-    else if (wr < .28) { weather = '暴雨'; wmul = .4; }
-    else if (wr < .40) { weather = '节假日'; wmul = 1.7; }
-    health = Math.min(100, 75 + vets * 8 + staff * 4);
-    var event = '';
-    if (Math.random() < .12 - vets * .03 - staff * .01) { health -= 25; event = '<span class="warn">动物生病，观赏体验下降</span>'; }
-    var priceFactor = Math.max(.25, 1 - (price - 30) / 110);
-    visitors = attr ? Math.max(0, Math.round(attr * 13 * priceFactor * (rep / 60) * wmul * (.85 + Math.random() * .3))) : 0;
-    var shopIncome = visitors * shops * .18;
-    var income = visitors * price + shopIncome;
-    var profit = income - upkeep;
-    coins += profit; totalVisitors += visitors;
-    var satisfaction = Math.max(0, Math.min(100, 55 + shops * 4 + health / 5 - (price - 30) * .7 + (wmul > 1 ? 8 : 0)));
-    rep = Math.max(0, Math.min(100, Math.round(rep * .75 + satisfaction * .25)));
-    log('第' + day + '天 · ' + weather + '：游客 <b>' + visitors + '</b>，门票 ¥' + (visitors * price) + '，二消 ¥' + Math.round(shopIncome) + '，维护 ¥' + Math.round(upkeep) + (event ? ' · ' + event : ''));
-    day++;
-    if (profit < 0) YG.bad(); else YG.good();
-    hud(); renderBuild(); renderStatus();
-    if (day > MAXDAY) endGame();
-  }
-  function endGame() {
-    over = true;
-    var score = Math.max(0, Math.round(coins + rep * 15 + totalVisitors * 1.5));
-    var isNew = YG.best(ID, score);
-    $('ovTitle').textContent = '30 天营业结束';
-    $('ovText').textContent = '最终资金 ¥' + Math.round(coins) + ' · 累计游客 ' + totalVisitors + ' · 口碑 ' + Math.round(rep) + ' · 总分 ' + score + (isNew ? ' 🎉 新纪录！' : '');
-    $('ovAgain').textContent = '再开一座';
-    $('overlay').classList.remove('hidden');
-  }
-  $('priceDown').addEventListener('click', function () { if (!started || over) return; price = Math.max(10, price - 10); YG.click(); renderStatus(); });
-  $('priceUp').addEventListener('click', function () { if (!started || over) return; price = Math.min(100, price + 10); YG.click(); renderStatus(); });
-  $('hireBtn').addEventListener('click', hire);
-  $('demoBtn').addEventListener('click', function () { demo = !demo; renderBuild(); renderStatus(); YG.click(); });
-  $('simGrid').addEventListener('click', function (e) { var cell = e.target.closest('.slot'); if (cell) build(Number(cell.getAttribute('data-i'))); });
-  $('startBtn').addEventListener('click', begin);
-  $('nextBtn').addEventListener('click', settle);
-  $('newBtn').addEventListener('click', reset);
-  $('ovAgain').addEventListener('click', reset);
-  window.addEventListener('keydown', function (e) {
-    var k = parseInt(e.key, 10);
-    if (k >= 1 && k <= 8) { sel = k - 1; demo = false; renderBuild(); renderGrid(); YG.click(); return; }
-    var r = Math.floor(cursor / 5), c = cursor % 5;
-    if (e.key === 'ArrowUp') r = Math.max(0, r - 1);
-    else if (e.key === 'ArrowDown') r = Math.min(3, r + 1);
-    else if (e.key === 'ArrowLeft') c = Math.max(0, c - 1);
-    else if (e.key === 'ArrowRight') c = Math.min(4, c + 1);
-    else if (e.key === ' ' || e.key === 'Enter') { build(cursor); e.preventDefault(); return; }
-    else if (e.key === '[' || e.key === 'q' || e.key === 'Q') { if (started && !over) { price = Math.max(10, price - 10); renderStatus(); } return; }
-    else if (e.key === ']' || e.key === 'e' || e.key === 'E') { if (started && !over) { price = Math.min(100, price + 10); renderStatus(); } return; }
-    else if (e.key === 'k' || e.key === 'K') { hire(); return; }
-    else if (e.key === 'x' || e.key === 'X') { demo = !demo; renderBuild(); renderStatus(); return; }
-    else if (e.key === 'n' || e.key === 'N') { settle(); return; }
-    else if (e.key === 'r' || e.key === 'R') { reset(); return; }
-    else return;
-    cursor = r * 5 + c; e.preventDefault(); renderGrid();
+  /* 动物园大亨 · 奇境动物园 —— 引种展区饲养康检表演文创产业链 + 奇境终局大单 */
+  new Tycoon3D({
+    id: 'zoo-sim', title: '动物园大亨 3D', seed: 3404,
+    world: { mode: 'third', ground: '#2f5138', playerColor: '#fbbf24', size: 22, start: [0, 16], camDist: 6.6, fogStart: 34, fogEnd: 96 },
+    sim: { days: 30, dayLength: 66, cash: 3000, rent: 230, rep: 55 },
+    res: [
+      { key: 'source', name: '引种指标', ico: '📋', base: 10 },
+      { key: 'feed',   name: '动物饲料', ico: '🌾', base: 9 },
+      { key: 'med',    name: '兽医药品', ico: '💊', base: 7 },
+      { key: 'mat',    name: '展区建材', ico: '🧱', base: 11 },
+      { key: 'prop',   name: '表演道具', ico: '🎪', base: 12 },
+      { key: 'beast',  name: '珍兽',      ico: '🦁', base: 0, buy: false },
+      { key: 'exhibit',name: '开放展区', ico: '🏞️', base: 0, buy: false },
+      { key: 'fed',    name: '饱食动物', ico: '🍖', base: 0, buy: false },
+      { key: 'healthy',name: '健康动物', ico: '💚', base: 0, buy: false },
+      { key: 'ticket', name: '游园套票', ico: '🎟️', base: 44, sell: true },
+      { key: 'souvenir',name:'文创纪念品',ico:'🧸', base: 68, sell: true },
+      { key: 'wonder', name: '奇境嘉年华', ico: '🏆', base: 112, sell: true }
+    ],
+    startInv: { source: 10, feed: 8, med: 10, mat: 6, prop: 6 },
+    stations: [
+      { key: 'import', name: '引种站',   model: 'sign',     x: -9,   z: -6,  color: '#3a6b4a', s: 1.15, in: { source: 2, mat: 1 },          out: { beast: 2 },              cd: 2.0, equip: 'import', score: 6 },
+      { key: 'exhibit',name: '展区',     model: 'fence',    x: -5.5, z: -9,  color: '#4a7b5a', s: 1.15, in: { beast: 1, mat: 2 },           out: { exhibit: 2 },            cd: 2.2, equip: 'exhibit',score: 8 },
+      { key: 'feed',   name: '饲养区',   model: 'bin',      x: -2,   z: -10, color: '#86a34a', s: 1.2,  in: { exhibit: 1, feed: 2 },        out: { fed: 2 },                cd: 2.4, equip: 'feed',   score: 9 },
+      { key: 'vet',    name: '兽医站',   model: 'sink',     x: 2,    z: -10, color: '#38bdf8', s: 1.2,  in: { fed: 1, med: 2 },             out: { healthy: 2 },            cd: 2.4, equip: 'vet',    score: 10 },
+      { key: 'show',   name: '表演场',   model: 'ring',     x: 5.5,  z: -9,  color: '#f472b6', s: 1.2,  in: { healthy: 2, prop: 1 },        out: { ticket: 2, souvenir: 1 },cd: 2.6, equip: 'show',   score: 12 },
+      { key: 'gift',   name: '文创中心', model: 'building', x: 0,    z: -3,  color: '#facc15', s: 1.3,  in: { ticket: 2, souvenir: 1, exhibit: 1 }, out: { wonder: 2 },     cd: 3.0, equip: 'gift',   score: 16, reqResearch: 'breed' }
+    ],
+    equipList: [
+      { key: 'import', name: '引种基地', ico: '🦁', cost: 130, max: 4 },
+      { key: 'exhibit',name: '生态展区', ico: '🏞️', cost: 150, max: 4 },
+      { key: 'feed',   name: '饲养中心', ico: '🍖', cost: 160, max: 4 },
+      { key: 'vet',    name: '兽医诊所', ico: '💊', cost: 180, max: 4 },
+      { key: 'show',   name: '表演舞台', ico: '🎪', cost: 200, max: 4 },
+      { key: 'gift',   name: '文创中心', ico: '🏆', cost: 320, max: 4 }
+    ],
+    equipGain: 0.35,
+    researchList: [
+      { key: 'vetmed', name: '兽医体系', ico: '💊', cost: 480,  desc: '各工序产量 +12%', yield: 0.12 },
+      { key: 'show',   name: '动物表演', ico: '🎪', cost: 660,  desc: '饲养/康检产量再 +12%', yield: 0.12, req: 'vetmed' },
+      { key: 'design', name: '文创设计', ico: '🎨', cost: 840,  desc: '文创纪念品售价 ×1.25', price: { souvenir: 1.25 }, req: 'show' },
+      { key: 'breed',  name: '珍稀繁育', ico: '🧬', cost: 1200, desc: '解锁文创中心与嘉年华大单', price: { wonder: 1.3 }, req: 'design' }
+    ],
+    quota: { base: 255, grow: 52, bonus: 108, boss: 500 },
+    maxWorkers: 3, hireCost: 270, workerWage: 46,
+    spoilRes: 'souvenir', hazards: 5, hazardColor: '#f87171',
+    decorCount: 18, decorModels: ['tree', 'pine', 'fence', 'lamp', 'rock'], decorColors: ['#3a6b4a', '#86efac', '#f4c95d'],
+    bonusModel: 'coin', bonusRes: 'feed',
+    phases: [
+      { p: 1, day: 1,  name: '荒地小园' },
+      { p: 2, day: 8,  name: '标准动物园', research: 'vetmed', desc: '兽医站投用' },
+      { p: 3, day: 16, name: '亲子乐园', research: 'show', desc: '表演场开放' },
+      { p: 4, day: 24, name: '奇境动物园', research: 'breed', desc: '珍稀繁育挂牌' }
+    ],
+    events: [
+      { text: '亲子周末！游园套票走俏', priceMul: { ticket: 1.3 } },
+      { text: '饲料涨价，维护支出 −¥130', cash: -130 },
+      { text: '动物生日会，文创溢价', priceMul: { souvenir: 1.35 } },
+      { text: '科普进园补贴 +¥160', cash: 160 },
+      { text: '游园高峰，疲劳 +20', fatigue: 20 },
+      { text: '旅游团来访，嘉年华高价', priceMul: { wonder: 1.4, ticket: 1.15 } }
+    ],
+    achievements: [
+      { key: 'first', name: '开园', ico: '🦁', desc: '累计产出 12 件', test: function (s) { return s.totalProduced >= 12; } },
+      { key: 'beast', name: '首兽', ico: '🐼', desc: '累计产出 22 件', test: function (s) { return s.totalProduced >= 22; } },
+      { key: 'rich',  name: '单日破650', ico: '💰', desc: '单日营收 ≥650', test: function (s) { return s.maxDayRev >= 650; } },
+      { key: 'tech',  name: '研发全开', ico: '🔬', desc: '完成全部 4 项研发', test: function (s) { return Object.keys(s.research).length >= 4; } },
+      { key: 'staff', name: '员工满员', ico: '👷', desc: '雇佣 3 名员工', test: function (s) { return s.workers >= 3; } },
+      { key: 'fame',  name: '口碑大师', ico: '⭐', desc: '口碑达到 90', test: function (s, g) { return g.rep >= 90; } },
+      { key: 'park',  name: '奇境名园', ico: '🏞️', desc: '进入阶段 4', test: function (s) { return s.phase >= 4; } },
+      { key: 'boss',  name: '奇境嘉年华大单', ico: '🎉', desc: '第 30 天达成终局配额', test: function (s) { return s.day >= 30 && s.today.rev >= s.quota; } }
+    ]
   });
-  reset();
 })();

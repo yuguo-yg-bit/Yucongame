@@ -1,206 +1,76 @@
-/* 农场物语 · 种植 / 浇水 / 收获经营模拟 */
 (function () {
   'use strict';
-  var $ = function (id) { return document.getElementById(id); };
-  var CROPS = [
-    { name: '小麦', icon: '🌾', cost: 10, days: 2, sell: 28, level: 1 },
-    { name: '玉米', icon: '🌽', cost: 22, days: 3, sell: 62, level: 1 },
-    { name: '草莓', icon: '🍓', cost: 40, days: 4, sell: 110, level: 2 }
-  ];
-  var MAX_DAY = 30;
-  var S = {}, cursor = 0;
-
-  function reset(started) {
-    S = {
-      coins: 120, rep: 0, day: 1, harvests: 0, level: 1, sel: 0,
-      irrigation: false, greenhouse: false, weather: '晴天',
-      plots: [], over: false, started: !!started
-    };
-    for (var i = 0; i < 25; i++) S.plots.push({ crop: -1, grow: 0, water: false });
-    cursor = 0;
-    $('overlay').classList.add('hidden');
-    if (started) $('startOverlay').classList.add('hidden');
-    else $('startOverlay').classList.remove('hidden');
-    $('simLog').innerHTML = '';
-    log('🌱 <b>农场就绪</b>：120 金币、25 块田。选种子后点田地播种，成熟后再点一次收获。');
-    render();
-  }
-
-  function log(html) {
-    var el = $('simLog');
-    el.insertAdjacentHTML('afterbegin', '<div>' + html + '</div>');
-    while (el.children.length > 26) el.removeChild(el.lastChild);
-  }
-  function warn(msg) { log('<span class="warn">⚠ ' + msg + '</span>'); YG.bad(); }
-
-  function score() {
-    return Math.max(0, S.coins + S.rep * 4 + S.harvests * 12 +
-      (S.irrigation ? 100 : 0) + (S.greenhouse ? 150 : 0) + (S.level - 1) * 80);
-  }
-
-  function finish(title, text, good) {
-    if (S.over) return;
-    S.over = true;
-    var sc = score();
-    var isNew = YG.best('farm_best', sc);
-    $('ovTitle').textContent = title;
-    $('ovText').textContent = text + ' 最终得分 ' + sc + '（收获 ' + S.harvests + ' 次，声望 ' + S.rep + '）' + (isNew ? ' 🎉 新纪录！' : '');
-    $('overlay').classList.remove('hidden');
-    good ? YG.good() : YG.bad();
-    render();
-  }
-
-  function checkLevel() {
-    var next = S.level === 1 && S.rep >= 12 ? 2 : (S.level === 2 && S.rep >= 32 ? 3 : 0);
-    if (!next) return;
-    S.level = next;
-    log('⭐ 农场升到 <b>' + S.level + ' 级</b>' + (next === 2 ? '，草莓种子已解锁！' : '，土地更值钱了！'));
-    YG.good();
-  }
-
-  function render() {
-    $('coins').textContent = '¥' + S.coins;
-    $('day').textContent = S.day + '/' + MAX_DAY;
-    $('rep').textContent = S.rep;
-    $('best').textContent = YG.best('farm_best') || 0;
-
-    var seeds = $('seedBar').children;
-    for (var i = 0; i < seeds.length; i++) {
-      var locked = CROPS[i].level > S.level;
-      seeds[i].classList.toggle('sel', i === S.sel);
-      seeds[i].classList.toggle('locked', locked);
-      seeds[i].title = locked ? '需要农场 ' + CROPS[i].level + ' 级' : CROPS[i].name;
-    }
-
-    $('farmGrid').innerHTML = S.plots.map(function (p, i) {
-      var c = p.crop >= 0 ? CROPS[p.crop] : null;
-      var ready = c && p.grow >= c.days;
-      var icon = c ? c.icon : '⬛';
-      var label = c ? (ready ? '可收获 +¥' + c.sell : '生长 ' + p.grow + '/' + c.days) : '空地';
-      return '<div class="plot' + (ready ? ' ready' : '') + (i === cursor ? ' cursor' : '') +
-        '" data-i="' + i + '" title="' + label + '">' + icon +
-        '<span class="g">' + label + '</span>' + (p.water ? '<span class="w">💧</span>' : '') + '</div>';
-    }).join('');
-
-    $('status').innerHTML = '当前种子：<b>' + CROPS[S.sel].name + '</b> · 天气：<b>' + S.weather +
-      '</b> · 农场等级 <b>' + S.level + '</b> · 灌溉 <b>' + (S.irrigation ? '已建' : '未建') +
-      '</b> · 大棚 <b>' + (S.greenhouse ? '已建' : '未建') + '</b>';
-    $('upIrr').classList.toggle('owned', S.irrigation);
-    $('upIrr').textContent = S.irrigation ? '💧 灌溉已建成' : '💧 灌溉 ¥260 (I)';
-    $('upGreen').classList.toggle('owned', S.greenhouse);
-    $('upGreen').textContent = S.greenhouse ? '🏡 大棚已建成' : '🏡 大棚 ¥480 (G)';
-  }
-
-  function select(i) {
-    if (!S.started || S.over) return;
-    if (CROPS[i].level > S.level) return warn('该种子需要农场 ' + CROPS[i].level + ' 级');
-    S.sel = i; YG.click(); render();
-  }
-
-  function act(i) {
-    if (!S.started || S.over) return;
-    cursor = i;
-    var p = S.plots[i];
-    if (p.crop < 0) {
-      var c = CROPS[S.sel];
-      if (c.level > S.level) return warn('该种子需要农场 ' + c.level + ' 级');
-      if (S.coins < c.cost) return warn('金币不足，需要 ¥' + c.cost);
-      S.coins -= c.cost;
-      p.crop = S.sel; p.grow = 0; p.water = false;
-      log('🌱 播下 <b>' + c.name + '</b>，花费 ¥' + c.cost + '，约 ' + c.days + ' 天成熟。');
-      YG.click();
-    } else if (p.grow >= CROPS[p.crop].days) {
-      var ripe = CROPS[p.crop];
-      var gain = ripe.sell + (S.weather === '丰收' ? 12 : 0);
-      S.coins += gain; S.rep += 2; S.harvests++;
-      log('🌾 收获 <b>' + ripe.name + '</b>，卖出 ¥' + gain + '，声望 +2');
-      YG.good();
-      p.crop = -1; p.grow = 0; p.water = false;
-      checkLevel();
-    } else {
-      if (p.water) return warn('这块田今天已经浇过水了');
-      p.water = true;
-      log('💧 给 <b>' + CROPS[p.crop].name + '</b> 浇了水，今夜继续生长。');
-      YG.tone(520, .08, 'sine', .04);
-    }
-    render();
-  }
-
-  function nextDay() {
-    if (!S.started || S.over) return;
-    S.day++;
-    var weathers = ['晴天', '晴天', '雨天', '干旱', '丰收'];
-    S.weather = weathers[YG.randInt(weathers.length)];
-    var planted = 0;
-    for (var i = 0; i < S.plots.length; i++) if (S.plots[i].crop >= 0) planted++;
-    var upkeep = 8 + planted + (S.irrigation ? 12 : 0) + (S.greenhouse ? 15 : 0);
-    S.coins -= upkeep;
-    var grown = 0;
-    S.plots.forEach(function (p) {
-      if (p.crop < 0) return;
-      var wet = p.water || S.irrigation || S.weather === '雨天' || S.weather === '丰收';
-      if (wet) { p.grow += 1 + (S.greenhouse ? 1 : 0); grown++; }
-      p.water = false;
-    });
-    log('📅 <b>第 ' + S.day + ' 天</b> · ' + S.weather + '：' + grown + ' 块地生长，维护支出 ¥' + upkeep);
-    if (S.coins < 0) {
-      finish('资金断裂', '农场无力支付维护费，第 ' + S.day + ' 天被迫转让。', false);
-      return;
-    }
-    if (S.day > MAX_DAY) {
-      var win = S.coins >= 1000 && S.level >= 2;
-      finish(win ? '丰收大亨！' : '这一季结束了',
-        win ? '你把荒地做成了远近闻名的示范农场！' : '一季耕耘告一段落，下一季可以试试更早升级大棚。', win);
-      return;
-    }
-    render();
-  }
-
-  function upgrade(kind) {
-    if (!S.started || S.over) return;
-    if (kind === 'irrigation') {
-      if (S.irrigation) return warn('灌溉系统已经建成');
-      if (S.coins < 260) return warn('金币不足 ¥260');
-      S.coins -= 260; S.irrigation = true;
-      log('💧 <b>灌溉系统</b>建成，每天自动浇水（维护 ¥12/天）');
-    } else {
-      if (S.greenhouse) return warn('恒温大棚已经建成');
-      if (S.coins < 480) return warn('金币不足 ¥480');
-      S.coins -= 480; S.greenhouse = true;
-      log('🏡 <b>恒温大棚</b>落成，浇水时每天多长 1 天（维护 ¥15/天）');
-    }
-    YG.good(); render();
-  }
-
-  $('seedBar').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-seed]');
-    if (b) select(Number(b.getAttribute('data-seed')));
+  /* 农场物语 · 四季丰饶谷 —— 育种播种灌溉收割加工品牌产业链 + 丰谷终局大单 */
+  new Tycoon3D({
+    id: 'farm-sim', title: '农场物语 3D', seed: 3101,
+    world: { mode: 'third', ground: '#3a5a2f', playerColor: '#fbbf24', size: 22, start: [0, 16], camDist: 6.6, fogStart: 34, fogEnd: 96 },
+    sim: { days: 12, dayLength: 66, cash: 2600, rent: 220, rep: 50 },
+    res: [
+      { key: 'seed',   name: '作物种子', ico: '🌱', base: 10 },
+      { key: 'fert',   name: '有机肥料', ico: '💩', base: 9 },
+      { key: 'water',  name: '灌溉水源', ico: '💧', base: 7 },
+      { key: 'part',   name: '农机配件', ico: '⚙️', base: 11 },
+      { key: 'fuel',   name: '加工燃料', ico: '🔥', base: 12 },
+      { key: 'sprout', name: '健壮秧苗', ico: '🌿', base: 0, buy: false },
+      { key: 'sapling',name: '青苗',      ico: '🌾', base: 0, buy: false },
+      { key: 'ripe',   name: '成熟作物', ico: '🌻', base: 0, buy: false },
+      { key: 'grain',  name: '原粮鲜果', ico: '🍅', base: 0, buy: false },
+      { key: 'flour',  name: '面粉果酱', ico: '🥫', base: 42, sell: true },
+      { key: 'gift',   name: '丰谷礼盒', ico: '🎁', base: 66, sell: true },
+      { key: 'gold',   name: '金穗礼盒', ico: '🏆', base: 108, sell: true }
+    ],
+    startInv: { seed: 10, fert: 8, water: 10, part: 6, fuel: 6 },
+    stations: [
+      { key: 'breed',   name: '育种床',   model: 'bed',      x: -9,   z: -6,  color: '#4d7c2f', s: 1.15, in: { seed: 2, fert: 1 },        out: { sprout: 2 },           cd: 2.0, equip: 'breed',   score: 6 },
+      { key: 'sow',     name: '播种机',   model: 'machine',  x: -5.5, z: -9,  color: '#5f8f3a', s: 1.15, in: { sprout: 1, water: 2 },      out: { sapling: 2 },          cd: 2.2, equip: 'sow',     score: 8 },
+      { key: 'irrigate',name: '灌溉区',   model: 'water',    x: -2,   z: -10, color: '#3b9bd6', s: 1.2,  in: { sapling: 1, part: 2 },      out: { ripe: 2 },             cd: 2.4, equip: 'irrig',   score: 9 },
+      { key: 'harvest', name: '收割台',   model: 'machine',  x: 2,    z: -10, color: '#c99a2e', s: 1.15, in: { ripe: 2 },                  out: { grain: 2 },            cd: 2.4, equip: 'harvest', score: 10 },
+      { key: 'workshop',name: '加工作坊', model: 'oven',     x: 5.5,  z: -9,  color: '#d97706', s: 1.2,  in: { grain: 2, fuel: 1 },        out: { flour: 2, gift: 1 },   cd: 2.6, equip: 'workshop',score: 12 },
+      { key: 'barn',    name: '金色谷仓', model: 'building', x: 0,    z: -3,  color: '#facc15', s: 1.3,  in: { flour: 2, gift: 1 },        out: { gold: 2 },             cd: 3.0, equip: 'barn',    score: 16, reqResearch: 'eco' }
+    ],
+    equipList: [
+      { key: 'breed',   name: '育种大棚', ico: '🌱', cost: 120, max: 4 },
+      { key: 'sow',     name: '播种农机', ico: '🚜', cost: 140, max: 4 },
+      { key: 'irrig',   name: '滴灌系统', ico: '💧', cost: 150, max: 4 },
+      { key: 'harvest', name: '联合收割机', ico: '🌾', cost: 170, max: 4 },
+      { key: 'workshop',name: '食品加工厂', ico: '🏭', cost: 190, max: 4 },
+      { key: 'barn',    name: '金色谷仓', ico: '🏆', cost: 300, max: 4 }
+    ],
+    equipGain: 0.35,
+    researchList: [
+      { key: 'drip',   name: '滴灌技术', ico: '💧', cost: 460,  desc: '各工序产量 +12%', yield: 0.12 },
+      { key: 'organic',name: '有机肥料', ico: '🍀', cost: 640,  desc: '育种/灌溉产量再 +12%', yield: 0.12, req: 'drip' },
+      { key: 'brand',  name: '山谷品牌', ico: '🏷️', cost: 820,  desc: '丰谷礼盒售价 ×1.25', price: { gift: 1.25 }, req: 'organic' },
+      { key: 'eco',    name: '生态农业', ico: '🌍', cost: 1180, desc: '解锁金色谷仓与丰谷大单', price: { gold: 1.3 }, req: 'brand' }
+    ],
+    quota: { base: 230, grow: 58, bonus: 95, boss: 480 },
+    maxWorkers: 3, hireCost: 260, workerWage: 44,
+    spoilRes: 'gift', hazards: 5, hazardColor: '#8b5cf6',
+    decorCount: 18, decorModels: ['tree', 'pine', 'fence', 'lamp', 'rock'], decorColors: ['#3a6b2f', '#86efac', '#f4c95d'],
+    bonusModel: 'coin', bonusRes: 'seed',
+    phases: [
+      { p: 1, day: 1,  name: '荒坡薄田' },
+      { p: 2, day: 4,  name: '灌溉农场', research: 'drip', desc: '滴灌技术上线' },
+      { p: 3, day: 8,  name: '生态庄园', research: 'organic', desc: '有机肥料投入' },
+      { p: 4, day: 11, name: '金色丰收谷仓', research: 'eco', desc: '生态农业挂牌' }
+    ],
+    events: [
+      { text: '春耕补贴到账 +¥160', cash: 160 },
+      { text: '梅雨季节，灌溉水源紧俏', priceMul: { gold: 1.2 } },
+      { text: '丰收节！丰谷礼盒走俏', priceMul: { gift: 1.35, gold: 1.3 } },
+      { text: '病虫害突发，疲劳 +20', fatigue: 20 },
+      { text: '粮价暴涨，面粉果酱溢价', priceMul: { flour: 1.4 } },
+      { text: '收购商来访，金穗礼盒高价', priceMul: { gold: 1.4, gift: 1.15 } }
+    ],
+    achievements: [
+      { key: 'first', name: '开荒', ico: '🌱', desc: '累计产出 12 件', test: function (s) { return s.totalProduced >= 12; } },
+      { key: 'harvest',name: '首收', ico: '🌾', desc: '累计产出 22 件', test: function (s) { return s.totalProduced >= 22; } },
+      { key: 'rich',  name: '单季破600', ico: '💰', desc: '单季营收 ≥600', test: function (s) { return s.maxDayRev >= 600; } },
+      { key: 'tech',  name: '研发全开', ico: '🔬', desc: '完成全部 4 项研发', test: function (s) { return Object.keys(s.research).length >= 4; } },
+      { key: 'staff', name: '员工满员', ico: '👷', desc: '雇佣 3 名员工', test: function (s) { return s.workers >= 3; } },
+      { key: 'fame',  name: '口碑大师', ico: '⭐', desc: '口碑达到 90', test: function (s, g) { return g.rep >= 90; } },
+      { key: 'gold',  name: '金色谷仓', ico: '🏆', desc: '进入阶段 4', test: function (s) { return s.phase >= 4; } },
+      { key: 'boss',  name: '四季丰谷大单', ico: '🎉', desc: '第 12 季达成终局配额', test: function (s) { return s.day >= 12 && s.today.rev >= s.quota; } }
+    ]
   });
-  $('farmGrid').addEventListener('click', function (e) {
-    var c = e.target.closest('[data-i]');
-    if (c) act(Number(c.getAttribute('data-i')));
-  });
-  $('nextBtn').addEventListener('click', nextDay);
-  $('upIrr').addEventListener('click', function () { upgrade('irrigation'); });
-  $('upGreen').addEventListener('click', function () { upgrade('greenhouse'); });
-  $('startBtn').addEventListener('click', function () { reset(true); YG.click(); });
-  $('newBtn').addEventListener('click', function () { reset(true); YG.click(); });
-  $('ovAgain').addEventListener('click', function () { reset(true); YG.click(); });
-
-  document.addEventListener('keydown', function (e) {
-    var k = e.key;
-    if (k === 'r' || k === 'R') { reset(true); return; }
-    if (!S.started || S.over) return;
-    if (k >= '1' && k <= '3') { select(Number(k) - 1); e.preventDefault(); return; }
-    if (k === 'ArrowLeft') { cursor = Math.max(0, cursor - 1); render(); e.preventDefault(); }
-    else if (k === 'ArrowRight') { cursor = Math.min(24, cursor + 1); render(); e.preventDefault(); }
-    else if (k === 'ArrowUp') { cursor = Math.max(0, cursor - 5); render(); e.preventDefault(); }
-    else if (k === 'ArrowDown') { cursor = Math.min(24, cursor + 5); render(); e.preventDefault(); }
-    else if (k === ' ' || k === 'Enter') { act(cursor); e.preventDefault(); }
-    else if (k === 'n' || k === 'N') nextDay();
-    else if (k === 'i' || k === 'I') upgrade('irrigation');
-    else if (k === 'g' || k === 'G') upgrade('greenhouse');
-  });
-
-  reset(false);
 })();
