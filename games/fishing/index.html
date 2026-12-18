@@ -3,17 +3,33 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>钓鱼达人 · 玉国游戏</title>
+<title>渔港物语 · 潮汐垂钓录 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-  .stage.wide{width:100%;display:block}
-  #game{width:min(94vw,480px);aspect-ratio:480/600;touch-action:none;cursor:pointer}
-  .ctrl{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-  .ctrl button{min-width:54px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--soft);font-size:15px;font-weight:700;touch-action:manipulation}
-  .ctrl button:active{background:rgba(34,197,94,.28)}
-  .ctrl button.act{background:rgba(163,230,53,.16);border-color:var(--line-strong);color:var(--lime)}
-  .hint{margin-top:10px;text-align:center;color:var(--muted);font-size:12px;min-height:16px}
-  .overlay .big{font-size:44px}
+  .fish-wrap{display:grid;grid-template-columns:1fr 268px;gap:14px}
+  @media(max-width:820px){.fish-wrap{grid-template-columns:1fr}}
+  #game{width:min(100%,480px);height:auto;display:block;margin:0 auto;touch-action:none;border-radius:10px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .side{display:flex;flex-direction:column;gap:10px}
+  .side-card{padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .side-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .muted{color:var(--muted)}
+  .shop-item,.order{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid var(--line);font-size:11px}
+  .shop-item b,.order b{color:var(--gold)}
+  .order{color:var(--soft)}
+  .mini-btn{font-size:11px;padding:5px 9px;border-radius:8px;border:1px solid var(--line-strong);background:rgba(163,230,53,.1);color:var(--lime);cursor:pointer}
+  .mini-btn:disabled{opacity:.4;cursor:not-allowed}
+  .dex-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+  .dex{font-size:9px;text-align:center;padding:4px 1px;border-radius:5px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.02);white-space:nowrap;overflow:hidden}
+  .dex.known{color:var(--soft);border-color:rgba(163,230,53,.4)}
+  .dex.known.r2{border-color:rgba(96,165,250,.6)}
+  .dex.known.r3{border-color:rgba(250,204,21,.7);background:rgba(250,204,21,.08)}
+  .spot-btn,.depth-btn{font-size:11px;padding:5px 8px;margin:0 4px 4px 0;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);cursor:pointer}
+  .spot-btn.cur,.depth-btn.cur{border-color:var(--lime);color:var(--lime);background:rgba(163,230,53,.12)}
+  .banner{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 22px;border-radius:12px;background:rgba(2,20,30,.92);border:1px solid var(--line-strong);font-size:18px;font-weight:900;color:var(--lime);opacity:0;transition:opacity .2s;white-space:nowrap}
+  .banner.show{opacity:1}
+  .tip-line{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.8}
+  .stage{position:relative}
 </style>
 </head>
 <body>
@@ -23,20 +39,31 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>钓鱼达人 <span>Fishing</span></h1><p>看准时机收线，钓起大鱼，别钓到旧靴子。</p></div>
+  <div class="ghead"><h1>渔港物语 <span>Tides of Angler's Cove</span></h1><p>12 渔日垂钓季：看天气时段选钓点水深、蓄力抛竿、张力搏鱼、升级渔具、卖鱼做委托，最终在雷雨夜挑战月脊龙王。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>连击</span><b id="extra">0</b></div>
-    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+    <div class="score-box"><span>金币</span><b id="extra">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">0</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap"><canvas id="game" width="480" height="600"></canvas>
-    <div class="overlay hidden" id="overlay"><div class="big">🎣</div><h2 id="ovTitle">钓鱼达人</h2><p id="ovText">按住确定键放线，鱼咬钩时松开收线。钓到鱼加分，钓到靴子扣分。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div></div></div></div>
-  <div class="ctrl hidden" id="ctrl">
-    <button data-key="ArrowLeft">←</button><button data-key="ArrowUp">↑</button><button data-key="ArrowDown">↓</button><button data-key="ArrowRight">→</button><button class="act" data-key="a">确定</button>
+  <div class="toolbar"><span class="mini-btn" id="fishInfo">图鉴 0/24</span><button class="mini-btn" id="claimBtn">📜 交付委托</button><button class="mini-btn" id="nextDayBtn">⏭ 收工进入下一天</button></div>
+  <div class="stage panel">
+    <div class="fish-wrap">
+      <div style="position:relative"><canvas id="game" width="480" height="520"></canvas><div class="banner" id="banner"></div></div>
+      <div class="side">
+        <div class="side-card"><h4>🎣 钓点与水深</h4><div id="spotList"></div><div id="depthList"><button class="depth-btn" data-depth="0">浅水</button><button class="depth-btn" data-depth="1">中水</button><button class="depth-btn" data-depth="2">深水</button></div><div class="muted" style="font-size:10px;line-height:1.7">鱼种按天气·时段·水深出没，点图鉴提示定向垂钓。</div></div>
+        <div class="side-card"><h4>🛒 渔具升级（永久）</h4><div id="gearList"></div></div>
+        <div class="side-card"><h4>📜 今日委托</h4><div id="orderList"></div></div>
+        <div class="side-card"><h4>📖 鱼类图鉴 <span class="muted" id="dexCount"></span></h4><div class="dex-grid" id="dexList"></div></div>
+      </div>
+    </div>
+    <div class="overlay" id="overlay">
+      <div class="big">🎣</div><h2 id="ovTitle">潮汐垂钓录</h2>
+      <p id="ovText">按住画面蓄力抛竿，松开落钩；咬钩后按住收线、松开放线，把张力保持在绿色区，把鱼的体力耗光就能上钩。鱼会突然冲刺，注意反向压杆。选对天气·时段·水深才能钓到稀有鱼，攒钱升级渔具、完成委托、填满图鉴，雷雨夜深溪挑战月脊龙王！</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始垂钓</button></div>
+    </div>
   </div>
-  <div class="hint" id="hint">按住确定键放线，松开收线</div>
-  <div class="row" style="margin-top:10px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘：空格 / 确定键 按住放线。手机可直接点按画面按钮。</p>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">重新开始渔季</button><span class="mini-btn">🎯 第12日 BOSS · 24 种鱼图鉴</span></div>
+  <p class="tip-line">操作：按住/松开画面（或空格）蓄力抛竿与收放线；↑↓ 或侧栏切换水深。鱼市价格随卖出下跌、次日回升，轮换鱼种更划算；委托凑齐后点「交付委托」领奖。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

@@ -3,13 +3,37 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>机械臂抓娃娃 · 玉国游戏</title>
+<title>娃娃机大亨 · 抓娃娃物语 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
-.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.act{padding:10px 18px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(34,197,94,.12);color:var(--soft);font-weight:700;font-size:13px;touch-action:manipulation}
-.act:active{background:rgba(163,230,53,.28)}
+  .ra-wrap{display:grid;grid-template-columns:1fr 250px;gap:14px}
+  @media(max-width:860px){.ra-wrap{grid-template-columns:1fr}}
+  #cv{width:min(100%,800px);height:auto;display:block;margin:0 auto;touch-action:none;border-radius:10px}
+  .stage{position:relative}
+  .side{display:flex;flex-direction:column;gap:10px}
+  .side-card{padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .side-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .muted{color:var(--muted)}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .mini-btn{font-size:11px;padding:5px 9px;border-radius:8px;border:1px solid var(--line-strong);background:rgba(163,230,53,.1);color:var(--lime);cursor:pointer}
+  .mini-btn:disabled{opacity:.4;cursor:not-allowed}
+  .lv-tag{padding:5px 12px;border-radius:999px;background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.4);color:var(--lime);font-size:12px;font-weight:800}
+  .lv-tag.boss{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.5);color:#fca5a5}
+  .item{width:100%;display:flex;justify-content:space-between;padding:6px 8px;margin-bottom:5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);font-size:11px;cursor:pointer}
+  .item:disabled{opacity:.4;cursor:not-allowed}
+  .item b{color:var(--lime)}
+  .shop{width:100%;display:flex;justify-content:space-between;padding:6px 8px;margin-bottom:5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);font-size:11px;cursor:pointer}
+  .shop:disabled{opacity:.4;cursor:not-allowed}
+  .shop b{color:var(--gold)}
+  .dex-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+  .dex{font-size:9px;text-align:center;padding:4px 1px;border-radius:5px;border:1px solid var(--line);color:var(--muted);white-space:nowrap;overflow:hidden}
+  .dex.known{color:var(--soft)}
+  .dex.r3{border-color:rgba(96,165,250,.6)} .dex.r4{border-color:rgba(250,204,21,.7);background:rgba(250,204,21,.08)}
+  .order{padding:6px 4px;border-bottom:1px solid var(--line);font-size:11px;color:var(--soft)}
+  .order b{color:var(--gold)}
+  .banner{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 22px;border-radius:12px;background:rgba(4,20,12,.92);border:1px solid var(--line-strong);font-size:18px;font-weight:900;color:var(--lime);opacity:0;transition:opacity .2s;white-space:nowrap;text-align:center}
+  .banner.show{opacity:1}
+  .tip-line{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.8}
 </style>
 </head>
 <body>
@@ -19,24 +43,37 @@ canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>机械臂抓娃娃 <span>Robot Arm</span></h1><p>操控机械臂抓取目标，稳准狠才有高分。</p></div>
+  <div class="ghead"><h1>娃娃机大亨 <span>Prize Claw Tycoon · 抓娃娃物语</span></h1><p>12 号机台：瞄准惯性摆动、防滑落、稀有娃娃图鉴、爪力升级、顾客委托，挑战黄金娃娃王。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>连击</span><b id="extra">--</b></div>
-    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+    <div class="score-box"><span>金币</span><b id="extra">0</b></div>
+    <div class="score-box"><span>连抓</span><b id="combo">0</b></div>
+    <div class="score-box"><span>能量</span><b id="energy">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">0</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="800" height="480"></canvas>
-
-    <div class="overlay" id="overlay">
-      <div class="big">🦾</div>
-      <h2 id="ovTitle">机械臂抓娃娃</h2>
-      <p id="ovText">操控机械臂抓取目标，稳准狠才有高分。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+  <div class="toolbar"><span class="lv-tag" id="lvTag">第 1 号机台 · 新手台</span><button class="mini-btn" id="claimBtn">📋 交付委托</button></div>
+  <div class="stage panel">
+    <div class="ra-wrap">
+      <div style="position:relative"><canvas id="cv" width="800" height="480"></canvas><div class="banner" id="banner"></div></div>
+      <div class="side">
+        <div class="side-card"><h4>🦾 升级设备（永久）</h4><div id="shopList"></div></div>
+        <div class="side-card"><h4>⚡ 道具（消耗能量）</h4>
+          <button class="item" data-item="hold"><span>🤝 稳抓 <b>1</b></span><span>锁住滑落 30</span></button>
+          <button class="item" data-item="magnet"><span>🧲 磁铁 <b>2</b></span><span>吸附最近娃娃 40</span></button>
+          <button class="item" data-item="freeze"><span>⏳ 冻结 <b>3</b></span><span>摆动停止 50</span></button>
+        </div>
+        <div class="side-card"><h4>📋 顾客委托</h4><div id="orderList"></div></div>
+        <div class="side-card"><h4>🧸 娃娃图鉴 <span class="muted" id="dexCount"></span></h4><div class="dex-grid" id="dexList"></div></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">鼠标/触屏点选项，或按 1 / 2 / 3 / 4 键作答。</p>
+    <div class="overlay" id="overlay">
+      <div class="big">🧸</div><h2 id="ovTitle">星愿娃娃屋</h2>
+      <p id="ovText">← → 或点击机台移动爪子，<b>空格/点击</b> 放下抓取。爪子会惯性摆动，稀有娃娃重、夹住后会往下滑——用「稳抓」锁住。连抓取决能量，攒金币升级爪力与吸盘，完成顾客委托，最终抓出黄金娃娃王！</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始抓娃娃</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">重开本机台</button><span class="mini-btn">🎯 12 机台 · 第 12 台 BOSS</span></div>
+  <p class="tip-line">操作：← → / A D / 点击画面移动爪子，<kbd>空格</kbd> 放下抓取；<kbd>1</kbd> 稳抓 <kbd>2</kbd> 磁铁 <kbd>3</kbd> 冻结。抓中越稀有的娃娃分越高，夹偏或太重会半路滑落。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

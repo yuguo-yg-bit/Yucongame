@@ -3,17 +3,34 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>躲避球 · 玉国游戏</title>
+<title>弹幕试炼场 · 天球十二试炼 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-  .stage.wide{width:100%;display:block}
-  #game{width:min(94vw,480px);aspect-ratio:480/600;touch-action:none;cursor:pointer}
-  .ctrl{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-  .ctrl button{min-width:54px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--soft);font-size:15px;font-weight:700;touch-action:manipulation}
-  .ctrl button:active{background:rgba(34,197,94,.28)}
-  .ctrl button.act{background:rgba(163,230,53,.16);border-color:var(--line-strong);color:var(--lime)}
-  .hint{margin-top:10px;text-align:center;color:var(--muted);font-size:12px;min-height:16px}
-  .overlay .big{font-size:44px}
+  .db-wrap{display:grid;grid-template-columns:1fr 230px;gap:14px}
+  @media(max-width:820px){.db-wrap{grid-template-columns:1fr}}
+  #game{width:min(100%,460px);height:auto;display:block;margin:0 auto;touch-action:none;border-radius:10px}
+  .stage{position:relative}
+  .side{display:flex;flex-direction:column;gap:10px}
+  .side-card{padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .side-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .muted{color:var(--muted)}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .mini-btn{font-size:11px;padding:5px 9px;border-radius:8px;border:1px solid var(--line-strong);background:rgba(163,230,53,.1);color:var(--lime);cursor:pointer}
+  .lv-tag{padding:5px 12px;border-radius:999px;background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.4);color:var(--lime);font-size:12px;font-weight:800}
+  .lv-tag.boss{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.5);color:#fca5a5}
+  .lv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  .lv{font-size:11px;text-align:center;padding:6px 2px;border-radius:7px;border:1px solid var(--line);cursor:pointer;color:var(--soft);background:rgba(255,255,255,.02)}
+  .lv.cur{border-color:var(--lime);color:var(--lime)}
+  .lv.lock{opacity:.35;cursor:not-allowed}
+  .lv.boss{border-color:rgba(248,113,113,.5)}
+  .lv .s{display:block;color:var(--gold);font-size:9px}
+  .item{width:100%;display:flex;justify-content:space-between;padding:6px 8px;margin-bottom:5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);font-size:11px;cursor:pointer}
+  .item:hover{border-color:var(--line-strong)}
+  .item:disabled{opacity:.4;cursor:not-allowed}
+  .item b{color:var(--lime)}
+  .banner{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 22px;border-radius:12px;background:rgba(4,20,12,.92);border:1px solid var(--line-strong);font-size:18px;font-weight:900;color:var(--lime);opacity:0;transition:opacity .2s;white-space:nowrap;text-align:center}
+  .banner.show{opacity:1}
+  .tip-line{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.8}
 </style>
 </head>
 <body>
@@ -23,20 +40,40 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>躲避球 <span>Dodge Ball</span></h1><p>左右闪避落下的球，撑得越久分越高。</p></div>
+  <div class="ghead"><h1>弹幕试炼场 <span>Celestial Dodge · 天球十二试炼</span></h1><p>十二关弹幕闯关：走位擦弹攒能量、连击倍率、护盾/缓时/清屏道具，最终挑战天球尊者。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>时间</span><b id="extra">0</b></div>
-    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+    <div class="score-box"><span>连击</span><b id="combo">×1.0</b></div>
+    <div class="score-box"><span>能量</span><b id="energy">0</b></div>
+    <div class="score-box"><span>护体</span><b id="life">3</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">0</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap"><canvas id="game" width="480" height="600"></canvas>
-    <div class="overlay hidden" id="overlay"><div class="big">🏐</div><h2 id="ovTitle">躲避球</h2><p id="ovText">用方向键左右移动，躲开从天而降的球。撑得越久分数越高，被砸中三次就结束。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div></div></div></div>
-  <div class="ctrl hidden" id="ctrl">
-    <button data-key="ArrowLeft">←</button><button data-key="ArrowUp">↑</button><button data-key="ArrowDown">↓</button><button data-key="ArrowRight">→</button><button class="act" data-key="a">确定</button>
+  <div class="toolbar"><span class="lv-tag" id="lvTag">第 1 试炼 · 木球初落</span><button class="mini-btn" id="newBtn">重开本关</button></div>
+  <div class="stage panel">
+    <div class="db-wrap">
+      <div style="position:relative"><canvas id="game" width="460" height="560"></canvas><div class="banner" id="banner"></div></div>
+      <div class="side">
+        <div class="side-card"><h4>🎯 十二试炼（点击已解锁）</h4><div class="lv-grid" id="lvGrid"></div></div>
+        <div class="side-card"><h4>⚡ 道具（消耗能量）</h4>
+          <button class="item" data-item="shield"><span>🛡 护盾 <b>1</b></span><span>挡一次 30</span></button>
+          <button class="item" data-item="slow"><span>⏳ 缓时 <b>2</b></span><span>全场减速 40</span></button>
+          <button class="item" data-item="clear"><span>💥 清屏 <b>3</b></span><span>清空弹幕 100</span></button>
+          <div class="muted" style="font-size:10px;line-height:1.6;margin-top:4px">擦弹（贴近弹幕）与连击积攒能量。</div>
+        </div>
+        <div class="side-card"><h4>🌟 天赋（消耗星星·永久）</h4>
+          <button class="item" data-tal="life"><span>❤ 护体 <b id="tLife">Lv0</b></span><span>+起始护体</span></button>
+          <button class="item" data-tal="energy"><span>⚡ 灵能 <b id="tEnergy">Lv0</b></span><span>+擦弹能量</span></button>
+          <button class="item" data-tal="guard"><span>🔰 连护 <b id="tGuard">Lv0</b></span><span>受击保连击</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="overlay" id="overlay">
+      <div class="big">🌀</div><h2 id="ovTitle">天球十二试炼</h2>
+      <p id="ovText">方向键或拖动走位躲开落球。<b>贴近弹幕擦弹</b>可积攒能量并得分，连击越高倍率越高。能量满了按 1/2/3 释放护盾、缓时、清屏。每关达成目标得星解锁下一关，最终挑战天球尊者！</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">进入试炼</button></div>
+    </div>
   </div>
-  <div class="hint" id="hint">方向键左右闪避</div>
-  <div class="row" style="margin-top:10px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘：← → 移动。手机可直接点按画面按钮。</p>
+  <p class="tip-line">操作：方向键 / A D / 拖动走位；<kbd>1</kbd> 护盾 <kbd>2</kbd> 缓时 <kbd>3</kbd> 清屏。擦弹越险能量越多，被砸掉护体且连击清零。每关星星可兑换永久天赋。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
