@@ -1312,6 +1312,30 @@
     { id: 'cherry-blossom-lane-3d', name: '樱花小径', en: 'Cherry Blossom Lane', desc: '第一视角穿行立体樱花小径，收集飞舞花瓣与金币，小心花丛里窜出的机关狐。', tags: ['3D', '立体', '第一视角', '收集', '走动'], cat: '休闲', icon: '🌸', path: 'games/cherry-blossom-lane-3d/index.html' },
     { id: 'chip-fab-tycoon-3d', name: '芯片制造大亨 3D', en: 'Chip Fab Tycoon 3D', desc: '第二视角亲手经营立体晶圆厂：采购硅料、拉晶切片、光刻蚀刻、封装测试、出货成品，12 天把一间小作坊做成芯片制造巨头。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🔲', path: 'games/chip-fab-tycoon-3d/index.html', big: true },
     { id: 'watch-factory-tycoon-3d', name: '钟表制造大亨 3D', en: 'Watch Factory Tycoon 3D', desc: '第二视角亲手经营立体钟表工坊：采购黄铜、锻造表壳、打磨机芯、镶嵌表盘、组装调校，12 天把一间小作坊做成钟表制造巨头。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '⌚', path: 'games/watch-factory-tycoon-3d/index.html', big: true },
+  /* ===== 本次自动新增：20 款小游戏 + 2 款经营大游戏 ===== */
+    { id: 'tide-shore-3d', name: '潮汐浅滩', en: 'Tide Pool', desc: '第一视角穿行立体潮汐浅滩，收集珍珠与金币，躲开游荡的寄居蟹机甲。', tags: ["3D","立体","第一视角","收集","走动"], cat: '休闲', icon: '🌊', path: 'games/tide-shore-3d/index.html' },
+    { id: 'jade-bamboo-3d', name: '翠竹林', en: 'Bamboo Forest', desc: '第二视角穿行立体翠竹林，收集竹露币，躲开游荡的机关狐。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🎋', path: 'games/jade-bamboo-3d/index.html' },
+    { id: 'crystal-grotto-3d', name: '水晶秘境', en: 'Crystal Sanctum', desc: '第一视角探索立体水晶秘境，收集晶簇与金币，躲开游荡的洞穴蝠。', tags: ["3D","立体","第一视角","收集","走动"], cat: '经典', icon: '💠', path: 'games/crystal-grotto-3d/index.html' },
+    { id: 'autumn-grove-3d', name: '秋日林地', en: 'Autumn Grove', desc: '第二视角穿行立体秋日林地，收集金叶币，躲开游荡的橡果机甲。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🍂', path: 'games/autumn-grove-3d/index.html' },
+    { id: 'desert-mirage-3d', name: '沙漠蜃景', en: 'Desert Mirage', desc: '第一视角探索立体沙漠蜃景，收集沙埋宝箱与金币，躲开游荡的机械蝎。', tags: ["3D","立体","第一视角","收集","走动"], cat: '经典', icon: '🏜️', path: 'games/desert-mirage-3d/index.html' },
+    { id: 'frost-tundra-3d', name: '冰霜苔原', en: 'Frost Tundra', desc: '第二视角穿行立体冰霜苔原，收集冰核与金币，躲开游荡的机械企鹅。', tags: ["3D","立体","第二视角","收集","走动"], cat: '经典', icon: '🧊', path: 'games/frost-tundra-3d/index.html' },
+    { id: 'abyss-trench-3d', name: '珊瑚礁', en: 'Coral Reef', desc: '第一视角探索立体珊瑚礁，收集海底珍珠与金币，躲开游荡的发光水母。', tags: ["3D","立体","第一视角","收集","走动"], cat: '休闲', icon: '🪸', path: 'games/abyss-trench-3d/index.html' },
+    { id: 'mushroom-vale-3d', name: '蘑菇谷', en: 'Mushroom Vale', desc: '第二视角穿行立体蘑菇谷，收集荧光菇与金币，躲开游荡的洞穴蝠。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🍄', path: 'games/mushroom-vale-3d/index.html' },
+    { id: 'lantern-corridor-3d', name: '灯会长廊', en: 'Lantern Corridor', desc: '第一视角探索立体灯会长廊，收集天灯与金币，躲开游荡的机关童子。', tags: ["3D","立体","第一视角","收集","走动"], cat: '休闲', icon: '🏮', path: 'games/lantern-corridor-3d/index.html' },
+    { id: 'sky-terrace-3d', name: '空中庭院', en: 'Sky Terrace', desc: '第二视角穿行立体空中庭院，收集云晶星与金币，躲开游荡的浮空机械。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🌤️', path: 'games/sky-terrace-3d/index.html' },
+    { id: 'ember-crater-3d', name: '烈焰火山', en: 'Blazing Volcano', desc: '第一视角探索立体烈焰火山，收集火晶与金币，躲开游荡的熔岩机甲。', tags: ["3D","立体","第一视角","收集","走动"], cat: '经典', icon: '🌋', path: 'games/ember-crater-3d/index.html' },
+    { id: 'snowy-pine-3d', name: '雪松林海', en: 'Snowy Pine Sea', desc: '第二视角穿行立体雪松林海，收集松果银币，躲开游荡的雪貂机甲。', tags: ["3D","立体","第二视角","收集","走动"], cat: '经典', icon: '🌲', path: 'games/snowy-pine-3d/index.html' },
+    { id: 'sweets-atelier-3d', name: '甜品工坊', en: 'Dessert Workshop', desc: '第一视角探索立体甜品工坊，收集棒棒糖与金币，躲开游荡的糖霜小怪。', tags: ["3D","立体","第一视角","收集","走动"], cat: '休闲', icon: '🍬', path: 'games/sweets-atelier-3d/index.html' },
+    { id: 'deep-ocean-3d', name: '深海秘境', en: 'Deep Ocean', desc: '第二视角穿行立体深海秘境，收集沉船宝箱与金币，躲开游荡的发光水母。', tags: ["3D","立体","第二视角","收集","走动"], cat: '经典', icon: '🌊', path: 'games/deep-ocean-3d/index.html' },
+    { id: 'golden-harvest-3d', name: '金穗丰收', en: 'Golden Harvest', desc: '第一视角探索立体金穗丰收，收集麦穗金币，躲开游荡的稻草机甲。', tags: ["3D","立体","第一视角","收集","走动"], cat: '休闲', icon: '🌾', path: 'games/golden-harvest-3d/index.html' },
+    { id: 'aurora-tundra-3d', name: '极光苔原', en: 'Aurora Tundra', desc: '第二视角穿行立体极光苔原，收集极光碎片与金币，躲开游荡的冰原巡逻机。', tags: ["3D","立体","第二视角","收集","走动"], cat: '经典', icon: '🌌', path: 'games/aurora-tundra-3d/index.html' },
+    { id: 'mecha-city-3d', name: '机械都市', en: 'Mecha City', desc: '第一视角探索立体机械都市，收集能量芯与金币，躲开游荡的守卫机甲。', tags: ["3D","立体","第一视角","收集","走动"], cat: '经典', icon: '🤖', path: 'games/mecha-city-3d/index.html' },
+    { id: 'blossom-creek-3d', name: '桃花溪谷', en: 'Peach Blossom Vale', desc: '第二视角穿行立体桃花溪谷，收集桃花瓣与金币，躲开游荡的机关狐。', tags: ["3D","立体","第二视角","收集","走动"], cat: '休闲', icon: '🌸', path: 'games/blossom-creek-3d/index.html' },
+    { id: 'starfall-desert-3d', name: '星陨荒漠', en: 'Starfall Desert', desc: '第一视角探索立体星陨荒漠，收集星陨碎片与金币，躲开游荡的侦查飞碟。', tags: ["3D","立体","第一视角","收集","走动"], cat: '经典', icon: '☄️', path: 'games/starfall-desert-3d/index.html' },
+    { id: 'ember-factory-3d', name: '余烬工厂', en: 'Ember Factory', desc: '第二视角穿行立体余烬工厂，收集余烬币，躲开游荡的巡逻机甲。', tags: ["3D","立体","第二视角","收集","走动"], cat: '经典', icon: '⚙️', path: 'games/ember-factory-3d/index.html' },
+    { id: 'textile-mill-tycoon-3d', name: '纺织印染大亨 3D', en: 'Textile Mill Tycoon 3D', desc: '第二视角亲手经营立体纺织印染厂：采购原棉染料、纺纱织布、染色印花、缝制成衣，12 天把一间小作坊做成纺织印染巨头。', tags: ["经营","模拟","大游戏","第二视角","3D"], cat: '经营', icon: '🧵', path: 'games/textile-mill-tycoon-3d/index.html', big: true },
+    { id: 'battery-factory-tycoon-3d', name: '电池制造大亨 3D', en: 'Battery Factory Tycoon 3D', desc: '第二视角亲手经营立体电池制造厂：采购锂矿石墨、提炼电极、卷绕注液、模组组装，12 天把一间小作坊做成动力电池巨头。', tags: ["经营","模拟","大游戏","第二视角","3D"], cat: '经营', icon: '🔋', path: 'games/battery-factory-tycoon-3d/index.html', big: true }
+
   ];
 
   global.YG_GAMES = G;
