@@ -1436,6 +1436,31 @@
     { id: "cement-plant-tycoon-3d", name: "水泥厂大亨 3D", en: "Cement Plant Tycoon 3D", desc: "第二视角亲手经营立体水泥厂：开采石灰石、破碎生料、回转窑煅烧成熟料、粉磨装袋，出售散装与袋装水泥，12 天把小厂做成建材集团。", tags: ["经营","模拟","大游戏","第二视角","3D"], cat: "经营", icon: "🏗️", path: "games/cement-plant-tycoon-3d/index.html", big: true },
     { id: "sugar-refinery-tycoon-3d", name: "制糖厂大亨 3D", en: "Sugar Refinery Tycoon 3D", desc: "第二视角亲手经营立体制糖厂：种植甘蔗、压榨取汁、蒸发浓缩、结晶成糖、熬制糖果，出售白砂糖与糖果，12 天把小作坊做成甜蜜帝国。", tags: ["经营","模拟","大游戏","第二视角","3D"], cat: "经营", icon: "🍬", path: "games/sugar-refinery-tycoon-3d/index.html", big: true },
 
+
+    /* ===== 本次自动新增：20 款立体 3D 小游戏 + 2 款立体经营大游戏（第三批） ===== */
+    { id: "herbal-medicine-shop-3d", name: "中药铺", en: "Herbal Medicine Shop", desc: "第一视角走进立体中药铺，主角自由走动收集草药与金币，躲开游荡的药柜机甲。", tags: ["3D","立体","第一视角","收集","走动"], cat: "休闲", icon: "🌿", path: "games/herbal-medicine-shop-3d/index.html" },
+    { id: "xuan-paper-workshop-3d", name: "宣纸工坊", en: "Xuan Paper Workshop", desc: "第二视角漫游立体宣纸工坊，主角自由走动收集雪白宣纸与金币，躲开游荡的造纸机甲。", tags: ["3D","立体","第二视角","收集","走动"], cat: "休闲", icon: "📜", path: "games/xuan-paper-workshop-3d/index.html" },
+    { id: "bronze-casting-3d", name: "青铜铸造", en: "Bronze Casting", desc: "第一视角探访立体青铜铸造坊，主角自由走动收集青铜器与金币，躲开游荡的熔炉机甲。", tags: ["3D","立体","第一视角","收集","走动"], cat: "经典", icon: "🏺", path: "games/bronze-casting-3d/index.html" },
+    { id: "kite-workshop-3d", name: "纸鸢工坊", en: "Kite Workshop", desc: "第二视角漫步立体纸鸢工坊，主角自由走动收集斑斓纸鸢与金币，躲开游荡的风车机甲。", tags: ["3D","立体","第二视角","收集","走动"], cat: "休闲", icon: "🪁", path: "games/kite-workshop-3d/index.html" },
+    { id: "bamboo-weaving-3d", name: "竹编工坊", en: "Bamboo Weaving", desc: "第一视角走进立体竹编工坊，主角自由走动收集竹编器与金币，躲开游荡的竹节水母。", tags: ["3D","立体","第一视角","收集","走动"], cat: "休闲", icon: "🎋", path: "games/bamboo-weaving-3d/index.html" },
+    { id: "embroidery-court-3d", name: "刺绣庭院", en: "Embroidery Court", desc: "第二视角漫步立体刺绣庭院，主角自由走动收集绣球与金币，躲开游荡的庭院机关蝠。", tags: ["3D","立体","第二视角","收集","走动"], cat: "休闲", icon: "🧵", path: "games/embroidery-court-3d/index.html" },
+    { id: "salt-field-3d", name: "盐田", en: "Salt Field", desc: "第一视角跋涉立体盐田，主角自由走动收集晶莹盐晶与金币，躲开游荡的盐田水母。", tags: ["3D","立体","第一视角","收集","走动"], cat: "经典", icon: "🧂", path: "games/salt-field-3d/index.html" },
+    { id: "windmill-ranch-3d", name: "风车牧场", en: "Windmill Ranch", desc: "第二视角漫游立体风车牧场，主角自由走动收集金色麦穗与金币，躲开游荡的牧场机甲。", tags: ["3D","立体","第二视角","收集","走动"], cat: "休闲", icon: "🌾", path: "games/windmill-ranch-3d/index.html" },
+    { id: "grapevine-trellis-3d", name: "葡萄藤架", en: "Grapevine Trellis", desc: "第一视角穿行立体葡萄藤架，主角自由走动收集紫玉葡萄与金币，躲开游荡的藤架水母。", tags: ["3D","立体","第一视角","收集","走动"], cat: "休闲", icon: "🍇", path: "games/grapevine-trellis-3d/index.html" },
+    { id: "coffee-grove-3d", name: "咖啡林", en: "Coffee Grove", desc: "第二视角漫步立体咖啡林，主角自由走动收集红艳咖啡果与金币，躲开游荡的林间机甲。", tags: ["3D","立体","第二视角","收集","走动"], cat: "休闲", icon: "☕", path: "games/coffee-grove-3d/index.html" },
+    { id: "spice-market-3d", name: "香料市场", en: "Spice Market", desc: "第一视角穿梭立体香料市场，主角自由走动收集五彩香料与金币，躲开游荡的搬运机甲。", tags: ["3D","立体","第一视角","收集","走动"], cat: "休闲", icon: "🌶️", path: "games/spice-market-3d/index.html" },
+    { id: "ancient-city-wall-3d", name: "古城墙", en: "Ancient City Wall", desc: "第二视角巡游立体古城墙，主角自由走动收集城砖宝珠与金币，躲开游荡的守城机关蝠。", tags: ["3D","立体","第二视角","收集","走动"], cat: "经典", icon: "🏯", path: "games/ancient-city-wall-3d/index.html" },
+    { id: "grotto-buddha-3d", name: "石窟佛龛", en: "Grotto Buddha", desc: "第一视角探索立体石窟佛龛，主角自由走动收集佛龛晶石与金币，躲开游荡的石窟水母。", tags: ["3D","立体","第一视角","收集","走动"], cat: "经典", icon: "🗿", path: "games/grotto-buddha-3d/index.html" },
+    { id: "bamboo-cableway-3d", name: "竹海索道", en: "Bamboo Cableway", desc: "第二视角穿行立体竹海索道，主角自由走动收集青竹飞碟与金币，躲开游荡的浮空飞碟。", tags: ["3D","立体","第二视角","收集","走动"], cat: "休闲", icon: "🚡", path: "games/bamboo-cableway-3d/index.html" },
+    { id: "glacier-rift-3d", name: "冰川裂谷", en: "Glacier Rift", desc: "第一视角跋涉立体冰川裂谷，主角自由走动收集冰蓝晶核与金币，躲开游荡的极地企鹅。", tags: ["3D","立体","第一视角","收集","走动"], cat: "经典", icon: "🧊", path: "games/glacier-rift-3d/index.html" },
+    { id: "astronomy-tower-3d", name: "观星塔", en: "Astronomy Tower", desc: "第二视角登上立体观星塔，主角自由走动收集璀璨星辰与金币，躲开游荡的星尘飞碟。", tags: ["3D","立体","第二视角","收集","走动"], cat: "经典", icon: "🔭", path: "games/astronomy-tower-3d/index.html" },
+    { id: "steam-train-3d", name: "蒸汽火车", en: "Steam Train", desc: "第一视角巡视立体蒸汽火车站，主角自由走动收集古铜齿轮与金币，躲开游荡的检修机甲。", tags: ["3D","立体","第一视角","收集","走动"], cat: "经典", icon: "🚂", path: "games/steam-train-3d/index.html" },
+    { id: "gold-rush-town-3d", name: "淘金小镇", en: "Gold Rush Town", desc: "第二视角漫步立体淘金小镇，主角自由走动收集闪光金块与金币，躲开游荡的淘金机甲。", tags: ["3D","立体","第二视角","收集","走动"], cat: "经典", icon: "⛏️", path: "games/gold-rush-town-3d/index.html" },
+    { id: "cotton-patch-3d", name: "木棉田", en: "Cotton Patch", desc: "第一视角穿行立体木棉田，主角自由走动收集雪白棉桃与金币，躲开游荡的棉田水母。", tags: ["3D","立体","第一视角","收集","走动"], cat: "休闲", icon: "🌸", path: "games/cotton-patch-3d/index.html" },
+    { id: "reed-lake-3d", name: "芦花荡", en: "Reed Lake", desc: "第二视角泛舟立体芦花荡，主角自由走动收集芦花与金币，躲开游荡的湖面水母。", tags: ["3D","立体","第二视角","收集","走动"], cat: "休闲", icon: "🪷", path: "games/reed-lake-3d/index.html" },
+    { id: "pharmaceutical-factory-tycoon-3d", name: "制药厂大亨 3D", en: "Pharmaceutical Factory Tycoon 3D", desc: "第二视角亲手经营立体制药厂：采购草药与溶剂、提取有效成分、浓缩成药粉、压片成型、包衣装瓶，出售药片与成品药，12 天把小药坊做成制药集团。", tags: ["经营","模拟","大游戏","第二视角","3D"], cat: "经营", icon: "💊", path: "games/pharmaceutical-factory-tycoon-3d/index.html", big: true },
+    { id: "electronics-factory-tycoon-3d", name: "电子厂大亨 3D", en: "Electronics Factory Tycoon 3D", desc: "第二视角亲手经营立体电子厂：采购硅片与铜材、光刻晶圆、蚀刻芯片、贴片组装、测试包装，出售电路板与智能终端，12 天把小作坊做成电子巨头。", tags: ["经营","模拟","大游戏","第二视角","3D"], cat: "经营", icon: "🔧", path: "games/electronics-factory-tycoon-3d/index.html", big: true },
+
   ];
 
   global.YG_GAMES = G;
