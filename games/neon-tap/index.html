@@ -3,13 +3,35 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>霓虹连击 · 玉国游戏</title>
+<title>霓虹脉冲 · 节拍守卫战 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
-.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.act{padding:10px 18px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(34,197,94,.12);color:var(--soft);font-weight:700;font-size:13px;touch-action:manipulation}
-.act:active{background:rgba(163,230,53,.28)}
+  .nt-wrap{display:grid;grid-template-columns:1fr 250px;gap:14px}
+  @media(max-width:860px){.nt-wrap{grid-template-columns:1fr}}
+  #cv{width:min(100%,800px);height:auto;display:block;margin:0 auto;touch-action:none;border-radius:10px}
+  .stage{position:relative}
+  .side{display:flex;flex-direction:column;gap:10px;max-height:560px;overflow:auto}
+  .side-card{padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .side-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .muted{color:var(--muted)}
+  .lv-tag{padding:5px 12px;border-radius:999px;background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.4);color:var(--lime);font-size:12px;font-weight:800}
+  .lv-tag.boss{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.5);color:#fca5a5}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .mini-btn{font-size:11px;padding:5px 9px;border-radius:8px;border:1px solid var(--line-strong);background:rgba(163,230,53,.1);color:var(--lime);cursor:pointer}
+  .item{width:100%;display:flex;justify-content:space-between;padding:6px 8px;margin-bottom:5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);font-size:11px;cursor:pointer}
+  .item:disabled{opacity:.4;cursor:not-allowed}
+  .item b{color:#60a5fa}
+  .shop{width:100%;display:flex;justify-content:space-between;padding:6px 8px;margin-bottom:5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);font-size:11px;cursor:pointer;text-align:left}
+  .shop:disabled{opacity:.45;cursor:not-allowed}
+  .shop b{color:var(--gold)}
+  .lv{width:100%;display:flex;justify-content:space-between;padding:5px 8px;margin-bottom:4px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);font-size:11px;cursor:pointer}
+  .lv:disabled{opacity:.4;cursor:not-allowed}
+  .lv b{color:var(--gold)}
+  .ach{font-size:10px;color:var(--muted);padding:3px 2px}
+  .ach.got{color:var(--lime)}
+  .banner{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 22px;border-radius:12px;background:rgba(4,20,12,.92);border:1px solid var(--line-strong);font-size:18px;font-weight:900;color:var(--lime);opacity:0;transition:opacity .2s;white-space:nowrap;text-align:center}
+  .banner.show{opacity:1}
+  .tip-line{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.8}
 </style>
 </head>
 <body>
@@ -19,24 +41,37 @@ canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>霓虹连击 <span>Neon Tap</span></h1><p>霓虹方块随机闪现，点中得分、漏点断连，30 秒冲击高分。</p></div>
+  <div class="ghead"><h1>霓虹脉冲 <span>Neon Pulse · 节拍守卫战</span></h1><p>噪点正在吞噬城市的灯光。踩着节拍击碎方块、辨清诱饵、维持连击，守住 12 道防线，对决噪点之王。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>连击</span><b id="extra">--</b></div>
-    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+    <div class="score-box"><span>连击倍率</span><b id="combo">x1</b></div>
+    <div class="score-box"><span>生命</span><b id="lives">❤❤❤</b></div>
+    <div class="score-box"><span>能量</span><b id="energy">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">0</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="800" height="480"></canvas>
-
-    <div class="overlay" id="overlay">
-      <div class="big">⚡</div>
-      <h2 id="ovTitle">霓虹连击</h2>
-      <p id="ovText">霓虹方块随机闪现，点中得分、漏点断连，30 秒冲击高分。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+  <div class="toolbar"><span class="lv-tag" id="lvTag">第 1 关 · 霓虹初醒</span><span class="mini-btn">🪙 <b id="coins">0</b></span></div>
+  <div class="stage panel">
+    <div class="nt-wrap">
+      <div style="position:relative"><canvas id="cv" width="800" height="480"></canvas><div class="banner" id="banner"></div></div>
+      <div class="side">
+        <div class="side-card" id="itemList"><h4>⚡ 道具（消耗能量）</h4>
+          <button class="item" id="item-freeze" data-item="freeze"><span>⏸ 时停 <b>25</b></span><small>冻结 3 秒</small></button>
+          <button class="item" id="item-cleanse" data-item="cleanse"><span>🧹 净化 <b>35</b></span><small>清除诱饵</small></button>
+          <button class="item" id="item-overload" data-item="overload"><span>⚡ 超载 <b>50</b></span><small>得分 x2 · 10 秒</small></button>
+        </div>
+        <div class="side-card"><h4>🛠 发射器升级（永久）</h4><div id="shopList"></div></div>
+        <div class="side-card"><h4>🗺 关卡选择</h4><div id="levelList"></div></div>
+        <div class="side-card"><h4>🏅 成就</h4><div id="achList"></div></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">鼠标/触屏点亮的方块；空格键也可拍打当前目标。</p>
+    <div class="overlay" id="overlay">
+      <div class="big">⚡</div><h2 id="ovTitle">霓虹脉冲</h2>
+      <p id="ovText">收缩光环与方块重合的瞬间就是拍点：<b>空格 / 点击方块</b> 命中。判定分 PERFECT / GOOD，连击拉高倍率。绿色普通、蓝色蓄能（点后蓄力）、粉色连打（连点 3 次），<b>红色诱饵千万别碰</b>！攒能量放道具，踩点守卫 12 道防线，最终击败噪点之王。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始守卫</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">重开本关</button><span class="mini-btn">🎯 12 关 · 第 12 关 BOSS</span></div>
+  <p class="tip-line">操作：<kbd>空格</kbd>/<kbd>回车</kbd> 智能命中最近拍点（安全，不碰诱饵），或鼠标点具体方块；<kbd>1</kbd> 时停 <kbd>2</kbd> 净化 <kbd>3</kbd> 超载。用 🪙 升级发射器。初始状态无存档时从自动开始；开始后按空格即可命中。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

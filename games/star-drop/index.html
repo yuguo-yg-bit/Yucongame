@@ -3,13 +3,30 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>流星接接接 · 玉国游戏</title>
+<title>星港速递 · 流星货运站 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
-.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.act{padding:10px 18px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(34,197,94,.12);color:var(--soft);font-weight:700;font-size:13px;touch-action:manipulation}
-.act:active{background:rgba(163,230,53,.28)}
+  .sd-wrap{display:grid;grid-template-columns:1fr 240px;gap:14px}
+  @media(max-width:860px){.sd-wrap{grid-template-columns:1fr}}
+  #cv{width:min(100%,800px);height:auto;display:block;margin:0 auto;touch-action:none;border-radius:10px}
+  .stage{position:relative}
+  .side{display:flex;flex-direction:column;gap:10px;max-height:560px;overflow:auto}
+  .side-card{padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .side-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .muted{color:var(--muted)}
+  .lv-tag{padding:5px 12px;border-radius:999px;background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.4);color:#67e8f9;font-size:12px;font-weight:800}
+  .lv-tag.boss{background:rgba(167,139,250,.16);border-color:rgba(167,139,250,.5);color:#c4b5fd}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .mini-btn{font-size:11px;padding:5px 9px;border-radius:8px;border:1px solid var(--line-strong);background:rgba(34,211,238,.1);color:#67e8f9;cursor:pointer}
+  .order{display:flex;justify-content:space-between;padding:6px 8px;margin-bottom:5px;border-radius:8px;border:1px solid var(--line);font-size:11px;color:var(--soft)}
+  .order b{color:#fde047} .order.done{opacity:.5;text-decoration:line-through}
+  .shop{width:100%;display:flex;justify-content:space-between;padding:6px 8px;margin-bottom:5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);font-size:11px;cursor:pointer;text-align:left}
+  .shop:disabled{opacity:.45;cursor:not-allowed} .shop b{color:var(--gold)}
+  .lv{width:100%;display:flex;justify-content:space-between;padding:5px 8px;margin-bottom:4px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);font-size:11px;cursor:pointer}
+  .lv:disabled{opacity:.4;cursor:not-allowed} .lv b{color:var(--gold)}
+  .banner{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 22px;border-radius:12px;background:rgba(4,12,20,.92);border:1px solid var(--line-strong);font-size:18px;font-weight:900;color:#67e8f9;opacity:0;transition:opacity .2s;white-space:nowrap;text-align:center}
+  .banner.show{opacity:1}
+  .tip-line{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.8}
 </style>
 </head>
 <body>
@@ -19,24 +36,32 @@ canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>流星接接接 <span>Star Drop</span></h1><p>移动篮子接住坠落的星星，躲开炸弹，连接有加成。</p></div>
+  <div class="ghead"><h1>星港速递 <span>Star Port Express · 流星货运站</span></h1><p>看订单、按需接货、管理有限的货舱、准时交付赚运费。 meteor、磁暴、引力紊乱逐关加码，把小接货站经营成星际物流巨头。</p></div>
   <div class="scores">
-    <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>连击</span><b id="extra">--</b></div>
-    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+    <div class="score-box"><span>运费</span><b id="score">0</b></div>
+    <div class="score-box"><span>连击小费</span><b id="combo">x1.0</b></div>
+    <div class="score-box"><span>货舱</span><b id="hold">0/12</b></div>
+    <div class="score-box"><span>生命</span><b id="lives">❤❤❤</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">0</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="800" height="480"></canvas>
-
-    <div class="overlay" id="overlay">
-      <div class="big">⭐</div>
-      <h2 id="ovTitle">流星接接接</h2>
-      <p id="ovText">移动篮子接住坠落的星星，躲开炸弹，连接有加成。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+  <div class="toolbar"><span class="lv-tag" id="lvTag">第 1 航线 · 近地航线</span><span class="mini-btn">💰 金库 <b id="credits">0</b></span></div>
+  <div class="stage panel">
+    <div class="sd-wrap">
+      <div style="position:relative"><canvas id="cv" width="800" height="480"></canvas><div class="banner" id="banner"></div></div>
+      <div class="side">
+        <div class="side-card"><h4>📋 当前订单</h4><div id="orderList"></div><button class="mini-btn" id="deliverBtn" style="width:100%;margin-top:4px">📦 交付订单（空格）</button></div>
+        <div class="side-card"><h4>🚀 货运站升级（永久）</h4><div id="shopList"></div></div>
+        <div class="side-card"><h4>🗺 航线选择</h4><div id="levelList"></div></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">← → 或 A / D 移动；触屏拖动篮子。</p>
+    <div class="overlay" id="overlay">
+      <div class="big">🚚</div><h2 id="ovTitle">星港速递</h2>
+      <p id="ovText">看右侧<b>订单</b>要求什么货，就接什么货——接错的占货舱但不值钱。货舱有限，满了要先<b>交付</b>才能继续接。准时交付有 30% 小费，连续接对订单货提升小费倍率。躲开 💣 炸弹与 🗑 垃圾。攒运费升级货舱、磁吸、减速与护盾，逐条航线经营，最终完成黑洞风暴。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始运货</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">重开本航线</button><span class="mini-btn">🎯 12 航线 · 第 12 航线 BOSS</span></div>
+  <p class="tip-line">操作：<kbd>← →</kbd>/<kbd>A D</kbd> 或拖动/点击画面移动接货车；<kbd>空格</kbd> 交付订单。货舱满时新货会被拒收——想好接哪个、何时交付。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

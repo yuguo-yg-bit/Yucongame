@@ -3,13 +3,26 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>表情寻宝 · 玉国游戏</title>
+<title>表情侦探社 · 十二案卷 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
-.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.act{padding:10px 18px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(34,197,94,.12);color:var(--soft);font-weight:700;font-size:13px;touch-action:manipulation}
-.act:active{background:rgba(163,230,53,.28)}
+  .eh-wrap{display:grid;grid-template-columns:1fr 220px;gap:14px}
+  @media(max-width:860px){.eh-wrap{grid-template-columns:1fr}}
+  #cv{width:min(100%,800px);height:auto;display:block;margin:0 auto;touch-action:none;border-radius:10px}
+  .stage{position:relative}
+  .side{display:flex;flex-direction:column;gap:10px}
+  .side-card{padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .side-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .muted{color:var(--muted)}
+  .lv-tag{padding:5px 12px;border-radius:999px;background:rgba(96,165,250,.14);border:1px solid rgba(96,165,250,.4);color:#93c5fd;font-size:12px;font-weight:800}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .mini-btn{font-size:11px;padding:5px 9px;border-radius:8px;border:1px solid var(--line-strong);background:rgba(96,165,250,.1);color:#93c5fd;cursor:pointer}
+  .item{width:100%;display:flex;justify-content:space-between;padding:7px 8px;margin-bottom:5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--soft);font-size:11px;cursor:pointer}
+  .item:disabled{opacity:.4;cursor:not-allowed}
+  .item b{color:#60a5fa}
+  .banner{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 22px;border-radius:12px;background:rgba(4,12,20,.92);border:1px solid var(--line-strong);font-size:18px;font-weight:900;color:#93c5fd;opacity:0;transition:opacity .2s;white-space:nowrap;text-align:center}
+  .banner.show{opacity:1}
+  .tip-line{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.8}
 </style>
 </head>
 <body>
@@ -19,24 +32,36 @@ canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>表情寻宝 <span>Emoji Hunt</span></h1><p>在一堆表情里快速找出指定目标，眼力与速度的双重考验。</p></div>
+  <div class="ghead"><h1>表情侦探社 <span>Emoji Detective · 十二案卷</span></h1><p>读通缉令、辨相似伪装、抢时间破案。12 桩案卷逐级升级，攒声望晋升侦探，最终识破千面大盗。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>连击</span><b id="extra">--</b></div>
-    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+    <div class="score-box"><span>洞察连击</span><b id="combo">x1</b></div>
+    <div class="score-box"><span>洞察力</span><b id="insight">0</b></div>
+    <div class="score-box"><span>声望</span><b id="rep">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">0</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="800" height="480"></canvas>
-
-    <div class="overlay" id="overlay">
-      <div class="big">🔍</div>
-      <h2 id="ovTitle">表情寻宝</h2>
-      <p id="ovText">在一堆表情里快速找出指定目标，眼力与速度的双重考验。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+  <div class="toolbar"><span class="lv-tag" id="rankTag">🕵 见习侦探 · 第 1 案</span></div>
+  <div class="stage panel">
+    <div class="eh-wrap">
+      <div style="position:relative"><canvas id="cv" width="800" height="480"></canvas><div class="banner" id="banner"></div></div>
+      <div class="side">
+        <div class="side-card" id="itemList"><h4>🔎 侦探道具（消耗洞察力）</h4>
+          <button class="item" id="itm-0" data-itm="0"><span>🔍 放大镜 <b>25</b></span><small>高亮目标</small></button>
+          <button class="item" id="itm-1" data-itm="1"><span>⏸ 时间冻结 <b>35</b></span><small>暂停 5 秒</small></button>
+          <button class="item" id="itm-2" data-itm="2"><span>💡 直觉 <b>50</b></span><small>锁定一个目标</small></button>
+        </div>
+        <div class="side-card"><h4>🕵 侦探等级</h4><div class="tip-line" style="margin-top:0">声望 0 见习 → 300 正式 → 800 名探 → 1600 神探。等级越高，初始洞察力与道具上限越高。</div></div>
+        <div class="side-card"><h4>📁 案卷</h4><div class="tip-line" style="margin-top:0">单目标 → 多目标计数 → 排他伪装 → 千面大盗。随着案卷推进，证物墙从 8×5 扩到 9×6，干扰越来越像。</div></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">鼠标/触屏点中目标表情即可得分。</p>
+    <div class="overlay" id="overlay">
+      <div class="big">🕵</div><h2 id="ovTitle">表情侦探社</h2>
+      <p id="ovText">看顶部通缉令的<b>目标表情</b>，在证物墙里点出它。后期要一次找出全部同类、或<b>当心相似伪装只点真身</b>。点错扣时间断连击，连续找对拉高洞察倍率；攒洞察力用放大镜/冻结/直觉。攒声望晋升侦探，侦破 12 案，最终揪出会不断变换伪装的千面大盗。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始办案</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">重查本案</button><span class="mini-btn">🎯 12 案卷 · 第 12 案 BOSS</span></div>
+  <p class="tip-line">操作：鼠标/触屏点证物格；<kbd>1</kbd> 放大镜 <kbd>2</kbd> 冻结 <kbd>3</kbd> 直觉。通过关卡后自动解锁下一案，星级与声望永久保存。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
