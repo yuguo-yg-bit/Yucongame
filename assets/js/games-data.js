@@ -42,15 +42,15 @@
 
     /* ===== 新增 2 款大游戏 ===== */
     { id: 'supermarket-sim', name: '超市经营', en: 'Supermarket Sim', desc: '开货架、勤补货、定价格、雇收银，30 天把社区小铺做成人气连锁超市。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🛒', path: 'games/supermarket-sim/index.html', big: true },
-    { id: 'airport-sim', name: '机场大亨', en: 'Airport Tycoon', desc: '修跑道、建登机口、挑航班接单，30 天把小型机场经营成四通八达的空港枢纽。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🛫', path: 'games/airport-sim/index.html', big: true },
+    { id: 'airport-sim', name: '机场大亨 3D', en: 'Airport Tycoon 3D', desc: '第二视角俯视走动经营立体空港：采购航油航材、走到工位完成地勤→安检→登机→客运产业链，研发货运与贵宾航线，12 天做成国际航空枢纽，终局接下包机大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🛫', path: 'games/airport-sim/index.html', big: true },
 
     /* ===== 自动新增 2 款大游戏 ===== */
-    { id: 'school-sim', name: '校园经营大师', en: 'School Tycoon', desc: '建教室、聘名师、定学费，12 个学期把一所乡村小学办成远近闻名的名校。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏫', path: 'games/school-sim/index.html', big: true },
-    { id: 'cafe-sim', name: '咖啡馆物语', en: 'Café Story', desc: '摆设备、研新品、定价格，30 天把街角小店经营成人气咖啡馆。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '☕', path: 'games/cafe-sim/index.html', big: true },
+    { id: 'school-sim', name: '校园经营大师 3D', en: 'School Tycoon 3D', desc: '第二视角俯视走动经营立体校园：采购教材粉笔、走到工位完成招生→授课→实验→校友产业链，研发升学体系与常青藤计划，12 学期把乡村小学办成百年名校。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🏫', path: 'games/school-sim/index.html', big: true },
+    { id: 'cafe-sim', name: '咖啡馆物语 3D', en: 'Café Story 3D', desc: '第二视角俯视走动经营立体咖啡馆：采购咖啡豆鲜奶、走到设备完成磨豆→萃取→打奶→出杯匠心流程，研发甜品秘方，12 天把街角小店做成城市咖啡标杆。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '☕', path: 'games/cafe-sim/index.html', big: true },
 
     /* ===== 自动新增 2 款大游戏 ===== */
-    { id: 'hotel-sim', name: '酒店大亨', en: 'Hotel Tycoon', desc: '建客房、配设施、定房价，30 天把小旅馆经营成五星级酒店。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏨', path: 'games/hotel-sim/index.html', big: true },
-    { id: 'theme-park-sim', name: '游乐园大亨', en: 'Theme Park Tycoon', desc: '建游乐设施、售门票、勤维修，30 天把荒地做成欢乐乐园。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🎡', path: 'games/theme-park-sim/index.html', big: true },
+    { id: 'hotel-sim', name: '酒店大亨 3D', en: 'Hotel Tycoon 3D', desc: '第二视角俯视走动经营立体酒店：采购布草食材、走到工位完成客房清洁→接待→结算服务链，研发餐饮会议康养SPA，12 天把小旅馆做成五星地标，终局通过评星大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🏨', path: 'games/hotel-sim/index.html', big: true },
+    { id: 'theme-park-sim', name: '游乐园大亨 3D', en: 'Theme Park Tycoon 3D', desc: '第二视角俯视走动经营立体游乐园：采购零件电力、走到工位完成检修→售票→游乐→门票产业链，研发餐饮文创与摩天轮地标，12 天把荒地做成欢乐帝国，终局黄金周大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🎡', path: 'games/theme-park-sim/index.html', big: true },
 
     /* ===== 自动新增 10 款小游戏 ===== */
     { id: 'space-shooter', name: '星际射击', en: 'Space Shooter', desc: '驾驶战机穿梭星海，击落来袭敌舰，守住最后防线。', tags: ['射击', '街机', '手速'], cat: '经典', icon: '🚀', path: 'games/space-shooter/index.html' },
