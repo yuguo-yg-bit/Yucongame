@@ -1411,6 +1411,31 @@
     { id: "quantum-lab-3d", name: "量子实验室", en: "Quantum Lab", desc: "第二视角走进立体量子实验室，主角自由走动收集量子晶核与金币，躲开游荡的实验机甲。", tags: ["3D","立体","第二视角","收集","走动"], cat: "经典", icon: "⚛️", path: "games/quantum-lab-3d/index.html" },
     { id: "logging-camp-tycoon-3d", name: "伐木林场大亨 3D", en: "Logging Camp Tycoon 3D", desc: "第二视角亲手经营立体伐木林场：采伐原木、锯木制材、烘干成板、打造家具，出售木板与家具，12 天把小林场做成家居集团。", tags: ["经营","模拟","大游戏","第二视角","3D"], cat: "经营", icon: "🪵", path: "games/logging-camp-tycoon-3d/index.html", big: true },
     { id: "dairy-ranch-tycoon-3d", name: "奶牛牧场大亨 3D", en: "Dairy Ranch Tycoon 3D", desc: "第二视角亲手经营立体奶牛牧场：种植牧草、饲养奶牛、收集原奶、发酵酸奶、压制奶酪与黄油，12 天把小牧场做成乳业集团。", tags: ["经营","模拟","大游戏","第二视角","3D"], cat: "经营", icon: "🐄", path: "games/dairy-ranch-tycoon-3d/index.html", big: true },
+
+    /* ===== 本次自动新增：20 款立体 3D 小游戏 + 2 款立体经营大游戏（第二批） ===== */
+    { id: "moonlit-terrace-3d", name: "月色露台", en: "Moonlit Terrace", desc: "第一视角漫步立体月色露台，主角自由走动收集银辉月华与金币，躲开游荡的暗影蝠。", tags: ["3D","立体","第一视角","收集","走动"], cat: "休闲", icon: "🌙", path: "games/moonlit-terrace-3d/index.html" },
+    { id: "cloud-tea-house-3d", name: "云端茶楼", en: "Cloud Tea House", desc: "第二视角漫游立体云端茶楼，主角自由走动收集清香茶盏与金币，躲开游荡的送茶机。", tags: ["3D","立体","第二视角","收集","走动"], cat: "休闲", icon: "🍵", path: "games/cloud-tea-house-3d/index.html" },
+    { id: "lantern-fish-3d", name: "灯鱼溪涧", en: "Lantern Fish Stream", desc: "第一视角沿立体溪涧漫游，主角自由走动收集幽蓝灯鱼与金币，躲开游荡的发光水母。", tags: ["3D","立体","第一视角","收集","走动"], cat: "休闲", icon: "🐟", path: "games/lantern-fish-3d/index.html" },
+    { id: "amber-farmland-3d", name: "琥珀农田", en: "Amber Farmland", desc: "第二视角漫步立体琥珀农田，主角自由走动收集金黄麦穗与金币，躲开游荡的农机机甲。", tags: ["3D","立体","第二视角","收集","走动"], cat: "经典", icon: "🌾", path: "games/amber-farmland-3d/index.html" },
+    { id: "sunflower-terrace-3d", name: "向日葵梯田", en: "Sunflower Terrace", desc: "第一视角攀登立体向日葵梯田，主角自由走动收集灿烂花盘与金币，躲开游荡的浮空飞碟。", tags: ["3D","立体","第一视角","收集","走动"], cat: "休闲", icon: "🌻", path: "games/sunflower-terrace-3d/index.html" },
+    { id: "wind-chime-court-3d", name: "风铃庭院", en: "Wind Chime Court", desc: "第二视角漫步立体风铃庭院，主角自由走动收集清脆风铃与金币，躲开游荡的机关蝠。", tags: ["3D","立体","第二视角","收集","走动"], cat: "休闲", icon: "🎐", path: "games/wind-chime-court-3d/index.html" },
+    { id: "glass-greenhouse-3d", name: "玻璃温室", en: "Glass Greenhouse", desc: "第一视角潜行立体玻璃温室，主角自由走动收集晶莹绿晶与金币，躲开游荡的浇水水母。", tags: ["3D","立体","第一视角","收集","走动"], cat: "休闲", icon: "🌱", path: "games/glass-greenhouse-3d/index.html" },
+    { id: "honeycomb-cave-3d", name: "蜂巢洞窟", en: "Honeycomb Cave", desc: "第二视角探索立体蜂巢洞窟，主角自由走动收集金色蜂巢与金币，躲开游荡的洞穴蝠。", tags: ["3D","立体","第二视角","收集","走动"], cat: "经典", icon: "🍯", path: "games/honeycomb-cave-3d/index.html" },
+    { id: "ink-wash-valley-3d", name: "水墨山谷", en: "Ink Wash Valley", desc: "第一视角穿行立体水墨山谷，主角自由走动收集留白石韵与金币，躲开游荡的墨影飞碟。", tags: ["3D","立体","第一视角","收集","走动"], cat: "经典", icon: "🖌️", path: "games/ink-wash-valley-3d/index.html" },
+    { id: "steam-port-3d", name: "蒸汽港湾", en: "Steam Port", desc: "第二视角穿行立体蒸汽港湾，主角自由走动收集古铜齿轮与金币，躲开游荡的搬运机甲。", tags: ["3D","立体","第二视角","收集","走动"], cat: "经典", icon: "⚓", path: "games/steam-port-3d/index.html" },
+    { id: "mushroom-glade-3d", name: "蘑菇林间", en: "Mushroom Glade", desc: "第一视角走进立体蘑菇林间，主角自由走动收集绯红菌盖与金币，躲开游荡的孢子水母。", tags: ["3D","立体","第一视角","收集","走动"], cat: "休闲", icon: "🍄", path: "games/mushroom-glade-3d/index.html" },
+    { id: "desert-well-3d", name: "沙漠古井", en: "Desert Well", desc: "第二视角跋涉立体沙漠古井，主角自由走动收集湛蓝水钻与金币，躲开游荡的沙暴飞碟。", tags: ["3D","立体","第二视角","收集","走动"], cat: "经典", icon: "🏜️", path: "games/desert-well-3d/index.html" },
+    { id: "snow-lantern-alley-3d", name: "雪灯巷", en: "Snow Lantern Alley", desc: "第一视角漫步立体雪灯巷，主角自由走动收集冰蓝灯盏与金币，躲开游荡的雪原企鹅。", tags: ["3D","立体","第一视角","收集","走动"], cat: "休闲", icon: "❄️", path: "games/snow-lantern-alley-3d/index.html" },
+    { id: "lotus-courtyard-3d", name: "荷香庭院", en: "Lotus Courtyard", desc: "第二视角漫游立体荷香庭院，主角自由走动收集粉玉莲心与金币，躲开游荡的荷塘水母。", tags: ["3D","立体","第二视角","收集","走动"], cat: "休闲", icon: "🪷", path: "games/lotus-courtyard-3d/index.html" },
+    { id: "clockwork-alley-3d", name: "发条巷", en: "Clockwork Alley", desc: "第一视角探查立体发条巷，主角自由走动收集古铜发条与金币，躲开游荡的齿轮机甲。", tags: ["3D","立体","第一视角","收集","走动"], cat: "益智", icon: "⚙️", path: "games/clockwork-alley-3d/index.html" },
+    { id: "coral-shore-3d", name: "珊瑚海岸", en: "Coral Shore", desc: "第二视角穿行立体珊瑚海岸，主角自由走动收集绯粉珊瑚与金币，躲开游荡的浅海水母。", tags: ["3D","立体","第二视角","收集","走动"], cat: "休闲", icon: "🪸", path: "games/coral-shore-3d/index.html" },
+    { id: "bamboo-stream-3d", name: "竹溪", en: "Bamboo Stream", desc: "第一视角漂流立体竹溪，主角自由走动收集翠玉竹节与金币，躲开游荡的溪谷鱼群。", tags: ["3D","立体","第一视角","收集","走动"], cat: "休闲", icon: "🎋", path: "games/bamboo-stream-3d/index.html" },
+    { id: "lava-cavern-3d", name: "熔岩洞窟", en: "Lava Cavern", desc: "第二视角探索立体熔岩洞窟，主角自由走动收集炽橙火晶与金币，躲开游荡的岩浆蝠。", tags: ["3D","立体","第二视角","收集","走动"], cat: "经典", icon: "🌋", path: "games/lava-cavern-3d/index.html" },
+    { id: "candy-atelier-3d", name: "糖果工坊", en: "Candy Atelier", desc: "第一视角走进立体糖果工坊，主角自由走动收集缤纷糖球与金币，躲开游荡的甜点机甲。", tags: ["3D","立体","第一视角","收集","走动"], cat: "休闲", icon: "🍬", path: "games/candy-atelier-3d/index.html" },
+    { id: "mooncake-lane-3d", name: "月饼巷", en: "Mooncake Lane", desc: "第二视角漫步立体月饼巷，主角自由走动收集金黄月饼与金币，躲开游荡的夜巡机甲。", tags: ["3D","立体","第二视角","收集","走动"], cat: "休闲", icon: "🥮", path: "games/mooncake-lane-3d/index.html" },
+    { id: "cement-plant-tycoon-3d", name: "水泥厂大亨 3D", en: "Cement Plant Tycoon 3D", desc: "第二视角亲手经营立体水泥厂：开采石灰石、破碎生料、回转窑煅烧成熟料、粉磨装袋，出售散装与袋装水泥，12 天把小厂做成建材集团。", tags: ["经营","模拟","大游戏","第二视角","3D"], cat: "经营", icon: "🏗️", path: "games/cement-plant-tycoon-3d/index.html", big: true },
+    { id: "sugar-refinery-tycoon-3d", name: "制糖厂大亨 3D", en: "Sugar Refinery Tycoon 3D", desc: "第二视角亲手经营立体制糖厂：种植甘蔗、压榨取汁、蒸发浓缩、结晶成糖、熬制糖果，出售白砂糖与糖果，12 天把小作坊做成甜蜜帝国。", tags: ["经营","模拟","大游戏","第二视角","3D"], cat: "经营", icon: "🍬", path: "games/sugar-refinery-tycoon-3d/index.html", big: true },
+
   ];
 
   global.YG_GAMES = G;

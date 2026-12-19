@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<title>水泥厂大亨 3D · 玉国游戏</title>
+<link rel="stylesheet" href="../../assets/css/game.css">
+<style>
+canvas { display:block; width:100%; height:auto; margin:0 auto; background:#3a3a34; border-radius:12px; }
+.canvas-wrap { position:relative; }
+#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.78); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
+.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
+.act:active { background:rgba(163,230,53,.28); }
+.play-wrap { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr); gap:14px; align-items:start; }
+@media(max-width:900px){ .play-wrap{ grid-template-columns:1fr; } }
+.side-panel { max-height:78vh; overflow:auto; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 返回游戏大厅</a>
+    <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
+    <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
+  </div>
+  <div class="ghead"><h1>水泥厂大亨 3D <span>Cement Plant Tycoon 3D</span></h1><p>第二视角亲手经营立体水泥厂：开采石灰石、破碎生料、回转窑煅烧成熟料、粉磨装袋，出售散装与袋装水泥，12 天把小厂做成建材集团。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>进度</span><b id="extra">第1/12天</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="play-wrap">
+    <div class="stage panel"><div class="canvas-wrap">
+      <canvas id="cv" width="900" height="560"></canvas>
+      <div id="hudline">走进立体场景，用键盘或屏幕摇杆控制主角</div>
+      <div class="dpads">
+        <button class="dpad" id="mLeft">◀</button>
+        <button class="dpad" id="mFwd">▲</button>
+        <button class="dpad" id="mRight">▶</button>
+        <button class="dpad" id="mBack">▼</button>
+      </div>
+      <div class="ctrl">
+        <button class="act" id="mAct">E 加工/交互</button>
+        <button class="act" id="newBtn">开始 / 重玩</button>
+      </div>
+      <div class="overlay" id="overlay">
+        <div class="big">🏗️</div>
+        <h2 id="ovTitle">水泥厂大亨 3D</h2>
+        <p id="ovText">你是水泥厂厂长。摄像机随你在第二视角立体厂区移动，走到各工位按 E 逐步作业：采石→破碎→煅烧→粉磨→装袋，再到右侧面板采购燃料、出售水泥、升级设备、研发工艺、雇请工人。水泥价格每天波动，每天达成营收配额，12 天做成建材集团！</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开始经营</button></div>
+      </div>
+    </div></div>
+    <div class="panel side-panel" id="panel"></div>
+  </div>
+  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 在立体场景走动，靠近工位按 <kbd>E</kbd>/空格 加工；拖动鼠标转向、<kbd>Q</kbd><kbd>R</kbd> 旋转视角；<kbd>N</kbd> 结束当天。右侧面板采购、出货、升级、研发与雇佣。手机用屏幕摇杆与交互键。</p>
+</div>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/secure.js"></script>
+<script src="../../assets/js/account.js"></script>
+<script src="../../assets/js/userbar.js"></script>
+<script src="../../assets/js/m3d.js"></script>
+<script src="../../assets/js/tycoon3d.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
