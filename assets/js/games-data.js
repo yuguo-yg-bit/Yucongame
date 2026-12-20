@@ -1582,6 +1582,30 @@
     { id: "zephyr-cliff-3d", name: "和风崖", en: "Zephyr Cliff", desc: "第一视角攀登立体和风崖，主角自由走动收集风铃晶与金币，躲开游荡的崖上飞碟。", tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: "休闲", icon: "🍃", path: "games/zephyr-cliff-3d/index.html" },
     { id: "wedding-tycoon-3d", name: "婚礼策划大亨 3D", en: "Wedding Planner Tycoon 3D", desc: "第二视角亲手经营立体婚礼策划帝国：花艺设计、现场布置、司仪主持、摄影记录、婚宴承办、纪念礼盒，12 天把小工作室做成全城婚礼地标。", tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: "经营", icon: "💒", path: "games/wedding-tycoon-3d/index.html", big: true },
     { id: "post-office-tycoon-3d", name: "邮政总局大亨 3D", en: "Post Office Tycoon 3D", desc: "第二视角亲手经营立体邮政总局：收件揽收、自动分拣、干线运输、末端派送、签收结算、集邮增值，12 天把小邮局做成全国物流枢纽。", tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: "经营", icon: "📮", path: "games/post-office-tycoon-3d/index.html", big: true },
+
+    /* ===== 本次自动新增：20 款立体 3D 小游戏 + 2 款立体经营大游戏（第九批） ===== */
+    { id: "azure-falls-3d", name: "蔚蓝瀑布", en: "Azure Falls", desc: "第一视角漫步立体蔚蓝瀑布，主角自由走动收集蔚蓝水珠与金币，躲开游荡的幽蓝水母。", tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: "休闲", icon: "🌊", path: "games/azure-falls-3d/index.html" },
+    { id: "basalt-mesa-3d", name: "玄武岩台地", en: "Basalt Mesa", desc: "第二视角跋涉立体玄武岩台地，主角自由走动收集黑曜晶与金币，躲开游荡的巡逻机甲。", tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: "经典", icon: "🪨", path: "games/basalt-mesa-3d/index.html" },
+    { id: "cherry-spring-3d", name: "樱泉", en: "Cherry Spring", desc: "第一视角探访立体樱泉，主角自由走动收集樱蜜晶与金币，躲开游荡的夜蝠。", tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: "休闲", icon: "🌸", path: "games/cherry-spring-3d/index.html" },
+    { id: "dawn-ridge-3d", name: "曙光岭", en: "Dawn Ridge", desc: "第二视角攀登立体曙光岭，主角自由走动收集日轮币与金币，躲开游荡的巡空飞碟。", tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: "经典", icon: "🌅", path: "games/dawn-ridge-3d/index.html" },
+    { id: "eclipse-woods-3d", name: "蚀月林", en: "Eclipse Woods", desc: "第一视角穿行立体蚀月林，主角自由走动收集月华晶与金币，躲开游荡的蚀月蝠。", tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: "休闲", icon: "🌑", path: "games/eclipse-woods-3d/index.html" },
+    { id: "glacier-bloom-3d", name: "冰川花原", en: "Glacier Bloom", desc: "第二视角漫步立体冰川花原，主角自由走动收集冰晶花与金币，躲开游荡的冰原企鹅。", tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: "休闲", icon: "❄️", path: "games/glacier-bloom-3d/index.html" },
+    { id: "haze-isle-3d", name: "薄雾岛", en: "Haze Isle", desc: "第一视角探访立体薄雾岛，主角自由走动收集雾珠与金币，躲开游荡的迷雾水母。", tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: "经典", icon: "🌫️", path: "games/haze-isle-3d/index.html" },
+    { id: "iron-wood-3d", name: "铁木林", en: "Iron Wood", desc: "第二视角穿行立体铁木林，主角自由走动收集铁木果与金币，躲开游荡的伐木机甲。", tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: "经典", icon: "🌲", path: "games/iron-wood-3d/index.html" },
+    { id: "jade-torrent-3d", name: "玉激流", en: "Jade Torrent", desc: "第一视角徜徉立体玉激流，主角自由走动收集碧玉与金币，躲开游荡的激流游鱼。", tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: "休闲", icon: "💧", path: "games/jade-torrent-3d/index.html" },
+    { id: "kestrel-peak-3d", name: "游隼峰", en: "Kestrel Peak", desc: "第二视角攀登立体游隼峰，主角自由走动收集隼羽石与金币，躲开游荡的峭壁飞碟。", tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: "经典", icon: "🦅", path: "games/kestrel-peak-3d/index.html" },
+    { id: "luminous-dale-3d", name: "流萤谷", en: "Luminous Dale", desc: "第一视角漫步立体流萤谷，主角自由走动收集萤光晶与金币，躲开游荡的幽谷蝠。", tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: "休闲", icon: "✨", path: "games/luminous-dale-3d/index.html" },
+    { id: "mist-canyon-3d", name: "迷雾峡谷", en: "Mist Canyon", desc: "第二视角跋涉立体迷雾峡谷，主角自由走动收集雾晶与金币，躲开游荡的峡谷机甲。", tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: "经典", icon: "🏜️", path: "games/mist-canyon-3d/index.html" },
+    { id: "nightbloom-3d", name: "夜华原", en: "Nightbloom", desc: "第一视角徜徉立体夜华原，主角自由走动收集夜华蜜与金币，躲开游荡的夜华水母。", tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: "休闲", icon: "🌺", path: "games/nightbloom-3d/index.html" },
+    { id: "obsidian-spire-3d", name: "黑曜尖塔", en: "Obsidian Spire", desc: "第二视角探访立体黑曜尖塔，主角自由走动收集黑曜晶与金币，躲开游荡的守卫机甲。", tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: "经典", icon: "🗼", path: "games/obsidian-spire-3d/index.html" },
+    { id: "pearl-falls-3d", name: "珍珠瀑布", en: "Pearl Falls", desc: "第一视角漫步立体珍珠瀑布，主角自由走动收集珍珠与金币，躲开游荡的跃瀑游鱼。", tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: "休闲", icon: "💎", path: "games/pearl-falls-3d/index.html" },
+    { id: "quartz-dale-3d", name: "石英谷", en: "Quartz Dale", desc: "第二视角跋涉立体石英谷，主角自由走动收集石英晶与金币，躲开游荡的石英企鹅。", tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: "经典", icon: "⛰️", path: "games/quartz-dale-3d/index.html" },
+    { id: "rime-woods-3d", name: "雾凇林", en: "Rime Woods", desc: "第一视角穿行立体雾凇林，主角自由走动收集雾凇晶与金币，躲开游荡的雪林企鹅。", tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: "休闲", icon: "🌨️", path: "games/rime-woods-3d/index.html" },
+    { id: "solar-dunes-3d", name: "日耀沙丘", en: "Solar Dunes", desc: "第二视角跋涉立体日耀沙丘，主角自由走动收集日耀石与金币，躲开游荡的沙海飞碟。", tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: "经典", icon: "🏜️", path: "games/solar-dunes-3d/index.html" },
+    { id: "thunder-glen-3d", name: "雷鸣谷", en: "Thunder Glen", desc: "第一视角穿行立体雷鸣谷，主角自由走动收集雷鸣晶与金币，躲开游荡的雷谷机甲。", tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: "经典", icon: "⚡", path: "games/thunder-glen-3d/index.html" },
+    { id: "velvet-dale-3d", name: "天鹅绒谷", en: "Velvet Dale", desc: "第二视角徜徉立体天鹅绒谷，主角自由走动收集绒光珠与金币，躲开游荡的绒谷水母。", tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: "休闲", icon: "🍄", path: "games/velvet-dale-3d/index.html" },
+    { id: "art-gallery-tycoon-3d", name: "艺术画廊大亨 3D", en: "Art Gallery Tycoon 3D", desc: "第二视角亲手经营立体艺术画廊：画布采购、素描装裱、策展布展、拍卖成交、文创出版，12 天把社区画室做成城市艺术地标。", tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: "经营", icon: "🖼️", path: "games/art-gallery-tycoon-3d/index.html", big: true },
+    { id: "dance-studio-tycoon-3d", name: "舞蹈工作室大亨 3D", en: "Dance Studio Tycoon 3D", desc: "第二视角亲手经营立体舞蹈工作室：招生宣传、基础训练、进阶编舞、舞台演出、录播课程、赛事夺冠，12 天把社区教室做成城市舞蹈名校。", tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: "经营", icon: "💃", path: "games/dance-studio-tycoon-3d/index.html", big: true },
   ];
 
   global.YG_GAMES = G;
