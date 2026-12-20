@@ -3,18 +3,19 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>外卖骑手大亨 · 玉国游戏</title>
+<title>外卖骑手大亨 3D · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
-.acts { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
-.act { padding:9px 15px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
+canvas { display:block; width:100%; height:auto; margin:0 auto; background:#2a1f2e; border-radius:12px; }
+.canvas-wrap { position:relative; }
+#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,25,.78); color:#93c5fd; font-size:12px; text-align:center; line-height:1.5; }
+.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
 .act:active { background:rgba(163,230,53,.28); }
-.act.on { background:rgba(163,230,53,.3); border-color:var(--lime); color:#eafff2; }
-.opts { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
-.opt { padding:7px 13px; border-radius:9px; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--text); font-size:12px; font-weight:600; touch-action:manipulation; }
-.opt.sel { background:rgba(163,230,53,.28); border-color:var(--lime); }
-
+.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:#93c5fd; font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1425; }
+.play-wrap { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr); gap:14px; align-items:start; }
+@media(max-width:900px){ .play-wrap{ grid-template-columns:1fr; } }
+.side-panel { max-height:78vh; overflow:auto; }
 </style>
 </head>
 <body>
@@ -24,38 +25,44 @@ canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>外卖骑手大亨 <span>Delivery Rider Tycoon</span></h1><p>第一视角跨上电动车：接单、取餐、导航送达、充电续航，30 天把兼职跑成全城金牌骑手。</p></div>
+  <div class="ghead"><h1>外卖骑手大亨 3D <span>Delivery Rider Tycoon 3D</span></h1><p>第二视角俯视走动经营立体配送站：采购食材餐盒电池，走到工位按 E 完成接单→出餐→团单→企业订餐配送链，研发智能路由与冷链，12 天把小站点做成城市配送龙头，终局接下企业大单。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span id="exLabel">资金</span><b id="extra">¥1800</b></div>
+    <div class="score-box"><span>经营进度</span><b id="extra">0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="800" height="480"></canvas>
-    <div class="dpads">
-      <button class="dpad" id="mLeft">◀</button>
-      <button class="dpad" id="mFwd">▲</button>
-      <button class="dpad" id="mRight">▶</button>
-      <button class="dpad" id="mBack">▼</button>
-    </div>
-    <div class="acts">
-      <button class="act" id="mAct">E 交互</button>
-      <button class="act" id="mDay">N 结束当天</button>
-    </div>
-    <div class="overlay" id="overlay">
-      <div class="big">🛵</div>
-      <h2 id="ovTitle">外卖骑手大亨</h2>
-      <p id="ovText">你就是外卖骑手，第一视角站在街头。到餐厅站点接单取餐，骑到对应的东街/南巷/西城顾客处交付收款；订单有耐心条，超时口碑下降；现金不足时可到充电站买续航时间。每天结束按口碑与送达数结算，30 天后看你的最终成绩。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
-    </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>S</kbd> 前进后退 · <kbd>A</kbd><kbd>D</kbd> 转向 · <kbd>E</kbd>/空格 交互 · <kbd>N</kbd> 结束当天 · 手机用屏幕方向键与交互按钮。</p>
+  <div class="play-wrap">
+    <div class="stage panel"><div class="canvas-wrap">
+      <canvas id="cv" width="900" height="560"></canvas>
+      <div id="hudline">走进立体场景，用键盘或屏幕摇杆控制主角</div>
+      <div class="cross">＋</div>
+      <div class="dpads">
+        <button class="dpad" id="mLeft">◀</button>
+        <button class="dpad" id="mFwd">▲</button>
+        <button class="dpad" id="mRight">▶</button>
+        <button class="dpad" id="mBack">▼</button>
+      </div>
+      <div class="ctrl">
+        <button class="act" id="mAct">E 加工/交互</button>
+        <button class="act" id="newBtn">开始 / 重玩</button>
+      </div>
+      <div class="overlay" id="overlay">
+        <div class="big">🛵</div>
+        <h2 id="ovTitle">外卖骑手大亨 3D</h2>
+        <p id="ovText">你经营着社区外卖配送站。低价采购食材、肉类、餐盒与电池，走到接单台/出餐口按 E，把待送订单一步步变成送达、团单与企业订餐收入，价高时结算。研发智能路由、团单系统与冷链解锁高毛利业务、企业餐饮协议解锁企业订餐部，升级设备、雇骑手，躲开巡逻交警避免餐损，12 天达成配额，终局有大型企业订餐大单！</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开始经营</button></div>
+      </div>
+    </div></div>
+    <div class="panel" id="panel"></div>
+  </div>
+  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走动，靠近工位按 <kbd>E</kbd>/空格 加工；鼠标拖动画面转向、<kbd>Q</kbd><kbd>R</kbd> 旋转视角；<kbd>N</kbd> 结束当天。右侧面板采购原料、出售收入、升级工位、研发与雇员工。手机用屏幕摇杆与交互键。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>
 <script src="../../assets/js/userbar.js"></script>
+<script src="../../assets/js/m3d.js"></script>
+<script src="../../assets/js/tycoon3d.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

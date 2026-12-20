@@ -73,8 +73,8 @@
     { id: 'cinema-sim', name: '电影院大亨', en: 'Cinema Tycoon', desc: '建影厅、挑好片、定票价、卖爆米花，30 天把小影院做成城市地标。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🎬', path: 'games/cinema-sim/index.html', big: true },
 
     /* ===== 自动新增 2 款大游戏 ===== */
-    { id: 'gym-sim', name: '健身俱乐部大亨', en: 'Gym Tycoon', desc: '建器械、开课程、聘教练、定会费，30 天把小健身房做成城市运动地标。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏋️', path: 'games/gym-sim/index.html', big: true },
-    { id: 'auto-repair-sim', name: '汽车修理厂大亨', en: 'Auto Repair Tycoon', desc: '扩工位、招技师、备配件、定价格，30 天把路边小铺做成全城信赖的修车名店。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🔧', path: 'games/auto-repair-sim/index.html', big: true },
+    { id: 'gym-sim', name: '健身俱乐部大亨 3D', en: 'Gym Tycoon 3D', desc: '第二视角俯视走动经营立体健身房：采购器械补剂，走到工位按 E 完成器械→团课→私教→年度黑卡服务链，研发私教认证与高端会员，12 天把社区健身房做成城市标杆，终局接下联赛赞助大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🏋️', path: 'games/gym-sim/index.html', big: true },
+    { id: 'auto-repair-sim', name: '汽车修理厂大亨 3D', en: 'Auto Repair Tycoon 3D', desc: '第二视角俯视走动经营立体汽修厂：采购汽配机油车漆轮胎，走到工位按 E 完成检测→机修→钣喷→性能改装产业链，研发烤漆房与 4S 授权，12 天把街边铺做成区域名厂，终局接下车队整包大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🔧', path: 'games/auto-repair-sim/index.html', big: true },
 
     /* ===== 自动新增 2 款大游戏 ===== */
     { id: 'museum-sim', name: '博物馆大亨', en: 'Museum Tycoon', desc: '建展厅、征藏品、办特展、定票价，30 天把小陈列室做成城市文化地标。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏛️', path: 'games/museum-sim/index.html', big: true },
@@ -126,7 +126,7 @@
 
     /* ===== 自动新增 2 款大游戏 ===== */
     { id: 'bubble-tea-sim', name: '奶茶店大亨', en: 'Bubble Tea Tycoon', desc: '照单调茶底、加配料、定甜度，一杯杯做出口碑，30 天把街边小店开成人气茶饮品牌。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🧋', path: 'games/bubble-tea-sim/index.html', big: true },
-    { id: 'library-sim', name: '图书馆大亨', en: 'Library Tycoon', desc: '看读者热点备书、控馆藏损耗、升座位与环境，30 天把社区阅览室办成人气图书馆。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '📚', path: 'games/library-sim/index.html', big: true },
+    { id: 'library-sim', name: '图书馆大亨 3D', en: 'Library Tycoon 3D', desc: '第二视角俯视走动经营立体图书馆：采购图书咖啡，走到工位按 E 完成采编→借阅→自习→读书沙龙文化链，研发数字编目与城市书房品牌，12 天把旧图书馆做成文化地标，终局接下书房共建大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '📚', path: 'games/library-sim/index.html', big: true },
 
     /* ===== 自动新增 20 款小游戏 ===== */
     { id: 'pacman', name: '吃豆人', en: 'Pac Man', desc: '在迷宫里吃光豆子，避开幽灵，吃下能量豆即可反杀。', tags: ['迷宫', '街机', '经典'], cat: '经典', icon: '🟡', path: 'games/pacman/index.html' },
@@ -175,7 +175,7 @@
     { id: 'lunar-lander', name: '登月着陆', en: 'Lunar Lander', desc: '控制推力与姿态，让登月舱稳稳落在平台中央。速度太快可是会摔个粉碎的。', tags: ['物理', '着陆', '街机'], cat: '经典', icon: '🌕', path: 'games/lunar-lander/index.html' },
     { id: 'yahtzee', name: '快艇骰子', en: 'Yahtzee', desc: '五颗骰子、三次机会，凑出顺子、葫芦或五同，在十三轮里拿下最高总分。', tags: ['骰子', '策略', '数字'], cat: '数字', icon: '🎲', path: 'games/yahtzee/index.html' },
     { id: 'crossword-mini', name: '迷你填字', en: 'Mini Crossword', desc: '四个英文单词交织在 5×5 的方格里，看着提示把字母一个个填进去。', tags: ['填字', '单词', '益智'], cat: '益智', icon: '📝', path: 'games/crossword-mini/index.html' },
-    { id: 'pharmacy-sim', name: '药店大亨', en: 'Pharmacy Tycoon', desc: '备药、定价、聘药师、看行情。30 天把社区小药铺经营成街坊信赖的健康驿站。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '💊', path: 'games/pharmacy-sim/index.html', big: true },
+    { id: 'pharmacy-sim', name: '药店大亨 3D', en: 'Pharmacy Tycoon 3D', desc: '第二视角俯视走动经营立体药房：看行情采购草药辅料胶囊壳，走到工位按 E 完成调剂→压片→保健品→特药产业链，研发 GMP 与慢病中心，12 天把社区小药铺做成区域连锁药房，终局接下独家代理大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '💊', path: 'games/pharmacy-sim/index.html', big: true },
     { id: 'post-office-sim', name: '邮局大亨', en: 'Post Office Tycoon', desc: '驿路风云：员工体力与工时、五条航线与动态运价、天气台风急件冷链、剧情事件抉择，30天经营成群岛枢纽。', tags: ['经营', '模拟', '大游戏', '调度'], cat: '经营', icon: '📮', path: 'games/post-office-sim/index.html', big: true },
 
     /* ===== 自动新增 20 款小游戏 + 2 款第一/第二视角经营大游戏 ===== */
@@ -265,7 +265,7 @@
     { id: 'freecell', name: '空当接龙', en: 'FreeCell', desc: '经典空当接龙：红黑交替、点数递减叠放，把 52 张牌全部送回底座即通关。', tags: ['纸牌', '经典', '策略'], cat: '经典', icon: '🃏', path: 'games/freecell/index.html' },
     { id: 'mahjong-solitaire', name: '麻将连连看', en: 'Mahjong Solitaire', desc: '找出相同牌面的麻将配对消除，五关递进，90 秒限时。', tags: ['消除', '配对', '观察'], cat: '消除', icon: '🀄', path: 'games/mahjong-solitaire/index.html' },
     { id: 'emoji-quiz', name: '表情猜谜', en: 'Emoji Quiz', desc: '看表情组合猜词语，12 道题连对越多分越高。', tags: ['猜谜', '趣味', '文字'], cat: '休闲', icon: '🤔', path: 'games/emoji-quiz/index.html' },
-    { id: 'delivery-rider-sim', name: '外卖骑手大亨', en: 'Delivery Rider Tycoon', desc: '第一视角跨上电动车：接单、取餐、导航送达、充电续航，30 天把兼职跑成全城金牌骑手。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🛵', path: 'games/delivery-rider-sim/index.html', big: true },
+    { id: 'delivery-rider-sim', name: '外卖骑手大亨 3D', en: 'Delivery Rider Tycoon 3D', desc: '第二视角俯视走动经营立体配送站：采购食材餐盒电池，走到工位按 E 完成接单→出餐→团单→企业订餐配送链，研发智能路由与冷链，12 天把小站点做成城市配送龙头，终局接下企业大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🛵', path: 'games/delivery-rider-sim/index.html', big: true },
     { id: 'phone-repair-sim', name: '手机维修铺大亨', en: 'Phone Repair Tycoon', desc: '第二视角走进维修铺：接待、检测、取配件、维修、收银，30 天把路边小铺做成全城信赖的维修名店。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '📱', path: 'games/phone-repair-sim/index.html', big: true },
     /* ===== 本次自动新增 20 款小游戏 + 2 款第一/第二视角经营大游戏 ===== */
     { id: 'flood-fill', name: '染色扩散', en: 'Flood Fill', desc: '从左上角出发挑选颜色向外扩张，用有限的步数把整张棋盘染成同一种颜色。', tags: ['填色', '策略', '益智'], cat: '益智', icon: '🟦', path: 'games/flood-fill/index.html' },

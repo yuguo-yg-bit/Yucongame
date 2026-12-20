@@ -1,112 +1,67 @@
 (function () {
   'use strict';
-  var ID = 'pharmacy-sim';
-  var $ = function (id) { return document.getElementById(id); };
-  var score = 0, running = false, raf = 0, timer = 0, bestAtStart = 0;
-  function hud() {
-    $('score').textContent = score;
-    if (score > 0) YG.best(ID, score);
-    $('best').textContent = YG.best(ID) || '--';
-  }
-  function extra(v) { $('extra').textContent = v; }
-  function finish(msg) {
-    if (!running) return;
-    running = false; cancelAnimationFrame(raf); clearInterval(timer); clearTimeout(timer);
-    var isNew = score > bestAtStart;
-    $('ovTitle').textContent = isNew ? '🎉 新纪录！' : '游戏结束';
-    $('ovText').textContent = msg + '　得分 ' + score + (isNew ? '　刷新最佳！' : '');
-    $('ovAgain').textContent = '再玩一次';
-    $('overlay').classList.remove('hidden'); hud();
-  }
-  function begin() {
-    $('overlay').classList.add('hidden');
-    bestAtStart = YG.best(ID); score = 0; running = true; hud();
-  }
-
-  var MEDS = [
-    {n: '感冒药', c: 12, base: 26}, {n: '止痛药', c: 15, base: 32},
-    {n: '维生素', c: 8, base: 18}, {n: '抗生素', c: 22, base: 48}
-  ];
-  var EVENTS = [
-    {t: '平常的一天，客流稳定。', f: 1},
-    {t: '换季降温，感冒药大热！', f: 1.5},
-    {t: '周边写字楼体检，维生素走俏。', f: 1.3},
-    {t: '阴雨连绵，顾客稀稀拉拉。', f: .75},
-    {t: '社区义诊，口碑带来更多客流。', f: 1.25}
-  ];
-  var day = 1, cash = 5000, rep = 50, staff = 2, sel = 0, stocks = [20, 15, 25, 10], prices = [26, 32, 18, 48], ev = EVENTS[0];
-  function net() { var v = cash; for (var i = 0; i < 4; i++) v += stocks[i] * MEDS[i].c; return v; }
-  function paint() {
-    $('pDay').textContent = day; $('pCash').textContent = '¥' + cash;
-    $('pRep').textContent = rep; $('pStaff').textContent = staff;
-    var box = $('pMeds'); box.innerHTML = '';
-    MEDS.forEach(function (m, i) {
-      var d = document.createElement('div');
-      d.className = 'med' + (i === sel ? ' sel' : '');
-      d.innerHTML = '<div class="nm">' + (i + 1) + '. ' + m.n + '<small>进价 ¥' + m.c + '</small></div>' +
-        '<div>库存 ' + stocks[i] + '</div>' +
-        '<div>售价 ¥' + prices[i] + '</div>' +
-        '<div>毛利 ¥' + (prices[i] - m.c) + '</div>';
-      d.setAttribute('data-i', i); box.appendChild(d);
-    });
-    $('pNews').textContent = ev.t;
-  }
-  function buy() {
-    if (!running || cash < MEDS[sel].c * 10) { YG.bad(); return; }
-    cash -= MEDS[sel].c * 10; stocks[sel] += 10; YG.good(); hud(); paint();
-  }
-  function price(d) { prices[sel] = Math.max(MEDS[sel].c, prices[sel] + d); paint(); }
-  function hire() {
-    if (!running || cash < 600) { YG.bad(); return; }
-    cash -= 600; staff++; YG.good(); hud(); paint();
-  }
-  function next() {
-    if (!running) return;
-    var revenue = 0, served = 0, want = 0;
-    for (var i = 0; i < 4; i++) {
-      var ratio = prices[i] / MEDS[i].base;
-      var demand = Math.round((6 + i * 2 + rep / 12) * ev.f * (ratio > 1.6 ? .35 : (ratio > 1.3 ? .7 : 1.15)));
-      var sold = Math.min(stocks[i], demand);
-      stocks[i] -= sold; revenue += sold * prices[i]; served += sold; want += demand;
-    }
-    var cost = staff * 120 + 100;
-    cash += revenue - cost;
-    rep += (want > 0 && served / want > .85) ? 2 : -2;
-    rep = Math.max(0, Math.min(100, rep));
-    YG.good();
-    if (day >= 30) {
-      score = Math.max(0, Math.round(net()));
-      hud(); finish('30 天经营结束，净资产 ¥' + score + '。'); return;
-    }
-    day++; ev = EVENTS[YG.randInt(EVENTS.length)]; paint(); hud();
-  }
-  function start() {
-    begin(); day = 1; cash = 5000; rep = 50; staff = 2; sel = 0;
-    stocks = [20, 15, 25, 10]; prices = [26, 32, 18, 48];
-    ev = EVENTS[0]; score = 0; hud(); paint();
-  }
-  $('pMeds').addEventListener('click', function (e) {
-    var d = e.target.closest('.med'); if (d) { sel = Number(d.getAttribute('data-i')); paint(); }
+  /* 药店大亨 3D —— 草药/辅料/胶囊壳 → 药粉 → 成品药 → 保健品 → 特药产业链 + 区域连锁终局大单 */
+  new Tycoon3D({
+    id: 'pharmacy-sim', title: '药店大亨 3D', seed: 3121,
+    world: { mode: 'third', ground: '#123028', playerColor: '#fbbf24', size: 20, start: [0, 16], camDist: 6.4, fogStart: 32, fogEnd: 92 },
+    sim: { days: 12, dayLength: 68, cash: 2600, rent: 180, rep: 50 },
+    res: [
+      { key: 'herb', name: '草药', ico: '🌿', base: 8 },
+      { key: 'excip', name: '药用辅料', ico: '⚗️', base: 6 },
+      { key: 'caps', name: '胶囊壳', ico: '💊', base: 5 },
+      { key: 'powder', name: '药粉', ico: '🧪', base: 0, buy: false },
+      { key: 'med', name: '成品药', ico: '💊', base: 26, sell: true },
+      { key: 'health', name: '保健品', ico: '🍊', base: 40, sell: true },
+      { key: 'special', name: '特药', ico: '💎', base: 68, sell: true }
+    ],
+    startInv: { herb: 10, excip: 8, caps: 8 },
+    stations: [
+      { key: 'mix', name: '调剂台', model: 'counter', x: -8, z: -7, color: '#34d399', s: 1.2, in: { herb: 2, excip: 1 }, out: { powder: 2 }, cd: 2.0, equip: 'mix', score: 6 },
+      { key: 'press', name: '压片机', model: 'machine', x: -3, z: -10, color: '#38bdf8', s: 1.2, in: { powder: 2, caps: 1 }, out: { med: 2 }, cd: 2.2, equip: 'press', score: 8 },
+      { key: 'health', name: '保健品线', model: 'oven', x: 3, z: -10, color: '#fb923c', s: 1.2, in: { powder: 2, herb: 1 }, out: { health: 2 }, cd: 2.4, equip: 'health', score: 10, reqResearch: 'nutrition' },
+      { key: 'special', name: '特药配制间', model: 'building', x: 8, z: -7, color: '#a78bfa', s: 1.4, in: { med: 2, health: 1 }, out: { special: 2 }, cd: 2.8, equip: 'special', score: 14, reqResearch: 'chronic' }
+    ],
+    equipList: [
+      { key: 'mix', name: '调剂台', ico: '⚖️', cost: 120, max: 4 },
+      { key: 'press', name: '压片机', ico: '⚙️', cost: 150, max: 4 },
+      { key: 'health', name: '保健品线', ico: '🍊', cost: 190, max: 4 },
+      { key: 'special', name: '特药配制间', ico: '💎', cost: 300, max: 4 }
+    ],
+    equipGain: 0.35,
+    researchList: [
+      { key: 'gmp', name: '药品 GMP 认证', ico: '📋', cost: 420, desc: '各工序产量 +12%', yield: 0.12 },
+      { key: 'nutrition', name: '营养品线', ico: '🍊', cost: 600, desc: '保健品售价 ×1.25', price: { health: 1.25 }, req: 'gmp' },
+      { key: 'chronic', name: '慢病管理中心', ico: '🩺', cost: 840, desc: '特药售价 ×1.3', price: { special: 1.3 }, req: 'nutrition' },
+      { key: 'chain', name: '区域连锁药房', ico: '🏥', cost: 1080, desc: '产量大幅提升', yield: 0.2, req: 'chronic' }
+    ],
+    quota: { base: 220, grow: 56, bonus: 90, boss: 460 },
+    maxWorkers: 3, hireCost: 250, workerWage: 45,
+    spoilRes: 'special', hazards: 2, hazardColor: '#b91c1c',
+    decorCount: 16, decorModels: ['shelf', 'table', 'chair', 'lamp'], decorColors: ['#1f7a43', '#94a3b8', '#f4c95d', '#fbbf24'],
+    bonusModel: 'gem', bonusRes: 'herb',
+    phases: [
+      { p: 1, day: 1, name: '社区小药铺' },
+      { p: 2, day: 4, name: '规范药房', research: 'gmp', desc: 'GMP 认证通过' },
+      { p: 3, day: 8, name: '健康驿站', research: 'nutrition', desc: '营养品线投产' },
+      { p: 4, day: 11, name: '区域连锁药房', research: 'chain', desc: '连锁品牌挂牌' }
+    ],
+    events: [
+      { text: '换季降温，成品药价格 +40%', priceMul: { med: 1.4 } },
+      { text: '体检季，保健品走俏', priceMul: { health: 1.35 } },
+      { text: '医保补贴到账 +¥160', cash: 160 },
+      { text: '药品抽检，疲劳 +20', fatigue: 20 },
+      { text: '原料涨价，成品药价格走低', priceMul: { med: 0.9 } },
+      { text: '社区义诊，口碑带来客流 +¥120', cash: 120 }
+    ],
+    achievements: [
+      { key: 'first', name: '开张大吉', ico: '🌿', desc: '累计产出 12 件', test: function (s) { return s.totalProduced >= 12; } },
+      { key: 'seller', name: '销售能手', ico: '🏆', desc: '累计售出 20 单', test: function (s) { return s.totalSold >= 20; } },
+      { key: 'rich', name: '日营收破700', ico: '💰', desc: '单日营收 ≥700', test: function (s) { return s.maxDayRev >= 700; } },
+      { key: 'tech', name: '研发全开', ico: '🔬', desc: '完成全部 4 项研发', test: function (s) { return Object.keys(s.research).length >= 4; } },
+      { key: 'staff', name: '员工满员', ico: '👷', desc: '雇佣 3 名员工', test: function (s) { return s.workers >= 3; } },
+      { key: 'fame', name: '口碑大师', ico: '⭐', desc: '口碑达到 90', test: function (s, g) { return g.rep >= 90; } },
+      { key: 'chain', name: '连锁药房', ico: '🏥', desc: '进入阶段 4', test: function (s) { return s.phase >= 4; } },
+      { key: 'boss', name: '区域代理', ico: '👑', desc: '第 12 天达成终局配额', test: function (s) { return s.day >= 12 && s.today.rev >= s.quota; } }
+    ]
   });
-  $('pBuy').addEventListener('click', buy);
-  $('pUp').addEventListener('click', function () { price(2); });
-  $('pDown').addEventListener('click', function () { price(-2); });
-  $('pHire').addEventListener('click', hire);
-  $('pNext').addEventListener('click', next);
-  window.addEventListener('keydown', function (e) {
-    if (!running) return;
-    var k = parseInt(e.key, 10);
-    if (k >= 1 && k <= 4) { sel = k - 1; paint(); }
-    else if (e.key === '[') price(-2);
-    else if (e.key === ']') price(2);
-    else if (e.key.toLowerCase() === 'b') buy();
-    else if (e.key.toLowerCase() === 'h') hire();
-    else if (e.key.toLowerCase() === 'n') next();
-    else return;
-    e.preventDefault();
-  });
-
-  $('newBtn').addEventListener('click', function () { YG.click(); start(); });
-  $('ovAgain').addEventListener('click', function () { YG.click(); start(); });
-  hud();
 })();

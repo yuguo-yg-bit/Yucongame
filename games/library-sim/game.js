@@ -1,230 +1,68 @@
 (function () {
   'use strict';
-  var ID = 'library-sim';
-  var $ = function (id) { return document.getElementById(id); };
-  var MAXDAY = 30;
-
-  var BOOKS = [
-    { n: '文学', icon: '📖', price: 18, fee: 8,  base: 1.0 },
-    { n: '科普', icon: '🔬', price: 24, fee: 11, base: 0.9 },
-    { n: '童书', icon: '🧸', price: 16, fee: 7,  base: 1.1 },
-    { n: '教辅', icon: '📐', price: 28, fee: 13, base: 0.8 }
-  ];
-  var UPS = [
-    { k: 'seat', icon: '🪑', n: '增设座位', key: 'H', base: 400, tip: '客流 +3/级' },
-    { k: 'env',  icon: '🌿', n: '改善环境', key: 'F', base: 380, tip: '会员费↑ 损耗↓' },
-    { k: 'act',  icon: '🎪', n: '举办活动', key: 'G', base: 340, tip: '客流 +2/级' },
-    { k: 'dig',  icon: '💻', n: '数字借阅', key: 'U', base: 420, tip: '借阅费 +15%/级' }
-  ];
-
-  var coins, day, rep, lent, members;
-  var stock, borrowed, pending, factors, sel;
-  var seatLv, envLv, actLv, digLv;
-  var started = false, over = false;
-
-  function lvOf(k) { return k === 'seat' ? seatLv : k === 'env' ? envLv : k === 'act' ? actLv : digLv; }
-  function upCost(u) { return u.base * (lvOf(u.k) + 1); }
-  function buyCost() {
-    var c = 0; for (var i = 0; i < 4; i++) c += pending[i] * BOOKS[i].price; return c;
-  }
-  function upkeep() { return 100 + seatLv * 60 + envLv * 55 + actLv * 50 + digLv * 70; }
-
-  function hud() {
-    $('coins').textContent = '¥' + Math.round(coins);
-    $('day').textContent = day + '/' + MAXDAY;
-    $('lent').textContent = lent;
-    $('rep').textContent = Math.round(rep);
-    $('best').textContent = YG.best(ID) || '0';
-  }
-  function renderHot() {
-    if (!started) {
-      $('hotText').textContent = '开始营业后公布热点，按需求备书更容易借出。';
-      return;
-    }
-    var hot = factors.indexOf(2.2), cold = factors.indexOf(0.5);
-    $('hotText').innerHTML = '🔥 热门：<b>' + BOOKS[hot].icon + ' ' + BOOKS[hot].n + ' ×2.2</b>' +
-      ' ｜ <span class="cold">❄ 冷门：' + BOOKS[cold].icon + ' ' + BOOKS[cold].n + ' ×0.5</span>' +
-      ' ｜ 今日会员 <b>' + members + '</b> 人';
-  }
-  function renderStock() {
-    $('stockGrid').innerHTML = '';
-    for (var i = 0; i < 4; i++) {
-      (function (idx) {
-        var b = BOOKS[idx];
-        var card = document.createElement('div');
-        card.className = 'stock-card' + (idx === sel ? ' sel' : '');
-        var f = factors[idx];
-        var demand = f === 2.2 ? '🔥热门' : f === 0.5 ? '❄冷门' : '常规';
-        card.innerHTML = '<div class="ic">' + b.icon + '</div><div class="nm">' + b.n + '</div>' +
-          '<div class="meta">馆藏 <b>' + stock[idx] + '</b> · 借出中 ' + borrowed[idx] +
-          ' · 进价 ¥' + b.price + '<br>借阅 ¥' + Math.round(b.fee * (1 + digLv * 0.15)) + ' · ' + demand + '</div>';
-        var step = document.createElement('div'); step.className = 'stepper';
-        var minus = document.createElement('button'); minus.textContent = '−';
-        var num = document.createElement('b'); num.textContent = pending[idx];
-        var plus = document.createElement('button'); plus.textContent = '+';
-        minus.addEventListener('click', function (e) { e.stopPropagation(); adjust(idx, -1); });
-        plus.addEventListener('click', function (e) { e.stopPropagation(); adjust(idx, 1); });
-        card.addEventListener('click', function () { sel = idx; YG.click(); renderStock(); renderBuy(); });
-        step.appendChild(minus); step.appendChild(num); step.appendChild(plus);
-        card.appendChild(step);
-        $('stockGrid').appendChild(card);
-      })(i);
-    }
-  }
-  function renderBuy() {
-    $('selName').textContent = BOOKS[sel].n;
-    $('buyCost').textContent = buyCost();
-  }
-  function renderUpgrades() {
-    $('upBar').innerHTML = '';
-    for (var i = 0; i < UPS.length; i++) {
-      (function (u) {
-        var lv = lvOf(u.k), c = upCost(u);
-        var locked = lv >= 5 || coins < c;
-        var el = document.createElement('div');
-        el.className = 'up-btn' + (locked ? ' locked' : '');
-        el.textContent = u.icon + ' ' + u.n + ' Lv' + lv;
-        var s = document.createElement('small');
-        s.textContent = lv >= 5 ? '已满级' : ('¥' + c + ' · ' + u.key + ' · ' + u.tip);
-        el.appendChild(s);
-        el.addEventListener('click', function () { upgrade(u); });
-        $('upBar').appendChild(el);
-      })(UPS[i]);
-    }
-  }
-  function renderStatus() {
-    $('status').innerHTML = '会员 <b>' + members + '</b> 人 · 座位Lv<b>' + seatLv + '</b> · 环境Lv<b>' + envLv +
-      '</b> · 活动Lv<b>' + actLv + '</b> · 数字Lv<b>' + digLv + '</b> · 日运营 <b>¥' + upkeep() +
-      '</b> · 累计借出 <b>' + lent + '</b> 册';
-  }
-  function refresh() { hud(); renderHot(); renderStock(); renderBuy(); renderUpgrades(); renderStatus(); }
-  function log(html) { var el = $('simLog'); el.innerHTML = '<div>' + html + '</div>' + el.innerHTML; }
-
-  function genDay() {
-    var hot = YG.randInt(4), cold = (hot + 1 + YG.randInt(3)) % 4;
-    factors = [1, 1, 1, 1]; factors[hot] = 2.2; factors[cold] = 0.5;
-  }
-  function reset() {
-    coins = 1200; day = 1; rep = 50; lent = 0; members = 20;
-    stock = [8, 8, 8, 8]; borrowed = [0, 0, 0, 0]; pending = [0, 0, 0, 0];
-    factors = [1, 1, 1, 1]; sel = 0;
-    seatLv = 0; envLv = 0; actLv = 0; digLv = 0;
-    over = false; started = false;
-    $('simLog').innerHTML = '';
-    $('startOverlay').classList.remove('hidden'); $('overlay').classList.add('hidden');
-    refresh();
-  }
-  function begin() {
-    started = true; over = false;
-    $('startOverlay').classList.add('hidden');
-    genDay();
-    log('图书馆开张！先看今日热点，选书进货，再结算一天。');
-    YG.good(); refresh();
-  }
-  function adjust(idx, d) {
-    if (!started || over) return;
-    pending[idx] = Math.max(0, Math.min(30, pending[idx] + d));
-    YG.click(); renderStock(); renderBuy();
-  }
-  function buy() {
-    if (!started || over) return;
-    var c = buyCost();
-    if (c <= 0) { log('还没有选择要采购的书。'); YG.click(); return; }
-    if (coins < c) { log('<span class="warn">资金不足，进货需要 ¥' + c + '。</span>'); YG.bad(); return; }
-    coins -= c;
-    var msg = [];
-    for (var i = 0; i < 4; i++) {
-      if (pending[i]) { stock[i] += pending[i]; msg.push(BOOKS[i].n + '+' + pending[i]); pending[i] = 0; }
-    }
-    log('进货 ' + msg.join('、') + '，花费 ¥' + c + '。');
-    YG.good(); refresh();
-  }
-  function upgrade(u) {
-    if (!started || over) return;
-    var lv = lvOf(u.k);
-    if (lv >= 5) return;
-    var c = upCost(u);
-    if (coins < c) { log('<span class="warn">资金不足，升级需要 ¥' + c + '。</span>'); YG.bad(); return; }
-    coins -= c;
-    if (u.k === 'seat') seatLv++;
-    else if (u.k === 'env') envLv++;
-    else if (u.k === 'act') actLv++;
-    else digLv++;
-    log(u.n + '升至 <b>Lv' + lvOf(u.k) + '</b>，花费 ¥' + c + '（' + u.tip + '）。');
-    YG.good(); refresh();
-  }
-  function settle() {
-    if (!started || over) return;
-    var lost = 0;
-    for (var i = 0; i < 4; i++) {
-      if (borrowed[i] > 0) {
-        var rate = Math.max(0.82, 0.96 - envLv * 0.02 - digLv * 0.01);
-        var back = Math.round(borrowed[i] * rate);
-        stock[i] += back; lost += borrowed[i] - back; borrowed[i] = 0;
-      }
-    }
-
-    var readers = Math.round((6 + rep * 0.14 + seatLv * 3 + actLv * 2 + envLv * 1.5) * (0.85 + Math.random() * 0.3));
-    var w = [], sw = 0;
-    for (var j = 0; j < 4; j++) { w[j] = BOOKS[j].base * factors[j]; sw += w[j]; }
-    var want = [], got = [], totalWant = 0, totalGot = 0, income = 0;
-    for (var k = 0; k < 4; k++) {
-      want[k] = Math.round(readers * w[k] / sw);
-      got[k] = Math.min(want[k], stock[k]);
-      stock[k] -= got[k]; borrowed[k] = got[k];
-      income += got[k] * Math.round(BOOKS[k].fee * (1 + digLv * 0.15));
-      totalWant += want[k]; totalGot += got[k];
-    }
-    lent += totalGot;
-    var fill = totalWant > 0 ? totalGot / totalWant : 1;
-    rep = Math.max(0, Math.min(100, rep + (fill - 0.7) * 12));
-    members = Math.max(0, Math.round(members + rep * 0.02 + totalGot * 0.05));
-    var mFee = Math.round(members * (2 + envLv * 0.8));
-    var cost = upkeep();
-    coins += income + mFee - cost;
-
-    log('第 ' + day + ' 天：读者 ' + readers + ' · 借出 <b>' + totalGot + '/' + totalWant + '</b> 册 · 满足率 ' +
-      Math.round(fill * 100) + '% · 借阅收入 ¥' + income + ' · 会员费 ¥' + mFee + ' · 运营 ¥' + cost +
-      (lost ? ' · 损耗 ' + lost + ' 册' : '') + '。');
-    if (fill > 0.85) YG.good(); else if (fill < 0.5) YG.bad(); else YG.click();
-
-    day++;
-    if (day > MAXDAY) { endGame(); return; }
-    genDay(); refresh();
-  }
-  function endGame() {
-    over = true;
-    var score = Math.max(100, Math.round(coins + rep * 8 + lent * 4 + members * 2 +
-      seatLv * 35 + envLv * 35 + actLv * 30 + digLv * 30));
-    var isNew = YG.best(ID, score);
-    hud();
-    $('ovTitle').textContent = '30 天图书馆结算';
-    $('ovText').textContent = '最终资金 ¥' + Math.round(coins) + ' · 累计借出 ' + lent + ' 册 · 会员 ' + members +
-      ' 人 · 口碑 ' + Math.round(rep) + ' · 座位Lv' + seatLv + ' · 环境Lv' + envLv +
-      ' · 总分 ' + score + (isNew ? ' 🎉 新纪录！' : '');
-    $('overlay').classList.remove('hidden');
-    if (isNew) YG.good();
-  }
-
-  $('startBtn').addEventListener('click', begin);
-  $('buyBtn').addEventListener('click', buy);
-  $('nextBtn').addEventListener('click', settle);
-  $('newBtn').addEventListener('click', reset);
-  $('ovAgain').addEventListener('click', reset);
-
-  window.addEventListener('keydown', function (e) {
-    if (e.ctrlKey || e.altKey || e.metaKey) return;
-    var k = e.key, lk = k.toLowerCase();
-    if (k >= '1' && k <= '4') { sel = Number(k) - 1; YG.click(); renderStock(); renderBuy(); return; }
-    if (k === 'ArrowLeft' || k === '-' || k === '_') { adjust(sel, -1); e.preventDefault(); return; }
-    if (k === 'ArrowRight' || k === '+' || k === '=') { adjust(sel, 1); e.preventDefault(); return; }
-    if (k === 'Enter') { buy(); e.preventDefault(); return; }
-    if (lk === 'n') { settle(); return; }
-    if (lk === 'h') { upgrade(UPS[0]); return; }
-    if (lk === 'f') { upgrade(UPS[1]); return; }
-    if (lk === 'g') { upgrade(UPS[2]); return; }
-    if (lk === 'u') { upgrade(UPS[3]); return; }
-    if (lk === 'r') { reset(); return; }
+  /* 图书馆大亨 3D —— 图书/书架/借书证/咖啡豆 → 编目图书 → 借阅/自习/沙龙 → 城市书房共建大单 */
+  new Tycoon3D({
+    id: 'library-sim', title: '图书馆大亨 3D', seed: 3521,
+    world: { mode: 'third', ground: '#2a2418', playerColor: '#f4c95d', size: 20, start: [0, 16], camDist: 6.4, fogStart: 32, fogEnd: 92 },
+    sim: { days: 12, dayLength: 68, cash: 2400, rent: 160, rep: 50 },
+    res: [
+      { key: 'book', name: '图书', ico: '📚', base: 9 },
+      { key: 'shelf', name: '书架', ico: '🗄️', base: 10 },
+      { key: 'card', name: '借书证', ico: '💳', base: 5 },
+      { key: 'coffee', name: '咖啡豆', ico: '☕', base: 8 },
+      { key: 'catalog', name: '编目图书', ico: '🏷️', base: 0, buy: false },
+      { key: 'borrow', name: '借阅收入', ico: '📖', base: 38, sell: true },
+      { key: 'study', name: '自习收入', ico: '🪑', base: 62, sell: true },
+      { key: 'salon', name: '沙龙收入', ico: '🎤', base: 95, sell: true }
+    ],
+    startInv: { book: 10, shelf: 8, card: 10, coffee: 6 },
+    stations: [
+      { key: 'edit', name: '采编室', model: 'counter', x: -8, z: -7, color: '#f4c95d', s: 1.2, in: { book: 2, card: 1 }, out: { catalog: 2 }, cd: 2.0, equip: 'edit', score: 6 },
+      { key: 'borrowdesk', name: '借阅台', model: 'cashier', x: -3, z: -10, color: '#38bdf8', s: 1.2, in: { catalog: 2, shelf: 1 }, out: { borrow: 2 }, cd: 2.2, equip: 'borrowdesk', score: 8 },
+      { key: 'studyarea', name: '自习区', model: 'table', x: 3, z: -10, color: '#34d399', s: 1.2, in: { catalog: 2, coffee: 1 }, out: { study: 2 }, cd: 2.4, equip: 'studyarea', score: 11, reqResearch: 'studyroom' },
+      { key: 'salon', name: '沙龙厅', model: 'building', x: 8, z: -7, color: '#a78bfa', s: 1.4, in: { borrow: 2, study: 1 }, out: { salon: 2 }, cd: 2.8, equip: 'salon', score: 15, reqResearch: 'brand' }
+    ],
+    equipList: [
+      { key: 'edit', name: '采编室', ico: '📚', cost: 110, max: 4 },
+      { key: 'borrowdesk', name: '借阅台', ico: '📖', cost: 145, max: 4 },
+      { key: 'studyarea', name: '自习区', ico: '🪑', cost: 190, max: 4 },
+      { key: 'salon', name: '沙龙厅', ico: '🎤', cost: 300, max: 4 }
+    ],
+    equipGain: 0.35,
+    researchList: [
+      { key: 'digit', name: '数字化编目', ico: '💻', cost: 430, desc: '各工序产量 +12%', yield: 0.12 },
+      { key: 'studyroom', name: '自习空间', ico: '🪑', cost: 600, desc: '自习收入售价 ×1.25', price: { study: 1.25 }, req: 'digit' },
+      { key: 'cafe', name: '咖啡角落', ico: '☕', cost: 600, desc: '借阅收入售价 ×1.2', price: { borrow: 1.2 }, req: 'digit' },
+      { key: 'brand', name: '城市书房品牌', ico: '🏛️', cost: 940, desc: '沙龙收入售价 ×1.3', price: { salon: 1.3 }, req: 'studyroom' }
+    ],
+    quota: { base: 200, grow: 52, bonus: 85, boss: 430 },
+    maxWorkers: 3, hireCost: 220, workerWage: 42,
+    spoilRes: 'salon', hazards: 2, hazardColor: '#a78bfa',
+    decorCount: 16, decorModels: ['shelf', 'table', 'chair', 'lamp'], decorColors: ['#f4c95d', '#94a3b8', '#64748b', '#34d399'],
+    bonusModel: 'gem', bonusRes: 'book',
+    phases: [
+      { p: 1, day: 1, name: '社区旧图书馆' },
+      { p: 2, day: 4, name: '数字图书馆', research: 'digit', desc: '数字编目上线' },
+      { p: 3, day: 8, name: '城市书房', research: 'studyroom', desc: '自习空间开放' },
+      { p: 4, day: 11, name: '文化地标', research: 'brand', desc: '书房品牌挂牌' }
+    ],
+    events: [
+      { text: '读书节，借阅收入 +40%', priceMul: { borrow: 1.4 } },
+      { text: '新书涨价，采编成本上浮', priceMul: { borrow: 0.9 } },
+      { text: '读者喧哗，疲劳 +20', fatigue: 20 },
+      { text: '文化补贴到账 +¥140', cash: 140 },
+      { text: '名家讲座，口碑带来客流 +¥120', cash: 120 },
+      { text: '考试季，自习收入走俏', priceMul: { study: 1.35 } }
+    ],
+    achievements: [
+      { key: 'first', name: '开张大吉', ico: '📚', desc: '累计产出 12 件', test: function (s) { return s.totalProduced >= 12; } },
+      { key: 'seller', name: '借阅能手', ico: '🏆', desc: '累计售出 20 单', test: function (s) { return s.totalSold >= 20; } },
+      { key: 'rich', name: '日营收破650', ico: '💰', desc: '单日营收 ≥650', test: function (s) { return s.maxDayRev >= 650; } },
+      { key: 'tech', name: '研发全开', ico: '🔬', desc: '完成全部 4 项研发', test: function (s) { return Object.keys(s.research).length >= 4; } },
+      { key: 'staff', name: '员工满员', ico: '👷', desc: '雇佣 3 名员工', test: function (s) { return s.workers >= 3; } },
+      { key: 'fame', name: '口碑大师', ico: '⭐', desc: '口碑达到 90', test: function (s, g) { return g.rep >= 90; } },
+      { key: 'brand', name: '文化地标', ico: '🏛️', desc: '进入阶段 4', test: function (s) { return s.phase >= 4; } },
+      { key: 'boss', name: '共建大单', ico: '👑', desc: '第 12 天达成终局配额', test: function (s) { return s.day >= 12 && s.today.rev >= s.quota; } }
+    ]
   });
-  reset();
 })();
