@@ -3,17 +3,45 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>垃圾分类 · 玉国游戏</title>
+<title>城市环卫大亨 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
   .stage.wide{width:100%;display:block}
-  #game{width:min(94vw,480px);aspect-ratio:480/600;touch-action:none;cursor:pointer}
-  .ctrl{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-  .ctrl button{min-width:54px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--soft);font-size:15px;font-weight:700;touch-action:manipulation}
-  .ctrl button:active{background:rgba(34,197,94,.28)}
-  .ctrl button.act{background:rgba(163,230,53,.16);border-color:var(--line-strong);color:var(--lime)}
-  .hint{margin-top:10px;text-align:center;color:var(--muted);font-size:12px;min-height:16px}
-  .overlay .big{font-size:44px}
+  .mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px}
+  .mini-btn:hover{background:rgba(34,197,94,.16)}
+  .lv-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .lv-tag{padding:5px 12px;border-radius:999px;background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.4);color:var(--lime);font-size:12px;font-weight:800}
+  .lv-tag.weather{background:rgba(125,211,252,.14);border-color:rgba(125,211,252,.5);color:#bae6fd}
+  .lv-tag.boss{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.5);color:#fca5a5}
+  .wave-info{flex:1;min-width:150px;font-size:12px;color:var(--muted)}
+  .wave-info b{color:var(--soft)}
+  .wave-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:5px;overflow:hidden}
+  .wave-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--lime));border-radius:99px;transition:width .2s}
+  .st-wrap{display:grid;grid-template-columns:1fr 250px;gap:14px}
+  @media(max-width:820px){.st-wrap{grid-template-columns:1fr}}
+  #game{width:min(94vw,480px);aspect-ratio:480/560;touch-action:none;cursor:pointer;border-radius:12px;display:block;margin:0 auto}
+  .side{display:flex;flex-direction:column;gap:9px}
+  .side-card{padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .side-card h4{margin:0 0 7px;font-size:12px;color:var(--soft)}
+  .line-row{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+  .line-row .nm{font-weight:800;min-width:52px}
+  .line-row .slots{color:var(--lime)}
+  .line-row button{font-size:10px;padding:3px 7px;margin-left:auto}
+  .mini-btn.sm{font-size:10px;padding:4px 8px}
+  .worker-line{font-size:10px;color:var(--muted);margin-bottom:6px;line-height:1.6}
+  .worker-line b{color:var(--soft)}
+  .legend{font-size:10px;color:var(--muted);line-height:1.85}
+  .legend b{color:var(--soft)}
+  .map{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+  .map-cell{aspect-ratio:1;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);display:grid;place-items:center;font-size:11px;color:var(--muted);cursor:pointer}
+  .map-cell.open{color:var(--lime);border-color:var(--line-strong);background:rgba(34,197,94,.1)}
+  .map-cell.done{background:rgba(163,230,53,.2);color:#eafff2;border-color:var(--lime)}
+  .map-cell.boss{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.4)}
+  .float{position:fixed;z-index:99;font-size:15px;font-weight:900;pointer-events:none;animation:floatUp .8s ease-out forwards;text-shadow:0 2px 8px #000}
+  @keyframes floatUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-42px);opacity:0}}
+  .banner{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 22px;border-radius:12px;background:rgba(4,20,12,.92);border:1px solid var(--line-strong);font-size:18px;font-weight:900;color:var(--lime);opacity:0;transition:opacity .2s;white-space:nowrap}
+  .banner.show{opacity:1}
+  .tip-line{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.8}
 </style>
 </head>
 <body>
@@ -23,20 +51,51 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>垃圾分类 <span>Trash Sort</span></h1><p>把落下的垃圾投进正确的垃圾桶，环保又有趣。</p></div>
+  <div class="ghead"><h1>城市环卫大亨 <span>Sanitation Tycoon</span></h1><p>垃圾进站、分类处理、卖出再生资源，升级处理线、招募分拣员，12 个经营日把小站点做成城市环保标杆。</p></div>
   <div class="scores">
-    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>总资产</span><b id="score">0</b></div>
     <div class="score-box"><span>连对</span><b id="extra">0</b></div>
-    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+    <div class="score-box"><span>声望</span><b id="rep">10</b></div>
+    <div class="score-box"><span>金币</span><b id="coins">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">0</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap"><canvas id="game" width="480" height="600"></canvas>
-    <div class="overlay hidden" id="overlay"><div class="big">♻️</div><h2 id="ovTitle">垃圾分类</h2><p id="ovText">垃圾会从上落下，点击对应的垃圾桶收下它。投错会扣分，连对有加成。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div></div></div></div>
-  <div class="ctrl hidden" id="ctrl">
-    <button data-key="ArrowLeft">←</button><button data-key="ArrowUp">↑</button><button data-key="ArrowDown">↓</button><button data-key="ArrowRight">→</button><button class="act" data-key="a">确定</button>
+  <div class="stage panel wide" id="stage">
+    <div class="lv-bar">
+      <span class="lv-tag" id="lvTag">第 1 日 · 开站</span>
+      <span class="lv-tag weather" id="weatherTag">☀️ 晴天</span>
+      <div class="wave-info"><span id="waveText">已处理 0/40 · 目标 40 件</span><div class="wave-bar"><i id="waveBar"></i></div></div>
+      <span class="mini-btn" id="timeTag">60s</span>
+    </div>
+    <div class="st-wrap">
+      <div style="position:relative">
+        <canvas id="game" width="480" height="560"></canvas>
+        <div class="banner" id="banner"></div>
+        <div class="overlay" id="overlay"><div class="big">♻️</div><h2 id="ovTitle">城市环卫站</h2><p id="ovText">把落下的垃圾投进对应处理线：可回收/厨余/有害/其他。垃圾进线后经过加工自动产出金币。槽位有限，升级处理线、招募分拣员，撑过 12 个经营日。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始营业</button></div></div>
+      </div>
+      <div class="side">
+        <div class="side-card"><h4>🏭 处理线（点升级）</h4>
+          <div class="line-row"><span class="nm" style="color:#60a5fa">♻️可回收</span><span class="slots" id="slots0">0/2</span><button class="gbtn mini-btn sm" data-up="0">¥<span id="cost0">60</span></button></div>
+          <div class="line-row"><span class="nm" style="color:#a3e635">🍂厨余</span><span class="slots" id="slots1">0/2</span><button class="gbtn mini-btn sm" data-up="1">¥<span id="cost1">60</span></button></div>
+          <div class="line-row"><span class="nm" style="color:#f87171">☣️有害</span><span class="slots" id="slots2">0/2</span><button class="gbtn mini-btn sm" data-up="2">¥<span id="cost2">60</span></button></div>
+          <div class="line-row"><span class="nm" style="color:#9ca3af">🗑️其他</span><span class="slots" id="slots3">0/2</span><button class="gbtn mini-btn sm" data-up="3">¥<span id="cost3">60</span></button></div>
+          <div style="font-size:9px;color:var(--muted);margin-top:4px">升级 = 缩短加工周期 + 扩容 1 槽</div>
+        </div>
+        <div class="side-card"><h4>👷 分拣员</h4>
+          <div class="worker-line">在岗 <b id="workers">0</b>/3 · 疲劳 <b id="fatigue">0</b>%<br>自动投料，工资 ¥<span id="wage">30</span>/人/日</div>
+          <div class="line-row"><button class="gbtn mini-btn sm" data-worker="hire">雇佣 ¥<span id="hireCost">100</span></button><button class="gbtn mini-btn sm" data-worker="rest">休息</button></div>
+        </div>
+        <div class="side-card"><h4>📖 投放指南</h4>
+          <div class="legend"><b>♻️ 可回收</b> +18 · 短周期<br><b>🍂 厨余</b> +10 · 中周期<br><b>☣️ 有害</b> +25 · 长周期（误投罚重）<br><b>🗑️ 其他</b> +6 · 量大<br>误投 -15金币、声望 -1；漏投声望 -1</div>
+        </div>
+        <div class="side-card"><h4>🗓️ 经营日</h4><div class="map" id="map"></div></div>
+      </div>
+    </div>
   </div>
-  <div class="hint" id="hint">点击对应的垃圾桶</div>
-  <div class="row" style="margin-top:10px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘：数字键 1-4 / 点击。手机可直接点按画面按钮。</p>
+  <div class="row" style="margin-top:14px">
+    <button class="gbtn primary" id="newBtn">重新开始</button>
+    <span class="mini-btn">♻️ 12 日 · 天候扰动 · 第 12 日垃圾潮 BOSS</span>
+  </div>
+  <p class="tip-line">小提示：处理槽满了就投不进新料，优先升级高价值处理线。天候会改变垃圾构成——雨天其他垃圾暴增、节假日厨余暴增、检查日有害物罚加倍。分拣员能自动投料但会疲劳，记得让他休息。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
