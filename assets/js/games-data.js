@@ -1874,6 +1874,31 @@
     { id: "startrail-waste-3d", name: "星轨荒原", en: "Startrail Waste", desc: "第二视角驰骋立体星轨荒原，主角自由走动收集星轨环与金币，点亮荒原信标定住飞碟，躲开游荡的星海来客。", tags: ["3D", "立体", "第二视角", "收集", "走动", "连击"], cat: "经典", icon: "✨", path: "games/startrail-waste-3d/index.html" },
     { id: "oceanarium-tycoon-3d", name: "海洋馆经营大亨 3D", en: "Oceanarium Tycoon 3D", desc: "第二视角亲手经营立体海洋馆：海水净化、饵料配制、幼鱼繁育、主题展缸、剧场表演、售票与文创，12 天把社区水族角做成国家级海洋公园。", tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: "经营", icon: "🐠", path: "games/oceanarium-tycoon-3d/index.html", big: true },
     { id: "bakery-tycoon-3d", name: "烘焙工坊大亨 3D", en: "Bakery Tycoon 3D", desc: "第二视角亲手经营立体烘焙工坊：面粉采购、和面发酵、烤炉烘焙、裱花装饰、门店售卖、下午茶套餐，12 天把街角面包房做成全城甜点标杆。", tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: "经营", icon: "🥐", path: "games/bakery-tycoon-3d/index.html", big: true },
+
+
+    /* ===== 本次自动新增：20 款立体 3D 小游戏 + 2 款立体经营大游戏（第二十二批） ===== */
+    { id: "citrus-coast-3d", name: "柑橘海岸", en: "Citrus Coast", desc: "第一视角漫步立体柑橘海岸，主角自由走动收集柑橘与金币，连击加分、触发柑橘疾风冲刺加速，躲开游荡的海岸企鹅。", tags: ["第一视角", "3D", "立体", "收集", "走动", "连击"], cat: "经典", icon: "🍊", path: "games/citrus-coast-3d/index.html" },
+    { id: "amber-orchard-3d", name: "琥珀果园", en: "Amber Orchard", desc: "第二视角漫步立体琥珀果园，主角自由走动收集琥珀与金币，连击加分、激活琥珀光阵赢取双倍得分，躲开游荡的果园蝠。", tags: ["第二视角", "3D", "立体", "收集", "走动", "连击"], cat: "休闲", icon: "🍯", path: "games/amber-orchard-3d/index.html" },
+    { id: "lemon-grove-3d", name: "柠檬幽林", en: "Lemon Grove", desc: "第一视角漫步立体柠檬幽林，主角自由走动收集柠檬晶与金币，连击加分、点亮荧光信标定住敌人，躲开游荡的林间水母。", tags: ["第一视角", "3D", "立体", "收集", "走动", "连击"], cat: "休闲", icon: "🍋", path: "games/lemon-grove-3d/index.html" },
+    { id: "starry-meadow-3d", name: "星野草甸", en: "Starry Meadow", desc: "第二视角漫步立体星野草甸，主角自由走动收集星屑与金币，连击加分、激活星辉阵列赢取双倍得分，躲开游荡的星野飞碟。", tags: ["第二视角", "3D", "立体", "收集", "走动", "连击"], cat: "经典", icon: "⭐", path: "games/starry-meadow-3d/index.html" },
+    { id: "calcite-cavern-3d", name: "方解石溶洞", en: "Calcite Cavern", desc: "第一视角漫步立体方解石溶洞，主角自由走动收集方解石与金币，连击加分、点亮回声灯塔定住敌人，躲开游荡的洞穴蝠。", tags: ["第一视角", "3D", "立体", "收集", "走动", "连击"], cat: "经典", icon: "🕳️", path: "games/calcite-cavern-3d/index.html" },
+    { id: "malachite-hill-3d", name: "孔雀石丘", en: "Malachite Hill", desc: "第二视角漫步立体孔雀石丘，主角自由走动收集孔雀石与金币，连击加分、触发翠影疾行冲刺加速，躲开游荡的丘陵机甲。", tags: ["第二视角", "3D", "立体", "收集", "走动", "连击"], cat: "休闲", icon: "💚", path: "games/malachite-hill-3d/index.html" },
+    { id: "azurite-ridge-3d", name: "蓝铜矿脊", en: "Azurite Ridge", desc: "第一视角漫步立体蓝铜矿脊，主角自由走动收集蓝铜矿与金币，连击加分、点亮深蓝信标定住敌人，躲开游荡的山脊机甲。", tags: ["第一视角", "3D", "立体", "收集", "走动", "连击"], cat: "经典", icon: "🔵", path: "games/azurite-ridge-3d/index.html" },
+    { id: "moonstone-beach-3d", name: "月长石滩", en: "Moonstone Beach", desc: "第二视角漫步立体月长石滩，主角自由走动收集月长石与金币，连击加分、激活月光棱镜赢取双倍得分，躲开游荡的海滩水母。", tags: ["第二视角", "3D", "立体", "收集", "走动", "连击"], cat: "休闲", icon: "🌙", path: "games/moonstone-beach-3d/index.html" },
+    { id: "sunstone-plain-3d", name: "日长石荒原", en: "Sunstone Plain", desc: "第一视角漫步立体日长石荒原，主角自由走动收集日长石与金币，连击加分、触发烈日疾驰冲刺加速，躲开游荡的荒原飞碟。", tags: ["第一视角", "3D", "立体", "收集", "走动", "连击"], cat: "经典", icon: "🌞", path: "games/sunstone-plain-3d/index.html" },
+    { id: "chrysoprase-vale-3d", name: "绿玉髓谷", en: "Chrysoprase Vale", desc: "第二视角漫步立体绿玉髓谷，主角自由走动收集绿玉髓与金币，连击加分、点亮玉髓灯阵定住敌人，躲开游荡的幽谷蝠。", tags: ["第二视角", "3D", "立体", "收集", "走动", "连击"], cat: "休闲", icon: "🍏", path: "games/chrysoprase-vale-3d/index.html" },
+    { id: "rhodolite-grove-3d", name: "玫瑰榴石林", en: "Rhodolite Grove", desc: "第一视角漫步立体玫瑰榴石林，主角自由走动收集玫瑰榴石与金币，连击加分、激活玫瑰棱镜赢取双倍得分，躲开游荡的林间水母。", tags: ["第一视角", "3D", "立体", "收集", "走动", "连击"], cat: "休闲", icon: "🌹", path: "games/rhodolite-grove-3d/index.html" },
+    { id: "citrine-dunes-3d", name: "黄晶沙丘", en: "Citrine Dunes", desc: "第二视角漫步立体黄晶沙丘，主角自由走动收集黄晶与金币，连击加分、触发沙暴疾行冲刺加速，躲开游荡的沙丘飞碟。", tags: ["第二视角", "3D", "立体", "收集", "走动", "连击"], cat: "经典", icon: "🏜️", path: "games/citrine-dunes-3d/index.html" },
+    { id: "peridot-isle-3d", name: "橄榄石岛", en: "Peridot Isle", desc: "第一视角漫步立体橄榄石岛，主角自由走动收集橄榄石与金币，连击加分、点亮翠岛信标定住敌人，躲开游荡的海岛企鹅。", tags: ["第一视角", "3D", "立体", "收集", "走动", "连击"], cat: "休闲", icon: "🟢", path: "games/peridot-isle-3d/index.html" },
+    { id: "aquamarine-lagoon-3d", name: "海蓝宝潟湖", en: "Aquamarine Lagoon", desc: "第二视角漫步立体海蓝宝潟湖，主角自由走动收集海蓝宝与金币，连击加分、激活潮汐棱镜赢取双倍得分，躲开游荡的潟湖水母。", tags: ["第二视角", "3D", "立体", "收集", "走动", "连击"], cat: "休闲", icon: "🌊", path: "games/aquamarine-lagoon-3d/index.html" },
+    { id: "amethyst-dale-3d", name: "紫晶幽谷", en: "Amethyst Dale", desc: "第一视角漫步立体紫晶幽谷，主角自由走动收集紫晶与金币，连击加分、点亮紫晶灯塔定住敌人，躲开游荡的幽谷蝠。", tags: ["第一视角", "3D", "立体", "收集", "走动", "连击"], cat: "休闲", icon: "💜", path: "games/amethyst-dale-3d/index.html" },
+    { id: "ruby-terrace-3d", name: "红宝石台地", en: "Ruby Terrace", desc: "第二视角漫步立体红宝石台地，主角自由走动收集红宝石与金币，连击加分、触发绯红疾驰冲刺加速，躲开游荡的台地机甲。", tags: ["第二视角", "3D", "立体", "收集", "走动", "连击"], cat: "经典", icon: "❤️", path: "games/ruby-terrace-3d/index.html" },
+    { id: "sapphire-fjord-3d", name: "蓝宝石峡湾", en: "Sapphire Fjord", desc: "第一视角漫步立体蓝宝石峡湾，主角自由走动收集蓝宝石与金币，连击加分、点亮蓝晶信标定住敌人，躲开游荡的峡湾企鹅。", tags: ["第一视角", "3D", "立体", "收集", "走动", "连击"], cat: "经典", icon: "💎", path: "games/sapphire-fjord-3d/index.html" },
+    { id: "emerald-bay-3d", name: "祖母绿海湾", en: "Emerald Bay", desc: "第二视角漫步立体祖母绿海湾，主角自由走动收集祖母绿与金币，连击加分、激活翡翠棱镜赢取双倍得分，躲开游荡的海湾水母。", tags: ["第二视角", "3D", "立体", "收集", "走动", "连击"], cat: "休闲", icon: "🟩", path: "games/emerald-bay-3d/index.html" },
+    { id: "zircon-coast-3d", name: "锆石海岸", en: "Zircon Coast", desc: "第一视角漫步立体锆石海岸，主角自由走动收集锆石与金币，连击加分、触发锆光疾行冲刺加速，躲开游荡的海岸飞碟。", tags: ["第一视角", "3D", "立体", "收集", "走动", "连击"], cat: "经典", icon: "✨", path: "games/zircon-coast-3d/index.html" },
+    { id: "spinel-peak-3d", name: "尖晶石峰", en: "Spinel Peak", desc: "第二视角漫步立体尖晶石峰，主角自由走动收集尖晶石与金币，连击加分、点亮峰顶信标定住敌人，躲开游荡的山峰机甲。", tags: ["第二视角", "3D", "立体", "收集", "走动", "连击"], cat: "经典", icon: "🔺", path: "games/spinel-peak-3d/index.html" },
+    { id: "umbrella-factory-tycoon-3d", name: "雨伞制造大亨 3D", en: "Umbrella Factory Tycoon 3D", desc: "第二视角亲手经营立体雨伞工厂：伞布裁剪、骨架组装、伞面缝合、防水涂层、折叠工艺与礼品包装，12 天把街边伞摊做成高端伞业集团。", tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: "经营", icon: "☂️", path: "games/umbrella-factory-tycoon-3d/index.html", big: true },
+    { id: "gum-factory-tycoon-3d", name: "口香糖工厂大亨 3D", en: "Gum Factory Tycoon 3D", desc: "第二视角亲手经营立体口香糖工厂：软胶炼制、加糖搅拌、成型切块、包装出杯、薄荷与泡泡产线，12 天把街边小作坊做成糖果集团。", tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: "经营", icon: "🍬", path: "games/gum-factory-tycoon-3d/index.html", big: true }
   ];
 
   global.YG_GAMES = G;
