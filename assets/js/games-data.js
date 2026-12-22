@@ -1824,6 +1824,31 @@
     { id: "pet-adoption-tycoon-3d", name: "宠物领养中心大亨 3D", en: "Pet Adoption Center Tycoon 3D", desc: "第二视角亲手经营立体宠物领养中心：接收入院、体检驱虫、疫苗建档、行为训练、领养匹配、用品义卖，12 天把社区小救助站做成全城信赖的爱心领养地标。", tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: "经营", icon: "🐾", path: "games/pet-adoption-tycoon-3d/index.html", big: true },
     { id: "bike-share-tycoon-3d", name: "共享单车大亨 3D", en: "Bike Share Tycoon 3D", desc: "第二视角亲手经营立体共享单车运营站：单车采购、检修保养、站点调度、智能锁装配、骑行会员、城市联名卡，12 天把街角停车点做成全城绿色出行标杆。", tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: "经营", icon: "🚲", path: "games/bike-share-tycoon-3d/index.html", big: true },
 
+
+    /* ===== 本次自动新增：20 款立体 3D 小游戏 + 2 款立体经营大游戏（第二十批） ===== */
+    { id: "neon-skate-3d", name: "霓虹滑板场", en: "Neon Skate Park", desc: "第一视角穿梭立体霓虹滑板场，主角自由滑行收集霓虹环与金币，连击加分、点亮能量灯塔定敌，躲开游荡的巡逻机甲。", tags: ["3D", "立体", "第一视角", "收集", "走动", "连击"], cat: "经典", icon: "🛹", path: "games/neon-skate-3d/index.html" },
+    { id: "coral-reef-dive-3d", name: "珊瑚礁潜航", en: "Coral Reef Dive", desc: "第二视角潜行立体珊瑚礁，主角自由走动收集海星与金币，冲刺海流加速并延长潜水时间，躲开游荡的 reef 水母。", tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: "休闲", icon: "🪸", path: "games/coral-reef-dive-3d/index.html" },
+    { id: "festival-lantern-3d", name: "千灯夜游", en: "Lantern Night Walk", desc: "第一视角漫步立体千灯夜市，主角自由走动收集花灯与金币，点亮双倍灯阵赢取倍率加分，躲开游荡的夜市飞碟。", tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: "休闲", icon: "🏮", path: "games/festival-lantern-3d/index.html" },
+    { id: "snowmobile-run-3d", name: "雪原摩托", en: "Snowfield Run", desc: "第二视角驰骋立体雪原，主角自由走动收集冰晶与金币，连击加分、点亮极光信标定敌，躲开游荡的雪原企鹅。", tags: ["3D", "立体", "第二视角", "收集", "走动", "连击"], cat: "经典", icon: "🛷", path: "games/snowmobile-run-3d/index.html" },
+    { id: "candy-wonderland-3d", name: "糖果奇境", en: "Candy Wonderland", desc: "第一视角漫步立体糖果奇境，主角自由走动收集糖晶与金币，连击加分、点亮糖果灯塔定敌，躲开游荡的糖霜飞碟。", tags: ["3D", "立体", "第一视角", "收集", "走动", "连击"], cat: "休闲", icon: "🍬", path: "games/candy-wonderland-3d/index.html" },
+    { id: "steam-foundry-3d", name: "蒸汽铸造厂", en: "Steam Foundry", desc: "第二视角巡视立体蒸汽铸造厂，主角自由走动收集合金与金币，激活熔炉脉冲清除附近机甲，躲开游荡的铸造机械臂。", tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: "经典", icon: "⚙️", path: "games/steam-foundry-3d/index.html" },
+    { id: "buccaneer-cove-3d", name: "海盗夺宝湾", en: "Buccaneer Cove", desc: "第一视角探索立体海盗湾，主角自由走动收集宝箱与金币，冲刺浪涌加速并延长寻宝时间，躲开游荡的礁石游鱼。", tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: "经典", icon: "🏴‍☠️", path: "games/buccaneer-cove-3d/index.html" },
+    { id: "sakura-courtyard-3d", name: "樱吹雪庭园", en: "Sakura Courtyard", desc: "第二视角漫步立体樱吹雪庭园，主角自由走动收集樱瓣与金币，点亮双倍花阵获取倍率，躲开游荡的庭园蝠。", tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: "休闲", icon: "🌸", path: "games/sakura-courtyard-3d/index.html" },
+    { id: "desert-bazaar-3d", name: "沙漠集市", en: "Desert Bazaar", desc: "第一视角逛立体沙漠集市，主角自由走动收集香料包与金币，连击加分、点亮市集灯塔定敌，躲开游荡的沙海飞碟。", tags: ["3D", "立体", "第一视角", "收集", "走动", "连击"], cat: "经典", icon: "🧺", path: "games/desert-bazaar-3d/index.html" },
+    { id: "sporewood-glade-3d", name: "孢子林秘境", en: "Sporewood Glade", desc: "第二视角探索立体孢子林秘境，主角自由走动收集灵菇与金币，释放林间脉冲震退游荡水母，躲开林中危险生物。", tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: "休闲", icon: "🍄", path: "games/sporewood-glade-3d/index.html" },
+    { id: "gearwork-spire-3d", name: "齿轮钟塔", en: "Gearwork Spire", desc: "第一视角攀行立体齿轮钟塔，主角自由走动收集发条与金币，点亮双倍齿轮阵赢取倍率加分，躲开游荡的钟表机甲。", tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: "经典", icon: "🕰️", path: "games/gearwork-spire-3d/index.html" },
+    { id: "aurora-ice-rink-3d", name: "极光冰场", en: "Aurora Ice Rink", desc: "第二视角滑行立体极光冰场，主角自由走动收集极光片与金币，连击加分、点亮灯塔定敌，躲开游荡的冰场企鹅。", tags: ["3D", "立体", "第二视角", "收集", "走动", "连击"], cat: "休闲", icon: "⛸️", path: "games/aurora-ice-rink-3d/index.html" },
+    { id: "sky-island-hop-3d", name: "浮空岛跳跃", en: "Sky Island Hop", desc: "第一视角游走立体浮空岛，主角自由走动收集星尘与金币，连击加分、点亮浮空灯塔定敌，躲开游荡的云海飞碟。", tags: ["3D", "立体", "第一视角", "收集", "走动", "连击"], cat: "经典", icon: "☁️", path: "games/sky-island-hop-3d/index.html" },
+    { id: "crystal-hollow-3d", name: "地心晶洞", en: "Crystal Hollow", desc: "第二视角深入立体地心晶洞，主角自由走动收集晶簇与金币，释放晶能脉冲定住岩壁蝠，躲开游荡的洞穴危险。", tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: "经典", icon: "💎", path: "games/crystal-hollow-3d/index.html" },
+    { id: "sunlit-vineyard-3d", name: "阳光葡萄园", en: "Sunlit Vineyard", desc: "第一视角漫步立体阳光葡萄园，主角自由走动收集葡萄与金币，冲刺收获加速并延长时限，躲开游荡的果园飞碟。", tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: "休闲", icon: "🍇", path: "games/sunlit-vineyard-3d/index.html" },
+    { id: "harbor-crane-3d", name: "码头吊机", en: "Harbor Crane", desc: "第二视角巡视立体码头堆场，主角自由走动收集货箱与金币，连击加分、点亮调度灯塔定敌，躲开游荡的搬运机甲。", tags: ["3D", "立体", "第二视角", "收集", "走动", "连击"], cat: "经典", icon: "🏗️", path: "games/harbor-crane-3d/index.html" },
+    { id: "firefly-pond-3d", name: "萤火池塘", en: "Firefly Pond", desc: "第一视角漫步立体萤火池塘，主角自由走动收集萤光与金币，点亮双倍荷灯阵赢取倍率加分，躲开游荡的池畔水母。", tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: "休闲", icon: "✨", path: "games/firefly-pond-3d/index.html" },
+    { id: "autumn-harvest-3d", name: "秋收谷仓", en: "Autumn Harvest Barn", desc: "第二视角奔走立体秋收谷仓，主角自由走动收集麦捆与金币，释放谷仓脉冲震退蝙蝠，躲开游荡的谷仓蝠。", tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: "经典", icon: "🌾", path: "games/autumn-harvest-3d/index.html" },
+    { id: "selene-outpost-3d", name: "月面哨所", en: "Selene Outpost", desc: "第一视角巡视立体月面哨所，主角自由走动收集月岩与金币，冲刺低重力加速并延长时间，躲开游荡的月面探测机甲。", tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: "经典", icon: "🌕", path: "games/selene-outpost-3d/index.html" },
+    { id: "bamboo-dragon-3d", name: "竹海龙脊", en: "Bamboo Dragon Ridge", desc: "第二视角驰骋立体竹海龙脊，主角自由走动收集竹露与金币，连击加分、点亮山脊灯塔定敌，躲开游荡的山脊机甲。", tags: ["3D", "立体", "第二视角", "收集", "走动", "连击"], cat: "休闲", icon: "🎋", path: "games/bamboo-dragon-3d/index.html" },
+    { id: "golf-course-tycoon-3d", name: "高尔夫球场大亨 3D", en: "Golf Course Tycoon 3D", desc: "第二视角亲手经营立体高尔夫球场：草坪养护、球具租赁、发球接待、球童陪打、会所餐饮、巡回赛事，12 天把郊野练习场做成全城名流汇聚的锦标赛球场。", tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: "经营", icon: "⛳", path: "games/golf-course-tycoon-3d/index.html", big: true },
+    { id: "cold-chain-tycoon-3d", name: "冷链仓储大亨 3D", en: "Cold Chain Tycoon 3D", desc: "第二视角亲手经营立体冷链仓储中心：生鲜入库、预冷分拣、恒温仓储、冷链配送、订单履约、商超直供，12 天把社区小冷库做成全城生鲜供应链标杆。", tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: "经营", icon: "🧊", path: "games/cold-chain-tycoon-3d/index.html", big: true },
+
   ];
 
   global.YG_GAMES = G;
