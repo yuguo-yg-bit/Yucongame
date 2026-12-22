@@ -179,7 +179,7 @@
     { id: 'post-office-sim', name: '邮局大亨', en: 'Post Office Tycoon', desc: '驿路风云：员工体力与工时、五条航线与动态运价、天气台风急件冷链、剧情事件抉择，30天经营成群岛枢纽。', tags: ['经营', '模拟', '大游戏', '调度'], cat: '经营', icon: '📮', path: 'games/post-office-sim/index.html', big: true },
 
     /* ===== 自动新增 20 款小游戏 + 2 款第一/第二视角经营大游戏 ===== */
-    { id: 'aquarium-sim', name: '水族馆大亨', en: 'Aquarium Tycoon', desc: '第二视角亲临展厅：走动喂鱼、刷缸、售票、补货，30 天把小水族馆做成城市打卡地。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '🐠', path: 'games/aquarium-sim/index.html', big: true },
+    { id: 'aquarium-sim', name: '水族馆大亨 3D', en: 'Aquarium Tycoon 3D', desc: '第二视角俯视走动经营立体水族馆：采购饲料净水剂珊瑚门票，走到工位完成水质→投喂→造景→表演→亲子套票→夜场产业链，研发海洋剧场与光影秀，12 天做成城市打卡地，终局接下科普嘉年华大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🐠', path: 'games/aquarium-sim/index.html', big: true },
     { id: 'train-station-sim', name: '火车站大亨', en: 'Train Station Tycoon', desc: '第一视角站上站台：检票、开关车门、调度发车，30 天把小站台做成繁忙铁路枢纽。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🚉', path: 'games/train-station-sim/index.html', big: true },
     { id: 'solitaire', name: '纸牌接龙', en: 'Solitaire', desc: '经典七列接龙：翻牌、移牌、归堆，把 52 张牌全部送回四个底座。', tags: ['纸牌', '经典', '益智'], cat: '经典', icon: '🃏', path: 'games/solitaire/index.html' },
     { id: 'poker', name: '德州扑克', en: 'Poker Duel', desc: '五张牌定胜负：跟注、加注还是弃牌？读懂对手，赢下筹码。', tags: ['纸牌', '博弈', '对战'], cat: '休闲', icon: '🃏', path: 'games/poker/index.html' },
@@ -203,16 +203,16 @@
     { id: 'tap-rush', name: '手速狂潮', en: 'Tap Rush', desc: '30 秒内疯狂点击出现的目标，冲击极限手速。', tags: ['手速', '反应', '限时'], cat: '反应', icon: '👆', path: 'games/tap-rush/index.html' },
 
     /* ===== 自动新增 2 款第一/第二视角经营大游戏 ===== */
-    { id: 'barbershop-sim', name: '理发店大亨', en: 'Barbershop Tycoon', desc: '第二视角亲自走动：取工具、给顾客洗发剪发染发、收银结账，30 天把小理发店做成全城人气造型屋。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '💈', path: 'games/barbershop-sim/index.html', big: true },
-    { id: 'pizza-sim', name: '披萨店大亨', en: 'Pizza Shop Tycoon', desc: '第一视角站进厨房：接单、备料、烤制、出餐一步不少，30 天把小披萨店做成全城人气餐厅。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🍕', path: 'games/pizza-sim/index.html', big: true },
+    { id: 'barbershop-sim', name: '理发店大亨 3D', en: 'Barbershop Tycoon 3D', desc: '第二视角俯视走动经营立体理发店：采购洗发水刀片染剂发蜡，走到工位完成洗头→剪发→染护→复古油头→VIP形象设计服务链，研发植物染护与VIP顾问，12 天做成全城造型标杆，终局接下伴郎团大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '💈', path: 'games/barbershop-sim/index.html', big: true },
+    { id: 'pizza-sim', name: '披萨店大亨 3D', en: 'Pizza Shop Tycoon 3D', desc: '第一视角亲手经营立体石窑披萨铺：采购面粉番茄芝士香肠，走到工位完成和面→配料→烤制→家庭套餐→名厨限定产业链，低买高卖与研发升级，12 天做成全城人气餐厅，终局接下美食节宴单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D'], cat: '经营', icon: '🍕', path: 'games/pizza-sim/index.html', big: true },
 
     /* ===== 自动新增 2 款第一/第二视角经营大游戏 ===== */
-    { id: 'dental-clinic-sim', name: '牙科诊所大亨', en: 'Dental Clinic Tycoon', desc: '第一视角站进诊室：接诊、取器械、做治疗、收银，30 天把小牙科做成全城信赖的口腔名店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🦷', path: 'games/dental-clinic-sim/index.html', big: true },
-    { id: 'parcel-sorting-sim', name: '快递分拣中心大亨', en: 'Parcel Sorting Tycoon', desc: '第二视角走进分拣大厅：卸货、扫码、投格口、装车、发车，30 天把小站点做成高效物流枢纽。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '📦', path: 'games/parcel-sorting-sim/index.html', big: true },
+    { id: 'dental-clinic-sim', name: '牙科诊所大亨 3D', en: 'Dental Clinic Tycoon 3D', desc: '第一视角站进立体牙科诊室：采购手套麻药树脂种植体，走到工位完成建档→洁牙→补牙→正畸→种植产业链，研发隐形正畸与JCI认证，12 天做成三甲口腔名院，终局接下企业福利大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D'], cat: '经营', icon: '🦷', path: 'games/dental-clinic-sim/index.html', big: true },
+    { id: 'parcel-sorting-sim', name: '快递分拣中心大亨 3D', en: 'Parcel Sorting Tycoon 3D', desc: '第二视角俯视走动经营立体分拣大厅：采购纸箱面单胶带柴油，走到工位完成卸货→扫码→分拣→区域装车→冷链→次日达特快产业链，研发智能路由，12 天做成区域物流枢纽，终局接下大促干线大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '📦', path: 'games/parcel-sorting-sim/index.html', big: true },
 
     /* ===== 自动新增 2 款第一/第二视角经营大游戏 ===== */
     { id: 'fire-rescue-sim', name: '消防救援队大亨', en: 'Fire Rescue Tycoon', desc: '第一视角亲临火场：接警、装备、出警，端起水枪瞄准火舌、救出被困者，30 天把小消防站做成王牌救援队。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🚒', path: 'games/fire-rescue-sim/index.html', big: true },
-    { id: 'laundry-sim', name: '洗衣店大亨', en: 'Laundry Tycoon', desc: '第二视角走进洗衣店：收衣、洗涤、烘干、熨烫、交付，每件衣物都过你的手，30 天做成全城信赖的洗护名店。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '🧺', path: 'games/laundry-sim/index.html', big: true },
+    { id: 'laundry-sim', name: '洗衣店大亨 3D', en: 'Laundry Tycoon 3D', desc: '第二视角俯视走动经营立体洗护店：采购洗衣液柔顺剂蒸汽包装袋，走到工位完成收衣→洗涤→烘干→熨烫→高定奢护服务链，研发低温烘干与奢品护理，12 天做成全城洗护名店，终局接下酒店布草大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🧺', path: 'games/laundry-sim/index.html', big: true },
 
     /* ===== 自动新增 20 款小游戏 + 2 款第一/第二视角经营大游戏（第二批） ===== */
     { id: 'brick-blitz', name: '砖块风暴', en: 'Brick Blitz', desc: '移动挡板反弹小球，清空五层砖块。球别掉下去，连关奖励等你来拿。', tags: ['打砖块', '街机', '经典'], cat: '经典', icon: '🧱', path: 'games/brick-blitz/index.html' },
@@ -235,7 +235,7 @@
     { id: 'parking-master', name: '停车大师', en: 'Parking Master', desc: '第二视角倒车入库：控制方向与油门，把车稳稳停进车位，别碰到障碍。三关递进。', tags: ['驾驶', '模拟', '关卡'], cat: '休闲', icon: '🅿️', path: 'games/parking-master/index.html' },
     { id: 'balance-scale', name: '天平称重', en: 'Balance Scale', desc: '用有限砝码配出目标重量，让天平平衡。砝码越少、用时越短，得分越高。', tags: ['益智', '策略', '数字'], cat: '数字', icon: '⚖️', path: 'games/balance-scale/index.html' },
     { id: 'pipe-flow', name: '接水管', en: 'Pipe Flow', desc: '旋转管道，让水流从起点一路通到终点。接口对齐才能接通，步数越少评分越高。', tags: ['解谜', '旋转', '通路'], cat: '益智', icon: '🔧', path: 'games/pipe-flow/index.html' },
-    { id: 'sushi-sim', name: '寿司料理店大亨', en: 'Sushi Shop Tycoon', desc: '第一视角站进料理台：接单、捏饭、加料、卷制、上菜、收银一步不少，30 天把小铺做成全城人气寿司店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🍣', path: 'games/sushi-sim/index.html', big: true },
+    { id: 'sushi-sim', name: '寿司料理店大亨 3D', en: 'Sushi Shop Tycoon 3D', desc: '第一视角站进立体料理台：采购越光米鲜鱼海苔鱼籽，走到工位完成洗米→卷制→刺身→礼盒→主厨Omakase产业链，研发江户前名店，12 天做成一席难求的寿司名店，终局接下美食评论家品鉴大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D'], cat: '经营', icon: '🍣', path: 'games/sushi-sim/index.html', big: true },
     { id: 'pet-grooming-sim', name: '宠物美容院大亨', en: 'Pet Grooming Tycoon', desc: '第二视角走进美容院：接待、洗澡、吹干、剪造型、交付收银，每件萌宠都过你的手，30 天做成全城人气宠物美容院。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '🐩', path: 'games/pet-grooming-sim/index.html', big: true },
 
     
@@ -360,7 +360,7 @@
     { id: 'arrow-dash', name: '箭头疾走', en: 'Arrow Dash', desc: '只能沿箭头方向前进，切换箭头规划路线，收集星星抵达终点。', tags: ['路线', '解谜', '关卡'], cat: '益智', icon: '➡️', path: 'games/arrow-dash/index.html' },
     { id: 'bubble-trap', name: '气泡陷阱', en: 'Bubble Trap', desc: '戳破上浮的气球拿分，黑色炸弹气球千万别碰，连戳有倍率奖励。', tags: ['手速', '连击', '限时'], cat: '休闲', icon: '🫧', path: 'games/bubble-trap/index.html' },
     { id: 'shot-gallery', name: '射击训练场', en: 'Shot Gallery', desc: '靶子随机弹出，举枪瞄准射击，命中靶心高分、误伤平民扣分。', tags: ['射击', '瞄准', '限时'], cat: '反应', icon: '🎯', path: 'games/shot-gallery/index.html' },
-    { id: 'brewery-sim', name: '精酿啤酒厂大亨', en: 'Brewery Tycoon', desc: '第一视角走进酿造车间：取麦芽、糖化、煮沸、加酒花、发酵、灌装、贴标、交付，30 天把小作坊做成全城精酿名厂。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🍺', path: 'games/brewery-sim/index.html', big: true },
+    { id: 'brewery-sim', name: '精酿啤酒厂大亨 3D', en: 'Craft Brewery Tycoon 3D', desc: '第一视角亲手经营立体精酿车间：采购麦芽酒花酵母玻璃瓶，走到工位完成糖化→煮沸→发酵→灌装→橡木桶陈酿产业链，研发干投酒花与城市品牌，12 天做成精酿名厂，终局接下啤酒节供酒大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D'], cat: '经营', icon: '🍺', path: 'games/brewery-sim/index.html', big: true },
     { id: 'nail-salon-sim', name: '美甲沙龙大亨', en: 'Nail Salon Tycoon', desc: '第一视角站进美甲台：接待、修形、打磨、上色、烤灯、装饰、收银，30 天把小摊位做成全城网红沙龙。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '💅', path: 'games/nail-salon-sim/index.html', big: true },
 
 
