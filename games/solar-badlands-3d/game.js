@@ -1,0 +1,93 @@
+(function () {
+  'use strict';
+  var LAST = 0, COMBO = 0;
+  var C = {
+    id: "solar-badlands-3d",
+    mode: "third",
+    ground: "#523a26",
+    playerColor: "#f97316",
+    size: 20,
+    start: [0, 14],
+    speed: 5.6,
+    jump: true,
+    goal: 18,
+    timeLimit: 175,
+    camDist: 5.6,
+    camHeight: 3.5,
+    fogStart: 26,
+    fogEnd: 88,
+    build: function (gs) {
+      var seed = 31018;
+      function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+      LAST = 0; COMBO = 0;
+      var i, x, z, DECO = ["rock", "cone", "building"], DECOC = ["#a16207", "#c26a3f", "#8b5e3c"];
+      for (i = 0; i < 6; i++) {
+        x = (rnd() * 2 - 1) * 17; z = (rnd() * 2 - 1) * 17;
+        if (Math.hypot(x, z - 14) < 4) continue;
+        gs.prop("lava", x, z, { w: 3 + rnd() * 3, d: 3 + rnd() * 3, color: "#d95b26" });
+      }
+      for (i = 0; i < 30; i++) {
+        x = (rnd() * 2 - 1) * 18.5; z = (rnd() * 2 - 1) * 18.5;
+        if (Math.hypot(x, z - 14) < 3.6) continue;
+        gs.prop(DECO[i % DECO.length], x, z, { s: 0.75 + rnd() * 0.65, color: DECOC[i % DECOC.length] });
+      }
+      for (i = 0; i < 5; i++) {
+        x = (rnd() * 2 - 1) * 15; z = (rnd() * 2 - 1) * 15;
+        if (Math.hypot(x, z - 14) < 4.5) continue;
+        gs.prop("machine", x, z, { s: 0.9 + rnd() * 0.4, color: "#fb923c" });
+      }
+      for (i = 0; i < 3; i++) {
+        x = (i - 1) * 9; z = 3 + (i % 2) * 3;
+        var p = gs.prop('portal', x, z, { s: 1.05, color: '#a3e635', interact: true, radius: 2.7, name: '能量灯塔' });
+        p.lastT = -9999;
+      }
+      for (i = 0; i < 18; i++) {
+        x = (rnd() * 2 - 1) * 17.5; z = (rnd() * 2 - 1) * 17.5;
+        if (Math.hypot(x, z - 14) < 3.0) { i--; continue; }
+        gs.item("gem", x, z, { value: 10, color: "#fb923c" });
+      }
+      for (i = 0; i < 7; i++) {
+        x = (rnd() * 2 - 1) * 17; z = (rnd() * 2 - 1) * 17;
+        if (Math.hypot(x, z - 14) < 4.6) { i--; continue; }
+        gs.enemy("robot", x, z, {
+          speed: 1.5 + rnd() * 0.9, r: 0.74, kind: (i % 2 ? 'chase' : 'patrol'),
+          bx: Math.max(-17, Math.min(17, x + (rnd() * 2 - 1) * 9)),
+          bz: Math.max(-17, Math.min(17, z + (rnd() * 2 - 1) * 9)),
+          color: "#8a5a38"
+        });
+      }
+    },
+    onStart: function () { LAST = 0; COMBO = 0; },
+    onPickup: function (gs, it) {
+      var now = performance.now();
+      COMBO = (now - LAST < 3200) ? Math.min(COMBO + 1, 8) : 1;
+      LAST = now;
+      var bonus = Math.min(COMBO - 1, 5) * 3;
+      gs.addScore(it.value + bonus);
+      gs.showMsg('拾得日晷片 +' + (it.value + bonus) + (COMBO > 1 ? '（连击 x' + COMBO + '）' : ''));
+    },
+    onHit: function (gs) { COMBO = 0; gs.addScore(-8); gs.showMsg('碰到robot −8，连击中断'); },
+    onInteract: function (gs, o) {
+      var now = performance.now();
+      if (o.lastT && now - o.lastT < 8000) { gs.showMsg('能量灯塔充能中…'); return; }
+      o.lastT = now;
+      var n = 0;
+      gs.enemies.forEach(function (e) {
+        if (Math.hypot(e.x - o.x, e.z - o.z) < 10) { e.frozen = true; n++; }
+      });
+      gs.frozenUntil = now + 4500;
+      gs.addScore(20);
+      gs.showMsg('⚡ 灯塔激活 +20，定住 ' + n + ' 个robot');
+    },
+    update: function (gs) {
+      if (gs.frozenUntil && performance.now() > gs.frozenUntil) {
+        gs.enemies.forEach(function (e) { e.frozen = false; });
+        gs.frozenUntil = 0;
+      }
+    },
+    extraText: function (gs) {
+      return gs.collected + '/' + 18 + ' · 连击 x' + Math.max(1, COMBO) + ' · ' + Math.max(0, Math.ceil(gs.timeLeft)) + 's';
+    }
+  };
+  new M3D.Runner(C);
+})();

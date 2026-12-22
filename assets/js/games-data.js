@@ -1798,6 +1798,32 @@
     { id: "indigo-cavern-3d", name: "靛蓝洞窟", en: "Indigo Cavern", desc: "第二视角驰骋立体靛蓝洞窟，主角自由走动收集靛蓝晶与金币，躲开游荡的洞窟机甲。", tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: "休闲", icon: "🔮", path: "games/indigo-cavern-3d/index.html" },
     { id: "deepsea-salvage-tycoon-3d", name: "深海打捞大亨 3D", en: "Deep Sea Salvage Tycoon 3D", desc: "第二视角亲手经营立体深海打捞基地：声呐探测、下潜作业、沉船打捞、文物修复、海底展销，12 天把小打捞船做成全城海洋探索标杆。", tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: "经营", icon: "🚢", path: "games/deepsea-salvage-tycoon-3d/index.html", big: true },
     { id: "cable-car-tycoon-3d", name: "山地索道大亨 3D", en: "Mountain Cable Car Tycoon 3D", desc: "第二视角亲手经营立体山地索道：售票检票、缆车调度、山顶观景、山腰餐饮、文创纪念品，12 天把社区小索道做成全城网红山地度假地标。", tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: "经营", icon: "🚡", path: "games/cable-car-tycoon-3d/index.html", big: true },
+
+
+    /* ===== 本次自动新增：20 款立体 3D 小游戏 + 2 款立体经营大游戏（第十九批） ===== */
+    { id: "cloudberry-crossing-3d", name: "云莓悬桥", en: "Cloudberry Bridge", desc: "第一视角漫步立体云莓悬桥，主角自由走动收集云莓与金币，连击加分、点亮能量灯塔定敌，躲开游荡的桥畔飞碟。", tags: ["3D", "立体", "第一视角", "收集", "走动", "连击"], cat: "经典", icon: "🫐", path: "games/cloudberry-crossing-3d/index.html" },
+    { id: "obsidian-bastion-3d", name: "黑曜堡垒", en: "Obsidian Spire", desc: "第二视角驰骋立体黑曜堡垒，主角自由走动收集黑曜晶与金币，连击加分、点亮能量灯塔定敌，躲开游荡的塔卫机甲。", tags: ["3D", "立体", "第二视角", "收集", "走动", "连击"], cat: "休闲", icon: "⬛", path: "games/obsidian-bastion-3d/index.html" },
+    { id: "zephyr-meadow-3d", name: "和风草甸", en: "Zephyr Meadow", desc: "第一视角漫步立体和风草甸，主角自由走动收集风铃花与金币，连击加分、点亮能量灯塔定敌，躲开游荡的草甸蝠。", tags: ["3D", "立体", "第一视角", "收集", "走动", "连击"], cat: "经典", icon: "🌬️", path: "games/zephyr-meadow-3d/index.html" },
+    { id: "sunken-bell-3d", name: "沉钟海湾", en: "Sunken Bell Bay", desc: "第二视角驰骋立体沉钟海湾，主角自由走动收集古铜铃与金币，连击加分、点亮能量灯塔定敌，躲开游荡的海湾水母。", tags: ["3D", "立体", "第二视角", "收集", "走动", "连击"], cat: "休闲", icon: "🔔", path: "games/sunken-bell-3d/index.html" },
+    { id: "cinnamon-hollow-3d", name: "肉桂幽谷", en: "Cinnamon Grove", desc: "第一视角漫步立体肉桂幽谷，主角自由走动收集肉桂卷与金币，连击加分、点亮能量灯塔定敌，躲开游荡的塔卫机甲。", tags: ["3D", "立体", "第一视角", "收集", "走动", "连击"], cat: "经典", icon: "🌿", path: "games/cinnamon-hollow-3d/index.html" },
+    { id: "cobalt-quarry-3d", name: "钴蓝采石场", en: "Cobalt Quarry", desc: "第二视角驰骋立体钴蓝采石场，主角自由走动收集钴蓝矿与金币，连击加分、点亮能量灯塔定敌，躲开游荡的桥畔飞碟。", tags: ["3D", "立体", "第二视角", "收集", "走动", "连击"], cat: "休闲", icon: "🔵", path: "games/cobalt-quarry-3d/index.html" },
+    { id: "frostflower-plain-3d", name: "霜花平原", en: "Frostflower Plain", desc: "第一视角漫步立体霜花平原，主角自由走动收集霜花与金币，连击加分、点亮能量灯塔定敌，躲开游荡的雪原企鹅。", tags: ["3D", "立体", "第一视角", "收集", "走动", "连击"], cat: "经典", icon: "❄️", path: "games/frostflower-plain-3d/index.html" },
+    { id: "copper-mesa-3d", name: "赤铜台地", en: "Copper Canyon", desc: "第二视角驰骋立体赤铜台地，主角自由走动收集赤铜片与金币，连击加分、点亮能量灯塔定敌，躲开游荡的塔卫机甲。", tags: ["3D", "立体", "第二视角", "收集", "走动", "连击"], cat: "休闲", icon: "🟠", path: "games/copper-mesa-3d/index.html" },
+    { id: "starfall-basin-3d", name: "星陨盆地", en: "Starfall Basin", desc: "第一视角漫步立体星陨盆地，主角自由走动收集星陨石与金币，连击加分、点亮能量灯塔定敌，躲开游荡的海湾水母。", tags: ["3D", "立体", "第一视角", "收集", "走动", "连击"], cat: "经典", icon: "🌠", path: "games/starfall-basin-3d/index.html" },
+    { id: "teal-mangrove-3d", name: "青碧红树林", en: "Teal Mangrove", desc: "第二视角驰骋立体青碧红树林，主角自由走动收集青碧贝与金币，连击加分、点亮能量灯塔定敌，躲开游荡的红树游鱼。", tags: ["3D", "立体", "第二视角", "收集", "走动", "连击"], cat: "休闲", icon: "🌳", path: "games/teal-mangrove-3d/index.html" },
+    { id: "honeycomb-ridge-3d", name: "蜂巢山脊", en: "Honeycomb Ridge", desc: "第一视角漫步立体蜂巢山脊，主角自由走动收集蜜晶与金币，连击加分、点亮能量灯塔定敌，躲开游荡的草甸蝠。", tags: ["3D", "立体", "第一视角", "收集", "走动", "连击"], cat: "经典", icon: "🍯", path: "games/honeycomb-ridge-3d/index.html" },
+    { id: "violaceous-dunes-3d", name: "紫堇沙丘", en: "Violaceous Dunes", desc: "第二视角驰骋立体紫堇沙丘，主角自由走动收集紫堇砂与金币，连击加分、点亮能量灯塔定敌，躲开游荡的桥畔飞碟。", tags: ["3D", "立体", "第二视角", "收集", "走动", "连击"], cat: "休闲", icon: "💜", path: "games/violaceous-dunes-3d/index.html" },
+    { id: "glimmer-cavern-3d", name: "微光洞窟", en: "Glimmer Cavern", desc: "第一视角漫步立体微光洞窟，主角自由走动收集微光石与金币，连击加分、点亮能量灯塔定敌，躲开游荡的塔卫机甲。", tags: ["3D", "立体", "第一视角", "收集", "走动", "连击"], cat: "经典", icon: "💎", path: "games/glimmer-cavern-3d/index.html" },
+    { id: "minty-islet-3d", name: "薄荷小岛", en: "Minty Islet", desc: "第二视角驰骋立体薄荷小岛，主角自由走动收集薄荷晶与金币，连击加分、点亮能量灯塔定敌，躲开游荡的海湾水母。", tags: ["3D", "立体", "第二视角", "收集", "走动", "连击"], cat: "休闲", icon: "🏝️", path: "games/minty-islet-3d/index.html" },
+    { id: "saffron-bazaar-3d", name: "藏红集市", en: "Saffron Bazaar", desc: "第一视角漫步立体藏红集市，主角自由走动收集香料包与金币，连击加分、点亮能量灯塔定敌，躲开游荡的桥畔飞碟。", tags: ["3D", "立体", "第一视角", "收集", "走动", "连击"], cat: "经典", icon: "🧺", path: "games/saffron-bazaar-3d/index.html" },
+    { id: "granite-garden-3d", name: "花岗石苑", en: "Granite Garden", desc: "第二视角驰骋立体花岗石苑，主角自由走动收集石苑花与金币，连击加分、点亮能量灯塔定敌，躲开游荡的草甸蝠。", tags: ["3D", "立体", "第二视角", "收集", "走动", "连击"], cat: "休闲", icon: "🪴", path: "games/granite-garden-3d/index.html" },
+    { id: "crescent-oasis-3d", name: "新月绿洲", en: "Crescent Oasis", desc: "第一视角漫步立体新月绿洲，主角自由走动收集绿洲泉与金币，连击加分、点亮能量灯塔定敌，躲开游荡的海湾水母。", tags: ["3D", "立体", "第一视角", "收集", "走动", "连击"], cat: "经典", icon: "🌙", path: "games/crescent-oasis-3d/index.html" },
+    { id: "solar-badlands-3d", name: "烈阳荒地", en: "Solar Badlands", desc: "第二视角驰骋立体烈阳荒地，主角自由走动收集日晷片与金币，连击加分、点亮能量灯塔定敌，躲开游荡的塔卫机甲。", tags: ["3D", "立体", "第二视角", "收集", "走动", "连击"], cat: "休闲", icon: "☀️", path: "games/solar-badlands-3d/index.html" },
+    { id: "opaline-cove-3d", name: "蛋白石湾", en: "Opaline Shore", desc: "第一视角漫步立体蛋白石湾，主角自由走动收集蛋白珠与金币，连击加分、点亮能量灯塔定敌，躲开游荡的海湾水母。", tags: ["3D", "立体", "第一视角", "收集", "走动", "连击"], cat: "经典", icon: "🐚", path: "games/opaline-cove-3d/index.html" },
+    { id: "emerald-terrace-3d", name: "祖母绿台地", en: "Emerald Terrace", desc: "第二视角驰骋立体祖母绿台地，主角自由走动收集祖母绿与金币，连击加分、点亮能量灯塔定敌，躲开游荡的桥畔飞碟。", tags: ["3D", "立体", "第二视角", "收集", "走动", "连击"], cat: "休闲", icon: "💚", path: "games/emerald-terrace-3d/index.html" },
+    { id: "pet-adoption-tycoon-3d", name: "宠物领养中心大亨 3D", en: "Pet Adoption Center Tycoon 3D", desc: "第二视角亲手经营立体宠物领养中心：接收入院、体检驱虫、疫苗建档、行为训练、领养匹配、用品义卖，12 天把社区小救助站做成全城信赖的爱心领养地标。", tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: "经营", icon: "🐾", path: "games/pet-adoption-tycoon-3d/index.html", big: true },
+    { id: "bike-share-tycoon-3d", name: "共享单车大亨 3D", en: "Bike Share Tycoon 3D", desc: "第二视角亲手经营立体共享单车运营站：单车采购、检修保养、站点调度、智能锁装配、骑行会员、城市联名卡，12 天把街角停车点做成全城绿色出行标杆。", tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: "经营", icon: "🚲", path: "games/bike-share-tycoon-3d/index.html", big: true },
+
   ];
 
   global.YG_GAMES = G;
