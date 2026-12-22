@@ -3,13 +3,30 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>色彩速配 · 玉国游戏</title>
+<title>光谱试炼场 · 色彩速配 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
-.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.act{padding:10px 18px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(34,197,94,.12);color:var(--soft);font-weight:700;font-size:13px;touch-action:manipulation}
-.act:active{background:rgba(163,230,53,.28)}
+  .cs-wrap{display:grid;grid-template-columns:1fr 232px;gap:14px;align-items:start}
+  @media(max-width:800px){.cs-wrap{grid-template-columns:1fr}}
+  #cv{width:100%;max-width:800px;aspect-ratio:800/520;display:block;margin:0 auto;border-radius:12px;touch-action:none;background:#0a1710}
+  .cs-side{display:flex;flex-direction:column;gap:10px}
+  .cs-card{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+  .cs-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .cs-st{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:4px 0}
+  .cs-st b{color:var(--text)}
+  .cs-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:3px 0 8px}
+  .cs-bar i{display:block;height:100%;border-radius:99px;transition:width .2s}
+  .cs-item{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:5px}
+  .cs-item:disabled{opacity:.4;cursor:not-allowed}
+  .cs-map{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:6px}
+  .cs-lv{padding:5px 0;text-align:center;border-radius:7px;border:1px solid var(--line);font-size:11px;color:var(--muted)}
+  .cs-lv.done{background:rgba(34,197,94,.16);border-color:rgba(74,222,128,.45);color:var(--lime)}
+  .cs-lv.cur{background:rgba(244,201,93,.16);border-color:rgba(244,201,93,.55);color:var(--gold);font-weight:800}
+  .cs-shop{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin:6px 0}
+  .cs-shop button{font-size:10px;padding:5px 8px;white-space:nowrap}
+  .cs-ach{font-size:10px;color:var(--muted);line-height:1.8;margin-top:6px}
+  .cs-ach b{color:var(--gold)}
+  .cs-tip{font-size:10px;color:var(--muted);line-height:1.7;margin-top:6px}
 </style>
 </head>
 <body>
@@ -19,24 +36,61 @@ canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>色彩速配 <span>Color Snap</span></h1><p>屏幕闪出目标色名，抢在时限内点中对应色块，连击有加成。</p></div>
+  <div class="ghead"><h1>光谱试炼场 <span>Color Snap</span></h1><p>十二道棱镜试炼：速配、排除、字义冲突、混色、补色、序列记忆……最终挑战无色之王。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>连击</span><b id="extra">--</b></div>
+    <div class="score-box"><span>关卡 / 进度</span><b id="extra">1 / 0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="800" height="480"></canvas>
-
-    <div class="overlay" id="overlay">
-      <div class="big">🎨</div>
-      <h2 id="ovTitle">色彩速配</h2>
-      <p id="ovText">屏幕闪出目标色名，抢在时限内点中对应色块，连击有加成。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+  <div class="cs-wrap">
+    <div class="stage panel"><div class="canvas-wrap">
+      <canvas id="cv" width="800" height="520"></canvas>
+      <div class="overlay" id="overlay">
+        <div class="big">🎨</div>
+        <h2 id="ovTitle">光谱试炼场</h2>
+        <p id="ovText">每一关规则不同，读清题面再点色块。连击越高倍率越高，十二关后迎战无色之王。</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开始试炼</button></div>
+      </div>
+      <div class="overlay hidden" id="shopOv">
+        <div class="big">🛒</div>
+        <h2>棱镜补给</h2>
+        <p id="shopMsg">用金币补给道具或强化圣殿</p>
+        <div id="shopList" style="text-align:left;max-width:320px;margin:10px auto"></div>
+        <div class="row"><button class="gbtn primary" id="shopGo">继续试炼</button></div>
+      </div>
+    </div></div>
+    <div class="cs-side">
+      <div class="cs-card">
+        <h4>试炼者状态</h4>
+        <div class="cs-st"><span>❤️ 生命</span><b id="uiHp">3/3</b></div>
+        <div class="cs-bar"><i id="barHp" style="width:100%;background:linear-gradient(90deg,#ef4444,#f87171)"></i></div>
+        <div class="cs-st"><span>🔥 连击倍率</span><b id="uiCombo">×1.00 (0)</b></div>
+        <div class="cs-st"><span>💰 金币</span><b id="uiCoin">0（营地 0）</b></div>
+        <div class="cs-st"><span>⭐ 累计星数</span><b id="uiStar">0 / 36</b></div>
+      </div>
+      <div class="cs-card">
+        <h4>道具（Q/W/E/R）</h4>
+        <button class="gbtn cs-item" id="itTime"><span>⏱ 加时 +3s</span><span id="nTime">×1</span></button>
+        <button class="gbtn cs-item" id="itHint"><span>💡 排除错项</span><span id="nHint">×1</span></button>
+        <button class="gbtn cs-item" id="itShield"><span>🛡 护盾挡错</span><span id="nShield">×0</span></button>
+        <button class="gbtn cs-item" id="itAuto"><span>🌈 自动答对</span><span id="nAuto">×0</span></button>
+      </div>
+      <div class="cs-card">
+        <h4>试炼进度</h4>
+        <div class="cs-map" id="lvMap"></div>
+        <p class="cs-tip" id="csGoal">第 1 关 · 速配</p>
+      </div>
+      <div class="cs-card">
+        <h4>圣殿升级（营地金币）</h4>
+        <div class="cs-shop"><span>❤️ 生命上限</span><button class="gbtn" id="upHp">Lv.1 · 60</button></div>
+        <div class="cs-shop"><span>⏱ 答题时间</span><button class="gbtn" id="upTime">Lv.1 · 70</button></div>
+        <div class="cs-shop"><span>🎒 开局补给</span><button class="gbtn" id="upBag">Lv.1 · 80</button></div>
+        <div class="cs-ach" id="achBox"></div>
+      </div>
     </div>
-  </div></div>
+  </div>
   <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">看提示点色块；色块也可用键盘 1~6 选择。</p>
+  <p class="tips">点击 6 个色块或按键盘 <kbd>1</kbd>~<kbd>6</kbd> 作答；<kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd> 使用道具。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

@@ -3,17 +3,52 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>骰子合成 · 玉国游戏</title>
+<title>骰匠远征 · 骰子合成 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-
-.dm{max-width:520px;margin:0 auto;text-align:center}
-.dm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:min(92vw,400px);margin:0 auto;background:#0a1c13;padding:5px;border-radius:10px}
-.dm-cell{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;font-size:clamp(20px,6vw,32px);cursor:pointer;background:rgba(255,255,255,.03);user-select:none}
-.dm-cell.sel{border-color:var(--lime);box-shadow:0 0 0 2px rgba(163,230,53,.4)}
-.dm-msg{color:var(--gold);font-size:13px;margin-top:10px;min-height:20px}
-.dm-ctrl{display:flex;gap:8px;justify-content:center;margin-top:10px}
-
+  .dm-wrap{display:grid;grid-template-columns:1fr 236px;gap:14px;align-items:start}
+  @media(max-width:800px){.dm-wrap{grid-template-columns:1fr}}
+  .dm-card{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+  .dm-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .enemy{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;border:1px solid rgba(248,113,113,.35);background:linear-gradient(135deg,rgba(127,29,29,.28),rgba(255,255,255,.02));margin-bottom:10px}
+  .enemy-ico{font-size:38px;line-height:1}
+  .enemy-info{flex:1;min-width:0}
+  .enemy-name{font-size:14px;font-weight:800;color:#fecaca}
+  .enemy-sub{font-size:11px;color:var(--muted);margin:3px 0 6px}
+  .dm-bar{height:9px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+  .dm-bar i{display:block;height:100%;border-radius:99px;transition:width .25s}
+  .enemy-intent{font-size:11px;padding:5px 9px;border-radius:8px;background:rgba(248,113,113,.16);color:#fca5a5;white-space:nowrap;text-align:center}
+  .dm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:min(100%,400px);margin:0 auto;background:#0a1c13;padding:8px;border-radius:12px;border:1px solid var(--line)}
+  .dm-cell{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;font-size:clamp(26px,6vw,38px);cursor:pointer;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));user-select:none;transition:transform .12s,border-color .12s,box-shadow .12s;position:relative}
+  .dm-cell:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .dm-cell.sel{border-color:var(--lime);box-shadow:0 0 0 2px rgba(163,230,53,.45),0 0 18px rgba(163,230,53,.25);transform:scale(1.04)}
+  .dm-cell.curse{background:rgba(127,29,29,.3);border-color:rgba(248,113,113,.4);color:#fca5a5}
+  .dm-cell.pop{animation:dmPop .28s ease}
+  @keyframes dmPop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+  .dm-msg{color:var(--gold);font-size:12px;margin:9px 0;text-align:center;min-height:18px}
+  .dm-ctrl{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+  .dm-ctrl button{font-size:12px;padding:8px 11px}
+  .dm-st{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:4px 0}
+  .dm-st b{color:var(--text)}
+  .dm-bar2{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:3px 0 8px}
+  .dm-bar2 i{display:block;height:100%;border-radius:99px;transition:width .25s}
+  .dm-item{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:5px}
+  .dm-item:disabled{opacity:.4;cursor:not-allowed}
+  .relic-tag{display:inline-block;font-size:10px;padding:3px 6px;border-radius:6px;background:rgba(244,201,93,.12);border:1px solid rgba(244,201,93,.3);color:var(--gold);margin:2px 3px 0 0}
+  .dm-map{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px}
+  .dm-lv{padding:4px 0;text-align:center;border-radius:6px;border:1px solid var(--line);font-size:10px;color:var(--muted)}
+  .dm-lv.done{background:rgba(34,197,94,.16);color:var(--lime)}
+  .dm-lv.cur{background:rgba(244,201,93,.16);border-color:rgba(244,201,93,.5);color:var(--gold);font-weight:800}
+  .dm-ach{font-size:10px;color:var(--muted);line-height:1.8;margin-top:6px}
+  .dm-ach b{color:var(--gold)}
+  .relic-choice{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px auto;max-width:520px}
+  .relic-card{padding:10px;border-radius:10px;border:1px solid rgba(244,201,93,.4);background:rgba(244,201,93,.08);cursor:pointer;text-align:center;transition:transform .15s,background .15s}
+  .relic-card:hover{transform:translateY(-3px);background:rgba(244,201,93,.18)}
+  .relic-card .ic{font-size:26px}
+  .relic-card .nm{font-weight:800;font-size:12px;color:var(--gold);margin:4px 0}
+  .relic-card .ds{font-size:10px;color:var(--muted);line-height:1.5}
+  .shop-line{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;margin:6px 0;color:var(--muted)}
+  .shop-line button{font-size:10px;padding:5px 8px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -23,28 +58,80 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>骰子合成 <span>Dice Merge</span></h1><p>合并相同点数的骰子，一路合到六点大骰。</p></div>
+  <div class="ghead"><h1>骰匠远征 <span>Dice Merge</span></h1><p>合成即攻击：熔铸同点骰子打穿十二层命运熔炉，每关三选一遗物，构筑你的铸骰流派。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>最高</span><b id="extra">1</b></div>
+    <div class="score-box"><span>关卡 / 行动</span><b id="extra">1 / 3</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-
-<div class="dm">
-  <div class="dm-msg" id="dmMsg">合并相同点数的骰子</div>
-  <div class="dm-grid" id="dmGrid"></div>
-  <div class="dm-ctrl"><button class="gbtn" id="dmDrop">放骰子 (1)</button><button class="gbtn primary" id="dmMerge">合并 (空格)</button></div>
-</div>
-    <div class="overlay hidden" id="overlay">
-      <div class="big">🎲</div>
-      <h2 id="ovTitle">骰子合成</h2>
-      <p id="ovText">骰子不断出现在棋盘上。拖动或点击两个相同点数的骰子让它们合并，点数 +1。合并出高点数骰子得高分，棋盘填满则结束。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+  <div class="dm-wrap">
+    <div class="stage panel"><div class="canvas-wrap">
+      <div class="enemy" id="enemyBox">
+        <div class="enemy-ico" id="enIco">👾</div>
+        <div class="enemy-info">
+          <div class="enemy-name" id="enName">骰灵幼体</div>
+          <div class="enemy-sub" id="enSub">第 1 关 · 熔炉入门</div>
+          <div class="dm-bar"><i id="enBar" style="width:100%;background:linear-gradient(90deg,#ef4444,#f87171)"></i></div>
+          <div class="enemy-sub" id="enHp" style="margin:4px 0 0">28 / 28</div>
+        </div>
+        <div class="enemy-intent" id="enIntent">⚔️ 攻击 4</div>
+      </div>
+      <div class="dm-grid" id="dmGrid"></div>
+      <div class="dm-msg" id="dmMsg">点两枚同点骰子熔铸攻击 · 每回合 3 点行动力</div>
+      <div class="dm-ctrl">
+        <button class="gbtn" id="dmDrop">⚀ 铸骰 (1)</button>
+        <button class="gbtn" id="dmReroll">🔄 重铸 (1)</button>
+        <button class="gbtn primary" id="dmEnd">⚔️ 结束回合</button>
+      </div>
+      <div class="overlay hidden" id="overlay">
+        <div class="big">🎲</div>
+        <h2 id="ovTitle">骰匠远征</h2>
+        <p id="ovText">同点合成会升 1 点并攻击敌人，连击越高伤害越强。留意敌人意图，十二层熔炉等你打穿。</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开始远征</button></div>
+      </div>
+      <div class="overlay hidden" id="relOv">
+        <div class="big">🏆</div>
+        <h2>公会赐福 · 三选一</h2>
+        <p id="relMsg">选择一件遗物，构筑你的铸骰流派</p>
+        <div class="relic-choice" id="relList"></div>
+      </div>
+      <div class="overlay hidden" id="shopOv">
+        <div class="big">🛒</div>
+        <h2>骰匠补给站</h2>
+        <p id="shopMsg">带上道具，下一层更从容</p>
+        <div id="shopList" style="text-align:left;max-width:320px;margin:10px auto"></div>
+        <div class="row"><button class="gbtn primary" id="shopGo">继续深入</button></div>
+      </div>
+    </div></div>
+    <div class="dm-card">
+      <h4>铸骰师状态</h4>
+      <div class="dm-st"><span>❤️ 生命</span><b id="uiHp">20/20</b></div>
+      <div class="dm-bar2"><i id="barHp" style="width:100%;background:linear-gradient(90deg,#ef4444,#f87171)"></i></div>
+      <div class="dm-st"><span>🛡️ 护甲</span><b id="uiArmor">0</b></div>
+      <div class="dm-st"><span>⚡ 行动力</span><b id="uiEnergy">3/3</b></div>
+      <div class="dm-st"><span>🔥 连击倍率</span><b id="uiCombo">×1.00 (0)</b></div>
+      <div class="dm-st"><span>💰 金币</span><b id="uiCoin">0（营地 0）</b></div>
+      <div class="dm-st"><span>🎲 最高骰点</span><b id="uiHigh">1</b></div>
     </div>
-  </div></div>
+    <div class="dm-card">
+      <h4>背包道具（Q/W/E/R）</h4>
+      <button class="gbtn dm-item" id="itBomb"><span>🧨 爆裂骰 −12</span><span id="nBomb">×0</span></button>
+      <button class="gbtn dm-item" id="itHammer"><span>🔨 重铸锤</span><span id="nHammer">×0</span></button>
+      <button class="gbtn dm-item" id="itShield"><span>🛡️ 护盾符 +8</span><span id="nShield">×0</span></button>
+      <button class="gbtn dm-item" id="itHeal"><span>❤️ 生命药剂 +3</span><span id="nHeal">×0</span></button>
+    </div>
+    <div class="dm-card">
+      <h4>已获遗物</h4>
+      <div id="relicBox" style="font-size:10px;color:var(--muted)">尚未获得</div>
+    </div>
+    <div class="dm-card">
+      <h4>熔炉进度</h4>
+      <div class="dm-map" id="lvMap"></div>
+      <div class="dm-ach" id="achBox"></div>
+    </div>
+  </div>
   <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>方向键</kbd> 选格 · <kbd>空格</kbd> 选中/合并 · <kbd>1</kbd>~<kbd>9</kbd> 放骰 · 手机点格子与按钮。</p>
+  <p class="tips">点击两枚同点骰子合成并攻击 · <kbd>1</kbd> 铸骰 · <kbd>2</kbd> 重铸 · <kbd>空格</kbd> 结束回合 · 两枚 6 点触发星辰爆裂。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

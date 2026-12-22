@@ -3,17 +3,35 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>21根火柴 · 玉国游戏</title>
+<title>火柴棋道场 · 21根火柴 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-  .stage.wide{width:100%;display:block}
-  #game{width:min(94vw,480px);aspect-ratio:480/540;touch-action:none;cursor:pointer}
-  .ctrl{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-  .ctrl button{min-width:54px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--soft);font-size:15px;font-weight:700;touch-action:manipulation}
-  .ctrl button:active{background:rgba(34,197,94,.28)}
-  .ctrl button.act{background:rgba(163,230,53,.16);border-color:var(--line-strong);color:var(--lime)}
-  .hint{margin-top:10px;text-align:center;color:var(--muted);font-size:12px;min-height:16px}
-  .overlay .big{font-size:44px}
+  .sg-wrap{display:grid;grid-template-columns:1fr 240px;gap:14px;align-items:start}
+  @media(max-width:800px){.sg-wrap{grid-template-columns:1fr}}
+  #game{width:100%;max-width:480px;aspect-ratio:480/540;display:block;margin:0 auto;border-radius:12px;touch-action:none;background:#07120d}
+  .sg-side{display:flex;flex-direction:column;gap:10px}
+  .sg-card{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+  .sg-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .sg-st{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:4px 0}
+  .sg-st b{color:var(--text)}
+  .sg-rule{font-size:11px;color:var(--gold);line-height:1.7;background:rgba(244,201,93,.08);border:1px solid rgba(244,201,93,.25);border-radius:8px;padding:7px 9px}
+  .pile-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+  .pile-btn{padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);font-size:11px}
+  .pile-btn.sel{border-color:var(--lime);background:rgba(163,230,53,.16);color:var(--lime);font-weight:800}
+  .take-row{display:flex;gap:6px;flex-wrap:wrap}
+  .take-btn{padding:7px 11px;border-radius:8px;border:1px solid var(--line-strong);background:rgba(34,197,94,.12);color:var(--soft);font-size:12px;font-weight:800;touch-action:manipulation}
+  .take-btn:disabled{opacity:.32;cursor:not-allowed}
+  .sg-item{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:5px}
+  .sg-item:disabled{opacity:.4;cursor:not-allowed}
+  .sg-map{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px}
+  .sg-lv{padding:4px 0;text-align:center;border-radius:6px;border:1px solid var(--line);font-size:10px;color:var(--muted)}
+  .sg-lv.done{background:rgba(34,197,94,.16);color:var(--lime)}
+  .sg-lv.cur{background:rgba(244,201,93,.16);border-color:rgba(244,201,93,.5);color:var(--gold);font-weight:800}
+  .sg-shop{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin:6px 0}
+  .sg-shop button{font-size:10px;padding:5px 8px;white-space:nowrap}
+  .sg-ach{font-size:10px;color:var(--muted);line-height:1.8;margin-top:6px}
+  .sg-ach b{color:var(--gold)}
+  .sg-hint{font-size:11px;color:var(--lime);min-height:18px;text-align:center;margin-top:8px}
 </style>
 </head>
 <body>
@@ -23,20 +41,63 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>21根火柴 <span>21 Sticks</span></h1><p>每次取 1~3 根，取走最后一根的人输。</p></div>
+  <div class="ghead"><h1>火柴棋道场 <span>21 Sticks</span></h1><p>从 21 根取 1~3 入门，十二位棋魂不断改写规则：反常收尾、禁手、多堆尼姆、限时与迷雾。背公式只能过第一关。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>剩余</span><b id="extra">0</b></div>
+    <div class="score-box"><span>关卡 / 局分</span><b id="extra">1 / 0:0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap"><canvas id="game" width="480" height="540"></canvas>
-    <div class="overlay hidden" id="overlay"><div class="big">🪵</div><h2 id="ovTitle">21根火柴</h2><p id="ovText">轮流取走 1~3 根火柴，拿到最后一根的人失败。想想必胜策略！</p><div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div></div></div></div>
-  <div class="ctrl hidden" id="ctrl">
-    <button data-key="ArrowLeft">←</button><button data-key="ArrowUp">↑</button><button data-key="ArrowDown">↓</button><button data-key="ArrowRight">→</button><button class="act" data-key="a">确定</button>
+  <div class="sg-wrap">
+    <div class="stage panel"><div class="canvas-wrap">
+      <canvas id="game" width="480" height="540"></canvas>
+      <div class="overlay" id="overlay">
+        <div class="big">🪵</div>
+        <h2 id="ovTitle">火柴棋道场</h2>
+        <p id="ovText">每关规则不同，三局两胜。想赢不能只背 4k+1，要学会看必败位。</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">入道场</button></div>
+      </div>
+      <div class="overlay hidden" id="shopOv">
+        <div class="big">📜</div>
+        <h2 id="shopTitle">道场补给</h2>
+        <p id="shopMsg">带上锦囊，挑战下一位棋魂</p>
+        <div id="shopList" style="text-align:left;max-width:310px;margin:10px auto"></div>
+        <div class="row"><button class="gbtn primary" id="shopGo">继续对弈</button></div>
+      </div>
+    </div></div>
+    <div class="sg-side">
+      <div class="sg-card">
+        <h4>本局规则</h4>
+        <div class="sg-rule" id="uiRule">21 根 · 取 1~3 · 取走最后一根者输</div>
+        <div class="sg-st"><span>对手</span><b id="uiRival">木人桩</b></div>
+        <div class="sg-st"><span>本关局分（我:对手）</span><b id="uiScore">0 : 0</b></div>
+        <div class="sg-st"><span>段位</span><b id="uiRank">初学</b></div>
+        <div class="sg-st"><span>⏱ 落子限时</span><b id="uiTimer">不限</b></div>
+        <div class="sg-st"><span>💰 金币</span><b id="uiCoin">0（营地 0）</b></div>
+        <div class="sg-st"><span>🔥 连胜</span><b id="uiStreak">0</b></div>
+      </div>
+      <div class="sg-card">
+        <h4>选择火柴堆</h4>
+        <div class="pile-row" id="pileRow"></div>
+        <h4>取走几根</h4>
+        <div class="take-row" id="takeRow"></div>
+        <div class="sg-hint" id="sgHint"></div>
+      </div>
+      <div class="sg-card">
+        <h4>锦囊（Q/W/E）</h4>
+        <button class="gbtn sg-item" id="itHint"><span>💡 提示最优解</span><span id="nHint">×1</span></button>
+        <button class="gbtn sg-item" id="itUndo"><span>↩️ 悔棋一步</span><span id="nUndo">×0</span></button>
+        <button class="gbtn sg-item" id="itTime"><span>⏳ 加时 +8s</span><span id="nTime">×0</span></button>
+      </div>
+      <div class="sg-card">
+        <h4>道场进阶（营地金币）</h4>
+        <div class="sg-shop"><span>🧠 顿悟（首提示免费）</span><button class="gbtn" id="upInsight">90</button></div>
+        <div class="sg-map" id="lvMap"></div>
+        <div class="sg-ach" id="achBox"></div>
+      </div>
+    </div>
   </div>
-  <div class="hint" id="hint">点击取 1/2/3 根</div>
-  <div class="row" style="margin-top:10px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘：数字键 1/2/3 取火柴。手机可直接点按画面按钮。</p>
+  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
+  <p class="tips">先点选一堆，再点取走数量；也可直接点画布上的火柴堆。<kbd>1</kbd>~<kbd>5</kbd> 取数，<kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> 用锦囊。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

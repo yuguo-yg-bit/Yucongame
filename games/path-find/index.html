@@ -3,13 +3,37 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>寻路达人 · 玉国游戏</title>
+<title>迷渊远征 · 寻路达人 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
-.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.act{padding:10px 18px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(34,197,94,.12);color:var(--soft);font-weight:700;font-size:13px;touch-action:manipulation}
-.act:active{background:rgba(163,230,53,.28)}
+  .pf-wrap{display:grid;grid-template-columns:1fr 232px;gap:14px;align-items:start}
+  @media(max-width:800px){.pf-wrap{grid-template-columns:1fr}}
+  #cv{width:100%;max-width:800px;aspect-ratio:800/540;display:block;margin:0 auto;border-radius:12px;touch-action:none;background:#07120d}
+  .pf-side{display:flex;flex-direction:column;gap:10px}
+  .pf-card{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+  .pf-card h4{margin:0 0 8px;font-size:12px;color:var(--soft);letter-spacing:.5px}
+  .pf-st{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:4px 0}
+  .pf-st b{color:var(--text)}
+  .pf-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:3px 0 8px}
+  .pf-bar i{display:block;height:100%;border-radius:99px;transition:width .25s}
+  .pf-item{width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;font-size:11px}
+  .pf-item:disabled{opacity:.38;cursor:not-allowed}
+  .pf-badge{font-size:10px;color:var(--muted)}
+  .pf-map{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:6px}
+  .pf-lv{padding:5px 0;text-align:center;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:11px;color:var(--muted)}
+  .pf-lv.done{background:rgba(34,197,94,.16);border-color:rgba(74,222,128,.45);color:var(--lime)}
+  .pf-lv.cur{background:rgba(244,201,93,.16);border-color:rgba(244,201,93,.55);color:var(--gold);font-weight:800}
+  .pf-lv.boss{border-color:rgba(248,113,113,.4)}
+  .pf-ach{font-size:10px;color:var(--muted);line-height:1.85;margin-top:8px}
+  .pf-ach b{color:var(--gold)}
+  .pf-dpad{display:grid;grid-template-columns:repeat(3,46px);gap:5px;justify-content:center;margin-top:10px}
+  .pf-dpad button{padding:9px 0;border-radius:10px;border:1px solid var(--line-strong);background:rgba(34,197,94,.12);color:var(--soft);font-size:16px;font-weight:800;touch-action:manipulation}
+  .pf-dpad button:active{background:rgba(163,230,53,.28)}
+  .pf-dpad .sp{visibility:hidden}
+  .shop-line{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;margin:6px 0;color:var(--muted)}
+  .shop-line button{font-size:10px;padding:5px 8px;white-space:nowrap}
+  .pf-tip{font-size:10px;color:var(--muted);line-height:1.7;margin-top:6px}
+  .pf-tip b{color:var(--soft)}
 </style>
 </head>
 <body>
@@ -19,24 +43,68 @@ canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>寻路达人 <span>Path Find</span></h1><p>用方向键控制小人穿过迷宫，收集星星抵达出口，别撞墙。</p></div>
+  <div class="ghead"><h1>迷渊远征 <span>Path Find</span></h1><p>深入十二层会重组的地宫：火把会烧尽、守卫会追击、毒沼能抄近路。算准每一步，带队员活着回来。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>步数</span><b id="extra">--</b></div>
+    <div class="score-box"><span>层数 / 符文</span><b id="extra">1 / 0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="800" height="480"></canvas>
-
-    <div class="overlay" id="overlay">
-      <div class="big">🧭</div>
-      <h2 id="ovTitle">寻路达人</h2>
-      <p id="ovText">用方向键控制小人穿过迷宫，收集星星抵达出口，别撞墙。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+  <div class="pf-wrap">
+    <div class="stage panel"><div class="canvas-wrap">
+      <canvas id="cv" width="800" height="540"></canvas>
+      <div class="overlay" id="overlay">
+        <div class="big">🧭</div>
+        <h2 id="ovTitle">迷渊远征</h2>
+        <p id="ovText">集齐本层符文即可开启出口阶梯。火油每步燃烧，留心毒沼、流沙与巡游守卫。</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开始远征</button></div>
+      </div>
+      <div class="overlay hidden" id="shopOv">
+        <div class="big">🧳</div>
+        <h2>地宫行商</h2>
+        <p id="shopMsg">「火把、药膏、地图，都是拿命换的买卖。」</p>
+        <div id="shopList" style="text-align:left;max-width:330px;margin:10px auto"></div>
+        <div class="row"><button class="gbtn primary" id="shopGo">继续深入</button></div>
+      </div>
+    </div></div>
+    <div class="pf-side">
+      <div class="pf-card">
+        <h4>生命与火把</h4>
+        <div class="pf-st"><span>❤️ 生命</span><b id="uiHp">3/3</b></div>
+        <div class="pf-bar"><i id="barHp" style="width:100%;background:linear-gradient(90deg,#ef4444,#f87171)"></i></div>
+        <div class="pf-st"><span>🔥 火油</span><b id="uiOil">100/100</b></div>
+        <div class="pf-bar"><i id="barOil" style="width:100%;background:linear-gradient(90deg,#f59e0b,#facc15)"></i></div>
+        <div class="pf-st"><span>🗝️ 钥匙 / 🔧 撬锁器</span><b id="uiKey">1 / 0</b></div>
+        <div class="pf-st"><span>💰 金币</span><b id="uiCoin">0</b></div>
+        <div class="pf-st"><span>⭐ 探索连击</span><b id="uiCombo">0</b></div>
+      </div>
+      <div class="pf-card">
+        <h4>行囊道具（1~4）</h4>
+        <button class="gbtn pf-item" id="itOil"><span>🔥 添火油 +35</span><span class="pf-badge" id="nOil">×1</span></button>
+        <button class="gbtn pf-item" id="itHeal"><span>❤️ 治疗 +2</span><span class="pf-badge" id="nHeal">×1</span></button>
+        <button class="gbtn pf-item" id="itMap"><span>🗺️ 全层地图</span><span class="pf-badge" id="nMap">×1</span></button>
+        <button class="gbtn pf-item" id="itBait"><span>🪤 定身守卫</span><span class="pf-badge" id="nBait">×1</span></button>
+      </div>
+      <div class="pf-card">
+        <h4>远征进度</h4>
+        <div class="pf-map" id="lvMap"></div>
+        <p class="pf-tip" id="pfGoal">目标：收集本层符文</p>
+      </div>
+      <div class="pf-card">
+        <h4>营地升级（金币）</h4>
+        <div class="shop-line"><span>🔥 火把容量</span><button class="gbtn" id="upOil">Lv.1 · 60</button></div>
+        <div class="shop-line"><span>❤️ 生命上限</span><button class="gbtn" id="upHp">Lv.1 · 80</button></div>
+        <div class="shop-line"><span>🎒 初始补给</span><button class="gbtn" id="upBag">Lv.1 · 90</button></div>
+        <div class="pf-ach" id="achBox"></div>
+      </div>
     </div>
-  </div></div>
+  </div>
+  <div class="pf-dpad">
+    <span class="sp"></span><button data-dir="0,-1">↑</button><span class="sp"></span>
+    <button data-dir="-1,0">←</button><button data-dir="0,0">•</button><button data-dir="1,0">→</button>
+    <span class="sp"></span><button data-dir="0,1">↓</button><span class="sp"></span>
+  </div>
   <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">方向键 / WASD 移动；触屏用屏幕方向键。</p>
+  <p class="tips">方向键 / WASD 移动；触屏用屏幕方向键；<kbd>1</kbd>~<kbd>4</kbd> 使用行囊道具。每步消耗火油，火尽则会受伤。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

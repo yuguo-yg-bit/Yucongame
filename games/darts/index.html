@@ -3,11 +3,30 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>飞镖达人 · 玉国游戏</title>
+<title>金镖联赛 · 飞镖达人 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-  .stage.fit{width:auto}
-#dartsCanvas{width:min(94vw,480px);aspect-ratio:480/440}
+  .dt-wrap{display:grid;grid-template-columns:1fr 240px;gap:14px;align-items:start}
+  @media(max-width:820px){.dt-wrap{grid-template-columns:1fr}}
+  #dartsCanvas{width:100%;max-width:640px;aspect-ratio:640/540;display:block;margin:0 auto;border-radius:12px;touch-action:none;background:#08160f}
+  .dt-side{display:flex;flex-direction:column;gap:10px}
+  .dt-card{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+  .dt-card h4{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .dt-st{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:4px 0}
+  .dt-st b{color:var(--text)}
+  .dt-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:3px 0 8px}
+  .dt-bar i{display:block;height:100%;border-radius:99px;transition:width .25s}
+  .dt-item{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:5px}
+  .dt-item:disabled{opacity:.4;cursor:not-allowed}
+  .dt-map{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px}
+  .dt-lv{padding:4px 0;text-align:center;border-radius:6px;border:1px solid var(--line);font-size:10px;color:var(--muted)}
+  .dt-lv.done{background:rgba(34,197,94,.16);color:var(--lime)}
+  .dt-lv.cur{background:rgba(244,201,93,.16);border-color:rgba(244,201,93,.5);color:var(--gold);font-weight:800}
+  .dt-shop{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin:6px 0}
+  .dt-shop button{font-size:10px;padding:5px 8px;white-space:nowrap}
+  .dt-ach{font-size:10px;color:var(--muted);line-height:1.8;margin-top:6px}
+  .dt-ach b{color:var(--gold)}
+  .dt-tip{font-size:10px;color:var(--muted);line-height:1.7;margin-top:5px}
 </style>
 </head>
 <body>
@@ -17,16 +36,64 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>飞镖达人 <span>Darts</span></h1><p>瞄准移动的靶盘投出飞镖，越靠近靶心得分越高，限时 60 秒。</p></div>
+  <div class="ghead"><h1>金镖联赛 <span>Darts</span></h1><p>真实 301/501 减分与双倍收尾，逆风打提前量，与十二位对手轮流投镖，夺取镖王桂冠。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>命中</span><b id="hits">0</b></div>
+    <div class="score-box"><span>关卡 / 轮次</span><b id="extra">1 / 1</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap"><canvas id="dartsCanvas" width="480" height="440"></canvas>
-    <div class="overlay hidden" id="overlay"><div class="big">🎯</div><h2 id="ovTitle">飞镖达人</h2><p id="ovText">靶盘会来回移动，点击投镖。越靠近靶心得分越高，60 秒计时开始！</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div></div>
+  <div class="dt-wrap">
+    <div class="stage panel"><div class="canvas-wrap">
+      <canvas id="dartsCanvas" width="640" height="540"></canvas>
+      <div class="overlay" id="overlay">
+        <div class="big">🎯</div>
+        <h2 id="ovTitle">金镖联赛</h2>
+        <p id="ovText">双方从 301 分往下减，最后一镖必须打双倍环或靶心才能收官。留意风向，往逆风方向打提前量。</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开始联赛</button></div>
+      </div>
+      <div class="overlay hidden" id="shopOv">
+        <div class="big">🏆</div>
+        <h2 id="shopTitle">赛后补给</h2>
+        <p id="shopMsg">赢下奖金，升级你的镖具</p>
+        <div id="shopList" style="text-align:left;max-width:340px;margin:10px auto"></div>
+        <div class="row"><button class="gbtn primary" id="shopGo">下一场对决</button></div>
+      </div>
+    </div></div>
+    <div class="dt-side">
+      <div class="dt-card">
+        <h4>本场对决</h4>
+        <div class="dt-st"><span>对手</span><b id="uiRival">酒馆常客</b></div>
+        <div class="dt-st"><span>🤖 对手剩余</span><b id="uiRivalRem">201</b></div>
+        <div class="dt-bar"><i id="barRival" style="width:100%;background:linear-gradient(90deg,#ef4444,#f87171)"></i></div>
+        <div class="dt-st"><span>🧑 我的剩余</span><b id="uiMyRem">201</b></div>
+        <div class="dt-bar"><i id="barMy" style="width:100%;background:linear-gradient(90deg,#22c55e,#a3e635)"></i></div>
+        <div class="dt-st"><span>💨 风向</span><b id="uiWind">无风</b></div>
+        <div class="dt-st"><span>🎯 本轮用镖</span><b id="uiDarts">0 / 3</b></div>
+        <div class="dt-st"><span>🔥 连中倍率</span><b id="uiCombo">×1.00</b></div>
+        <div class="dt-st"><span>💰 金币</span><b id="uiCoin">0（营地 0）</b></div>
+      </div>
+      <div class="dt-card">
+        <h4>道具（Q/W/E）</h4>
+        <button class="gbtn dt-item" id="itSteady"><span>🌀 稳手（无视风）</span><span id="nSteady">×1</span></button>
+        <button class="gbtn dt-item" id="itEye"><span>🔍 鹰眼（标收尾区）</span><span id="nEye">×0</span></button>
+        <button class="gbtn dt-item" id="itCourage"><span>🍺 壮胆（免爆分）</span><span id="nCourage">×0</span></button>
+      </div>
+      <div class="dt-card">
+        <h4>镖具升级（营地金币）</h4>
+        <div class="dt-shop"><span>🎯 精钢镖尖</span><button class="gbtn" id="upTip">Lv.1 · 60</button></div>
+        <div class="dt-shop"><span>🪶 抗风镖翼</span><button class="gbtn" id="upWind">Lv.1 · 70</button></div>
+        <div class="dt-shop"><span>💰 双倍直觉</span><button class="gbtn" id="upDbl">Lv.1 · 80</button></div>
+        <div class="dt-tip">规则：命中双倍环或靶心且恰好减到 0 才收官；爆分回退本轮分数。</div>
+      </div>
+      <div class="dt-card">
+        <h4>联赛进度</h4>
+        <div class="dt-map" id="lvMap"></div>
+        <div class="dt-ach" id="achBox"></div>
+      </div>
+    </div>
+  </div>
   <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">点击靶盘投镖 · 键盘 <kbd>←</kbd><kbd>→</kbd> 移动准星，<kbd>空格</kbd> 投镖</p>
+  <p class="tips">鼠标点击投镖 · 键盘 <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> 移动准星、<kbd>空格</kbd> 投镖 · <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> 用道具。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
