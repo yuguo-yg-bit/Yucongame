@@ -3,16 +3,51 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>披萨速递 · 玉国游戏</title>
+<title>窑炉与街巷 · 披萨速递 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; background:#0d1f16; border-radius:12px; }
-.canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.74); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
-.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
-.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
-.act:active { background:rgba(163,230,53,.28); }
-.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:rgba(163,230,53,.85); font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1c13; }
+canvas { display:block; width:100%; height:auto; border-radius:12px; }
+.canvas-wrap { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+#hudline { position:absolute; left:0; right:0; top:0; z-index:2; pointer-events:none; padding:7px 12px; background:linear-gradient(180deg, rgba(3,14,9,.92), rgba(3,14,9,.55)); color:var(--lime); font-size:12px; text-align:center; line-height:1.5; font-variant-numeric:tabular-nums; }
+#weatherTint { position:absolute; inset:0; z-index:1; pointer-events:none; transition:background .6s; }
+#toast { position:absolute; left:50%; top:42px; transform:translateX(-50%); z-index:3; pointer-events:none; padding:6px 14px; border-radius:999px; background:rgba(3,14,9,.9); border:1px solid var(--line-strong); color:var(--gold); font-size:13px; font-weight:700; opacity:0; transition:opacity .25s; white-space:nowrap; }
+#toast.show { opacity:1; }
+#comboPop { position:absolute; right:16px; top:42px; z-index:3; pointer-events:none; color:var(--gold); font-size:22px; font-weight:900; text-shadow:0 2px 12px #000; opacity:0; transform:scale(.7); transition:all .3s; }
+#comboPop.show { opacity:1; transform:scale(1); }
+.deck { display:grid; grid-template-columns:1.05fr .95fr; gap:12px; margin-top:12px; }
+@media(max-width:760px){ .deck { grid-template-columns:1fr; } }
+.card { border:1px solid var(--line); border-radius:14px; padding:12px; background:rgba(255,255,255,.03); }
+.card h3 { margin:0 0 8px; font-size:13px; color:var(--lime); letter-spacing:.5px; display:flex; justify-content:space-between; align-items:center; }
+.card h3 small { color:var(--muted); font-weight:500; }
+.order { border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin-bottom:7px; background:rgba(0,0,0,.22); font-size:12px; }
+.order.urgent { border-color:rgba(248,113,113,.65); animation:pulse 1s infinite; }
+@keyframes pulse { 50% { box-shadow:0 0 12px rgba(248,113,113,.28); } }
+.order .top { display:flex; justify-content:space-between; gap:6px; font-weight:700; }
+.order .meta { color:var(--muted); margin:3px 0 6px; font-size:11px; line-height:1.55; }
+.bar { height:6px; border-radius:99px; background:rgba(255,255,255,.09); overflow:hidden; margin:5px 0; }
+.bar i { display:block; height:100%; border-radius:99px; background:var(--lime); transition:width .1s linear; }
+.bar.heat { position:relative; }
+.bar.heat i { background:linear-gradient(90deg,#38bdf8,#22c55e 55%,#f59e0b 80%,#ef4444); }
+.bar.heat .zone { position:absolute; height:100%; background:rgba(163,230,53,.34); border-left:2px solid var(--lime); border-right:2px solid var(--lime); }
+.mini { padding:5px 9px; border-radius:7px; border:1px solid var(--line-strong); background:rgba(34,197,94,.14); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; }
+.mini:hover { background:rgba(34,197,94,.28); }
+.mini.gold { background:rgba(244,201,93,.16); border-color:rgba(244,201,93,.5); color:var(--gold); }
+.mini:disabled, .gbtn:disabled { opacity:.35; cursor:not-allowed; }
+.row2 { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.tabs { display:flex; gap:5px; margin-bottom:9px; flex-wrap:wrap; }
+.tab { padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; }
+.tab.on { color:#04150d; background:var(--lime); border-color:transparent; }
+.item { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:12px; }
+.item:last-child { border-bottom:0; }
+.item b { color:var(--gold); font-size:11px; }
+.ingrow { display:flex; justify-content:space-between; align-items:center; gap:5px; padding:5px 0; border-bottom:1px dashed var(--line); font-size:12px; }
+.ingrow:last-child { border-bottom:0; }
+#log { max-height:96px; overflow:auto; margin-top:10px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(0,0,0,.25); color:var(--muted); font-size:11px; line-height:1.75; }
+#log b { color:var(--soft); }
+#achv { display:flex; gap:5px; flex-wrap:wrap; margin-top:8px; }
+.badge { padding:3px 7px; border-radius:6px; border:1px solid var(--line); color:var(--muted); font-size:10px; }
+.badge.got { border-color:var(--gold); color:var(--gold); background:rgba(244,201,93,.12); }
+.overlay .statline { font-size:12px; color:var(--soft); background:rgba(255,255,255,.05); padding:10px 16px; border-radius:10px; line-height:1.9; }
 </style>
 </head>
 <body>
@@ -22,35 +57,56 @@ canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; back
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>披萨速递 <span>Pizza Delivery 3D</span></h1><p>当一名立体披萨骑手，穿梭街巷送达披萨，躲开行人与障碍车。</p></div>
+  <div class="ghead"><h1>窑炉与街巷 <span>披萨速递</span></h1><p>月桂巷的窑火重新点亮了。采购、控火、派送——把祖母的小铺做成全城名店。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>收集进度</span><b id="extra">0</b></div>
+    <div class="score-box"><span>现金</span><b id="cash">¥180</b></div>
+    <div class="score-box"><span>口碑</span><b id="rep">60</b></div>
+    <div class="score-box"><span>营业日</span><b id="extra">1/12</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="900" height="560"></canvas>
-    <div id="hudline">走进场景，用键盘或屏幕摇杆控制主角</div>
-
-    <div class="dpads">
-      <button class="dpad" id="mLeft">◀</button>
-      <button class="dpad" id="mFwd">▲</button>
-      <button class="dpad" id="mRight">▶</button>
-      <button class="dpad" id="mBack">▼</button>
+  <div class="stage panel">
+    <div class="canvas-wrap">
+      <canvas id="cv" width="900" height="500"></canvas>
+      <div id="weatherTint"></div>
+      <div id="hudline">月桂窑 · 准备好开火了吗？</div>
+      <div id="toast"></div>
+      <div id="comboPop"></div>
+      <div class="overlay" id="overlay">
+        <div class="big">🍕</div>
+        <h2 id="ovTitle">窑炉与街巷</h2>
+        <p id="ovText">每天清晨看原料行情采购，接单后选配方进炉，在火候条进入绿色完美区时出炉，再派骑手穿过月桂巷送达。准点、完美、连击都会带来更高小费与口碑。撑过 12 个营业日与暴雨夜，成就全城名店。</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开始营业</button></div>
+      </div>
     </div>
-    <div class="ctrl">
-      <button class="act" id="mAct">E 交互 / 操作</button>
-      <button class="act" id="mJump">J 跳跃</button>
+    <div class="row" style="margin-top:12px">
+      <button class="gbtn primary" id="newBtn">重开新店</button>
+      <button class="gbtn" id="speedBtn">⏩ 1× 速度</button>
+      <button class="gbtn" id="soundBtn">🔊 音效开</button>
     </div>
-    <div class="overlay" id="overlay">
-      <div class="big">🍕</div>
-      <h2 id="ovTitle">披萨速递</h2>
-      <p id="ovText">走进立体场景，用键盘或屏幕摇杆操控主角自由走动，靠近物品自动收集，躲开障碍，在限定时间内收满 14 个物品即可过关。QR 或拖动画面转视角。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    <div class="deck">
+      <div class="card">
+        <h3>📋 订单板 <small id="orderHint">开门后自动来单</small></h3>
+        <div id="orderList"></div>
+        <h3 style="margin-top:12px">🔥 窑炉 <small id="ovenHint">2 座</small></h3>
+        <div id="ovenList"></div>
+      </div>
+      <div class="card">
+        <div class="tabs">
+          <button class="tab on" data-tab="buy">🛒 晨间采购</button>
+          <button class="tab" data-tab="up">🔧 店铺升级</button>
+          <button class="tab" data-tab="recipe">📖 配方研发</button>
+          <button class="tab" data-tab="achv">🏅 成就</button>
+        </div>
+        <div id="panelBuy"></div>
+        <div id="panelUp" class="hidden"></div>
+        <div id="panelRecipe" class="hidden"></div>
+        <div id="panelAchv" class="hidden"></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走动，<kbd>Q</kbd><kbd>R</kbd> 转视角，<kbd>J</kbd> 跳跃；手机用屏幕摇杆。</p>
+    <div id="log"></div>
+  </div>
+  <p class="tips">玩法：采购原料 → 点订单「接单进炉」→ 火候条进入绿色完美区时点「出炉」→ 点「派送」，路上可「冲刺」提效。<kbd>1</kbd>~<kbd>5</kbd> 快速接单，<kbd>空格</kbd> 给烤炉出炉，<kbd>F</kbd> 冲刺。口碑跌破 20 或现金为负即停业。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

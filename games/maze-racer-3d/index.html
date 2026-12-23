@@ -3,16 +3,44 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>迷宫竞速 · 玉国游戏</title>
+<title>秘境回廊 · 九转迷宫 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; }
-.canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.74); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
+canvas { display:block; width:100%; height:auto; border-radius:12px; }
+.canvas-wrap { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+#hudline { position:absolute; left:0; right:0; top:0; z-index:2; pointer-events:none; padding:7px 12px; background:linear-gradient(180deg, rgba(3,14,9,.93), rgba(3,14,9,.55)); color:var(--lime); font-size:12px; text-align:center; line-height:1.5; font-variant-numeric:tabular-nums; }
+#compass { position:absolute; left:12px; top:40px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:9px; background:rgba(3,14,9,.82); border:1px solid var(--line); color:var(--gold); font-size:12px; line-height:1.6; }
+#minimap { position:absolute; right:10px; top:40px; z-index:2; pointer-events:none; border-radius:8px; border:1px solid var(--line-strong); background:rgba(3,14,9,.85); }
+#hurtFlash { position:absolute; inset:0; z-index:2; pointer-events:none; background:radial-gradient(circle, transparent 45%, rgba(239,68,68,.55)); opacity:0; transition:opacity .25s; }
+#hurtFlash.on { opacity:1; }
+#toast { position:absolute; left:50%; top:64px; transform:translateX(-50%); z-index:3; pointer-events:none; padding:6px 14px; border-radius:999px; background:rgba(3,14,9,.92); border:1px solid var(--line-strong); color:var(--gold); font-size:13px; font-weight:700; opacity:0; transition:opacity .25s; white-space:nowrap; }
+#toast.show { opacity:1; }
+#comboPop { position:absolute; right:14px; bottom:66px; z-index:3; pointer-events:none; color:var(--gold); font-size:22px; font-weight:900; text-shadow:0 2px 12px #000; opacity:0; transform:scale(.7); transition:all .3s; }
+#comboPop.show { opacity:1; transform:scale(1); }
+#cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:2; pointer-events:none; color:rgba(163,230,53,.8); font-size:18px; text-shadow:0 0 8px #000; }
 .ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
-.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
+.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; cursor:pointer; }
 .act:active { background:rgba(163,230,53,.28); }
-.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:rgba(163,230,53,.85); font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1c13; }
+.card { border:1px solid var(--line); border-radius:14px; padding:12px; background:rgba(255,255,255,.03); margin-top:12px; }
+.card h3 { margin:0 0 8px; font-size:13px; color:var(--lime); }
+.deck { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media(max-width:760px){ .deck { grid-template-columns:1fr; } }
+.grid12 { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
+@media(max-width:600px){ .grid12 { grid-template-columns:repeat(4,1fr); } }
+.lv { padding:8px 4px; border-radius:9px; border:1px solid var(--line); background:rgba(255,255,255,.03); text-align:center; font-size:11px; cursor:pointer; color:var(--soft); }
+.lv.on { border-color:var(--lime); background:rgba(163,230,53,.16); }
+.lv.lock { opacity:.35; cursor:not-allowed; }
+.lv b { display:block; font-size:14px; color:var(--gold); }
+.item { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:12px; }
+.item:last-child { border-bottom:0; }
+.mini { padding:5px 9px; border-radius:7px; border:1px solid var(--line-strong); background:rgba(34,197,94,.14); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; }
+.mini.gold { background:rgba(244,201,93,.16); border-color:rgba(244,201,93,.5); color:var(--gold); }
+.mini:disabled { opacity:.35; cursor:not-allowed; }
+#achv { display:flex; gap:5px; flex-wrap:wrap; margin-top:6px; }
+.badge { padding:3px 7px; border-radius:6px; border:1px solid var(--line); color:var(--muted); font-size:10px; }
+.badge.got { border-color:var(--gold); color:var(--gold); background:rgba(244,201,93,.12); }
+#lore { margin-top:8px; padding:8px; border-radius:8px; border:1px dashed var(--line); color:var(--muted); font-size:11px; line-height:1.7; }
+.overlay .statline { font-size:12px; color:var(--soft); background:rgba(255,255,255,.05); padding:10px 16px; border-radius:10px; line-height:1.9; }
 </style>
 </head>
 <body>
@@ -22,35 +50,58 @@ canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>迷宫竞速 <span>Maze Racer</span></h1><p>被丢进石头迷宫，争分夺秒找到蓝色出口。</p></div>
+  <div class="ghead"><h1>秘境回廊 <span>九转迷宫</span></h1><p>墨门留下的十二层机关迷宫：集齐钥匙、连收墨玉符、躲开石像守卫，取回机关心。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>剩余时间</span><b id="extra">0</b></div>
+    <div class="score-box"><span>剩余时间</span><b id="extra">0s</b></div>
+    <div class="score-box"><span>生命 / 钥匙</span><b id="vitals">3 / 0</b></div>
+    <div class="score-box"><span>机关币</span><b id="coins">0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="900" height="560"></canvas>
-    <div id="hudline">走进场景，用键盘或屏幕按钮控制主角</div>
-    <div class="cross">+</div>
-    <div class="dpads">
-      <button class="dpad" id="mLeft">◀</button>
-      <button class="dpad" id="mFwd">▲</button>
-      <button class="dpad" id="mRight">▶</button>
-      <button class="dpad" id="mBack">▼</button>
+  <div class="stage panel">
+    <div class="canvas-wrap">
+      <canvas id="cv" width="900" height="500"></canvas>
+      <div id="hudline">墨门回廊 · 选择层数出发</div>
+      <div id="compass">🧭 罗盘待命</div>
+      <canvas id="minimap" width="128" height="128"></canvas>
+      <div id="cross">+</div>
+      <div id="hurtFlash"></div>
+      <div id="toast"></div>
+      <div id="comboPop"></div>
+      <div class="overlay" id="overlay">
+        <div class="big">🌀</div>
+        <h2 id="ovTitle">秘境回廊</h2>
+        <p id="ovText">墨门机关师在青松岭地底造了十二层回廊。第一人称探路，集齐发光的钥匙开启出口，沿途连收墨玉符拉高连击倍率。当心巡逻石像、定时石门与浓雾；用机关币永久强化罗盘与疾步靴，闯到第十二层「迷宫之心」。</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">进入第 1 层</button></div>
+      </div>
     </div>
     <div class="ctrl">
-      <button class="act" id="mAct">E 交互 / 射击</button>
-      <button class="act" id="mJump">J 跳跃</button>
+      <button class="act" id="mFwd">▲ 前进</button>
+      <button class="act" id="mBack">▼ 后退</button>
+      <button class="act" id="mLeft">↶ 左转</button>
+      <button class="act" id="mRight">↷ 右转</button>
+      <button class="act" id="itemBtn">🧭 使用道具</button>
+      <button class="act" id="retreatBtn">🏳 撤退结算</button>
     </div>
-    <div class="overlay" id="overlay">
-      <div class="big">🌀</div>
-      <h2 id="ovTitle">迷宫竞速</h2>
-      <p id="ovText">第一人称在石墙迷宫中辨路，找到发光传送门并靠近按 E，剩余时间越多分越高。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    <div class="row" style="margin-top:10px">
+      <button class="gbtn primary" id="newBtn">重开闯关</button>
+      <button class="gbtn" id="soundBtn">🔊 音效开</button>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走动，拖动画面看向四周，点击画面/<kbd>E</kbd> 射击或交互；手机用屏幕按钮。</p>
+    <div class="deck">
+      <div class="card">
+        <h3>🗺 十二层回廊 <small id="starSum">0 ★</small></h3>
+        <div class="grid12" id="levelGrid"></div>
+        <div id="lore"></div>
+      </div>
+      <div class="card">
+        <h3>🔧 机关装备 <small id="coinHint">机关币 0</small></h3>
+        <div id="upgradeList"></div>
+        <h3 style="margin-top:12px">🏅 成就</h3>
+        <div id="achv"></div>
+      </div>
+    </div>
+  </div>
+  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动，<kbd>Q</kbd><kbd>R</kbd> 或 ← → 转向，<kbd>空格</kbd> 使用道具；手机用屏幕按钮。罗盘指向最近的钥匙或出口，小地图记录已探索区域。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

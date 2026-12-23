@@ -3,16 +3,54 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>无人机速递 · 玉国游戏</title>
+<title>云翼物流 · 无人机速递 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; background:#0d1f16; border-radius:12px; }
-.canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.74); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
-.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
-.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
+canvas { display:block; width:100%; height:auto; border-radius:12px; }
+.canvas-wrap { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+#hudline { position:absolute; left:0; right:0; top:0; z-index:2; pointer-events:none; padding:7px 12px; background:linear-gradient(180deg, rgba(3,14,9,.93), rgba(3,14,9,.55)); color:var(--lime); font-size:12px; text-align:center; line-height:1.5; font-variant-numeric:tabular-nums; }
+#eventBanner { position:absolute; left:0; right:0; top:34px; z-index:2; pointer-events:none; text-align:center; color:#fca5a5; font-size:12px; font-weight:800; text-shadow:0 2px 10px #000; }
+#batteryBar { position:absolute; left:10px; top:40px; z-index:2; pointer-events:none; width:132px; padding:6px 8px; border-radius:8px; background:rgba(3,14,9,.85); border:1px solid var(--line); font-size:11px; color:var(--soft); }
+#batteryBar .bar { height:6px; margin:4px 0 0; }
+#batteryBar i { display:block; height:100%; border-radius:99px; background:var(--lime); }
+#hurtFlash { position:absolute; inset:0; z-index:2; pointer-events:none; background:radial-gradient(circle, transparent 40%, rgba(239,68,68,.6)); opacity:0; transition:opacity .25s; }
+#hurtFlash.on { opacity:1; }
+#toast { position:absolute; left:50%; top:62px; transform:translateX(-50%); z-index:3; pointer-events:none; padding:6px 14px; border-radius:999px; background:rgba(3,14,9,.92); border:1px solid var(--line-strong); color:var(--gold); font-size:13px; font-weight:700; opacity:0; transition:opacity .25s; white-space:nowrap; }
+#toast.show { opacity:1; }
+#comboPop { position:absolute; right:14px; top:56px; z-index:3; pointer-events:none; color:var(--gold); font-size:22px; font-weight:900; text-shadow:0 2px 12px #000; opacity:0; transform:scale(.7); transition:all .3s; }
+#comboPop.show { opacity:1; transform:scale(1); }
+.ctrl { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+.act { padding:9px 13px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:12px; touch-action:manipulation; cursor:pointer; }
 .act:active { background:rgba(163,230,53,.28); }
-.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:rgba(163,230,53,.85); font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1c13; }
+.deck { display:grid; grid-template-columns:1.05fr .95fr; gap:12px; margin-top:12px; }
+@media(max-width:760px){ .deck { grid-template-columns:1fr; } }
+.card { border:1px solid var(--line); border-radius:14px; padding:12px; background:rgba(255,255,255,.03); }
+.card h3 { margin:0 0 8px; font-size:13px; color:var(--lime); letter-spacing:.5px; display:flex; justify-content:space-between; align-items:center; }
+.card h3 small { color:var(--muted); font-weight:500; }
+.order { border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin-bottom:7px; background:rgba(0,0,0,.22); font-size:12px; }
+.order.urgent { border-color:rgba(248,113,113,.65); animation:pulse 1s infinite; }
+@keyframes pulse { 50% { box-shadow:0 0 12px rgba(248,113,113,.28); } }
+.order .top { display:flex; justify-content:space-between; gap:6px; font-weight:700; }
+.order .meta { color:var(--muted); margin:3px 0 5px; font-size:11px; line-height:1.55; }
+.bar { height:5px; border-radius:99px; background:rgba(255,255,255,.09); overflow:hidden; margin:4px 0; }
+.bar i { display:block; height:100%; border-radius:99px; background:var(--lime); }
+.mini { padding:5px 9px; border-radius:7px; border:1px solid var(--line-strong); background:rgba(34,197,94,.14); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; }
+.mini.gold { background:rgba(244,201,93,.16); border-color:rgba(244,201,93,.5); color:var(--gold); }
+.mini:disabled, .gbtn:disabled { opacity:.35; cursor:not-allowed; }
+.row2 { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.tabs { display:flex; gap:5px; margin-bottom:9px; flex-wrap:wrap; }
+.tab { padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; }
+.tab.on { color:#04150d; background:var(--lime); border-color:transparent; }
+.item { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:12px; }
+.item:last-child { border-bottom:0; }
+.item b { color:var(--gold); font-size:11px; }
+#flightBar { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; font-size:11px; color:var(--muted); }
+.chip { padding:4px 8px; border-radius:7px; border:1px solid var(--line); background:rgba(255,255,255,.04); }
+#log { max-height:96px; overflow:auto; margin-top:10px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(0,0,0,.25); color:var(--muted); font-size:11px; line-height:1.75; }
+#log b { color:var(--soft); }
+#achv { display:flex; gap:5px; flex-wrap:wrap; margin-top:6px; }
+.badge { padding:3px 7px; border-radius:6px; border:1px solid var(--line); color:var(--muted); font-size:10px; }
+.badge.got { border-color:var(--gold); color:var(--gold); background:rgba(244,201,93,.12); }
 </style>
 </head>
 <body>
@@ -22,35 +60,64 @@ canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; back
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>无人机速递 <span>Drone Delivery</span></h1><p>第一人称驾驶无人机穿梭楼宇之间，收集包裹完成速递任务，避开巡航飞碟。</p></div>
+  <div class="ghead"><h1>云翼物流 <span>无人机速递</span></h1><p>山城的雾与风都在和你较劲。接单、控电、精准投送、返航充电，撑过台风夜急救班次。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>收集进度</span><b id="extra">0</b></div>
+    <div class="score-box"><span>现金</span><b id="cash">¥240</b></div>
+    <div class="score-box"><span>口碑</span><b id="rep">60</b></div>
+    <div class="score-box"><span>班次</span><b id="extra">1/12</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="900" height="560"></canvas>
-    <div id="hudline">走进场景，用键盘或屏幕摇杆控制主角</div>
-    <div class="cross">＋</div>
-    <div class="dpads">
-      <button class="dpad" id="mLeft">◀</button>
-      <button class="dpad" id="mFwd">▲</button>
-      <button class="dpad" id="mRight">▶</button>
-      <button class="dpad" id="mBack">▼</button>
+  <div class="stage panel">
+    <div class="canvas-wrap">
+      <canvas id="cv" width="900" height="500"></canvas>
+      <div id="hudline">云翼起降坪 · 准备起飞</div>
+      <div id="eventBanner"></div>
+      <div id="batteryBar">🔋 电量 100%<div class="bar"><i id="battFill" style="width:100%"></i></div></div>
+      <div id="hurtFlash"></div>
+      <div id="toast"></div>
+      <div id="comboPop"></div>
+      <div class="overlay" id="overlay">
+        <div class="big">🚁</div>
+        <h2 id="ovTitle">云翼物流</h2>
+        <p id="ovText">接下订单后点「装载起飞」，驾驶无人机飞向目标空投光柱，靠近后按 <kbd>E</kbd> 精准投送。电量会随载重、逆风与冷链消耗，记得回绿色起降坪充电；避开高楼与禁飞塔，别让包裹摔了。12 个班次后守住台风夜。</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开始第 1 班次</button></div>
+      </div>
     </div>
     <div class="ctrl">
-      <button class="act" id="mAct">E 交互 / 跳跃</button>
-      <button class="act" id="mJump">J 跳跃</button>
+      <button class="act" id="mFwd">▲ 前进</button>
+      <button class="act" id="mBack">▼ 后退</button>
+      <button class="act" id="mLeft">↶ 左转</button>
+      <button class="act" id="mRight">↷ 右转</button>
+      <button class="act" id="mUp">⬆ 上升</button>
+      <button class="act" id="mDown">⬇ 下降</button>
+      <button class="act" id="mDrop">📦 投送 (E)</button>
     </div>
-    <div class="overlay" id="overlay">
-      <div class="big">🚁</div>
-      <h2 id="ovTitle">无人机速递</h2>
-      <p id="ovText">第一人称驾驶无人机，飞越楼群送达包裹。收集 14 件包裹，躲开空中的飞碟。用键盘或屏幕摇杆移动，拖动画面转向。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    <div class="row" style="margin-top:10px">
+      <button class="gbtn primary" id="newBtn">重开物流站</button>
+      <button class="gbtn" id="endBtn">🏁 结束本班次</button>
+      <button class="gbtn" id="soundBtn">🔊 音效开</button>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 飞行，拖动鼠标/触屏转视角。</p>
+    <div class="deck">
+      <div class="card">
+        <h3>📋 配送订单 <small id="orderHint">等待开门</small></h3>
+        <div id="orderList"></div>
+        <div id="flightBar"></div>
+      </div>
+      <div class="card">
+        <div class="tabs">
+          <button class="tab on" data-tab="up">🔧 机库升级</button>
+          <button class="tab" data-tab="zones">🗺 空投点</button>
+          <button class="tab" data-tab="achv">🏅 成就</button>
+        </div>
+        <div id="panelUp"></div>
+        <div id="panelZones" class="hidden"></div>
+        <div id="panelAchv" class="hidden"></div>
+      </div>
+    </div>
+    <div id="log"></div>
+  </div>
+  <p class="tips">键盘 <kbd>W</kbd><kbd>S</kbd> 前后、<kbd>A</kbd><kbd>D</kbd> 侧移、<kbd>Q</kbd><kbd>R</kbd> 转向、<kbd>空格</kbd> 上升、<kbd>Shift</kbd> 下降、<kbd>E</kbd> 投送；手机用屏幕按钮。回起降坪自动充电。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
