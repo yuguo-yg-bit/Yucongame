@@ -1,213 +1,581 @@
 (function () {
   'use strict';
-  var ID = 'tailor-sim';
-  var $ = function (id) { return document.getElementById(id); };
-  var cv = $('cv'), c = cv.getContext('2d');
-  var W = 800, H = 480;
-  var score, running, raf, last, bestAtStart, day, cash, rep, dayLeft, servedToday, msg, msgT;
-  var px, py, keys = {};
-  var orders, active, pstate, fabricIdx, cutOK, stitchT, fixT;
-  // 工位俯视坐标
-  var COLORS = ['#f87171', '#60a5fa', '#4ade80', '#fbbf24', '#c084fc'];
-  var FABRIC = [{ n: '棉布', ic: '🧵' }, { n: '丝绸', ic: '✨' }, { n: '毛呢', ic: '🧶' }, { n: '亚麻', ic: '🌾' }];
-  var STATIONS = [
-    { id: 1, x: 110, y: 90, label: '接单量体', ic: '📏' },
-    { id: 2, x: 400, y: 90, label: '布料架', ic: '🧶' },
-    { id: 3, x: 690, y: 90, label: '裁剪台', ic: '✂️' },
-    { id: 4, x: 690, y: 380, label: '缝纫机', ic: '🪡' },
-    { id: 5, x: 400, y: 380, label: '试衣间', ic: '👗' },
-    { id: 6, x: 110, y: 380, label: '收银台', ic: '💰' }
-  ];
-  function hud() {
-    $('score').textContent = score;
-    if (score > 0) YG.best(ID, score);
-    $('best').textContent = YG.best(ID) || '--';
-    $('extra').textContent = '¥' + cash;
-  }
-  function showMsg(t) { msg = t; msgT = 2.6; }
-  function spawnOrder() {
-    var fabric = YG.randInt(FABRIC.length);
-    var color = YG.randInt(COLORS.length);
-    orders.push({ fabric: fabric, color: color, patience: 74, state: ['#fca5a5', '#93c5fd', '#fcd34d', '#c4b5fd'][YG.randInt(4)] });
-  }
-  function near() {
-    var best = 62, obj = null, d;
-    for (var i = 0; i < STATIONS.length; i++) { d = Math.hypot(px - STATIONS[i].x, py - STATIONS[i].y); if (d < best) { best = d; obj = STATIONS[i]; } }
-    return obj;
-  }
-  function acceptOrder() {
-    if (!orders.length) { showMsg('暂时没有客人上门'); YG.bad(); return; }
-    active = orders.shift(); pstate = 'need-fabric'; cutOK = false; stitchT = 0; fixT = 0;
-    score += 6; showMsg('接单：' + FABRIC[active.fabric].n + '、' + ['红色', '蓝色', '绿色', '金色', '紫色'][active.color] + '，去布料架选料'); YG.good(); hud();
-  }
-  function act() {
-    if (!running) return;
-    var n = near();
-    if (!n) { showMsg('走到工位旁再按 E 交互'); YG.bad(); return; }
-    if (n.id === 1) { acceptOrder(); return; }
-    if (n.id === 2) {
-      if (!active || (pstate !== 'need-fabric' && pstate !== 'fabric-got')) { showMsg('先接单量体'); YG.bad(); return; }
-      fabricIdx = active.fabric; pstate = 'fabric-got'; score += 4;
-      showMsg('选好' + FABRIC[fabricIdx].n + '，去裁剪台裁布'); YG.good(); hud(); return;
+  /* 裁缝铺大亨 —— 真 WebGL 3D 深度经营：实物资源链 + 市场波动 + 前置研发 + 疲劳事故 + 成就终局 */
+  window.__TYCOON = new Tycoon3D(
+{
+  "id": "tailor-sim",
+  "title": "裁缝铺大亨",
+  "seed": 4606,
+  "world": {
+    "mode": "third",
+    "ground": "#3a2b26",
+    "playerColor": "#f4c95d",
+    "size": 20,
+    "start": [
+      0,
+      15
+    ],
+    "camDist": 6.4,
+    "fogStart": 30,
+    "fogEnd": 92
+  },
+  "sim": {
+    "days": 12,
+    "dayLength": 70,
+    "cash": 2200,
+    "rent": 160,
+    "rep": 50
+  },
+  "res": [
+    {
+      "key": "cotton",
+      "name": "棉麻布料",
+      "ico": "🧶",
+      "base": 8
+    },
+    {
+      "key": "silk",
+      "name": "真丝缎面",
+      "ico": "✨",
+      "base": 13
+    },
+    {
+      "key": "wool",
+      "name": "精纺羊毛",
+      "ico": "🧥",
+      "base": 11
+    },
+    {
+      "key": "trim",
+      "name": "金线纽扣",
+      "ico": "🔘",
+      "base": 9
+    },
+    {
+      "key": "measure",
+      "name": "量体版型",
+      "ico": "📏",
+      "base": 0,
+      "buy": false
+    },
+    {
+      "key": "cut",
+      "name": "裁片包",
+      "ico": "✂️",
+      "base": 0,
+      "buy": false
+    },
+    {
+      "key": "shirt",
+      "name": "成衣定制",
+      "ico": "👔",
+      "base": 52,
+      "sell": true
+    },
+    {
+      "key": "suit",
+      "name": "手工西装",
+      "ico": "🤵",
+      "base": 108,
+      "sell": true
+    },
+    {
+      "key": "couture",
+      "name": "高定礼服",
+      "ico": "👗",
+      "base": 178,
+      "sell": true
     }
-    if (n.id === 3) {
-      if (!active || pstate !== 'fabric-got') { showMsg('先去布料架选料'); YG.bad(); return; }
-      cutOK = Math.random() < .7;
-      if (cutOK) { pstate = 'cut'; score += 8; showMsg('裁好了，去缝纫机缝制'); YG.good(); }
-      else { score = Math.max(0, score - 2); showMsg('裁歪了！再裁一次'); YG.bad(); }
-      hud(); return;
+  ],
+  "startInv": {
+    "cotton": 10,
+    "silk": 5,
+    "wool": 6,
+    "trim": 6
+  },
+  "stations": [
+    {
+      "key": "desk",
+      "name": "接单量体",
+      "model": "counter",
+      "x": -8,
+      "z": -8,
+      "color": "#f4c95d",
+      "s": 1.25,
+      "solid": true,
+      "in": {
+        "cotton": 1
+      },
+      "out": {
+        "measure": 2
+      },
+      "cd": 2.1,
+      "equip": "desk",
+      "score": 7
+    },
+    {
+      "key": "table",
+      "name": "选料裁剪",
+      "model": "table",
+      "x": -3,
+      "z": -10,
+      "color": "#a16207",
+      "s": 1.25,
+      "solid": true,
+      "in": {
+        "measure": 2,
+        "wool": 1
+      },
+      "out": {
+        "cut": 2
+      },
+      "cd": 2.3,
+      "equip": "table",
+      "score": 9
+    },
+    {
+      "key": "sew",
+      "name": "缝纫成衣",
+      "model": "machine",
+      "x": 3,
+      "z": -10,
+      "color": "#38bdf8",
+      "s": 1.25,
+      "solid": true,
+      "in": {
+        "cut": 2,
+        "trim": 1
+      },
+      "out": {
+        "shirt": 2
+      },
+      "cd": 2.4,
+      "equip": "sew",
+      "score": 12
+    },
+    {
+      "key": "suit",
+      "name": "手工西装台",
+      "model": "chair",
+      "x": 8,
+      "z": -6,
+      "color": "#f472b6",
+      "s": 1.25,
+      "solid": true,
+      "in": {
+        "cut": 2,
+        "silk": 1
+      },
+      "out": {
+        "suit": 2
+      },
+      "cd": 2.6,
+      "equip": "suit",
+      "score": 16,
+      "reqResearch": "suit"
+    },
+    {
+      "key": "couture",
+      "name": "高定礼服间",
+      "model": "star",
+      "x": 0,
+      "z": -14,
+      "color": "#c084fc",
+      "s": 1.3,
+      "solid": true,
+      "in": {
+        "shirt": 2,
+        "suit": 1,
+        "silk": 1
+      },
+      "out": {
+        "couture": 2
+      },
+      "cd": 3.0,
+      "equip": "couture",
+      "score": 22,
+      "reqResearch": "couture"
     }
-    if (n.id === 4) {
-      if (!active || pstate !== 'cut') { showMsg('先去裁剪台裁布'); YG.bad(); return; }
-      if (pstate === 'cut') { pstate = 'stitching'; stitchT = 3; showMsg('缝制中，等 3 秒'); YG.good(); return; }
-      showMsg('再等一下'); YG.click(); return;
+  ],
+  "equipList": [
+    {
+      "key": "desk",
+      "name": "量体前台",
+      "ico": "📏",
+      "cost": 155,
+      "max": 4
+    },
+    {
+      "key": "table",
+      "name": "裁剪大案",
+      "ico": "✂️",
+      "cost": 185,
+      "max": 4
+    },
+    {
+      "key": "sew",
+      "name": "工业缝纫机",
+      "ico": "🧵",
+      "cost": 220,
+      "max": 4
+    },
+    {
+      "key": "suit",
+      "name": "立体整烫台",
+      "ico": "🤵",
+      "cost": 260,
+      "max": 4
+    },
+    {
+      "key": "couture",
+      "name": "高定工坊",
+      "ico": "👗",
+      "cost": 300,
+      "max": 4
     }
-    if (n.id === 5) {
-      if (!active) { showMsg('还没有要试穿的衣服'); YG.bad(); return; }
-      if (pstate === 'stitched') { pstate = 'fitting'; fixT = 0; showMsg('试穿中：看合不合身，做微调'); YG.good(); return; }
-      if (pstate === 'fitting') {
-        var perfect = fixT >= 1.5;
-        pstate = 'ready'; score += perfect ? 12 : 6;
-        showMsg(perfect ? '版型完美，去收银台交付' : '简单改好了，去收银台交付'); YG.good(); hud(); return;
+  ],
+  "equipGain": 0.34,
+  "researchList": [
+    {
+      "key": "book",
+      "name": "预约量体册",
+      "ico": "📒",
+      "cost": 420,
+      "desc": "全工序产量 +12%",
+      "yield": 0.12
+    },
+    {
+      "key": "suit",
+      "name": "手工西装工艺",
+      "ico": "🤵",
+      "cost": 620,
+      "desc": "解锁手工西装台，西装售价 ×1.2",
+      "req": "book",
+      "price": {
+        "suit": 1.2
       }
-      showMsg('先去缝纫机缝制'); YG.bad(); return;
+    },
+    {
+      "key": "silk",
+      "name": "真丝立体裁剪",
+      "ico": "✨",
+      "cost": 820,
+      "desc": "成衣定制售价 ×1.25",
+      "req": "suit",
+      "price": {
+        "shirt": 1.25
+      }
+    },
+    {
+      "key": "couture",
+      "name": "高定礼服认证",
+      "ico": "👗",
+      "cost": 1080,
+      "desc": "解锁高定礼服间，礼服售价 ×1.3",
+      "req": "silk",
+      "price": {
+        "couture": 1.3
+      }
+    },
+    {
+      "key": "atelier",
+      "name": "城市高定名店",
+      "ico": "🏅",
+      "cost": 1420,
+      "desc": "全工序产量 +20%",
+      "req": "couture",
+      "yield": 0.2
     }
-    if (n.id === 6) {
-      if (!active || pstate !== 'ready') { showMsg('还没有做好的成衣'); YG.bad(); return; }
-      var fee = 70 + (active.color === 3 ? 30 : 0);
-      cash += fee; score += 48 + (active.patience > 25 ? 18 : 0);
-      rep = Math.min(100, rep + 2); servedToday++;
-      showMsg('交付成功 +¥' + fee); YG.good();
-      active = null; pstate = 'none'; hud(); return;
+  ],
+  "quota": {
+    "base": 250,
+    "grow": 64,
+    "bonus": 110,
+    "boss": 520
+  },
+  "maxWorkers": 3,
+  "hireCost": 260,
+  "workerWage": 42,
+  "spoilRes": "couture",
+  "hazards": 2,
+  "hazardColor": "#fb923c",
+  "decorCount": 16,
+  "decorModels": [
+    "shelf",
+    "chair",
+    "lamp",
+    "crate"
+  ],
+  "decorColors": [
+    "#f4c95d",
+    "#a16207",
+    "#f472b6",
+    "#78350f"
+  ],
+  "bonusModel": "coin",
+  "bonusRes": "cotton",
+  "phases": [
+    {
+      "p": 1,
+      "day": 1,
+      "name": "老街裁缝铺"
+    },
+    {
+      "p": 2,
+      "day": 4,
+      "name": "社区成衣店"
+    },
+    {
+      "p": 3,
+      "day": 8,
+      "name": "手工西装坊",
+      "research": "silk"
+    },
+    {
+      "p": 4,
+      "day": 11,
+      "name": "全城高定名店",
+      "research": "atelier",
+      "desc": "时装周压轴礼服筹备"
+    }
+  ],
+  "events": [
+    {
+      "text": "婚礼季临近，成衣定制溢价 +35%",
+      "priceMul": {
+        "shirt": 1.35
+      }
+    },
+    {
+      "text": "纺织品市场让利，布料价格回落"
+    },
+    {
+      "text": "老客团购定金 +¥170",
+      "cash": 170
+    },
+    {
+      "text": "赶工三套西装，裁缝疲劳 +18",
+      "fatigue": 18
+    },
+    {
+      "text": "商务年会旺季，手工西装售价 +30%",
+      "priceMul": {
+        "suit": 1.3
+      }
+    },
+    {
+      "text": "街坊口碑推荐 +¥140",
+      "cash": 140
+    }
+  ],
+  "achievements": [
+    {
+      "key": "first",
+      "name": "第一件成衣",
+      "ico": "📦",
+      "desc": "累计产出 10 件",
+      "test": function (s) { return s.totalProduced >= 10; }
+    },
+    {
+      "key": "seller",
+      "name": "裁剪能手",
+      "ico": "💰",
+      "desc": "累计交付 20 单",
+      "test": function (s) { return s.totalSold >= 20; }
+    },
+    {
+      "key": "rich",
+      "name": "日营收破650",
+      "ico": "🤑",
+      "desc": "单日营收 ≥650",
+      "test": function (s) { return s.maxDayRev >= 650; }
+    },
+    {
+      "key": "tech",
+      "name": "缝纫全研发",
+      "ico": "🔬",
+      "desc": "完成全部 5 项研发",
+      "test": function (s) { return Object.keys(s.research).length >= 5; }
+    },
+    {
+      "key": "staff",
+      "name": "裁缝满员",
+      "ico": "👷",
+      "desc": "雇佣 3 名员工",
+      "test": function (s) { return s.workers >= 3; }
+    },
+    {
+      "key": "fame",
+      "name": "手艺口碑",
+      "ico": "⭐",
+      "desc": "口碑达到 90",
+      "test": function (s, g) { return g.rep >= 90; }
+    },
+    {
+      "key": "brand",
+      "name": "高定名店",
+      "ico": "🏅",
+      "desc": "进入阶段 4",
+      "test": function (s) { return s.phase >= 4; }
+    },
+    {
+      "key": "boss",
+      "name": "时装周",
+      "ico": "🏆",
+      "desc": "第 12 天达成终局配额",
+      "test": function (s) { return s.day >= 12 && s.today.rev >= s.quota; }
+    }
+  ],
+  "_resMap": {
+    "cotton": {
+      "key": "cotton",
+      "name": "棉麻布料",
+      "ico": "🧶",
+      "base": 8
+    },
+    "silk": {
+      "key": "silk",
+      "name": "真丝缎面",
+      "ico": "✨",
+      "base": 13
+    },
+    "wool": {
+      "key": "wool",
+      "name": "精纺羊毛",
+      "ico": "🧥",
+      "base": 11
+    },
+    "trim": {
+      "key": "trim",
+      "name": "金线纽扣",
+      "ico": "🔘",
+      "base": 9
+    },
+    "measure": {
+      "key": "measure",
+      "name": "量体版型",
+      "ico": "📏",
+      "base": 0,
+      "buy": false
+    },
+    "cut": {
+      "key": "cut",
+      "name": "裁片包",
+      "ico": "✂️",
+      "base": 0,
+      "buy": false
+    },
+    "shirt": {
+      "key": "shirt",
+      "name": "成衣定制",
+      "ico": "👔",
+      "base": 52,
+      "sell": true
+    },
+    "suit": {
+      "key": "suit",
+      "name": "手工西装",
+      "ico": "🤵",
+      "base": 108,
+      "sell": true
+    },
+    "couture": {
+      "key": "couture",
+      "name": "高定礼服",
+      "ico": "👗",
+      "base": 178,
+      "sell": true
+    }
+  },
+  "_equipMap": {
+    "desk": {
+      "key": "desk",
+      "name": "量体前台",
+      "ico": "📏",
+      "cost": 155,
+      "max": 4
+    },
+    "table": {
+      "key": "table",
+      "name": "裁剪大案",
+      "ico": "✂️",
+      "cost": 185,
+      "max": 4
+    },
+    "sew": {
+      "key": "sew",
+      "name": "工业缝纫机",
+      "ico": "🧵",
+      "cost": 220,
+      "max": 4
+    },
+    "suit": {
+      "key": "suit",
+      "name": "立体整烫台",
+      "ico": "🤵",
+      "cost": 260,
+      "max": 4
+    },
+    "couture": {
+      "key": "couture",
+      "name": "高定工坊",
+      "ico": "👗",
+      "cost": 300,
+      "max": 4
+    }
+  },
+  "_researchMap": {
+    "book": {
+      "key": "book",
+      "name": "预约量体册",
+      "ico": "📒",
+      "cost": 420,
+      "desc": "全工序产量 +12%",
+      "yield": 0.12
+    },
+    "suit": {
+      "key": "suit",
+      "name": "手工西装工艺",
+      "ico": "🤵",
+      "cost": 620,
+      "desc": "解锁手工西装台，西装售价 ×1.2",
+      "req": "book",
+      "price": {
+        "suit": 1.2
+      }
+    },
+    "silk": {
+      "key": "silk",
+      "name": "真丝立体裁剪",
+      "ico": "✨",
+      "cost": 820,
+      "desc": "成衣定制售价 ×1.25",
+      "req": "suit",
+      "price": {
+        "shirt": 1.25
+      }
+    },
+    "couture": {
+      "key": "couture",
+      "name": "高定礼服认证",
+      "ico": "👗",
+      "cost": 1080,
+      "desc": "解锁高定礼服间，礼服售价 ×1.3",
+      "req": "silk",
+      "price": {
+        "couture": 1.3
+      }
+    },
+    "atelier": {
+      "key": "atelier",
+      "name": "城市高定名店",
+      "ico": "🏅",
+      "cost": 1420,
+      "desc": "全工序产量 +20%",
+      "req": "couture",
+      "yield": 0.2
     }
   }
-  function move(dt) {
-    var dx = 0, dy = 0;
-    if (keys.fwd) dy -= 1; if (keys.back) dy += 1;
-    if (keys.left) dx -= 1; if (keys.right) dx += 1;
-    if (dx || dy) { var l = Math.hypot(dx, dy); px += dx / l * 180 * dt; py += dy / l * 180 * dt; }
-    px = Math.max(30, Math.min(W - 30, px)); py = Math.max(30, Math.min(H - 30, py));
-  }
-  function update(dt) {
-    orders.forEach(function (o) { o.patience -= dt; });
-    orders = orders.filter(function (o) {
-      if (o.patience <= 0) { rep = Math.max(0, rep - 3); showMsg('客人等不及走了，口碑 −3'); YG.bad(); return false; }
-      return true;
-    });
-    if (active) active.patience -= dt * .35;
-    if (active && active.patience <= 0) { active = null; pstate = 'none'; rep = Math.max(0, rep - 3); showMsg('手上的客人走了，口碑 −3'); YG.bad(); }
-    if (active && pstate === 'stitching') { stitchT -= dt; if (stitchT <= 0) { pstate = 'stitched'; showMsg('缝好了，去试衣间试穿'); YG.good(); } }
-    if (active && pstate === 'fitting') fixT += dt;
-  }
-  function endDay() {
-    if (!running) return;
-    score += Math.round(rep * .4 + cash * .01 + servedToday * 8); hud();
-    if (day >= 30) { finish(); return; }
-    day++; cash = Math.max(0, cash - (110 + day * 7)); dayLeft = 62; servedToday = 0;
-    orders = []; active = null; pstate = 'none';
-    showMsg('第 ' + day + ' 天：房租已付，继续营业'); hud();
-  }
-  function finish() {
-    if (!running) return;
-    running = false; cancelAnimationFrame(raf);
-    var isNew = score > bestAtStart;
-    $('ovTitle').textContent = isNew ? '🎉 新纪录！' : '经营结束';
-    $('ovText').textContent = '30 天经营结束！得分 ' + score + '，资金 ¥' + cash + '，口碑 ' + rep + '。' + (isNew ? ' 刷新最佳！' : '');
-    $('ovAgain').textContent = '再玩一次'; $('overlay').classList.remove('hidden');
-    YG.best(ID, score); hud();
-  }
-  function start() {
-    $('overlay').classList.add('hidden');
-    bestAtStart = YG.best(ID); score = 0; running = true;
-    day = 1; cash = 2000; rep = 55; dayLeft = 62; servedToday = 0;
-    orders = []; active = null; pstate = 'none'; stitchT = 0; fixT = 0;
-    px = 400; py = 240; keys = {}; msg = ''; msgT = 0; hud();
-    spawnOrder(); spawnOrder(); last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
-  }
-  function tick(now) {
-    if (!running) return;
-    var dt = Math.min(.05, (now - last) / 1000); last = now;
-    move(dt); update(dt);
-    dayLeft -= dt; if (msgT > 0) msgT -= dt;
-    if (Math.random() < dt * .5 && orders.length < 4) spawnOrder();
-    if (dayLeft <= 0) endDay();
-    draw(); raf = requestAnimationFrame(tick);
-  }
-  function draw() {
-    c.fillStyle = '#0e1f16'; c.fillRect(0, 0, W, H);
-    c.strokeStyle = 'rgba(74,222,128,.08)'; c.lineWidth = 1;
-    for (var g = 0; g < W; g += 40) { c.beginPath(); c.moveTo(g, 0); c.lineTo(g, H); c.stroke(); }
-    for (var g2 = 0; g2 < H; g2 += 40) { c.beginPath(); c.moveTo(0, g2); c.lineTo(W, g2); c.stroke(); }
-    // 工作台
-    STATIONS.forEach(function (s) {
-      var hot = near() && near().id === s.id;
-      c.fillStyle = hot ? 'rgba(163,230,53,.22)' : 'rgba(34,197,94,.1)';
-      c.fillRect(s.x - 44, s.y - 34, 88, 68);
-      c.strokeStyle = hot ? '#a3e635' : 'rgba(74,222,128,.35)'; c.lineWidth = 2; c.strokeRect(s.x - 44, s.y - 34, 88, 68);
-      c.font = '26px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s.ic, s.x, s.y - 6);
-      c.fillStyle = '#86efac'; c.font = 'bold 12px sans-serif'; c.fillText(s.label, s.x, s.y + 22);
-    });
-    // 排队客人
-    orders.forEach(function (o, i) {
-      var ox = 30 + i * 46, oy = 150;
-      c.fillStyle = o.state; c.fillRect(ox - 14, oy - 14, 28, 28);
-      c.fillStyle = '#ffe0b8'; c.beginPath(); c.arc(ox, oy - 20, 9, 0, Math.PI * 2); c.fill();
-      c.fillStyle = o.patience < 20 ? '#f87171' : '#86efac'; c.fillRect(ox - 14, oy + 18, 28 * Math.max(0, Math.min(1, o.patience / 74)), 3);
-    });
-    // 玩家(裁缝)
-    c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(px, py + 14, 16, 6, 0, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#a3e635'; c.beginPath(); c.arc(px, py, 15, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#0a1710'; c.font = 'bold 15px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('✂', px, py + 1);
-    // HUD
-    c.fillStyle = 'rgba(4,20,12,.85)'; c.fillRect(0, 0, W, 34);
-    c.fillStyle = '#a3e635'; c.font = 'bold 14px sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle';
-    c.fillText('第 ' + day + '/30 天', 12, 17); c.fillText('剩余 ' + Math.max(0, Math.ceil(dayLeft)) + 's', 104, 17);
-    c.fillStyle = '#86efac'; c.fillText('口碑 ' + rep, 196, 17); c.fillText('客人 ' + orders.length, 282, 17);
-    c.fillText('交付 ' + servedToday, 364, 17); c.fillStyle = '#f4c95d'; c.fillText('现金 ¥' + cash, 452, 17);
-    if (active) {
-      var st = pstate === 'need-fabric' ? '去布料架选' + FABRIC[active.fabric].n : pstate === 'fabric-got' ? '去裁剪台裁布'
-        : pstate === 'cut' ? '去缝纫机缝制' : pstate === 'stitching' ? ('缝制中 ' + Math.max(0, Math.ceil(stitchT)) + 's')
-        : pstate === 'stitched' ? '去试衣间试穿' : pstate === 'fitting' ? 'E 做微调并确认' : '去收银台交付';
-      c.fillStyle = 'rgba(4,20,12,.9)'; c.fillRect(12, 42, 520, 26);
-      c.fillStyle = '#a3e635'; c.font = 'bold 14px sans-serif'; c.textAlign = 'left'; c.fillText('手上的单：' + st, 20, 55);
-    }
-    var n = near();
-    if (n && running) {
-      var hint = 'E 交互 · ' + n.label;
-      c.font = 'bold 16px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-      var tw = c.measureText(hint).width + 26;
-      c.fillStyle = 'rgba(4,20,12,.9)'; c.fillRect(W / 2 - tw / 2, H - 40, tw, 30);
-      c.fillStyle = '#a3e635'; c.fillText(hint, W / 2, H - 20);
-    }
-    if (msgT > 0) { c.fillStyle = 'rgba(4,20,12,.9)'; c.fillRect(150, 78, 500, 34); c.fillStyle = '#f4c95d'; c.font = 'bold 14px sans-serif'; c.textAlign = 'center'; c.fillText(msg, 400, 95); }
-  }
-  function bindHold(id, key) {
-    var el = $(id);
-    el.addEventListener('pointerdown', function (e) { keys[key] = true; e.preventDefault(); });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { el.addEventListener(ev, function () { keys[key] = false; }); });
-  }
-  bindHold('mLeft', 'left'); bindHold('mRight', 'right'); bindHold('mFwd', 'fwd'); bindHold('mBack', 'back');
-  $('mAct').addEventListener('click', function () { YG.click(); act(); });
-  $('mDay').addEventListener('click', function () { YG.click(); endDay(); });
-  window.addEventListener('keydown', function (e) {
-    var k = e.key.toLowerCase();
-    if (k === 'w' || k === 'arrowup') { keys.fwd = true; e.preventDefault(); }
-    else if (k === 's' || k === 'arrowdown') { keys.back = true; e.preventDefault(); }
-    else if (k === 'a' || k === 'arrowleft') { keys.left = true; e.preventDefault(); }
-    else if (k === 'd' || k === 'arrowright') { keys.right = true; e.preventDefault(); }
-    else if (k === 'e' || k === ' ') { act(); e.preventDefault(); }
-    else if (k === 'n') { endDay(); e.preventDefault(); }
-  });
-  window.addEventListener('keyup', function (e) {
-    var k = e.key.toLowerCase();
-    if (k === 'w' || k === 'arrowup') keys.fwd = false;
-    else if (k === 's' || k === 'arrowdown') keys.back = false;
-    else if (k === 'a' || k === 'arrowleft') keys.left = false;
-    else if (k === 'd' || k === 'arrowright') keys.right = false;
-  });
-  $('newBtn').addEventListener('click', function () { YG.click(); start(); });
-  $('ovAgain').addEventListener('click', function () { YG.click(); start(); });
-  cash = 2000; rep = 55; day = 1; dayLeft = 62; servedToday = 0;
-  orders = []; active = null; pstate = 'none'; px = 400; py = 240; msg = ''; msgT = 0;
-  hud(); draw();
+}
+  );
 })();

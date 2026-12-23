@@ -180,7 +180,7 @@
 
     /* ===== 自动新增 20 款小游戏 + 2 款第一/第二视角经营大游戏 ===== */
     { id: 'aquarium-sim', name: '水族馆大亨 3D', en: 'Aquarium Tycoon 3D', desc: '第二视角俯视走动经营立体水族馆：采购饲料净水剂珊瑚门票，走到工位完成水质→投喂→造景→表演→亲子套票→夜场产业链，研发海洋剧场与光影秀，12 天做成城市打卡地，终局接下科普嘉年华大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🐠', path: 'games/aquarium-sim/index.html', big: true },
-    { id: 'train-station-sim', name: '火车站大亨', en: 'Train Station Tycoon', desc: '第一视角站上站台：检票、开关车门、调度发车，30 天把小站台做成繁忙铁路枢纽。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🚉', path: 'games/train-station-sim/index.html', big: true },
+    { id: 'train-station-sim', name: '火车站大亨', en: 'Train Station Tycoon', desc: '真WebGL 3D 第一视角深度经营：你接手了城郊一座老旧小站台。 12天实物资源链+市场波动+前置研发+成就与终局大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D', '深度经营'], cat: '经营', icon: '🚉', path: 'games/train-station-sim/index.html', big: true },
     { id: 'solitaire', name: '纸牌接龙', en: 'Solitaire', desc: '经典七列接龙：翻牌、移牌、归堆，把 52 张牌全部送回四个底座。', tags: ['纸牌', '经典', '益智'], cat: '经典', icon: '🃏', path: 'games/solitaire/index.html' },
     { id: 'poker', name: '德州扑克', en: 'Poker Duel', desc: '五张牌定胜负：跟注、加注还是弃牌？读懂对手，赢下筹码。', tags: ['纸牌', '博弈', '对战'], cat: '休闲', icon: '🃏', path: 'games/poker/index.html' },
     { id: 'gold-miner', name: '黄金矿工', en: 'Gold Miner', desc: '摆动钩爪，抓金块躲石头，60 秒内挖到目标金额。', tags: ['抓取', '时机', '街机'], cat: '经典', icon: '⛏️', path: 'games/gold-miner/index.html' },
@@ -211,7 +211,7 @@
     { id: 'parcel-sorting-sim', name: '快递分拣中心大亨 3D', en: 'Parcel Sorting Tycoon 3D', desc: '第二视角俯视走动经营立体分拣大厅：采购纸箱面单胶带柴油，走到工位完成卸货→扫码→分拣→区域装车→冷链→次日达特快产业链，研发智能路由，12 天做成区域物流枢纽，终局接下大促干线大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '📦', path: 'games/parcel-sorting-sim/index.html', big: true },
 
     /* ===== 自动新增 2 款第一/第二视角经营大游戏 ===== */
-    { id: 'fire-rescue-sim', name: '消防救援队大亨', en: 'Fire Rescue Tycoon', desc: '第一视角亲临火场：接警、装备、出警，端起水枪瞄准火舌、救出被困者，30 天把小消防站做成王牌救援队。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🚒', path: 'games/fire-rescue-sim/index.html', big: true },
+    { id: 'fire-rescue-sim', name: '消防救援队大亨', en: 'Fire Rescue Tycoon', desc: '真WebGL 3D 第一视角深度经营：你接掌了城西一支老旧消防站。 12天实物资源链+市场波动+前置研发+成就与终局大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D', '深度经营'], cat: '经营', icon: '🚒', path: 'games/fire-rescue-sim/index.html', big: true },
     { id: 'laundry-sim', name: '洗衣店大亨 3D', en: 'Laundry Tycoon 3D', desc: '第二视角俯视走动经营立体洗护店：采购洗衣液柔顺剂蒸汽包装袋，走到工位完成收衣→洗涤→烘干→熨烫→高定奢护服务链，研发低温烘干与奢品护理，12 天做成全城洗护名店，终局接下酒店布草大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🧺', path: 'games/laundry-sim/index.html', big: true },
 
     /* ===== 自动新增 20 款小游戏 + 2 款第一/第二视角经营大游戏（第二批） ===== */
@@ -236,7 +236,7 @@
     { id: 'balance-scale', name: '天平称重', en: 'Balance Scale', desc: '用有限砝码配出目标重量，让天平平衡。砝码越少、用时越短，得分越高。', tags: ['益智', '策略', '数字'], cat: '数字', icon: '⚖️', path: 'games/balance-scale/index.html' },
     { id: 'pipe-flow', name: '接水管', en: 'Pipe Flow', desc: '旋转管道，让水流从起点一路通到终点。接口对齐才能接通，步数越少评分越高。', tags: ['解谜', '旋转', '通路'], cat: '益智', icon: '🔧', path: 'games/pipe-flow/index.html' },
     { id: 'sushi-sim', name: '寿司料理店大亨 3D', en: 'Sushi Shop Tycoon 3D', desc: '第一视角站进立体料理台：采购越光米鲜鱼海苔鱼籽，走到工位完成洗米→卷制→刺身→礼盒→主厨Omakase产业链，研发江户前名店，12 天做成一席难求的寿司名店，终局接下美食评论家品鉴大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D'], cat: '经营', icon: '🍣', path: 'games/sushi-sim/index.html', big: true },
-    { id: 'pet-grooming-sim', name: '宠物美容院大亨', en: 'Pet Grooming Tycoon', desc: '第二视角走进美容院：接待、洗澡、吹干、剪造型、交付收银，每件萌宠都过你的手，30 天做成全城人气宠物美容院。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '🐩', path: 'games/pet-grooming-sim/index.html', big: true },
+    { id: 'pet-grooming-sim', name: '宠物美容院大亨', en: 'Pet Grooming Tycoon', desc: '真WebGL 3D 第二视角深度经营：你盘下了街角一间小小的宠物美容院。 12天实物资源链+市场波动+前置研发+成就与终局大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D', '深度经营'], cat: '经营', icon: '🐩', path: 'games/pet-grooming-sim/index.html', big: true },
 
     
     
@@ -266,7 +266,7 @@
     { id: 'mahjong-solitaire', name: '麻将连连看', en: 'Mahjong Solitaire', desc: '找出相同牌面的麻将配对消除，五关递进，90 秒限时。', tags: ['消除', '配对', '观察'], cat: '消除', icon: '🀄', path: 'games/mahjong-solitaire/index.html' },
     { id: 'emoji-quiz', name: '表情猜谜', en: 'Emoji Quiz', desc: '看表情组合猜词语，12 道题连对越多分越高。', tags: ['猜谜', '趣味', '文字'], cat: '休闲', icon: '🤔', path: 'games/emoji-quiz/index.html' },
     { id: 'delivery-rider-sim', name: '外卖骑手大亨 3D', en: 'Delivery Rider Tycoon 3D', desc: '第二视角俯视走动经营立体配送站：采购食材餐盒电池，走到工位按 E 完成接单→出餐→团单→企业订餐配送链，研发智能路由与冷链，12 天把小站点做成城市配送龙头，终局接下企业大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🛵', path: 'games/delivery-rider-sim/index.html', big: true },
-    { id: 'phone-repair-sim', name: '手机维修铺大亨', en: 'Phone Repair Tycoon', desc: '第二视角走进维修铺：接待、检测、取配件、维修、收银，30 天把路边小铺做成全城信赖的维修名店。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '📱', path: 'games/phone-repair-sim/index.html', big: true },
+    { id: 'phone-repair-sim', name: '手机维修铺大亨', en: 'Phone Repair Tycoon', desc: '真WebGL 3D 第二视角深度经营：你接手了数码街一间小小的手机维修铺。 12天实物资源链+市场波动+前置研发+成就与终局大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D', '深度经营'], cat: '经营', icon: '📱', path: 'games/phone-repair-sim/index.html', big: true },
     /* ===== 本次自动新增 20 款小游戏 + 2 款第一/第二视角经营大游戏 ===== */
     { id: 'flood-fill', name: '染色扩散', en: 'Flood Fill', desc: '从左上角出发挑选颜色向外扩张，用有限的步数把整张棋盘染成同一种颜色。', tags: ['填色', '策略', '益智'], cat: '益智', icon: '🟦', path: 'games/flood-fill/index.html' },
     { id: 'slingshot', name: '弹弓神射手', en: 'Slingshot', desc: '拖动弹弓蓄力，松手把石子射向靶子。风会影响弹道，命中靶心得高分。', tags: ['瞄准', '物理', '休闲'], cat: '休闲', icon: '🎯', path: 'games/slingshot/index.html' },
@@ -288,8 +288,8 @@
     { id: 'number-climb', name: '数字攀登', en: 'Number Climb', desc: '按从小到大的顺序依次踩上数字台阶，越快越高分。', tags: ['数字', '顺序', '限时'], cat: '数字', icon: '🔢', path: 'games/number-climb/index.html' },
     { id: 'tile-flip', name: '翻砖消消', en: 'Tile Flip', desc: '翻开两块相同的图案即可消除，用最少的步数清空所有砖块。', tags: ['记忆', '配对', '消除'], cat: '记忆', icon: '🔲', path: 'games/tile-flip/index.html' },
     { id: 'wave-surfer', name: '冲浪达人', en: 'Wave Surfer', desc: '驾驶冲浪板在海面上飞驰，跳过海浪与障碍，冲得越远越好。', tags: ['跑酷', '躲避', '街机'], cat: '经典', icon: '🏄', path: 'games/wave-surfer/index.html' },
-    { id: 'photo-studio-sim', name: '摄影工作室大亨', en: 'Photo Studio Tycoon', desc: '第一视角走进影棚：布景、打光、对焦、按下快门、修图交付，30 天把小工作室做成全城网红影楼。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '📸', path: 'games/photo-studio-sim/index.html', big: true },
-    { id: 'tailor-sim', name: '裁缝铺大亨', en: 'Tailor Tycoon', desc: '第二视角经营裁缝铺：量体、选料、裁剪、缝纫、试衣、收银，30 天把小铺做成全城高定名店。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '🧵', path: 'games/tailor-sim/index.html', big: true },
+    { id: 'photo-studio-sim', name: '摄影工作室大亨', en: 'Photo Studio Tycoon', desc: '真WebGL 3D 第一视角深度经营：你租下了老城区一间带天窗的摄影工作室。 12天实物资源链+市场波动+前置研发+成就与终局大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D', '深度经营'], cat: '经营', icon: '📸', path: 'games/photo-studio-sim/index.html', big: true },
+    { id: 'tailor-sim', name: '裁缝铺大亨', en: 'Tailor Tycoon', desc: '真WebGL 3D 第二视角深度经营：你在老街开了一间祖传裁缝铺。 12天实物资源链+市场波动+前置研发+成就与终局大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D', '深度经营'], cat: '经营', icon: '🧵', path: 'games/tailor-sim/index.html', big: true },
 
     /* ===== 自动新增 20 款小游戏 + 2 款第一视角经营大游戏（第四批） ===== */
     { id: 'typing-rush2', name: '极速盲打', en: 'Typing Blitz', desc: '字母从上方掉落，敲对键就消除，连击越高分数越猛，90 秒挑战极限手速。', tags: ['手速', '打字', '限时'], cat: '休闲', icon: '⌨️', path: 'games/typing-rush2/index.html' },
@@ -312,8 +312,8 @@
     { id: 'dice-roll', name: '骰子对对碰', en: 'Dice Match', desc: '翻开两颗骰子比点数，猜大小赢筹码，连胜有翻倍奖励。', tags: ['骰子', '博弈', '休闲'], cat: '休闲', icon: '🎲', path: 'games/dice-roll/index.html' },
     { id: 'frog-hop2', name: '青蛙过河', en: 'Frog Hop', desc: '三步一跳穿过车流与河流，安全到达对岸得分，闯关越多越难。', tags: ['街机', '跳跃', '闯关'], cat: '经典', icon: '🐸', path: 'games/frog-hop2/index.html' },
     { id: 'circuit-connect2', name: '电路连接', en: 'Circuit Link', desc: '旋转线路块，把电源和所有灯泡连成通路，步骤越少评分越高。', tags: ['解谜', '旋转', '通路'], cat: '益智', icon: '🔌', path: 'games/circuit-connect2/index.html' },
-    { id: 'vet-clinic-sim', name: '宠物医院大亨', en: 'Vet Clinic Tycoon', desc: '第一视角站进诊室：接诊、体检、诊断、治疗、喂药、收银，30 天把小诊所做成全城信赖的宠物医院。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🐾', path: 'games/vet-clinic-sim/index.html', big: true },
-    { id: 'bike-shop-sim', name: '自行车店大亨', en: 'Bike Shop Tycoon', desc: '第一视角走进车行：接车、检修、换件、组装、调试、交车收银，30 天把小车铺做成全城骑友信赖的名店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🚲', path: 'games/bike-shop-sim/index.html', big: true },
+    { id: 'vet-clinic-sim', name: '宠物医院大亨', en: 'Vet Clinic Tycoon', desc: '真WebGL 3D 第一视角深度经营：你接手了社区一间小小的宠物诊所。 12天实物资源链+市场波动+前置研发+成就与终局大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D', '深度经营'], cat: '经营', icon: '🐾', path: 'games/vet-clinic-sim/index.html', big: true },
+    { id: 'bike-shop-sim', name: '自行车店大亨', en: 'Bike Shop Tycoon', desc: '真WebGL 3D 第一视角深度经营：你在骑行绿道旁开了一间小车行。 12天实物资源链+市场波动+前置研发+成就与终局大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D', '深度经营'], cat: '经营', icon: '🚲', path: 'games/bike-shop-sim/index.html', big: true },
 
     /* ===== 自动新增 20 款小游戏 + 2 款第一/第二视角经营大游戏（第五批） ===== */
     { id: 'lava-tiles', name: '岩浆地砖', en: 'Lava Tiles', desc: '脚下的地砖会不断塌陷成岩浆！用方向键或点击跳到相邻的安全砖上，撑得越久、踩得越多分越高。', tags: ['反应', '逃生', '街机'], cat: '反应', icon: '🌋', path: 'games/lava-tiles/index.html' },
@@ -336,8 +336,8 @@
     { id: 'penguin-slide', name: '企鹅滑行', en: 'Penguin Slide', desc: '操纵企鹅左右滑行躲避冰山，收集沿途的鱼。撞上冰山就结束。', tags: ['躲避', '收集', '街机'], cat: '经典', icon: '🐧', path: 'games/penguin-slide/index.html' },
     { id: 'grid-runner', name: '方格快跑', en: 'Grid Runner', desc: '在网格中躲避追击的危险方块，收集能量块。撑得越久分越高。', tags: ['躲避', '网格', '街机'], cat: '反应', icon: '🏃', path: 'games/grid-runner/index.html' },
     { id: 'target-tap', name: '靶心速点', en: 'Target Tap', desc: '靶心随机闪现，命中得分、落空断连击。30 秒冲击最高连击与分数。', tags: ['瞄准', '手速', '连击'], cat: '反应', icon: '🎯', path: 'games/target-tap/index.html' },
-    { id: 'optician-sim', name: '眼镜店大亨', en: 'Optician Tycoon', desc: '第一视角站进眼镜店：验光、选镜框、配镜片、加工、交付收银，30 天把小店做成全城信赖的配镜名店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '👓', path: 'games/optician-sim/index.html', big: true },
-    { id: 'icecream-sim', name: '冰淇淋店大亨', en: 'Ice Cream Tycoon', desc: '第二视角走进冰淇淋店：接单、挖球、加配料、装杯、交付收银，30 天把街角小铺做成全城人气甜品店。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '🍦', path: 'games/icecream-sim/index.html', big: true },
+    { id: 'optician-sim', name: '眼镜店大亨', en: 'Optician Tycoon', desc: '真WebGL 3D 第一视角深度经营：你在商业街开了一间验光配镜店。 12天实物资源链+市场波动+前置研发+成就与终局大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D', '深度经营'], cat: '经营', icon: '👓', path: 'games/optician-sim/index.html', big: true },
+    { id: 'icecream-sim', name: '冰淇淋店大亨', en: 'Ice Cream Tycoon', desc: '真WebGL 3D 第二视角深度经营：你在海边步道开了一间小小的冰淇淋铺。 12天实物资源链+市场波动+前置研发+成就与终局大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D', '深度经营'], cat: '经营', icon: '🍦', path: 'games/icecream-sim/index.html', big: true },
 
     /* ===== 自动新增 20 款小游戏 + 2 款第一视角经营大游戏（第六批） ===== */
     { id: 'hex-fall', name: '六角坠落', en: 'Hex Fall', desc: '六边形棋盘上落下彩珠，三个同色相连即消除。合理规划落点，别让棋盘堆满。', tags: ['六边形', '消除', '策略'], cat: '消除', icon: '⬡', path: 'games/hex-fall/index.html' },
@@ -361,7 +361,7 @@
     { id: 'bubble-trap', name: '气泡陷阱', en: 'Bubble Trap', desc: '戳破上浮的气球拿分，黑色炸弹气球千万别碰，连戳有倍率奖励。', tags: ['手速', '连击', '限时'], cat: '休闲', icon: '🫧', path: 'games/bubble-trap/index.html' },
     { id: 'shot-gallery', name: '射击训练场', en: 'Shot Gallery', desc: '靶子随机弹出，举枪瞄准射击，命中靶心高分、误伤平民扣分。', tags: ['射击', '瞄准', '限时'], cat: '反应', icon: '🎯', path: 'games/shot-gallery/index.html' },
     { id: 'brewery-sim', name: '精酿啤酒厂大亨 3D', en: 'Craft Brewery Tycoon 3D', desc: '第一视角亲手经营立体精酿车间：采购麦芽酒花酵母玻璃瓶，走到工位完成糖化→煮沸→发酵→灌装→橡木桶陈酿产业链，研发干投酒花与城市品牌，12 天做成精酿名厂，终局接下啤酒节供酒大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D'], cat: '经营', icon: '🍺', path: 'games/brewery-sim/index.html', big: true },
-    { id: 'nail-salon-sim', name: '美甲沙龙大亨', en: 'Nail Salon Tycoon', desc: '第一视角站进美甲台：接待、修形、打磨、上色、烤灯、装饰、收银，30 天把小摊位做成全城网红沙龙。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '💅', path: 'games/nail-salon-sim/index.html', big: true },
+    { id: 'nail-salon-sim', name: '美甲沙龙大亨', en: 'Nail Salon Tycoon', desc: '真WebGL 3D 第一视角深度经营：你在潮流街区开了一间美甲沙龙。 12天实物资源链+市场波动+前置研发+成就与终局大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D', '深度经营'], cat: '经营', icon: '💅', path: 'games/nail-salon-sim/index.html', big: true },
 
 
 
@@ -386,8 +386,8 @@
     { id: 'number-link', name: '数字连线', en: 'Number Link', desc: '按从小到大的顺序依次点完所有数字，越快分数越高。', tags: ['数字', '反应', '限时'], cat: '数字', icon: '🔢', path: 'games/number-link/index.html' },
     { id: 'tile-turn', name: '符文矩阵', en: 'Rune Matrix', desc: '翻转方块升级！20关点亮符文矩阵，十字翻转最少步数，破解锁定/病毒/传送格，决战4场虚蚀核心BOSS。', tags: ['益智', '翻转方块', '闯关', '成长', 'BOSS'], cat: '益智', icon: '🔲', path: 'games/tile-turn/index.html' },
     { id: 'path-find', name: '迷渊远征', en: 'Path Find · Abyss', desc: '十二层会重组的地宫：火把视野、回合制守卫追击、毒沼流沙取舍、地宫商人与迷渊之心 BOSS。', tags: ['迷宫', '探索', '火把', 'Roguelike', '闯关'], cat: '益智', icon: '🧭', path: 'games/path-find/index.html' },
-    { id: 'bookstore-sim', name: '书店大亨', en: 'Bookstore Tycoon', desc: '第二视角走进书店：接客、登记、找书、收银、理货，30 天把小书摊做成全城闻名的书房。', tags: ['经营', '模拟', '大游戏', '第二视角'], cat: '经营', icon: '📚', path: 'games/bookstore-sim/index.html', big: true },
-    { id: 'jewelry-sim', name: '珠宝店大亨', en: 'Jewelry Tycoon', desc: '第一视角站进珠宝店：接客、鉴定、选宝石、镶嵌、交付，30 天把小铺做成全城信赖的名店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '💎', path: 'games/jewelry-sim/index.html', big: true },
+    { id: 'bookstore-sim', name: '书店大亨', en: 'Bookstore Tycoon', desc: '真WebGL 3D 第二视角深度经营：你在旧城区盘下一间带阁楼的小书店。 12天实物资源链+市场波动+前置研发+成就与终局大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D', '深度经营'], cat: '经营', icon: '📚', path: 'games/bookstore-sim/index.html', big: true },
+    { id: 'jewelry-sim', name: '珠宝店大亨', en: 'Jewelry Tycoon', desc: '真WebGL 3D 第一视角深度经营：你在中央商厦开了一间珠宝工坊。 12天实物资源链+市场波动+前置研发+成就与终局大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D', '深度经营'], cat: '经营', icon: '💎', path: 'games/jewelry-sim/index.html', big: true },
 
 
     /* ===== 自动新增 20 款小游戏 + 2 款第一视角经营大游戏（第八批） ===== */
@@ -411,8 +411,8 @@
     { id: 'conveyor-catch', name: '传送带接物', en: 'Conveyor Catch', desc: '移动挡板接住传送带送来的物品，躲开炸弹。', tags: ['街机', '接物', '反应'], cat: '反应', icon: '📦', path: 'games/conveyor-catch/index.html' },
     { id: 'traffic-police', name: '交警指挥', en: 'Traffic Police', desc: '手势指挥车流，绿灯放行红灯停，别让路口堵死。', tags: ['反应', '指挥', '街机'], cat: '反应', icon: '👮', path: 'games/traffic-police/index.html' },
     { id: 'flag-capital', name: '世界首都', en: 'World Capitals', desc: '看国旗猜首都，十五道题环游世界。', tags: ['地理', '问答', '国旗'], cat: '益智', icon: '🌍', path: 'games/flag-capital/index.html' },
-    { id: 'pottery-sim', name: '陶艺坊大亨', en: 'Pottery Tycoon', desc: '第一视角站进陶艺坊：接客、选泥、拉坯、上釉、烧制、交付，30 天把小作坊做成全城闻名的陶艺名店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🏺', path: 'games/pottery-sim/index.html', big: true },
-    { id: 'perfume-sim', name: '香水工坊大亨', en: 'Perfume Tycoon', desc: '第一视角走进香水工坊：接客、闻香、调配、装瓶、贴标、收银，30 天把小铺做成全城追捧的香氛名店。', tags: ['经营', '模拟', '大游戏', '第一视角'], cat: '经营', icon: '🌸', path: 'games/perfume-sim/index.html', big: true },
+    { id: 'pottery-sim', name: '陶艺坊大亨', en: 'Pottery Tycoon', desc: '真WebGL 3D 第一视角深度经营：你在文创街区开了一间陶艺坊。 12天实物资源链+市场波动+前置研发+成就与终局大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D', '深度经营'], cat: '经营', icon: '🏺', path: 'games/pottery-sim/index.html', big: true },
+    { id: 'perfume-sim', name: '香水工坊大亨', en: 'Perfume Tycoon', desc: '真WebGL 3D 第一视角深度经营：你在香氛小巷开了一间调香工坊。 12天实物资源链+市场波动+前置研发+成就与终局大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D', '深度经营'], cat: '经营', icon: '🌸', path: 'games/perfume-sim/index.html', big: true },
 
     /* ===== 自动新增 20 款可走动 WebGL 3D 小游戏 + 2 款 3D 经营大游戏 ===== */
     { id: 'gem-cavern-3d', name: '宝石洞窟', en: 'Gem Cavern', desc: '走进幽深洞窟，收集闪闪发光的宝石，躲开盘旋的蝙蝠。立体场景，主角自由走动。', tags: ['3D','探索','收集'], cat: '休闲', icon: '💎', path: 'games/gem-cavern-3d/index.html' },

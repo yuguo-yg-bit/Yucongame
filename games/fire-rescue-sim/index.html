@@ -6,12 +6,16 @@
 <title>消防救援队大亨 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
-.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
-.act { padding:10px 18px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
+canvas { display:block; width:100%; height:auto; margin:0 auto; background:#2d2320; border-radius:12px; }
+.canvas-wrap { position:relative; }
+#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,25,.8); color:#93c5fd; font-size:12px; text-align:center; line-height:1.5; }
+.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
 .act:active { background:rgba(163,230,53,.28); }
-.act.spray { background:rgba(248,113,113,.16); border-color:rgba(248,113,113,.55); color:#fecaca; }
-.act.spray:active { background:rgba(248,113,113,.42); }
+.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:#93c5fd; font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1425; }
+.play-wrap { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr); gap:14px; align-items:start; }
+@media(max-width:900px){ .play-wrap{ grid-template-columns:1fr; } }
+.side-panel { max-height:78vh; overflow:auto; }
 </style>
 </head>
 <body>
@@ -21,39 +25,44 @@ canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>消防救援队大亨 <span>Fire Rescue Tycoon</span></h1><p>第一视角出警：接警、装备、奔赴火场，端起水枪瞄准火舌扑灭烈焰、救出被困者，30 天把小消防站做成全城信赖的救援中枢。</p></div>
+  <div class="ghead"><h1>消防救援队大亨 <span>Fire Rescue Tycoon</span></h1><p>你接掌了城西一支老旧消防站。灭火器药剂、防护服、高压水带与救援绳索的补给价每天波动，误判火情、装备老化都会让出动效率打折。要亲手从接警调度、装备整备、现场侦检一路做到高层救援与化工厂特勤，12 天把小消防站做成全城王牌救援队，终局应对特大火场联合行动。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>资金</span><b id="extra">¥3000</b></div>
+    <div class="score-box"><span>经营进度</span><b id="extra">0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="800" height="480"></canvas>
-    <div class="dpads">
-      <button class="dpad" id="mLeft">◀</button>
-      <button class="dpad" id="mFwd">▲</button>
-      <button class="dpad" id="mRight">▶</button>
-      <button class="dpad" id="mBack">▼</button>
-    </div>
-    <div class="ctrl">
-      <button class="act" id="mAct">E 交互 / 救援</button>
-      <button class="act spray" id="mSpray">F 按住喷水</button>
-      <button class="act" id="mDay">N 结束 / 返回</button>
-    </div>
-    <div class="overlay hidden" id="overlay">
-      <div class="big">🚒</div>
-      <h2 id="ovTitle">消防救援队大亨</h2>
-      <p id="ovText">你是一名消防员，第一视角亲临现场。在消防站走到<b>接警台</b>按 E 接下火情，到<b>装备架</b>按 E 补满水量，再到<b>消防车</b>按 E 出警。火场里用 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走动转身，把准星对准火焰<b>按住 F 喷水</b>扑灭，靠近被困者按 E 救出。全部处理完按 N 收队结算。水量有限、时间紧迫，别让火势吞掉口碑！坚持 30 天，打造你的王牌救援队。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始值勤</button></div>
-    </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>S</kbd> 前进后退 · <kbd>A</kbd><kbd>D</kbd> 左右转身 · <kbd>E</kbd> 交互 / 救人 · <kbd>F</kbd> 按住喷水 · <kbd>N</kbd> 结束当天 / 收队 · 手机用屏幕按钮。屏幕下方会提示当前能做的事。</p>
+  <div class="play-wrap">
+    <div class="stage panel"><div class="canvas-wrap">
+      <canvas id="cv" width="900" height="560"></canvas>
+      <div id="hudline">走进立体消防救援队大亨，用键盘或屏幕摇杆控制主角</div>
+      <div class="cross">＋</div>
+      <div class="dpads">
+        <button class="dpad" id="mLeft">◀</button>
+        <button class="dpad" id="mFwd">▲</button>
+        <button class="dpad" id="mRight">▶</button>
+        <button class="dpad" id="mBack">▼</button>
+      </div>
+      <div class="ctrl">
+        <button class="act" id="mAct">E 加工/交互</button>
+        <button class="act" id="newBtn">开始 / 重玩</button>
+      </div>
+      <div class="overlay" id="overlay">
+        <div class="big">🚒</div>
+        <h2 id="ovTitle">消防救援队大亨</h2>
+        <p id="ovText">你接掌了城西一支老旧消防站。灭火器药剂、防护服、高压水带与救援绳索的补给价每天波动，误判火情、装备老化都会让出动效率打折。要亲手从接警调度、装备整备、现场侦检一路做到高层救援与化工厂特勤，12 天把小消防站做成全城王牌救援队，终局应对特大火场联合行动。 低价采购原料、走到 3D 工位按 E 把原料一步步加工成高附加值成品，价格高时结算；研发解锁后段产线、升级设备、雇员工降疲劳，躲开巡逻事故，12 天达成配额，终局接下大单！</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开始经营</button></div>
+      </div>
+    </div></div>
+    <div class="panel" id="panel"></div>
+  </div>
+  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 第一人称走动，靠近工位按 <kbd>E</kbd>/空格 加工；鼠标拖动画面转向、<kbd>Q</kbd><kbd>R</kbd> 旋转视角；<kbd>N</kbd> 结束当天。右侧面板采购原料、出售成品、升级设备、研发与雇员工。手机用屏幕摇杆与交互键。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>
 <script src="../../assets/js/userbar.js"></script>
+<script src="../../assets/js/m3d.js"></script>
+<script src="../../assets/js/tycoon3d.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

@@ -1,154 +1,581 @@
 (function () {
-'use strict';
-var ID='bookstore-sim';
-var $=function(id){return document.getElementById(id);};
-var cv=$('cv'),c=cv.getContext('2d');
-var W=800,H=480,FOV=Math.PI/2.3,RAYS=150;
-var score,running,raf,last,bestAtStart,day,cash,rep,dayLeft,spawnT,servedToday,msg,msgT;
-var px,py,ang,keys={},leftTouch=false,rightTouch=false,fwdTouch=false,backTouch=false;
-var orders,active,pstate,sel,workLeft;
-var GOODS=['小说','科普','漫画','教辅','诗集','传记'];
-var PRICES=[45,60,80,100,120];
-var ST={ORDER:2,CHECK:3,SHELF:4,CASH:5,RESTOCK:6};
-var STATIONS=[{type:2,wx:5,wy:0,x:5.5,y:.95,label:'接待顾客',rgb:[244,201,93]},{type:3,wx:0,wy:3,x:.95,y:3.5,label:'登记需求',rgb:[125,211,252]},{type:4,wx:11,wy:3,x:10.95,y:3.5,label:'翻看书架选书',rgb:[163,230,53]},{type:5,wx:1,wy:11,x:1.5,y:10.95,label:'收银结账',rgb:[56,189,248]},{type:6,wx:11,wy:8,x:10.95,y:8.5,label:'理货补货',rgb:[248,113,113]}];
-var GOOD_NAME='《';
-
-function hud(){ $('score').textContent=score; if(score>0)YG.best(ID,score); $('best').textContent=YG.best(ID)||'--'; $('extra').textContent='¥'+cash; }
-function showMsg(t){ msg=t; msgT=2.4; }
-function wallAt(x,y){
-  if(x<0||y<0||x>=12||y>=12)return 1;
-  if(x===0||y===0||x===11||y===11){
-    for(var k=0;k<STATIONS.length;k++){var s=STATIONS[k];if(s.wx===x&&s.wy===y)return s.type;}
-    return 1;
+  'use strict';
+  /* 书店大亨 —— 真 WebGL 3D 深度经营：实物资源链 + 市场波动 + 前置研发 + 疲劳事故 + 成就终局 */
+  window.__TYCOON = new Tycoon3D(
+{
+  "id": "bookstore-sim",
+  "title": "书店大亨",
+  "seed": 5212,
+  "world": {
+    "mode": "third",
+    "ground": "#332b24",
+    "playerColor": "#f4c95d",
+    "size": 20,
+    "start": [
+      0,
+      15
+    ],
+    "camDist": 6.4,
+    "fogStart": 30,
+    "fogEnd": 92
+  },
+  "sim": {
+    "days": 12,
+    "dayLength": 70,
+    "cash": 2100,
+    "rent": 145,
+    "rep": 50
+  },
+  "res": [
+    {
+      "key": "paper",
+      "name": "简装书源",
+      "ico": "📖",
+      "base": 8
+    },
+    {
+      "key": "hard",
+      "name": "精装书源",
+      "ico": "📕",
+      "base": 12
+    },
+    {
+      "key": "coffee",
+      "name": "咖啡豆",
+      "ico": "☕",
+      "base": 9
+    },
+    {
+      "key": "wrap",
+      "name": "包装文具",
+      "ico": "🎁",
+      "base": 7
+    },
+    {
+      "key": "wish",
+      "name": "读者荐书单",
+      "ico": "📝",
+      "base": 0,
+      "buy": false
+    },
+    {
+      "key": "shelf",
+      "name": "陈列书匣",
+      "ico": "📚",
+      "base": 0,
+      "buy": false
+    },
+    {
+      "key": "novel",
+      "name": "热销图书",
+      "ico": "📗",
+      "base": 50,
+      "sell": true
+    },
+    {
+      "key": "signed",
+      "name": "签名特装",
+      "ico": "📘",
+      "base": 106,
+      "sell": true
+    },
+    {
+      "key": "salon",
+      "name": "书吧会员礼",
+      "ico": "☕",
+      "base": 174,
+      "sell": true
+    }
+  ],
+  "startInv": {
+    "paper": 10,
+    "hard": 6,
+    "coffee": 6,
+    "wrap": 8
+  },
+  "stations": [
+    {
+      "key": "desk",
+      "name": "接待荐书",
+      "model": "counter",
+      "x": -8,
+      "z": -8,
+      "color": "#f4c95d",
+      "s": 1.25,
+      "solid": true,
+      "in": {
+        "paper": 1
+      },
+      "out": {
+        "wish": 2
+      },
+      "cd": 2.1,
+      "equip": "desk",
+      "score": 7
+    },
+    {
+      "key": "shelf",
+      "name": "采编陈列",
+      "model": "shelf",
+      "x": -3,
+      "z": -10,
+      "color": "#a16207",
+      "s": 1.25,
+      "solid": true,
+      "in": {
+        "wish": 2,
+        "hard": 1
+      },
+      "out": {
+        "shelf": 2
+      },
+      "cd": 2.3,
+      "equip": "shelf",
+      "score": 9
+    },
+    {
+      "key": "sale",
+      "name": "收银包装",
+      "model": "cashier",
+      "x": 3,
+      "z": -10,
+      "color": "#38bdf8",
+      "s": 1.25,
+      "solid": true,
+      "in": {
+        "shelf": 2,
+        "wrap": 1
+      },
+      "out": {
+        "novel": 2
+      },
+      "cd": 2.4,
+      "equip": "sale",
+      "score": 12
+    },
+    {
+      "key": "sign",
+      "name": "签名特装台",
+      "model": "table",
+      "x": 8,
+      "z": -6,
+      "color": "#f472b6",
+      "s": 1.25,
+      "solid": true,
+      "in": {
+        "shelf": 2,
+        "coffee": 1
+      },
+      "out": {
+        "signed": 2
+      },
+      "cd": 2.6,
+      "equip": "sign",
+      "score": 16,
+      "reqResearch": "signed"
+    },
+    {
+      "key": "salon",
+      "name": "独立书吧",
+      "model": "chair",
+      "x": 0,
+      "z": -14,
+      "color": "#c084fc",
+      "s": 1.3,
+      "solid": true,
+      "in": {
+        "novel": 2,
+        "signed": 1,
+        "coffee": 1
+      },
+      "out": {
+        "salon": 2
+      },
+      "cd": 3.0,
+      "equip": "salon",
+      "score": 22,
+      "reqResearch": "salon"
+    }
+  ],
+  "equipList": [
+    {
+      "key": "desk",
+      "name": "荐书前台",
+      "ico": "📝",
+      "cost": 150,
+      "max": 4
+    },
+    {
+      "key": "shelf",
+      "name": "主题书架",
+      "ico": "📚",
+      "cost": 180,
+      "max": 4
+    },
+    {
+      "key": "sale",
+      "name": "收银台",
+      "ico": "💳",
+      "cost": 215,
+      "max": 4
+    },
+    {
+      "key": "sign",
+      "name": "签售活动台",
+      "ico": "🖊️",
+      "cost": 250,
+      "max": 4
+    },
+    {
+      "key": "salon",
+      "name": "阁楼书吧",
+      "ico": "☕",
+      "cost": 290,
+      "max": 4
+    }
+  ],
+  "equipGain": 0.34,
+  "researchList": [
+    {
+      "key": "card",
+      "name": "读者会员卡",
+      "ico": "💳",
+      "cost": 410,
+      "desc": "全工序产量 +12%",
+      "yield": 0.12
+    },
+    {
+      "key": "signed",
+      "name": "作者签售通道",
+      "ico": "🖊️",
+      "cost": 600,
+      "desc": "解锁签名特装台，特装售价 ×1.2",
+      "req": "card",
+      "price": {
+        "signed": 1.2
+      }
+    },
+    {
+      "key": "aroma",
+      "name": "咖啡香气陈列",
+      "ico": "☕",
+      "cost": 800,
+      "desc": "热销图书售价 ×1.25",
+      "req": "signed",
+      "price": {
+        "novel": 1.25
+      }
+    },
+    {
+      "key": "salon",
+      "name": "独立书吧牌照",
+      "ico": "🏛️",
+      "cost": 1060,
+      "desc": "解锁书吧会员礼，会员礼售价 ×1.3",
+      "req": "aroma",
+      "price": {
+        "salon": 1.3
+      }
+    },
+    {
+      "key": "brand",
+      "name": "全城文化书房",
+      "ico": "🏅",
+      "cost": 1380,
+      "desc": "全工序产量 +20%",
+      "req": "salon",
+      "yield": 0.2
+    }
+  ],
+  "quota": {
+    "base": 245,
+    "grow": 62,
+    "bonus": 108,
+    "boss": 510
+  },
+  "maxWorkers": 3,
+  "hireCost": 250,
+  "workerWage": 40,
+  "spoilRes": "signed",
+  "hazards": 2,
+  "hazardColor": "#fb923c",
+  "decorCount": 16,
+  "decorModels": [
+    "shelf",
+    "chair",
+    "lamp",
+    "crate"
+  ],
+  "decorColors": [
+    "#f4c95d",
+    "#a16207",
+    "#38bdf8",
+    "#d97706"
+  ],
+  "bonusModel": "coin",
+  "bonusRes": "paper",
+  "phases": [
+    {
+      "p": 1,
+      "day": 1,
+      "name": "旧城小书摊"
+    },
+    {
+      "p": 2,
+      "day": 4,
+      "name": "社区独立书店"
+    },
+    {
+      "p": 3,
+      "day": 8,
+      "name": "签售文化空间",
+      "research": "aroma"
+    },
+    {
+      "p": 4,
+      "day": 11,
+      "name": "全城闻名书房",
+      "research": "brand",
+      "desc": "城市阅读节主会场筹备"
+    }
+  ],
+  "events": [
+    {
+      "text": "开学与考试季，热销图书溢价 +35%",
+      "priceMul": {
+        "novel": 1.35
+      }
+    },
+    {
+      "text": "出版社清仓，简装书源降价"
+    },
+    {
+      "text": "读书会赞助到账 +¥165",
+      "cash": 165
+    },
+    {
+      "text": "整架理货，店员疲劳 +18",
+      "fatigue": 18
+    },
+    {
+      "text": "名家签售预热，签名特装售价 +30%",
+      "priceMul": {
+        "signed": 1.3
+      }
+    },
+    {
+      "text": "书友口碑推荐 +¥140",
+      "cash": 140
+    }
+  ],
+  "achievements": [
+    {
+      "key": "first",
+      "name": "第一位读者",
+      "ico": "📦",
+      "desc": "累计产出 10 件",
+      "test": function (s) { return s.totalProduced >= 10; }
+    },
+    {
+      "key": "seller",
+      "name": "荐书能手",
+      "ico": "💰",
+      "desc": "累计交付 20 单",
+      "test": function (s) { return s.totalSold >= 20; }
+    },
+    {
+      "key": "rich",
+      "name": "日营收破650",
+      "ico": "🤑",
+      "desc": "单日营收 ≥650",
+      "test": function (s) { return s.maxDayRev >= 650; }
+    },
+    {
+      "key": "tech",
+      "name": "书房全研发",
+      "ico": "🔬",
+      "desc": "完成全部 5 项研发",
+      "test": function (s) { return Object.keys(s.research).length >= 5; }
+    },
+    {
+      "key": "staff",
+      "name": "店员满员",
+      "ico": "👷",
+      "desc": "雇佣 3 名员工",
+      "test": function (s) { return s.workers >= 3; }
+    },
+    {
+      "key": "fame",
+      "name": "书香口碑",
+      "ico": "⭐",
+      "desc": "口碑达到 90",
+      "test": function (s, g) { return g.rep >= 90; }
+    },
+    {
+      "key": "brand",
+      "name": "文化书房",
+      "ico": "🏅",
+      "desc": "进入阶段 4",
+      "test": function (s) { return s.phase >= 4; }
+    },
+    {
+      "key": "boss",
+      "name": "阅读节",
+      "ico": "🏆",
+      "desc": "第 12 天达成终局配额",
+      "test": function (s) { return s.day >= 12 && s.today.rev >= s.quota; }
+    }
+  ],
+  "_resMap": {
+    "paper": {
+      "key": "paper",
+      "name": "简装书源",
+      "ico": "📖",
+      "base": 8
+    },
+    "hard": {
+      "key": "hard",
+      "name": "精装书源",
+      "ico": "📕",
+      "base": 12
+    },
+    "coffee": {
+      "key": "coffee",
+      "name": "咖啡豆",
+      "ico": "☕",
+      "base": 9
+    },
+    "wrap": {
+      "key": "wrap",
+      "name": "包装文具",
+      "ico": "🎁",
+      "base": 7
+    },
+    "wish": {
+      "key": "wish",
+      "name": "读者荐书单",
+      "ico": "📝",
+      "base": 0,
+      "buy": false
+    },
+    "shelf": {
+      "key": "shelf",
+      "name": "陈列书匣",
+      "ico": "📚",
+      "base": 0,
+      "buy": false
+    },
+    "novel": {
+      "key": "novel",
+      "name": "热销图书",
+      "ico": "📗",
+      "base": 50,
+      "sell": true
+    },
+    "signed": {
+      "key": "signed",
+      "name": "签名特装",
+      "ico": "📘",
+      "base": 106,
+      "sell": true
+    },
+    "salon": {
+      "key": "salon",
+      "name": "书吧会员礼",
+      "ico": "☕",
+      "base": 174,
+      "sell": true
+    }
+  },
+  "_equipMap": {
+    "desk": {
+      "key": "desk",
+      "name": "荐书前台",
+      "ico": "📝",
+      "cost": 150,
+      "max": 4
+    },
+    "shelf": {
+      "key": "shelf",
+      "name": "主题书架",
+      "ico": "📚",
+      "cost": 180,
+      "max": 4
+    },
+    "sale": {
+      "key": "sale",
+      "name": "收银台",
+      "ico": "💳",
+      "cost": 215,
+      "max": 4
+    },
+    "sign": {
+      "key": "sign",
+      "name": "签售活动台",
+      "ico": "🖊️",
+      "cost": 250,
+      "max": 4
+    },
+    "salon": {
+      "key": "salon",
+      "name": "阁楼书吧",
+      "ico": "☕",
+      "cost": 290,
+      "max": 4
+    }
+  },
+  "_researchMap": {
+    "card": {
+      "key": "card",
+      "name": "读者会员卡",
+      "ico": "💳",
+      "cost": 410,
+      "desc": "全工序产量 +12%",
+      "yield": 0.12
+    },
+    "signed": {
+      "key": "signed",
+      "name": "作者签售通道",
+      "ico": "🖊️",
+      "cost": 600,
+      "desc": "解锁签名特装台，特装售价 ×1.2",
+      "req": "card",
+      "price": {
+        "signed": 1.2
+      }
+    },
+    "aroma": {
+      "key": "aroma",
+      "name": "咖啡香气陈列",
+      "ico": "☕",
+      "cost": 800,
+      "desc": "热销图书售价 ×1.25",
+      "req": "signed",
+      "price": {
+        "novel": 1.25
+      }
+    },
+    "salon": {
+      "key": "salon",
+      "name": "独立书吧牌照",
+      "ico": "🏛️",
+      "cost": 1060,
+      "desc": "解锁书吧会员礼，会员礼售价 ×1.3",
+      "req": "aroma",
+      "price": {
+        "salon": 1.3
+      }
+    },
+    "brand": {
+      "key": "brand",
+      "name": "全城文化书房",
+      "ico": "🏅",
+      "cost": 1380,
+      "desc": "全工序产量 +20%",
+      "req": "salon",
+      "yield": 0.2
+    }
   }
-  return 0;
 }
-function blocked(x,y){return wallAt(Math.floor(x-.22),Math.floor(y))||wallAt(Math.floor(x+.22),Math.floor(y))||wallAt(Math.floor(x),Math.floor(y-.22))||wallAt(Math.floor(x),Math.floor(y+.22));}
-function spawnOrder(){orders.push({good:YG.randInt(GOODS.length),budget:PRICES[YG.randInt(PRICES.length)],patience:60,color:['#fca5a5','#93c5fd','#fcd34d','#c4b5fd'][YG.randInt(4)]});}
-function near(){var bN=1.9,obj=null,d;for(var i=0;i<STATIONS.length;i++){var s=STATIONS[i];d=Math.hypot(px-s.x,py-s.y);if(d<bN){bN=d;obj=s;}}return obj;}
-function accept(){if(!orders.length){showMsg('暂时没有顾客上门');YG.bad();return;}
-  active=orders.shift();pstate='need-check';sel=0;workLeft=0;score+=5;
-  showMsg('接待顾客：想要'+'《'+GOODS[active.good]+'》'+'，预算约 ¥'+active.budget);YG.good();hud();}
-function act(){
-  if(!running)return;var n=near();
-  if(!n){showMsg('这里没有可操作的工位');YG.bad();return;}
-  if(n.type===ST.ORDER){accept();return;}
-  
-  if(n.type===ST.CHECK){
-    if(!active||pstate!=='need-check'){showMsg('先到接待台接客');YG.bad();return;}
-    active.lvl=YG.randInt(PRICES.length);score+=4;sel=0;pstate='need-shelf';
-    showMsg('登记需求：要'+'《'+GOODS[active.good]+'》'+'，去书架找书');YG.good();hud();return;
-  }
-  if(n.type===ST.SHELF){
-    if(!active||pstate!=='need-shelf'){showMsg('先登记顾客需求');YG.bad();return;}
-    sel=(sel+1)%GOODS.length;
-    if(sel===active.good){pstate='need-cash';score+=8;showMsg('找到 '+GOODS[sel]+'，去收银台结账');YG.good();}
-    else{showMsg('翻看 '+GOODS[sel]+'（顾客要 '+GOODS[active.good]+'）');YG.click();}
-    hud();return;
-  }
-  if(n.type===ST.CASH){
-    if(!active||pstate!=='need-cash'){showMsg('还没有找好书可结账');YG.bad();return;}
-    var fee=active.budget;cash+=fee;score+=40+(active.patience>25?15:0);rep=Math.min(100,rep+1);servedToday++;
-    showMsg('结账成功 +¥'+fee);YG.good();active=null;pstate='none';hud();return;
-  }
-  if(n.type===ST.RESTOCK){
-    if(pstate!=='none'){showMsg('先把手上的顾客服务完');YG.bad();return;}
-    pstate='stocking';workLeft=2;showMsg('理货补货中，等 2 秒');YG.good();return;
-  }
-
-}
-function move(dt){
-  var f=0,t=0;
-  if(keys.fwd||fwdTouch)f+=1;if(keys.back||backTouch)f-=1;
-  if(keys.right||rightTouch)t+=1;if(keys.left||leftTouch)t-=1;
-  ang+=t*2.1*dt;
-  var nx=px+Math.cos(ang)*f*3*dt,ny=py+Math.sin(ang)*f*3*dt;
-  if(!blocked(nx,py))px=nx;if(!blocked(px,ny))py=ny;
-}
-function update(dt){
-  orders.forEach(function(o){o.patience-=dt;});
-  orders=orders.filter(function(o){if(o.patience<=0){rep=Math.max(0,rep-2);showMsg('顾客等不及走了，口碑 −2');YG.bad();return false;}return true;});
-  if(pstate==='stocking'){workLeft-=dt;if(workLeft<=0){pstate='none';cash+=30;showMsg('理货完成，客流 +1（¥30）');YG.good();hud();}}
-  if(active)active.patience-=dt*.4;
-  if(active&&active.patience<=0){active=null;pstate='none';rep=Math.max(0,rep-2);showMsg('手上的顾客走了，口碑 −2');YG.bad();}
-}
-function endDay(){
-  if(!running)return;
-  score+=Math.round(rep*.4+cash*.01+servedToday*8);hud();
-  if(day>=30){finish();return;}
-  day++;cash=Math.max(0,cash-(110+day*6));dayLeft=55;servedToday=0;orders=[];active=null;pstate='none';
-  showMsg('第 '+day+' 天：房租已付，继续营业');hud();
-}
-function finish(){
-  if(!running)return;running=false;cancelAnimationFrame(raf);
-  var isNew=score>bestAtStart;
-  $('ovTitle').textContent=isNew?'🎉 新纪录！':'经营结束';
-  $('ovText').textContent='30 天经营结束！最终得分 '+score+'，资金 ¥'+cash+'，口碑 '+rep+'。'+(isNew?' 刷新最佳！':'');
-  $('ovAgain').textContent='再玩一次';$('overlay').classList.remove('hidden');YG.best(ID,score);hud();
-}
-function start(){
-  $('overlay').classList.add('hidden');bestAtStart=YG.best(ID);score=0;running=true;
-  day=1;cash=2000;rep=55;dayLeft=55;spawnT=1.5;servedToday=0;
-  orders=[];active=null;pstate='none';sel=0;workLeft=0;
-  px=6.5;py=6.5;ang=-Math.PI/2;keys={};leftTouch=rightTouch=fwdTouch=backTouch=false;msg='';msgT=0;hud();
-  spawnOrder();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
-}
-function tick(now){
-  if(!running)return;var dt=Math.min(.05,(now-last)/1000);last=now;
-  move(dt);update(dt);
-  dayLeft-=dt;spawnT-=dt;if(msgT>0)msgT-=dt;
-  if(spawnT<=0){spawnT=5+Math.random()*4;if(orders.length<4)spawnOrder();}
-  if(dayLeft<=0)endDay();
-  draw();raf=requestAnimationFrame(tick);
-}
-function cast(a){var dx=Math.cos(a),dy=Math.sin(a),d=0;for(var s=0;s<210;s++){d+=.04;var t=wallAt(Math.floor(px+dx*d),Math.floor(py+dy*d));if(t)return{d:d,type:t};}return{d:8.4,type:0};}
-function stationColor(t){var s=null;for(var i=0;i<STATIONS.length;i++)if(STATIONS[i].type===t)s=STATIONS[i];return s?s.rgb:[34,197,94];}
-function drawCustomers(){orders.forEach(function(o,i){var sx=300+(i%2)*200+Math.sin(performance.now()/700+i)*8,gy=330+Math.floor(i/2)*26,size=118;
-  c.fillStyle='rgba(0,0,0,.32)';c.beginPath();c.ellipse(sx,gy+2,size*.3,size*.07,0,0,Math.PI*2);c.fill();
-  c.fillStyle=o.color;c.fillRect(sx-size*.16,gy-size*.62,size*.32,size*.62);
-  c.fillStyle='#ffe0b8';c.beginPath();c.arc(sx,gy-size*.72,size*.15,0,Math.PI*2);c.fill();
-  c.fillStyle='#93c5fd';c.font='13px sans-serif';c.textAlign='center';c.fillText('👤 等位',sx,gy-size*.95);
-  c.fillStyle=o.patience<16?'#f87171':'#86efac';c.fillRect(sx-size*.18,gy-size*1.04,size*.36*Math.max(0,Math.min(1,o.patience/60)),4);});}
-function draw(){
-  var i;c.fillStyle='#0a160f';c.fillRect(0,0,W,H/2);c.fillStyle='#14291b';c.fillRect(0,H/2,W,H/2);
-  c.strokeStyle='rgba(74,222,128,.1)';c.lineWidth=1;
-  for(i=1;i<=6;i++){c.beginPath();c.moveTo(0,240+180/i);c.stroke();}
-  for(i=-5;i<=5;i++){c.beginPath();c.moveTo(400+i*26,240);c.lineTo(400+i*300,480);c.stroke();}
-  for(i=0;i<RAYS;i++){var a=ang-FOV/2+(i/RAYS)*FOV,hit=cast(a);var h=Math.min(520,(250/Math.max(hit.d,.18))*1.05),shade=Math.max(.3,1-hit.d/9),col=stationColor(hit.type);
-    c.fillStyle='rgb('+Math.round(col[0]*shade)+','+Math.round(col[1]*shade)+','+Math.round(col[2]*shade)+')';c.fillRect(i*(W/RAYS),240-h/2,W/RAYS+1,h);
-    if(hit.type&&hit.type!==1&&h>30){c.fillStyle='rgba(8,24,16,.55)';c.fillRect(i*(W/RAYS),240-h*.3,W/RAYS+1,h*.18);}}
-  drawCustomers();
-  c.fillStyle='rgba(4,20,12,.85)';c.fillRect(0,0,W,34);c.fillStyle='#a3e635';c.font='bold 14px sans-serif';c.textAlign='left';c.textBaseline='middle';
-  c.fillText('第 '+day+'/30 天',12,17);c.fillText('剩余 '+Math.max(0,Math.ceil(dayLeft))+'s',104,17);
-  c.fillStyle='#86efac';c.fillText('口碑 '+rep,196,17);c.fillText('等位 '+orders.length,282,17);
-  c.fillText('服务 '+servedToday,364,17);c.fillStyle='#f4c95d';c.fillText('现金 ¥'+cash,452,17);
-  
-  if(active){var st=pstate==='need-check'?'去登记台登记':pstate==='need-shelf'?('去书架找 '+GOODS[active.good])
-      :pstate==='need-cash'?'去收银台结账':pstate==='stocking'?('理货中 '+Math.ceil(workLeft)+'s'):'继续服务';
-    c.fillStyle='rgba(4,20,12,.9)';c.fillRect(12,42,520,26);c.fillStyle='#a3e635';c.font='bold 14px sans-serif';c.textAlign='left';
-    c.fillText('手上的单：'+st,20,59);}
-  else if(pstate==='stocking'){c.fillStyle='#a3e635';c.font='bold 14px sans-serif';c.fillText('理货中 '+Math.ceil(workLeft)+'s',20,59);}
-
-  var nn=near(),hint='';
-  if(nn&&running){hint='E '+nn.label;c.font='bold 16px sans-serif';c.textAlign='center';var tw=c.measureText(hint).width+26;
-    c.fillStyle='rgba(4,20,12,.9)';c.fillRect(W/2-tw/2,440,tw,30);c.fillStyle='#a3e635';c.fillText(hint,W/2,455);}
-  if(msgT>0){c.fillStyle='rgba(4,20,12,.9)';c.fillRect(120,78,560,34);c.fillStyle='#f4c95d';c.font='bold 14px sans-serif';c.textAlign='center';c.fillText(msg,400,95);}
-}
-function bindHold(id,key){var el=$(id);if(!el)return;el.addEventListener('pointerdown',function(e){keys[key]=true;e.preventDefault();});['pointerup','pointercancel','pointerleave'].forEach(function(ev){el.addEventListener(ev,function(){keys[key]=false;});});}
-bindHold('mLeft','left');bindHold('mRight','right');bindHold('mFwd','fwd');bindHold('mBack','back');
-$('mAct').addEventListener('click',function(){YG.click();act();});
-$('mDay').addEventListener('click',function(){YG.click();endDay();});
-window.addEventListener('keydown',function(e){var k=e.key.toLowerCase();
-  if(k==='w'||k==='arrowup'){keys.fwd=true;e.preventDefault();}
-  else if(k==='s'||k==='arrowdown'){keys.back=true;e.preventDefault();}
-  else if(k==='a'||k==='arrowleft'){keys.left=true;e.preventDefault();}
-  else if(k==='d'||k==='arrowright'){keys.right=true;e.preventDefault();}
-  else if(k==='e'||k===' '){act();e.preventDefault();}
-  else if(k==='n'){endDay();e.preventDefault();}});
-window.addEventListener('keyup',function(e){var k=e.key.toLowerCase();
-  if(k==='w'||k==='arrowup')keys.fwd=false;else if(k==='s'||k==='arrowdown')keys.back=false;
-  else if(k==='a'||k==='arrowleft')keys.left=false;else if(k==='d'||k==='arrowright')keys.right=false;});
-$('newBtn').addEventListener('click',function(){YG.click();start();});
-$('ovAgain').addEventListener('click',function(){YG.click();start();});
-cash=2000;rep=55;day=1;dayLeft=55;servedToday=0;orders=[];active=null;pstate='none';px=6.5;py=6.5;ang=-Math.PI/2;msg='';msgT=0;hud();draw();
+  );
 })();

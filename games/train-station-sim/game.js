@@ -1,289 +1,581 @@
 (function () {
   'use strict';
-  var ID = 'train-station-sim';
-  var $ = function (id) { return document.getElementById(id); };
-  var cv = $('cv'), c = cv.getContext('2d');
-  var W = 800, H = 480, FOV = Math.PI / 2.4, RAYS = 150;
-  var score = 0, running = false, raf = 0, bestAtStart = 0, last = 0;
-  var day, cash, rep, dayLeft, spawnT, visitors, msg, msgT, trains, servedToday;
-  var px, py, ang, doorOpen, keys = {};
-  var DOORS = [3, 6, 9];
-
-  function hud() {
-    $('score').textContent = score;
-    if (score > 0) YG.best(ID, score);
-    $('best').textContent = YG.best(ID) || '--';
-    $('extra').textContent = '¥' + cash;
-  }
-  function showMsg(t) { msg = t; msgT = 2.6; }
-  function wallAt(x, y) {
-    if (x < 0 || y < 0 || x >= 12 || y >= 12) return 1;
-    if (y === 11 && x >= 5 && x <= 6) return 0;
-    if (x === 0 || y === 0 || x === 11 || y === 11) return 1;
-    if (y >= 2 && y <= 3 && x >= 1 && x <= 10) {
-      if (y === 3 && (x === 3 || x === 6 || x === 9)) return 3;
-      return 2;
+  /* 火车站大亨 —— 真 WebGL 3D 深度经营：实物资源链 + 市场波动 + 前置研发 + 疲劳事故 + 成就终局 */
+  window.__TYCOON = new Tycoon3D(
+{
+  "id": "train-station-sim",
+  "title": "火车站大亨",
+  "seed": 4101,
+  "world": {
+    "mode": "first",
+    "ground": "#24303c",
+    "playerColor": "#f4c95d",
+    "size": 20,
+    "start": [
+      0,
+      15
+    ],
+    "camDist": 6.4,
+    "fogStart": 30,
+    "fogEnd": 92
+  },
+  "sim": {
+    "days": 12,
+    "dayLength": 68,
+    "cash": 2400,
+    "rent": 180,
+    "rep": 50
+  },
+  "res": [
+    {
+      "key": "ticket",
+      "name": "车票纸",
+      "ico": "🎫",
+      "base": 9
+    },
+    {
+      "key": "parts",
+      "name": "检修件",
+      "ico": "🔧",
+      "base": 10
+    },
+    {
+      "key": "power",
+      "name": "牵引电力",
+      "ico": "⚡",
+      "base": 8
+    },
+    {
+      "key": "cater",
+      "name": "车载餐食",
+      "ico": "🍱",
+      "base": 11
+    },
+    {
+      "key": "checked",
+      "name": "检票凭证",
+      "ico": "🧾",
+      "base": 0,
+      "buy": false
+    },
+    {
+      "key": "readycar",
+      "name": "整备车厢",
+      "ico": "🚃",
+      "base": 0,
+      "buy": false
+    },
+    {
+      "key": "local",
+      "name": "短途客运",
+      "ico": "🚆",
+      "base": 52,
+      "sell": true
+    },
+    {
+      "key": "express",
+      "name": "城际快车",
+      "ico": "🚄",
+      "base": 108,
+      "sell": true
+    },
+    {
+      "key": "scenic",
+      "name": "观光专列",
+      "ico": "🚂",
+      "base": 178,
+      "sell": true
     }
-    if (x === 9 && y === 9) return 4;
-    if (x === 2 && y === 9) return 5;
-    return 0;
-  }
-  function blocked(x, y) {
-    return wallAt(Math.floor(x - .22), Math.floor(y)) || wallAt(Math.floor(x + .22), Math.floor(y)) ||
-      wallAt(Math.floor(x), Math.floor(y - .22)) || wallAt(Math.floor(x), Math.floor(y + .22));
-  }
-  function spawnVisitor() {
-    var colors = ['#fca5a5', '#93c5fd', '#fcd34d', '#c4b5fd', '#86efac', '#f9a8d4'];
-    visitors.push({
-      x: 1.5 + Math.random() * 9, y: 5 + Math.random() * 5,
-      tx: 1.5 + Math.random() * 9, ty: 5 + Math.random() * 5,
-      patience: 26, checked: false, color: colors[YG.randInt(colors.length)], dead: false
-    });
-  }
-  function near() {
-    var best = 1.6, obj = null, i, d;
-    for (i = 0; i < visitors.length; i++) {
-      var v = visitors[i];
-      if (v.checked) continue;
-      d = Math.hypot(v.x - px, v.y - py);
-      if (d < best) { best = d; obj = { type: 'visitor', ref: v }; }
+  ],
+  "startInv": {
+    "ticket": 10,
+    "parts": 6,
+    "power": 8,
+    "cater": 4
+  },
+  "stations": [
+    {
+      "key": "booth",
+      "name": "售票窗口",
+      "model": "sign",
+      "x": -8,
+      "z": -8,
+      "color": "#1d4ed8",
+      "s": 1.25,
+      "solid": true,
+      "in": {
+        "ticket": 1
+      },
+      "out": {
+        "checked": 2
+      },
+      "cd": 2.1,
+      "equip": "desk",
+      "score": 7
+    },
+    {
+      "key": "gate",
+      "name": "站台检票",
+      "model": "counter",
+      "x": -3,
+      "z": -10,
+      "color": "#38bdf8",
+      "s": 1.2,
+      "solid": true,
+      "in": {
+        "checked": 2,
+        "power": 1
+      },
+      "out": {
+        "readycar": 2
+      },
+      "cd": 2.3,
+      "equip": "gate",
+      "score": 9
+    },
+    {
+      "key": "depot",
+      "name": "机务整备",
+      "model": "machine",
+      "x": 3,
+      "z": -10,
+      "color": "#f59e0b",
+      "s": 1.3,
+      "solid": true,
+      "in": {
+        "readycar": 2,
+        "parts": 1
+      },
+      "out": {
+        "local": 2
+      },
+      "cd": 2.4,
+      "equip": "depot",
+      "score": 12
+    },
+    {
+      "key": "dispatch",
+      "name": "高铁调度台",
+      "model": "flag",
+      "x": 8,
+      "z": -6,
+      "color": "#a3e635",
+      "s": 1.25,
+      "solid": true,
+      "in": {
+        "readycar": 2,
+        "cater": 1
+      },
+      "out": {
+        "express": 2
+      },
+      "cd": 2.6,
+      "equip": "dispatch",
+      "score": 16,
+      "reqResearch": "express"
+    },
+    {
+      "key": "scenic",
+      "name": "观光专列发车",
+      "model": "car",
+      "x": 0,
+      "z": -14,
+      "color": "#f472b6",
+      "s": 1.3,
+      "solid": true,
+      "in": {
+        "local": 2,
+        "express": 1,
+        "cater": 1
+      },
+      "out": {
+        "scenic": 2
+      },
+      "cd": 3.0,
+      "equip": "scenic",
+      "score": 22,
+      "reqResearch": "scenic"
     }
-    for (i = 0; i < DOORS.length; i++) {
-      d = Math.hypot(px - (DOORS[i] + .5), py - 3.85);
-      if (d < 1.9 && d < best) { best = d; obj = { type: 'door' }; }
+  ],
+  "equipList": [
+    {
+      "key": "desk",
+      "name": "售票窗口",
+      "ico": "🎫",
+      "cost": 160,
+      "max": 4
+    },
+    {
+      "key": "gate",
+      "name": "闸机通道",
+      "ico": "🚧",
+      "cost": 185,
+      "max": 4
+    },
+    {
+      "key": "depot",
+      "name": "机务段",
+      "ico": "🔧",
+      "cost": 220,
+      "max": 4
+    },
+    {
+      "key": "dispatch",
+      "name": "高铁调度",
+      "ico": "🚄",
+      "cost": 260,
+      "max": 4
+    },
+    {
+      "key": "scenic",
+      "name": "观光车队",
+      "ico": "🚂",
+      "cost": 300,
+      "max": 4
     }
-    d = Math.hypot(px - 9.5, py - 9.5);
-    if (d < 1.8 && d < best) { best = d; obj = { type: 'dispatch' }; }
-    d = Math.hypot(px - 2.5, py - 9.5);
-    if (d < 1.8 && d < best) { best = d; obj = { type: 'ticket' }; }
-    return obj;
-  }
-  function act() {
-    if (!running) return;
-    var n = near();
-    if (!n) { showMsg('这里没有可操作的设施'); YG.bad(); return; }
-    if (n.type === 'visitor') {
-      n.ref.checked = true; n.ref.tx = 5.5; n.ref.ty = 11.6;
-      cash += 25; score += 15; servedToday++;
-      showMsg('检票完成  +¥25'); YG.good();
-    } else if (n.type === 'door') {
-      if (!doorOpen) {
-        doorOpen = true;
-        var num = 2 + YG.randInt(3);
-        for (var i = 0; i < num; i++) spawnVisitor();
-        showMsg('车门打开，' + num + ' 位旅客下车'); YG.good();
-      } else { doorOpen = false; showMsg('车门已关闭，可以发车了'); YG.click(); }
-    } else if (n.type === 'dispatch') {
-      if (doorOpen) { showMsg('请先关闭车门'); YG.bad(); return; }
-      if (servedToday < 2) { showMsg('先为至少 2 位旅客检票再发车'); YG.bad(); return; }
-      cash += 180; score += 100; trains++; servedToday = 0;
-      showMsg('列车准点发车  +¥180'); YG.good();
-      if (trains >= 5) endDay();
-    } else {
-      cash += 20; score += 8; showMsg('售出车票  +¥20'); YG.good();
-    }
-    hud();
-  }
-  function move(dt) {
-    var f = 0, t = 0;
-    if (keys.fwd) f += 1;
-    if (keys.back) f -= 1;
-    if (keys.right) t += 1;
-    if (keys.left) t -= 1;
-    ang += t * 2.1 * dt;
-    var nx = px + Math.cos(ang) * f * 3 * dt, ny = py + Math.sin(ang) * f * 3 * dt;
-    if (!blocked(nx, py)) px = nx;
-    if (!blocked(px, ny)) py = ny;
-  }
-  function updateVisitors(dt) {
-    visitors.forEach(function (v) {
-      if (!v.checked) {
-        v.patience -= dt;
-        if (v.patience <= 0) {
-          v.dead = true; rep = Math.max(0, rep - 2); showMsg('旅客久等离开，口碑 −2'); YG.bad();
-        }
+  ],
+  "equipGain": 0.34,
+  "researchList": [
+    {
+      "key": "eticket",
+      "name": "电子客票",
+      "ico": "📱",
+      "cost": 420,
+      "desc": "全工序产量 +12%",
+      "yield": 0.12
+    },
+    {
+      "key": "express",
+      "name": "城际快车线",
+      "ico": "🚄",
+      "cost": 620,
+      "desc": "解锁高铁调度台，城际快车售价 ×1.2",
+      "req": "eticket",
+      "price": {
+        "express": 1.2
       }
-      var dx = v.tx - v.x, dy = v.ty - v.y, d = Math.hypot(dx, dy);
-      if (d > .2) { v.x += dx / d * 1.35 * dt; v.y += dy / d * 1.35 * dt; }
-      else if (v.checked) v.dead = true;
-      else { v.tx = 1.5 + Math.random() * 9; v.ty = 5 + Math.random() * 5; }
-    });
-    visitors = visitors.filter(function (v) { return !v.dead; });
-  }
-  function endDay() {
-    if (!running) return;
-    score += Math.round(rep * .5 + cash * .01 + trains * 10);
-    hud();
-    if (day >= 30) { finish(); return; }
-    day++; dayLeft = 60; trains = 0; servedToday = 0; doorOpen = false;
-    showMsg('第 ' + day + ' 天开始，今天有 5 趟列车'); hud();
-  }
-  function finish() {
-    running = false; cancelAnimationFrame(raf);
-    var isNew = score > bestAtStart;
-    $('ovTitle').textContent = isNew ? '🎉 新纪录！' : '值班结束';
-    $('ovText').textContent = '30 天值班结束！最终得分 ' + score + '，资金 ¥' + cash + '，口碑 ' + rep + '。' + (isNew ? ' 刷新最佳！' : '');
-    $('ovAgain').textContent = '再玩一次';
-    $('overlay').classList.remove('hidden');
-    YG.best(ID, score); hud();
-  }
-  function start() {
-    $('overlay').classList.add('hidden');
-    bestAtStart = YG.best(ID); score = 0; running = true;
-    day = 1; cash = 3000; rep = 50; dayLeft = 60; spawnT = 3;
-    trains = 0; servedToday = 0; doorOpen = false; visitors = [];
-    px = 6.5; py = 5.2; ang = -Math.PI / 2; keys = {};
-    msg = ''; msgT = 0; hud();
-    spawnVisitor(); spawnVisitor();
-    last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
-  }
-  function tick(now) {
-    if (!running) return;
-    var dt = Math.min(.05, (now - last) / 1000); last = now;
-    move(dt); updateVisitors(dt);
-    dayLeft -= dt; spawnT -= dt; if (msgT > 0) msgT -= dt;
-    if (spawnT <= 0) {
-      spawnT = 7 + Math.random() * 5;
-      if (visitors.length < 6) spawnVisitor();
-    }
-    if (dayLeft <= 0) endDay();
-    draw();
-    raf = requestAnimationFrame(tick);
-  }
-
-  function cast(a) {
-    var dx = Math.cos(a), dy = Math.sin(a), d = 0, t;
-    for (var s = 0; s < 210; s++) {
-      d += .04;
-      t = wallAt(Math.floor(px + dx * d), Math.floor(py + dy * d));
-      if (t) return { d: d, type: t };
-    }
-    return { d: 8.4, type: 0 };
-  }
-  function drawSprites() {
-    var list = visitors.slice().sort(function (a, b) {
-      return Math.hypot(b.x - px, b.y - py) - Math.hypot(a.x - px, a.y - py);
-    });
-    list.forEach(function (v) {
-      var dx = v.x - px, dy = v.y - py, dist = Math.hypot(dx, dy);
-      if (dist < .35 || dist > 8) return;
-      var a = Math.atan2(dy, dx) - ang;
-      while (a > Math.PI) a -= Math.PI * 2;
-      while (a < -Math.PI) a += Math.PI * 2;
-      if (Math.abs(a) > FOV / 2 + .3) return;
-      var sx = W / 2 + Math.tan(a) / Math.tan(FOV / 2) * (W / 2);
-      var size = Math.min(290, 205 / dist);
-      var gy = 240 + 175 / dist;
-      var bw = size * .34, bh = size * .72;
-      c.fillStyle = 'rgba(0,0,0,.35)';
-      c.beginPath(); c.ellipse(sx, gy + 2, bw * .7, size * .08, 0, 0, Math.PI * 2); c.fill();
-      c.fillStyle = v.checked ? '#86efac' : v.color;
-      c.fillRect(sx - bw / 2, gy - bh, bw, bh);
-      c.fillStyle = '#ffe0b8';
-      c.beginPath(); c.arc(sx, gy - bh - size * .12, size * .17, 0, Math.PI * 2); c.fill();
-      if (!v.checked && dist < 2.2) {
-        c.fillStyle = '#f4c95d'; c.font = 'bold 13px sans-serif';
-        c.textAlign = 'center'; c.fillText('❓待检票', sx, gy - bh - size * .3);
+    },
+    {
+      "key": "timing",
+      "name": "智能时刻表",
+      "ico": "⏱️",
+      "cost": 820,
+      "desc": "短途客运售价 ×1.25",
+      "req": "express",
+      "price": {
+        "local": 1.25
       }
-    });
-  }
-  function draw() {
-    var i;
-    c.fillStyle = '#08130d'; c.fillRect(0, 0, W, H / 2);
-    c.fillStyle = '#122a1c'; c.fillRect(0, H / 2, W, H / 2);
-    c.strokeStyle = 'rgba(74,222,128,.12)'; c.lineWidth = 1;
-    for (i = 1; i <= 6; i++) {
-      var gy = 240 + 180 / i;
-      c.beginPath(); c.moveTo(0, gy); c.lineTo(W, gy); c.stroke();
-    }
-    for (i = -5; i <= 5; i++) {
-      c.beginPath(); c.moveTo(400 + i * 26, 240); c.lineTo(400 + i * 300, 480); c.stroke();
-    }
-    c.fillStyle = 'rgba(163,230,53,.13)';
-    for (i = 0; i < 3; i++) c.fillRect(90 + i * 250, 60, 150, 10);
-
-    for (i = 0; i < RAYS; i++) {
-      var a = ang - FOV / 2 + (i / RAYS) * FOV;
-      var hit = cast(a);
-      var h = Math.min(520, (255 / Math.max(hit.d, .18)) * 1.05);
-      var shade = Math.max(.3, 1 - hit.d / 9);
-      var col;
-      if (hit.type === 2) col = [110 + 40 * shade, 120 + 40 * shade, 132 + 40 * shade];
-      else if (hit.type === 3) col = [244, 201, 93];
-      else if (hit.type === 4) col = [34, 197, 94];
-      else if (hit.type === 5) col = [163, 230, 53];
-      else col = [22 + 28 * shade, 88 + 60 * shade, 52 + 34 * shade];
-      c.fillStyle = 'rgb(' + Math.round(col[0] * shade) + ',' + Math.round(col[1] * shade) + ',' + Math.round(col[2] * shade) + ')';
-      c.fillRect(i * (W / RAYS), 240 - h / 2, W / RAYS + 1, h);
-      if (hit.type === 2 && h > 40) {
-        c.fillStyle = 'rgba(8,24,16,.5)';
-        c.fillRect(i * (W / RAYS), 240 - h * .34, W / RAYS + 1, h * .16);
+    },
+    {
+      "key": "scenic",
+      "name": "观光专列线",
+      "ico": "🚂",
+      "cost": 1080,
+      "desc": "解锁观光专列发车，专列售价 ×1.3",
+      "req": "timing",
+      "price": {
+        "scenic": 1.3
       }
+    },
+    {
+      "key": "hub",
+      "name": "区域铁路枢纽",
+      "ico": "🏅",
+      "cost": 1420,
+      "desc": "全工序产量 +20%",
+      "req": "scenic",
+      "yield": 0.2
     }
-    drawSprites();
-
-    c.fillStyle = 'rgba(4,20,12,.85)'; c.fillRect(0, 0, W, 34);
-    c.fillStyle = '#a3e635'; c.font = 'bold 14px sans-serif';
-    c.textAlign = 'left'; c.textBaseline = 'middle';
-    c.fillText('第 ' + day + '/30 天', 12, 17);
-    c.fillText('剩余 ' + Math.max(0, Math.ceil(dayLeft)) + 's', 108, 17);
-    c.fillStyle = '#86efac';
-    c.fillText('列车 ' + trains + '/5', 204, 17);
-    c.fillText('口碑 ' + rep, 306, 17);
-    c.fillText('候车 ' + visitors.length, 396, 17);
-    c.fillStyle = '#f4c95d'; c.fillText('本趟检票 ' + servedToday, 486, 17);
-
-    var n = near(), hint = '';
-    if (n && running) {
-      if (n.type === 'visitor') hint = 'E 检票 +¥25';
-      else if (n.type === 'door') hint = doorOpen ? 'E 关闭车门' : 'E 打开车门';
-      else if (n.type === 'dispatch') hint = 'E 放行列车 +¥180';
-      else hint = 'E 售票 +¥20';
-      c.font = 'bold 16px sans-serif'; c.textAlign = 'center';
-      var tw = c.measureText(hint).width + 26;
-      c.fillStyle = 'rgba(4,20,12,.9)';
-      c.fillRect(W / 2 - tw / 2, 440, tw, 30);
-      c.fillStyle = '#a3e635'; c.fillText(hint, W / 2, 455);
+  ],
+  "quota": {
+    "base": 255,
+    "grow": 66,
+    "bonus": 115,
+    "boss": 520
+  },
+  "maxWorkers": 3,
+  "hireCost": 270,
+  "workerWage": 45,
+  "spoilRes": "local",
+  "hazards": 3,
+  "hazardColor": "#e05a5a",
+  "decorCount": 16,
+  "decorModels": [
+    "cone",
+    "fence",
+    "sign",
+    "lamp"
+  ],
+  "decorColors": [
+    "#e05a5a",
+    "#557361",
+    "#1d4ed8",
+    "#f4c95d"
+  ],
+  "bonusModel": "coin",
+  "bonusRes": "ticket",
+  "phases": [
+    {
+      "p": 1,
+      "day": 1,
+      "name": "城郊小站台"
+    },
+    {
+      "p": 2,
+      "day": 4,
+      "name": "准点通勤站"
+    },
+    {
+      "p": 3,
+      "day": 8,
+      "name": "城际枢纽",
+      "research": "timing"
+    },
+    {
+      "p": 4,
+      "day": 11,
+      "name": "区域铁路枢纽",
+      "research": "hub",
+      "desc": "节假日专列筹备"
     }
-    if (msgT > 0) {
-      c.fillStyle = 'rgba(4,20,12,.9)'; c.fillRect(170, 46, 460, 36);
-      c.fillStyle = '#f4c95d'; c.font = 'bold 15px sans-serif';
-      c.textAlign = 'center'; c.fillText(msg, 400, 64);
+  ],
+  "events": [
+    {
+      "text": "节假日客流暴增，短途客运溢价 +35%",
+      "priceMul": {
+        "local": 1.35
+      }
+    },
+    {
+      "text": "铁路局到货检修件降价，抓紧囤货"
+    },
+    {
+      "text": "准点率考核补贴到账 +¥170",
+      "cash": 170
+    },
+    {
+      "text": "暴雨诱发信号故障，疲劳 +18",
+      "fatigue": 18
+    },
+    {
+      "text": "城际商务出行旺季，快车售价 +30%",
+      "priceMul": {
+        "express": 1.3
+      }
+    },
+    {
+      "text": "旅游集团包厢预订 +¥140",
+      "cash": 140
+    }
+  ],
+  "achievements": [
+    {
+      "key": "first",
+      "name": "首班发车",
+      "ico": "📦",
+      "desc": "累计产出 10 件",
+      "test": function (s) { return s.totalProduced >= 10; }
+    },
+    {
+      "key": "seller",
+      "name": "客运能手",
+      "ico": "💰",
+      "desc": "累计交付 20 单",
+      "test": function (s) { return s.totalSold >= 20; }
+    },
+    {
+      "key": "rich",
+      "name": "日营收破650",
+      "ico": "🤑",
+      "desc": "单日营收 ≥650",
+      "test": function (s) { return s.maxDayRev >= 650; }
+    },
+    {
+      "key": "tech",
+      "name": "调度全研发",
+      "ico": "🔬",
+      "desc": "完成全部 5 项研发",
+      "test": function (s) { return Object.keys(s.research).length >= 5; }
+    },
+    {
+      "key": "staff",
+      "name": "站务满员",
+      "ico": "👷",
+      "desc": "雇佣 3 名员工",
+      "test": function (s) { return s.workers >= 3; }
+    },
+    {
+      "key": "fame",
+      "name": "准点之星",
+      "ico": "⭐",
+      "desc": "口碑达到 90",
+      "test": function (s, g) { return g.rep >= 90; }
+    },
+    {
+      "key": "brand",
+      "name": "区域枢纽",
+      "ico": "🏅",
+      "desc": "进入阶段 4",
+      "test": function (s) { return s.phase >= 4; }
+    },
+    {
+      "key": "boss",
+      "name": "满员专列",
+      "ico": "🏆",
+      "desc": "第 12 天达成终局配额",
+      "test": function (s) { return s.day >= 12 && s.today.rev >= s.quota; }
+    }
+  ],
+  "_resMap": {
+    "ticket": {
+      "key": "ticket",
+      "name": "车票纸",
+      "ico": "🎫",
+      "base": 9
+    },
+    "parts": {
+      "key": "parts",
+      "name": "检修件",
+      "ico": "🔧",
+      "base": 10
+    },
+    "power": {
+      "key": "power",
+      "name": "牵引电力",
+      "ico": "⚡",
+      "base": 8
+    },
+    "cater": {
+      "key": "cater",
+      "name": "车载餐食",
+      "ico": "🍱",
+      "base": 11
+    },
+    "checked": {
+      "key": "checked",
+      "name": "检票凭证",
+      "ico": "🧾",
+      "base": 0,
+      "buy": false
+    },
+    "readycar": {
+      "key": "readycar",
+      "name": "整备车厢",
+      "ico": "🚃",
+      "base": 0,
+      "buy": false
+    },
+    "local": {
+      "key": "local",
+      "name": "短途客运",
+      "ico": "🚆",
+      "base": 52,
+      "sell": true
+    },
+    "express": {
+      "key": "express",
+      "name": "城际快车",
+      "ico": "🚄",
+      "base": 108,
+      "sell": true
+    },
+    "scenic": {
+      "key": "scenic",
+      "name": "观光专列",
+      "ico": "🚂",
+      "base": 178,
+      "sell": true
+    }
+  },
+  "_equipMap": {
+    "desk": {
+      "key": "desk",
+      "name": "售票窗口",
+      "ico": "🎫",
+      "cost": 160,
+      "max": 4
+    },
+    "gate": {
+      "key": "gate",
+      "name": "闸机通道",
+      "ico": "🚧",
+      "cost": 185,
+      "max": 4
+    },
+    "depot": {
+      "key": "depot",
+      "name": "机务段",
+      "ico": "🔧",
+      "cost": 220,
+      "max": 4
+    },
+    "dispatch": {
+      "key": "dispatch",
+      "name": "高铁调度",
+      "ico": "🚄",
+      "cost": 260,
+      "max": 4
+    },
+    "scenic": {
+      "key": "scenic",
+      "name": "观光车队",
+      "ico": "🚂",
+      "cost": 300,
+      "max": 4
+    }
+  },
+  "_researchMap": {
+    "eticket": {
+      "key": "eticket",
+      "name": "电子客票",
+      "ico": "📱",
+      "cost": 420,
+      "desc": "全工序产量 +12%",
+      "yield": 0.12
+    },
+    "express": {
+      "key": "express",
+      "name": "城际快车线",
+      "ico": "🚄",
+      "cost": 620,
+      "desc": "解锁高铁调度台，城际快车售价 ×1.2",
+      "req": "eticket",
+      "price": {
+        "express": 1.2
+      }
+    },
+    "timing": {
+      "key": "timing",
+      "name": "智能时刻表",
+      "ico": "⏱️",
+      "cost": 820,
+      "desc": "短途客运售价 ×1.25",
+      "req": "express",
+      "price": {
+        "local": 1.25
+      }
+    },
+    "scenic": {
+      "key": "scenic",
+      "name": "观光专列线",
+      "ico": "🚂",
+      "cost": 1080,
+      "desc": "解锁观光专列发车，专列售价 ×1.3",
+      "req": "timing",
+      "price": {
+        "scenic": 1.3
+      }
+    },
+    "hub": {
+      "key": "hub",
+      "name": "区域铁路枢纽",
+      "ico": "🏅",
+      "cost": 1420,
+      "desc": "全工序产量 +20%",
+      "req": "scenic",
+      "yield": 0.2
     }
   }
-
-  function bindHold(id, key) {
-    var el = $(id);
-    el.addEventListener('pointerdown', function (e) { keys[key] = true; e.preventDefault(); });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
-      el.addEventListener(ev, function () { keys[key] = false; });
-    });
-  }
-  bindHold('mLeft', 'left'); bindHold('mRight', 'right');
-  bindHold('mFwd', 'fwd'); bindHold('mBack', 'back');
-  $('mAct').addEventListener('click', function () { YG.click(); act(); });
-  $('mDay').addEventListener('click', function () { YG.click(); endDay(); });
-  window.addEventListener('keydown', function (e) {
-    var k = e.key.toLowerCase();
-    if (k === 'w' || k === 'arrowup') { keys.fwd = true; e.preventDefault(); }
-    else if (k === 's' || k === 'arrowdown') { keys.back = true; e.preventDefault(); }
-    else if (k === 'a' || k === 'arrowleft') { keys.left = true; e.preventDefault(); }
-    else if (k === 'd' || k === 'arrowright') { keys.right = true; e.preventDefault(); }
-    else if (k === 'e' || k === ' ') { act(); e.preventDefault(); }
-    else if (k === 'n') { endDay(); e.preventDefault(); }
-  });
-  window.addEventListener('keyup', function (e) {
-    var k = e.key.toLowerCase();
-    if (k === 'w' || k === 'arrowup') keys.fwd = false;
-    else if (k === 's' || k === 'arrowdown') keys.back = false;
-    else if (k === 'a' || k === 'arrowleft') keys.left = false;
-    else if (k === 'd' || k === 'arrowright') keys.right = false;
-  });
-  $('newBtn').addEventListener('click', function () { YG.click(); start(); });
-  $('ovAgain').addEventListener('click', function () { YG.click(); start(); });
-
-  cash = 3000; rep = 50; day = 1; dayLeft = 60; trains = 0;
-  servedToday = 0; visitors = []; doorOpen = false;
-  px = 6.5; py = 5.2; ang = -Math.PI / 2; msg = ''; msgT = 0;
-  hud(); draw();
+}
+  );
 })();

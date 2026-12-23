@@ -6,8 +6,16 @@
 <title>宠物美容院大亨 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
-.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.act{padding:10px 18px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(34,197,94,.12);color:var(--soft);font-weight:700;font-size:13px;touch-action:manipulation}.act:active{background:rgba(163,230,53,.28)}
+canvas { display:block; width:100%; height:auto; margin:0 auto; background:#2d3b32; border-radius:12px; }
+.canvas-wrap { position:relative; }
+#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,25,.8); color:#93c5fd; font-size:12px; text-align:center; line-height:1.5; }
+.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
+.act:active { background:rgba(163,230,53,.28); }
+.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:#93c5fd; font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1425; }
+.play-wrap { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr); gap:14px; align-items:start; }
+@media(max-width:900px){ .play-wrap{ grid-template-columns:1fr; } }
+.side-panel { max-height:78vh; overflow:auto; }
 </style>
 </head>
 <body>
@@ -17,38 +25,44 @@ canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>宠物美容院大亨 <span>Pet Grooming Tycoon</span></h1><p>第二视角走进美容院：接待、洗澡、吹干、剪造型、交付收银，每件萌宠都过你的手，30 天做成全城人气宠物美容院。</p></div>
+  <div class="ghead"><h1>宠物美容院大亨 <span>Pet Grooming Tycoon</span></h1><p>你盘下了街角一间小小的宠物美容院。浴液、护毛素、吹风机耗材与造型发饰的进价每天随季节波动，水温失控、久等哭闹都会砸了好评。要亲手从接待登记、温水洗浴、吹干护理一路做到创意造型与赛级美容，12 天把小院做成全城人气宠物美容院，终局承接全城萌宠选美大会。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>资金</span><b id="extra">¥2000</b></div>
+    <div class="score-box"><span>经营进度</span><b id="extra">0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="800" height="480"></canvas>
-    <div class="dpads">
-      <button class="dpad" id="mLeft">◀</button>
-      <button class="dpad" id="mFwd">▲</button>
-      <button class="dpad" id="mRight">▶</button>
-      <button class="dpad" id="mBack">▼</button>
-    </div>
-    <div class="ctrl">
-      <button class="act" id="mAct">E 交互</button>
-      <button class="act" id="mDay">N 结束当天</button>
-    </div>
-    <div class="overlay" id="overlay">
-      <div class="big">🐩</div>
-      <h2 id="ovTitle">宠物美容院大亨</h2>
-      <p id="ovText">你是一位宠物美容师，第二视角俯视整个店面。走到接待台接宠，依次带它洗澡、吹干、剪造型，最后交付收银。动作要点准顺序，别让客人等太久。坚持 30 天，把小美容院做成全城名店。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
-    </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键移动 · <kbd>E</kbd>/空格 交互 · <kbd>N</kbd> 结束当天 · 手机用屏幕方向按钮与交互键。</p>
+  <div class="play-wrap">
+    <div class="stage panel"><div class="canvas-wrap">
+      <canvas id="cv" width="900" height="560"></canvas>
+      <div id="hudline">走进立体宠物美容院大亨，用键盘或屏幕摇杆控制主角</div>
+      <div class="cross">＋</div>
+      <div class="dpads">
+        <button class="dpad" id="mLeft">◀</button>
+        <button class="dpad" id="mFwd">▲</button>
+        <button class="dpad" id="mRight">▶</button>
+        <button class="dpad" id="mBack">▼</button>
+      </div>
+      <div class="ctrl">
+        <button class="act" id="mAct">E 加工/交互</button>
+        <button class="act" id="newBtn">开始 / 重玩</button>
+      </div>
+      <div class="overlay" id="overlay">
+        <div class="big">🐩</div>
+        <h2 id="ovTitle">宠物美容院大亨</h2>
+        <p id="ovText">你盘下了街角一间小小的宠物美容院。浴液、护毛素、吹风机耗材与造型发饰的进价每天随季节波动，水温失控、久等哭闹都会砸了好评。要亲手从接待登记、温水洗浴、吹干护理一路做到创意造型与赛级美容，12 天把小院做成全城人气宠物美容院，终局承接全城萌宠选美大会。 低价采购原料、走到 3D 工位按 E 把原料一步步加工成高附加值成品，价格高时结算；研发解锁后段产线、升级设备、雇员工降疲劳，躲开巡逻事故，12 天达成配额，终局接下大单！</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开始经营</button></div>
+      </div>
+    </div></div>
+    <div class="panel" id="panel"></div>
+  </div>
+  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 第二视角俯视环游，靠近工位按 <kbd>E</kbd>/空格 加工；鼠标拖动画面转向、<kbd>Q</kbd><kbd>R</kbd> 旋转视角；<kbd>N</kbd> 结束当天。右侧面板采购原料、出售成品、升级设备、研发与雇员工。手机用屏幕摇杆与交互键。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>
 <script src="../../assets/js/userbar.js"></script>
+<script src="../../assets/js/m3d.js"></script>
+<script src="../../assets/js/tycoon3d.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
