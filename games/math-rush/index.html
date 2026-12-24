@@ -3,14 +3,52 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>极速心算 · 玉国游戏</title>
+<title>算盘行会 · 账房远征 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-.mr-q{font-size:clamp(30px,8vw,52px);font-weight:900;margin:6px 0 16px;letter-spacing:2px}
-.mr-answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(90vw,420px)}
-.mr-answers button{padding:14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-size:22px;font-weight:800;cursor:pointer}
-.mr-answers button:hover{background:rgba(34,197,94,.18)}
-.mr-combo{color:var(--gold);font-size:13px;min-height:20px}
+.stage.panel { display: block; }
+canvas { display:block; width:100%; height:auto; border-radius:12px; }
+.canvas-wrap { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+#hudline { position:absolute; left:0; right:0; top:0; z-index:2; pointer-events:none; padding:7px 12px; background:linear-gradient(180deg,rgba(3,14,9,.92),rgba(3,14,9,.5)); color:var(--lime); font-size:12px; text-align:center; line-height:1.5; font-variant-numeric:tabular-nums; }
+#toast { position:absolute; left:50%; top:42px; transform:translateX(-50%); z-index:3; pointer-events:none; padding:6px 14px; border-radius:999px; background:rgba(3,14,9,.9); border:1px solid var(--line-strong); color:var(--gold); font-size:13px; font-weight:700; opacity:0; transition:opacity .25s; white-space:nowrap; }
+#toast.show { opacity:1; }
+#comboPop { position:absolute; right:16px; top:42px; z-index:3; pointer-events:none; color:var(--gold); font-size:21px; font-weight:900; text-shadow:0 2px 12px #000; opacity:0; transform:scale(.7); transition:all .3s; }
+#comboPop.show { opacity:1; transform:scale(1); }
+.deck { display:grid; grid-template-columns:1.05fr .95fr; gap:12px; margin-top:12px; }
+@media(max-width:760px){ .deck { grid-template-columns:1fr; } }
+.card { border:1px solid var(--line); border-radius:14px; padding:12px; background:rgba(255,255,255,.03); }
+.card h3 { margin:0 0 8px; font-size:13px; color:var(--lime); letter-spacing:.5px; display:flex; justify-content:space-between; align-items:center; }
+.card h3 small { color:var(--muted); font-weight:500; }
+.order { border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin-bottom:7px; background:rgba(0,0,0,.22); font-size:12px; }
+.order.sel { border-color:var(--lime); box-shadow:0 0 10px rgba(163,230,53,.22); }
+.order.urgent { border-color:rgba(248,113,113,.65); animation:pulse 1s infinite; }
+@keyframes pulse { 50% { box-shadow:0 0 12px rgba(248,113,113,.3); } }
+.order .top { display:flex; justify-content:space-between; gap:6px; font-weight:700; }
+.order .meta { color:var(--muted); margin:3px 0 5px; font-size:11px; line-height:1.5; }
+.bar { height:6px; border-radius:99px; background:rgba(255,255,255,.09); overflow:hidden; margin:5px 0; }
+.bar i { display:block; height:100%; border-radius:99px; background:var(--lime); transition:width .1s linear; }
+.mini { padding:5px 9px; border-radius:7px; border:1px solid var(--line-strong); background:rgba(34,197,94,.14); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; }
+.mini:hover { background:rgba(34,197,94,.28); }
+.mini.gold { background:rgba(244,201,93,.16); border-color:rgba(244,201,93,.5); color:var(--gold); }
+.mini:disabled, .gbtn:disabled { opacity:.35; cursor:not-allowed; }
+.row2 { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.tabs { display:flex; gap:5px; margin-bottom:9px; flex-wrap:wrap; }
+.tab { padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; }
+.tab.on { color:#04150d; background:var(--lime); border-color:transparent; }
+.item { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:12px; }
+.item:last-child { border-bottom:0; }
+.qbox { border:1px solid var(--line-strong); border-radius:12px; padding:10px; background:rgba(0,0,0,.28); margin-bottom:8px; }
+.qbox .qtitle { font-size:11px; color:var(--gold); margin-bottom:4px; }
+.qbox .qtext { font-size:19px; font-weight:900; color:var(--text); letter-spacing:.5px; margin-bottom:9px; }
+.opts { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+.opts button { padding:9px 6px; border-radius:9px; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--text); font-size:15px; font-weight:800; cursor:pointer; }
+.opts button:hover { background:rgba(34,197,94,.2); }
+.opts button.out { opacity:.25; text-decoration:line-through; }
+#log { max-height:96px; overflow:auto; margin-top:10px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(0,0,0,.25); color:var(--muted); font-size:11px; line-height:1.75; }
+#log b { color:var(--soft); }
+.badge { padding:3px 7px; border-radius:6px; border:1px solid var(--line); color:var(--muted); font-size:10px; display:inline-block; margin:2px; }
+.badge.got { border-color:var(--gold); color:var(--gold); background:rgba(244,201,93,.12); }
+.overlay .statline { font-size:12px; color:var(--soft); background:rgba(255,255,255,.05); padding:10px 16px; border-radius:10px; line-height:1.9; }
 </style>
 </head>
 <body>
@@ -20,12 +58,58 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>极速心算 <span>Math Rush</span></h1><p>60 秒限时心算挑战，连续答对有连击加成。看看你能冲到多高的分数。</p></div>
-  <div class="scores"><div class="score-box"><span>得分</span><b id="score">0</b></div><div class="score-box"><span>时间</span><b id="time">60</b></div><div class="score-box hi"><span>最佳</span><b id="best">--</b></div></div>
-  <div class="stage panel"><div class="mr-combo" id="mrCombo">准备开始</div><div class="mr-q" id="mrQ">3 + 5 = ?</div><div class="mr-answers" id="mrAns"></div>
-  <div class="overlay hidden" id="overlay"><div class="big">🧮</div><h2 id="ovTitle">极速心算</h2><p id="ovText">60 秒内尽可能多答题。答对加 10 分并累积连击，答对越多每次加分越高。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div></div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">点击答案 · 键盘 <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> 选择答案</p>
+  <div class="ghead"><h1>算盘行会 <span>账房远征</span></h1><p>接商队账目、核折扣汇兑、用算筹朱印，十二章账期做到皇城大账房。</p></div>
+  <div class="scores">
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>铜钱</span><b id="cash">¥60</b></div>
+    <div class="score-box"><span>口碑</span><b id="rep">60</b></div>
+    <div class="score-box"><span>账期</span><b id="extra">1/12</b></div>
+    <div class="score-box"><span>剩余</span><b id="time">76s</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
+  </div>
+  <div class="stage panel">
+    <div class="canvas-wrap">
+      <canvas id="cv" width="900" height="400"></canvas>
+      <div id="hudline">算盘行会 · 备好账房后开账</div>
+      <div id="toast"></div>
+      <div id="comboPop"></div>
+      <div class="overlay" id="overlay">
+        <div class="big">🧮</div>
+        <h2 id="ovTitle">算盘行会</h2>
+        <p id="ovText">账台会挂出商队委托：加减、乘除、折扣、找零、汇兑、利息、复利与审计。点一笔账目核对算式，答对得佣金与连击，答错要赔差额、掉口碑。用算筹排除错项、用朱印免赔，升级算盘与账房，撑过 12 个账期与皇城审计。</p>
+        <div class="statline" id="ovStat"></div>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开账营业</button></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="gbtn primary" id="newBtn">重开新局</button>
+      <button class="gbtn" id="speedBtn">⏩ 1× 速度</button>
+      <button class="gbtn" id="soundBtn">🔊 音效开</button>
+    </div>
+    <div class="deck">
+      <div class="card">
+        <h3>📒 账台委托 <small id="orderHint">开账后来单</small></h3>
+        <div id="orderList"></div>
+        <h3 style="margin-top:12px">🖋 当前核账 <small id="qHint">选一笔账目</small></h3>
+        <div id="qBox" style="font-size:12px;color:var(--muted)">点上方「接账」后核对算式。</div>
+        <div class="row2" style="margin-top:9px" id="toolBtns"></div>
+      </div>
+      <div class="card">
+        <div class="tabs">
+          <button class="tab on" data-tab="up">🔧 行会升级</button>
+          <button class="tab" data-tab="tool">🎒 账房道具</button>
+          <button class="tab" data-tab="biz">📚 业务图鉴</button>
+          <button class="tab" data-tab="achv">🏅 成就</button>
+        </div>
+        <div id="panelUp"></div>
+        <div id="panelTool" class="hidden"></div>
+        <div id="panelBiz" class="hidden"></div>
+        <div id="panelAchv" class="hidden"></div>
+      </div>
+    </div>
+    <div id="log"></div>
+  </div>
+  <p class="tips">玩法：点「接账」→ 在 4~6 个选项中核出正确账目 → 结算佣金与连击。键盘 <kbd>1</kbd>~<kbd>6</kbd> 选答案，<kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd> 用道具。铜钱为负或口碑跌破 20 即停业。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

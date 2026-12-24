@@ -3,16 +3,52 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>蹦床乐园 · 玉国游戏</title>
+<title>弹跳乐园大亨 3D · 蹦床王国 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; background:#0d1f16; border-radius:12px; }
-.canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.74); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
-.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
-.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
-.act:active { background:rgba(163,230,53,.28); }
-.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:rgba(163,230,53,.85); font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1c13; }
+.stage.panel { display: block; }
+canvas { display:block; width:100%; height:auto; border-radius:12px; background:#0a1710; }
+.canvas-wrap { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#12241d; }
+#hudline { position:absolute; left:0; right:0; top:0; z-index:2; pointer-events:none; padding:7px 12px; background:linear-gradient(180deg, rgba(3,14,9,.92), rgba(3,14,9,.5)); color:var(--lime); font-size:12px; text-align:center; line-height:1.5; font-variant-numeric:tabular-nums; }
+#weatherTint { position:absolute; inset:0; z-index:1; pointer-events:none; transition:background .6s; }
+#toast { position:absolute; left:50%; top:42px; transform:translateX(-50%); z-index:3; pointer-events:none; padding:6px 14px; border-radius:999px; background:rgba(3,14,9,.92); border:1px solid var(--line-strong); color:var(--gold); font-size:13px; font-weight:700; opacity:0; transition:opacity .22s; white-space:nowrap; max-width:92%; overflow:hidden; text-overflow:ellipsis; }
+#toast.show { opacity:1; }
+#pop { position:absolute; right:16px; top:44px; z-index:3; pointer-events:none; color:#fde047; font-size:20px; font-weight:900; text-shadow:0 2px 12px #000; opacity:0; transform:translateY(6px); transition:all .25s; }
+#pop.show { opacity:1; transform:translateY(0); }
+#prompt { position:absolute; left:50%; bottom:12px; transform:translateX(-50%); z-index:3; pointer-events:none; padding:6px 14px; border-radius:999px; background:rgba(3,14,9,.9); border:1px solid rgba(253,224,71,.6); color:#fde047; font-size:12px; font-weight:700; opacity:0; transition:opacity .18s; white-space:nowrap; }
+#prompt.show { opacity:1; }
+.dpads { position:absolute; right:10px; bottom:10px; z-index:4; display:grid; grid-template-columns:repeat(3, 42px); grid-auto-rows:40px; gap:4px; }
+.dpad { border-radius:10px; border:1px solid var(--line-strong); background:rgba(3,14,9,.62); color:var(--soft); font-size:15px; font-weight:800; touch-action:none; user-select:none; cursor:pointer; }
+.dpad:active { background:rgba(163,230,53,.3); }
+.dpad.act { grid-column:1 / span 3; font-size:12px; color:#04150d; background:rgba(163,230,53,.85); }
+#mLeft { grid-column:1; grid-row:2; } #mFwd { grid-column:2; grid-row:1; } #mRight { grid-column:3; grid-row:2; } #mBack { grid-column:2; grid-row:2; }
+.deck { display:grid; grid-template-columns:1.05fr .95fr; gap:12px; margin-top:12px; }
+@media(max-width:760px){ .deck { grid-template-columns:1fr; } }
+.card { border:1px solid var(--line); border-radius:14px; padding:12px; background:rgba(255,255,255,.03); }
+.card h3 { margin:0 0 8px; font-size:13px; color:var(--lime); letter-spacing:.5px; display:flex; justify-content:space-between; align-items:center; }
+.card h3 small { color:var(--muted); font-weight:500; }
+.order { border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin-bottom:7px; background:rgba(0,0,0,.22); font-size:12px; }
+.facrow { border:1px solid var(--line); border-radius:9px; padding:6px 9px; margin-bottom:6px; font-size:11px; background:rgba(0,0,0,.2); }
+.facrow .top { display:flex; justify-content:space-between; gap:6px; font-weight:700; font-size:12px; }
+.bar { height:6px; border-radius:99px; background:rgba(255,255,255,.09); overflow:hidden; margin:5px 0; }
+.bar i { display:block; height:100%; border-radius:99px; background:var(--lime); transition:width .1s linear; }
+.mini { padding:5px 9px; border-radius:7px; border:1px solid var(--line-strong); background:rgba(34,197,94,.14); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; }
+.mini:hover { background:rgba(34,197,94,.28); }
+.mini.gold { background:rgba(244,201,93,.16); border-color:rgba(244,201,93,.5); color:var(--gold); }
+.mini:disabled, .gbtn:disabled { opacity:.35; cursor:not-allowed; }
+.row2 { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.tabs { display:flex; gap:5px; margin-bottom:9px; flex-wrap:wrap; }
+.tab { padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; }
+.tab.on { color:#04150d; background:var(--lime); border-color:transparent; }
+.item { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:12px; }
+.item:last-child { border-bottom:0; }
+.ingrow { display:flex; justify-content:space-between; align-items:center; gap:5px; padding:5px 0; border-bottom:1px dashed var(--line); font-size:12px; }
+.ingrow:last-child { border-bottom:0; }
+#log { max-height:90px; overflow:auto; margin-top:10px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(0,0,0,.25); color:var(--muted); font-size:11px; line-height:1.75; }
+#log b { color:var(--soft); }
+#achv { display:flex; gap:5px; flex-wrap:wrap; margin-top:8px; }
+.badge { padding:3px 7px; border-radius:6px; border:1px solid var(--line); color:var(--muted); font-size:10px; }
+.badge.got { border-color:var(--gold); color:var(--gold); background:rgba(244,201,93,.12); }
 </style>
 </head>
 <body>
@@ -22,35 +58,66 @@ canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; back
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>蹦床乐园 <span>Trampoline Park</span></h1><p>走进立体蹦床乐园，弹跳着收集漫天星星，躲开横冲直撞的小丑，做蹦床上的收集达人。</p></div>
+  <div class="ghead"><h1>弹跳乐园大亨 3D <span>蹦床王国</span></h1><p>接手城郊一座旧蹦床乐园：定票价、招员工、建设施、跑现场巡检维修，在 12 个营业日里把它做成全城家庭周末必去的蹦床王国。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>收集进度</span><b id="extra">0</b></div>
+    <div class="score-box"><span>现金</span><b id="cash">¥520</b></div>
+    <div class="score-box"><span>口碑</span><b id="rep">60</b></div>
+    <div class="score-box"><span>营业日</span><b id="extra">1/12</b></div>
+    <div class="score-box"><span>研发点</span><b id="rp">0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="900" height="560"></canvas>
-    <div id="hudline">走进场景，用键盘或屏幕摇杆控制主角</div>
-
-    <div class="dpads">
-      <button class="dpad" id="mLeft">◀</button>
-      <button class="dpad" id="mFwd">▲</button>
-      <button class="dpad" id="mRight">▶</button>
-      <button class="dpad" id="mBack">▼</button>
+  <div class="stage panel">
+    <div class="canvas-wrap">
+      <canvas id="cv" width="900" height="500"></canvas>
+      <div id="weatherTint"></div>
+      <div id="hudline">弹跳乐园 · 准备好重新开张了吗？</div>
+      <div id="toast"></div>
+      <div id="pop"></div>
+      <div id="prompt"></div>
+      <div class="dpads">
+        <button class="dpad" id="mFwd" data-dir="w">▲</button>
+        <button class="dpad" id="mLeft" data-dir="a">◀</button>
+        <button class="dpad" id="mBack" data-dir="s">▼</button>
+        <button class="dpad" id="mRight" data-dir="d">▶</button>
+        <button class="dpad act" id="mAct">E 巡检 / 帮忙</button>
+      </div>
+      <div class="overlay" id="overlay">
+        <div class="big">🤸</div>
+        <h2 id="ovTitle">弹跳乐园大亨 3D</h2>
+        <p id="ovText">清晨定票价、招员工、建设施；开门后客人排队买票、选设施游玩。用 WASD 走近设施按 E 亲手维护，走到前台按 E 帮忙售票。撑过 12 天和「城市家庭日」就能建成蹦床王国。</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开始经营</button></div>
+      </div>
     </div>
-    <div class="ctrl">
-      <button class="act" id="mAct">E 交互 / 操作</button>
-      <button class="act" id="mJump">J 跳跃</button>
+    <div class="row" style="margin-top:12px">
+      <button class="gbtn primary" id="openBtn">🔔 开门营业</button>
+      <button class="gbtn" id="newBtn">重开新园</button>
+      <button class="gbtn" id="speedBtn">⏩ 1× 速度</button>
+      <button class="gbtn" id="soundBtn">🔊 音效开</button>
     </div>
-    <div class="overlay" id="overlay">
-      <div class="big">🤸</div>
-      <h2 id="ovTitle">蹦床乐园</h2>
-      <p id="ovText">走进立体场景，用键盘或屏幕摇杆操控主角自由走动，靠近物品自动收集，躲开障碍，在限定时间内收满目标数量即可过关。拖动画面可转视角。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    <div class="deck">
+      <div class="card">
+        <h3>💴 晨间定价 <small id="priceHint">每日开园前调价</small></h3>
+        <div id="pricePanel"></div>
+        <h3 style="margin-top:12px">🏟️ 园区设施与巡检 <small id="facHint">靠近设施按 E 维护</small></h3>
+        <div id="facList"></div>
+      </div>
+      <div class="card">
+        <div class="tabs">
+          <button class="tab on" data-tab="up">🏗️ 设施建设</button>
+          <button class="tab" data-tab="staff">🙋 员工管理</button>
+          <button class="tab" data-tab="rnd">💡 研发中心</button>
+          <button class="tab" data-tab="achv">🏅 成就</button>
+        </div>
+        <div id="panelUp"></div>
+        <div id="panelStaff" class="hidden"></div>
+        <div id="panelRnd" class="hidden"></div>
+        <div id="panelAchv" class="hidden"></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走动，<kbd>Q</kbd><kbd>R</kbd> 转视角，<kbd>J</kbd> 跳跃；手机用屏幕摇杆，靠近物品自动收集。</p>
+    <div id="log"></div>
+  </div>
+  <p class="tips">玩法：晨间调票价 → 招员工 / 建设施 / 研项目 → 点「开门营业」。客人先在前台排队买票，再去各设施排队游玩；队列过长、设备故障、环境脏乱都会掉口碑。用 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走动，靠近设施按 <kbd>E</kbd> 维护（状态 +35），靠近前台按 <kbd>E</kbd> 帮忙售票；也可在设施列表花 ¥25「请人代修」。口碑 &lt; 20 或现金为负即停业，可重试本日。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

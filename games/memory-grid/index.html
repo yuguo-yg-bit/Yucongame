@@ -3,17 +3,46 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>记忆方格 · 玉国游戏</title>
+<title>记忆回廊 · 星图解码 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-  .stage.wide{width:100%;display:block}
-  #game{width:min(94vw,480px);aspect-ratio:480/560;touch-action:none;cursor:pointer}
-  .ctrl{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-  .ctrl button{min-width:54px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--soft);font-size:15px;font-weight:700;touch-action:manipulation}
-  .ctrl button:active{background:rgba(34,197,94,.28)}
-  .ctrl button.act{background:rgba(163,230,53,.16);border-color:var(--line-strong);color:var(--lime)}
-  .hint{margin-top:10px;text-align:center;color:var(--muted);font-size:12px;min-height:16px}
-  .overlay .big{font-size:44px}
+.stage.panel { display: block; }
+canvas { display:block; width:100%; height:auto; border-radius:12px; cursor:pointer; touch-action:manipulation; }
+.canvas-wrap { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+#hudline { position:absolute; left:0; right:0; top:0; z-index:2; pointer-events:none; padding:7px 12px; background:linear-gradient(180deg,rgba(3,14,9,.92),rgba(3,14,9,.5)); color:var(--lime); font-size:12px; text-align:center; line-height:1.5; font-variant-numeric:tabular-nums; }
+#toast { position:absolute; left:50%; top:42px; transform:translateX(-50%); z-index:3; pointer-events:none; padding:6px 14px; border-radius:999px; background:rgba(3,14,9,.9); border:1px solid var(--line-strong); color:var(--gold); font-size:13px; font-weight:700; opacity:0; transition:opacity .25s; white-space:nowrap; }
+#toast.show { opacity:1; }
+#comboPop { position:absolute; right:16px; top:42px; z-index:3; pointer-events:none; color:var(--gold); font-size:21px; font-weight:900; text-shadow:0 2px 12px #000; opacity:0; transform:scale(.7); transition:all .3s; }
+#comboPop.show { opacity:1; transform:scale(1); }
+.deck { display:grid; grid-template-columns:1.05fr .95fr; gap:12px; margin-top:12px; }
+@media(max-width:760px){ .deck { grid-template-columns:1fr; } }
+.card { border:1px solid var(--line); border-radius:14px; padding:12px; background:rgba(255,255,255,.03); }
+.card h3 { margin:0 0 8px; font-size:13px; color:var(--lime); letter-spacing:.5px; display:flex; justify-content:space-between; align-items:center; }
+.card h3 small { color:var(--muted); font-weight:500; }
+.mini { padding:5px 9px; border-radius:7px; border:1px solid var(--line-strong); background:rgba(34,197,94,.14); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; }
+.mini:hover { background:rgba(34,197,94,.28); }
+.mini.gold { background:rgba(244,201,93,.16); border-color:rgba(244,201,93,.5); color:var(--gold); }
+.mini:disabled, .gbtn:disabled { opacity:.35; cursor:not-allowed; }
+.row2 { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.tabs { display:flex; gap:5px; margin-bottom:9px; flex-wrap:wrap; }
+.tab { padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; }
+.tab.on { color:#04150d; background:var(--lime); border-color:transparent; }
+.item { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:12px; }
+.item:last-child { border-bottom:0; }
+.levelrow { display:flex; align-items:center; gap:6px; padding:5px 0; border-bottom:1px dashed var(--line); font-size:12px; }
+.levelrow:last-child { border-bottom:0; }
+.lvbtn { padding:4px 8px; border-radius:7px; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; }
+.lvbtn.on { background:rgba(163,230,53,.2); border-color:var(--lime); color:var(--lime); }
+.lvbtn.lock { opacity:.35; cursor:not-allowed; }
+.tools { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-top:8px; }
+.tools button { padding:8px 4px; border-radius:9px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-size:11px; font-weight:800; cursor:pointer; }
+.tools button.hot { background:rgba(244,201,93,.2); border-color:var(--gold); color:var(--gold); }
+.tools button:disabled { opacity:.3; }
+#log { max-height:92px; overflow:auto; margin-top:10px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(0,0,0,.25); color:var(--muted); font-size:11px; line-height:1.75; }
+#log b { color:var(--soft); }
+.badge { padding:3px 7px; border-radius:6px; border:1px solid var(--line); color:var(--muted); font-size:10px; display:inline-block; margin:2px; }
+.badge.got { border-color:var(--gold); color:var(--gold); background:rgba(244,201,93,.12); }
+.overlay .statline { font-size:12px; color:var(--soft); background:rgba(255,255,255,.05); padding:10px 16px; border-radius:10px; line-height:1.9; }
 </style>
 </head>
 <body>
@@ -23,20 +52,55 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>记忆方格 <span>Memory Grid</span></h1><p>记住亮起的格子顺序，再依次点出来。</p></div>
+  <div class="ghead"><h1>记忆回廊 <span>星图解码</span></h1><p>十二幅星图、隐格镜像旋转与守门人，跟着星石次序把回廊点亮。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>关卡</span><b id="extra">0</b></div>
+    <div class="score-box"><span>星砂</span><b id="sand">0</b></div>
+    <div class="score-box"><span>关卡</span><b id="extra">1/12</b></div>
+    <div class="score-box"><span>心灯</span><b id="hearts">♥♥♥</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap"><canvas id="game" width="480" height="560"></canvas>
-    <div class="overlay hidden" id="overlay"><div class="big">🧠</div><h2 id="ovTitle">记忆方格</h2><p id="ovText">记住方格亮起的顺序，然后按相同顺序点击。每关多亮一格。</p><div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div></div></div></div>
-  <div class="ctrl hidden" id="ctrl">
-    <button data-key="ArrowLeft">←</button><button data-key="ArrowUp">↑</button><button data-key="ArrowDown">↓</button><button data-key="ArrowRight">→</button><button class="act" data-key="a">确定</button>
+  <div class="stage panel">
+    <div class="canvas-wrap">
+      <canvas id="game" width="620" height="520"></canvas>
+      <div id="hudline">第 1 幅星图 · 3×3 · 准备观星</div>
+      <div id="toast"></div>
+      <div id="comboPop"></div>
+      <div class="overlay" id="overlay">
+        <div class="big">🌟</div>
+        <h2 id="ovTitle">记忆回廊</h2>
+        <p id="ovText">每关是一幅星图，分 3 阵。星石按顺序亮起，照着顺序点回去即可；越往后会遇到隐格、镜像、旋转与残影。点错会熄灭一盏心灯，心灯全灭本关重来。过关得星砂，可在右侧换道具、升级星图录。</p>
+        <div class="statline" id="ovStat"></div>
+        <div class="row"><button class="gbtn primary" id="ovAgain">进入回廊</button></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="gbtn primary" id="newBtn">重开新局</button>
+      <button class="gbtn" id="soundBtn">🔊 音效开</button>
+    </div>
+    <div class="deck">
+      <div class="card">
+        <h3>🕯 星图进度 <small id="lvHint">第 1 关</small></h3>
+        <div id="levelList" style="max-height:150px;overflow:auto"></div>
+        <h3 style="margin-top:10px">🎒 随身道具 <small id="toolHint">星砂兑换</small></h3>
+        <div class="tools" id="toolBtns"></div>
+        <div class="row2" style="margin-top:8px">
+          <button class="gbtn primary" id="retryBtn" style="flex:1">↺ 重试本关</button>
+          <button class="gbtn" id="nextBtn">下一关 ▶</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tabs">
+          <button class="tab on" data-tab="shop">🛒 星砂商店</button>
+          <button class="tab" data-tab="achv">🏅 成就</button>
+        </div>
+        <div id="panelShop"></div>
+        <div id="panelAchv" class="hidden"></div>
+      </div>
+    </div>
+    <div id="log"></div>
   </div>
-  <div class="hint" id="hint">按记忆顺序点击方格</div>
-  <div class="row" style="margin-top:10px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘：鼠标点击 / 触摸。手机可直接点按画面按钮。</p>
+  <p class="tips">玩法：看星石亮起的顺序，按同样顺序点回去（镜像关按左右相反位置）。道具：<kbd>Z</kbd> 观星镜重放，<kbd>X</kbd> 定神香减速，<kbd>C</kbd> 归位符免错，<kbd>V</kbd> 长明灯补心灯。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
