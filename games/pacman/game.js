@@ -1,155 +1,176 @@
-/* 吃豆人 · 迷宫吃豆 / 能量豆反杀 / 幽灵追击 */
+/* 金豆迷城 3D —— 真 WebGL 第二视角立体迷宫：五层回廊 / 能量星反杀 / 幽灵追击 / 幽灵王 */
 (function () {
   'use strict';
-  var $ = function (id) { return document.getElementById(id); };
-  var cv = $('game'), ctx = cv.getContext('2d');
-  var COLS = 15, ROWS = 15, CELL = 32, OX = 0, OY = (cv.height - ROWS * CELL) / 2;
-  var KEY = 'pacman';
-  var grid = [], dots = [], pellets = [], player = { x: 1, y: 1, dir: null }, ghosts = [], score = 0, level = 1;
-  var running = false, raf = 0, pmove = 0, gmove = 0, powered = 0, flash = 0, last = 0;
+  var ID = 'pacman';
+  var CELL = 3.0, STAGES = 5;
+  var LAYOUTS = [
+    ['#########','#.......#','#.#.#.#.#','#.......#','#.#.#.#.#','#.......#','#.#.#.#.#','#.......#','#########'],
+    ['#########','#...#...#','#.#...#.#','#.......#','###.#.###','#.......#','#.#...#.#','#...#...#','#########'],
+    ['#########','#...#...#','#.#...#.#','#.......#','#.##.##.#','#.......#','#.#...#.#','#...#...#','#########'],
+    ['#########','#.......#','#.##.##.#','#.......#','#.#.#.#.#','#.......#','#.##.##.#','#.......#','#########'],
+    ['#########','#...#...#','#.#.#.#.#','#.......#','##.#.#.##','#.......#','#.#.#.#.#','#...#...#','#########']
+  ];
+  var WALL_COLORS = ['#25406e', '#2b3f66', '#3a2f66', '#1f3b5c', '#4a2340'];
+  var GHOST_COLORS = ['#f87171', '#60a5fa', '#fbbf24', '#c084fc', '#fb7185'];
+  var GHOST_N = [2, 3, 3, 4, 5];
 
-  function idx(x, y) { return y * COLS + x; }
-  function isWall(x, y) { return x < 0 || y < 0 || x >= COLS || y >= ROWS || grid[idx(x, y)] === 1; }
-  function carve() {
-    grid = new Array(COLS * ROWS).fill(1);
-    var stack = [[1, 1]]; grid[idx(1, 1)] = 0;
-    var dirs = [[0, -2], [0, 2], [-2, 0], [2, 0]];
-    while (stack.length) {
-      var cur = stack[stack.length - 1], opts = [];
-      for (var i = 0; i < 4; i++) {
-        var nx = cur[0] + dirs[i][0], ny = cur[1] + dirs[i][1];
-        if (nx > 0 && ny > 0 && nx < COLS - 1 && ny < ROWS - 1 && grid[idx(nx, ny)] === 1) opts.push([nx, ny, dirs[i]]);
-      }
-      if (!opts.length) { stack.pop(); continue; }
-      var o = opts[YG.randInt(opts.length)];
-      grid[idx(cur[0] + o[2][0] / 2, cur[1] + o[2][1] / 2)] = 0;
-      grid[idx(o[0], o[1])] = 0; stack.push([o[0], o[1]]);
-    }
-    // 打通部分死胡同，形成环路
-    for (var y = 1; y < ROWS - 1; y++) for (var x = 1; x < COLS - 1; x++) {
-      if (grid[idx(x, y)] === 1 && Math.random() < .16) {
-        var openH = grid[idx(x - 1, y)] === 0 && grid[idx(x + 1, y)] === 0;
-        var openV = grid[idx(x, y - 1)] === 0 && grid[idx(x, y + 1)] === 0;
-        if (openH || openV) grid[idx(x, y)] = 0;
-      }
-    }
-  }
-  function setup() {
-    carve();
-    dots = []; pellets = [];
-    for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) {
-      if (grid[idx(x, y)] === 0) {
-        var corner = (x === 1 || x === COLS - 2) && (y === 1 || y === ROWS - 2);
-        if (corner) pellets.push({ x: x, y: y }); else dots.push({ x: x, y: y });
-      }
-    }
-    player = { x: 1, y: 1, dir: null }; powered = 0;
-    ghosts = [
-      { x: COLS - 2, y: ROWS - 2, c: '#f87171' },
-      { x: 1, y: ROWS - 2, c: '#60a5fa' },
-      { x: COLS - 2, y: 1, c: '#fbbf24' }
-    ];
-    pmove = gmove = 0;
-  }
-  function hud() { $('score').textContent = score; $('extra').textContent = level; $('best').textContent = YG.best(KEY) || '--'; }
-  function start() {
-    score = 0; level = 1; setup(); running = true; flash = 0;
-    $('overlay').classList.add('hidden'); $('ctrl').classList.remove('hidden');
-    $('hint').textContent = '吃光所有豆子过关 · 能量豆可反杀幽灵'; hud(); last = performance.now();
-  }
-  function end(win) {
-    running = false;
-    var isNew = YG.best(KEY, score);
-    $('ovTitle').textContent = win ? '全部通关！' : '被幽灵抓住了';
-    $('ovText').textContent = '得分 ' + score + '，通过 ' + (level - 1) + ' 关' + (isNew ? ' 🎉 新纪录！' : '');
-    $('ovAgain').textContent = '再玩一次'; $('overlay').classList.remove('hidden'); hud();
-    win ? YG.good() : YG.bad();
-  }
-  function stepPlayer() {
-    if (!player.dir) return;
-    var nx = player.x + player.dir[0], ny = player.y + player.dir[1];
-    if (isWall(nx, ny)) return;
-    player.x = nx; player.y = ny;
-    for (var i = dots.length - 1; i >= 0; i--) if (dots[i].x === nx && dots[i].y === ny) {
-      dots.splice(i, 1); score += 10; YG.click(); hud(); break;
-    }
-    for (var j = pellets.length - 1; j >= 0; j--) if (pellets[j].x === nx && pellets[j].y === ny) {
-      pellets.splice(j, 1); score += 50; powered = 7000; YG.good(); hud(); break;
-    }
-    if (!dots.length && !pellets.length) {
-      score += 500; level++; setup(); YG.good(); hud();
-    }
-  }
-  function stepGhosts() {
-    for (var g = 0; g < ghosts.length; g++) {
-      var gh = ghosts[g];
-      var opts = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(function (d) { return !isWall(gh.x + d[0], gh.y + d[1]); });
-      if (!opts.length) continue;
-      var target;
-      if (powered > 0) {
-        target = opts[YG.randInt(opts.length)];
+  var st = { stage: 1, lives: 3, powered: 0, dotsLeft: 0, playerCell: [7, 1], t: 0 };
+
+  function pos(c, r) { return { x: (c - 4) * CELL, z: (r - 4) * CELL }; }
+
+  function buildStage(g) {
+    var L = LAYOUTS[(st.stage - 1) % LAYOUTS.length];
+    var i, c, r;
+    g.props = []; g.walls = []; g.items = []; g.enemies = [];
+    var open = [];
+    for (r = 0; r < 9; r++) for (c = 0; c < 9; c++) {
+      var p = pos(c, r);
+      if (L[r][c] === '#') {
+        g.prop('building', p.x, p.z, { s: 1.05, sw: 2.72, sd: 2.72, solid: true, color: WALL_COLORS[(st.stage - 1) % WALL_COLORS.length] });
       } else {
-        var bestD = 1e9;
-        for (var i = 0; i < opts.length; i++) {
-          var d = Math.abs(opts[i][0] + gh.x - player.x) + Math.abs(opts[i][1] + gh.y - player.y);
-          if (d < bestD) { bestD = d; target = opts[i]; }
+        open.push([c, r]);
+      }
+    }
+    // 玩家出生点固定左下角，(1,7)/(7,7)/(1,1) 为能量星
+    var corner = { '1,1': 1, '7,1': 1, '1,7': 1, '7,7': 1 };
+    var dots = 0;
+    for (i = 0; i < open.length; i++) {
+      c = open[i][0]; r = open[i][1];
+      var cp = pos(c, r), key = c + ',' + r;
+      if (c === st.playerCell[0] && r === st.playerCell[1]) continue;
+      if (corner[key]) {
+        g.item('star', cp.x, cp.z, { color: '#fde047', value: 30, kind: 'power', y: 0.1 });
+        dots++;
+      } else {
+        g.item('coin', cp.x, cp.z, { color: '#facc15', value: 5, kind: 'dot' });
+        dots++;
+      }
+    }
+    st.dotsLeft = dots;
+    // 玩家落位
+    var pp = pos(st.playerCell[0], st.playerCell[1]);
+    g.player.x = pp.x; g.player.z = pp.z; g.player.y = 0;
+    // 幽灵：避开玩家的开阔点位
+    var far = open.filter(function (q) { return Math.hypot(q[0] - st.playerCell[0], q[1] - st.playerCell[1]) > 4; });
+    var n = GHOST_N[(st.stage - 1) % GHOST_N.length];
+    var spd = 2.05 + st.stage * 0.32;
+    for (i = 0; i < n; i++) {
+      var cell = far[(i * 5 + 2) % far.length], gp = pos(cell[0], cell[1]);
+      var boss = (st.stage === STAGES && i === n - 1);
+      var e = g.enemy('jelly', gp.x, gp.z, {
+        color: boss ? '#f43f5e' : GHOST_COLORS[i % GHOST_COLORS.length],
+        r: boss ? 1.15 : 0.85, s: boss ? 1.35 : 1.0, kind: 'patrol', speed: 0, bx: gp.x, bz: gp.z
+      });
+      e.sx = gp.x; e.sz = gp.z; e.gs = (boss ? 1.25 : 1.0) * spd; e.eatCd = 0; e.boss = boss;
+      e.off = (i % 2 === 0 ? 1 : -1) * (1.2 + i * 0.4);
+      e.frozen = false;
+    }
+    st.t = 0;
+    g.player.yaw = 0; g.player.pitch = -0.18;
+  }
+
+  function ghostStep(g, e, dt) {
+    if (e.frozen) return;
+    var p = g.player;
+    var tx = p.x + (e.boss ? 0 : e.off), tz = p.z + (e.boss ? 0 : -e.off * 0.6);
+    var dx = tx - e.x, dz = tz - e.z, d = Math.hypot(dx, dz) || 1;
+    var step = e.gs * dt;
+    // 优先主轴，撞墙再试副轴，保持走廊内有真实碰撞
+    var axes = Math.abs(dx) > Math.abs(dz)
+      ? [[dx / d, 0], [0, dz / (Math.abs(dz) || 1)]]
+      : [[0, dz / d], [dx / (Math.abs(dx) || 1), 0]];
+    for (var a = 0; a < 2; a++) {
+      var nx = e.x + axes[a][0] * step, nz = e.z + axes[a][1] * step;
+      if (!g.blocked(nx, nz)) { e.x = nx; e.z = nz; e.ry = Math.atan2(axes[a][0], -axes[a][1]); return; }
+    }
+    // 卡住时侧向绕行
+    var sx = Math.sin(st.t * 1.7 + e.off) * step, sz = Math.cos(st.t * 1.7 + e.off) * step;
+    if (!g.blocked(e.x + sx, e.z)) e.x += sx;
+    if (!g.blocked(e.x, e.z + sz)) e.z += sz;
+  }
+
+  var C = {
+    id: ID, mode: 'third', ground: '#0f1628', playerColor: '#facc15', playerModel: 'character',
+    size: 20, start: [-9, 9], startYaw: 0, speed: 6.0, jump: false,
+    camDist: 7.6, camHeight: 8.8, fov: 64, fogStart: 26, fogEnd: 82,
+    grid: false, fence: false,
+    build: function (g) { buildStage(g); },
+    extraText: function () {
+      var h = ''; for (var i = 0; i < st.lives; i++) h += '♥';
+      return '第' + st.stage + '/' + STAGES + '层 · ' + h + ' · 剩余金豆 ' + st.dotsLeft + (st.powered > 0 ? ' · ⚡' + st.powered.toFixed(1) + 's' : '');
+    },
+    onStart: function (g) {
+      st.stage = 1; st.lives = 3; st.powered = 0; st.playerCell = [7, 1];
+      buildStage(g);
+      g.showMsg('第 1 层：吃光金豆，能量星可定住幽灵');
+    },
+    onPickup: function (g, it) {
+      if (it.kind === 'power') {
+        st.powered = Math.max(2.5, 6.0 - (st.stage - 1) * 0.5);
+        g.addScore(it.value);
+        g.showMsg('⚡ 能量星！幽灵定身 ' + st.powered.toFixed(1) + 's，撞上去反杀 +80');
+        if (window.YG) YG.good();
+      } else {
+        g.addScore(it.value);
+      }
+      st.dotsLeft--;
+      if (st.dotsLeft <= 0) stageClear(g);
+    },
+    onHit: function (g) {
+      if (st.lives <= 0) return;
+      st.lives--;
+      g.addScore(-8);
+      g.showMsg('👻 被幽灵抓到！生命 -1（剩 ' + st.lives + '）');
+      if (st.lives <= 0) {
+        g.end(false, '三条命用尽！倒在第 ' + st.stage + ' 层，得分 ' + g.score + '，最佳 ' + (window.YG ? YG.best(ID) : g.score) + '。再来一局？');
+      }
+    },
+    update: function (g, dt) {
+      st.t += dt;
+      var p = g.player, i, e, d;
+      if (st.powered > 0) {
+        st.powered -= dt;
+        for (i = 0; i < g.enemies.length; i++) {
+          e = g.enemies[i]; e.frozen = true;
+          d = Math.hypot(p.x - e.x, p.z - e.z);
+          if (d < 1.55 && e.eatCd <= 0) {
+            e.eatCd = 2.2; g.addScore(80);
+            g.showMsg('💥 反杀' + (e.boss ? '幽灵王' : '幽灵') + ' +80');
+            if (window.YG) YG.good();
+            e.x = e.sx; e.z = e.sz;
+          }
         }
+        if (st.powered <= 0) {
+          st.powered = 0;
+          for (i = 0; i < g.enemies.length; i++) g.enemies[i].frozen = false;
+          g.showMsg('能量星失效，幽灵恢复追击！');
+        }
+      } else {
+        for (i = 0; i < g.enemies.length; i++) g.enemies[i].frozen = false;
       }
-      gh.x += target[0]; gh.y += target[1];
-      if (gh.x === player.x && gh.y === player.y) {
-        if (powered > 0) { score += 200; YG.good(); hud(); ghosts[g] = { x: COLS - 2, y: ROWS - 2, c: gh.c }; }
-        else { end(false); return; }
-      }
-    }
-  }
-  function draw() {
-    ctx.fillStyle = '#050d09'; ctx.fillRect(0, 0, cv.width, cv.height);
-    for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) {
-      var px = OX + x * CELL, py = OY + y * CELL;
-      if (grid[idx(x, y)] === 1) {
-        ctx.fillStyle = '#123a26'; ctx.fillRect(px, py, CELL, CELL);
-        ctx.strokeStyle = 'rgba(74,222,128,.35)'; ctx.strokeRect(px + .5, py + .5, CELL - 1, CELL - 1);
+      for (i = 0; i < g.enemies.length; i++) {
+        e = g.enemies[i];
+        if (e.eatCd > 0) e.eatCd -= dt;
+        ghostStep(g, e, dt);
       }
     }
-    ctx.fillStyle = '#a3e635';
-    dots.forEach(function (d) { ctx.beginPath(); ctx.arc(OX + d.x * CELL + CELL / 2, OY + d.y * CELL + CELL / 2, 3, 0, 7); ctx.fill(); });
-    var pulse = 6 + Math.sin(flash / 180) * 2;
-    pellets.forEach(function (p) { ctx.fillStyle = '#f4c95d'; ctx.beginPath(); ctx.arc(OX + p.x * CELL + CELL / 2, OY + p.y * CELL + CELL / 2, pulse, 0, 7); ctx.fill(); });
-    ghosts.forEach(function (gh) {
-      var gx = OX + gh.x * CELL + CELL / 2, gy = OY + gh.y * CELL + CELL / 2;
-      ctx.fillStyle = powered > 0 ? '#818cf8' : gh.c;
-      ctx.beginPath(); ctx.arc(gx, gy - 2, 11, Math.PI, 0); ctx.lineTo(gx + 11, gy + 9); ctx.lineTo(gx + 5, gy + 4); ctx.lineTo(gx, gy + 9); ctx.lineTo(gx - 5, gy + 4); ctx.lineTo(gx - 11, gy + 9); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#04150d'; ctx.fillRect(gx - 6, gy - 3, 4, 4); ctx.fillRect(gx + 2, gy - 3, 4, 4);
-    });
-    var px = OX + player.x * CELL + CELL / 2, py = OY + player.y * CELL + CELL / 2;
-    ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(px, py, 12, 0, 7); ctx.fill();
-    ctx.fillStyle = '#050d09';
-    if (powered > 0) { ctx.strokeStyle = '#a3e635'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(px, py, 12 + Math.sin(flash / 100) * 2, 0, 7); ctx.stroke(); }
-    ctx.fillStyle = '#04150d'; ctx.fillRect(px + (player.dir && player.dir[0] > 0 ? 2 : -8), py - 4, 4, 4);
-  }
-  function loop(ts) {
-    raf = requestAnimationFrame(loop);
-    var dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts; flash += dt * 1000;
-    if (running) {
-      if (powered > 0) powered -= dt * 1000;
-      pmove += dt * 1000; gmove += dt * 1000;
-      if (pmove >= 130) { pmove = 0; stepPlayer(); }
-      if (gmove >= (powered > 0 ? 320 : 220)) { gmove = 0; stepGhosts(); }
+  };
+
+  function stageClear(g) {
+    var bonus = 100 + st.stage * 60;
+    g.addScore(bonus);
+    if (window.YG) YG.good();
+    if (st.stage >= STAGES) {
+      g.end(true, '🎉 通关五层金豆迷城，击败幽灵王！本局得分 ' + g.score + '，最佳 ' + (window.YG ? YG.best(ID) : g.score) + '。');
+      return;
     }
-    draw();
+    st.stage++;
+    st.powered = 0;
+    buildStage(g);
+    g.showMsg('★ 进入第 ' + st.stage + ' 层！幽灵更快' + (st.stage === STAGES ? '，幽灵王现身！' : '') + ' 层奖励 +' + bonus);
+    if (window.YG && YG.good) YG.good();
   }
-  var DIRS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
-  function setDir(k) { var d = DIRS[k]; if (d && running) { player.dir = d; YG.click(); } }
-  document.addEventListener('keydown', function (e) { if (DIRS[e.key]) { setDir(e.key); e.preventDefault(); } });
-  $('ctrl').addEventListener('click', function (e) { var b = e.target.closest('[data-key]'); if (b) setDir(b.getAttribute('data-key')); });
-  // 触屏：在画布上滑动决定方向
-  var sx = 0, sy = 0;
-  cv.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-  cv.addEventListener('touchend', function (e) {
-    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 'ArrowRight' : 'ArrowLeft');
-    else setDir(dy > 0 ? 'ArrowDown' : 'ArrowUp');
-  }, { passive: true });
-  $('newBtn').addEventListener('click', start); $('ovAgain').addEventListener('click', start);
-  hud(); raf = requestAnimationFrame(loop);
+
+  window.__PAC = { st: st };
+  window.__YGAME = new M3D.Runner(C);
 })();

@@ -3,13 +3,16 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>岩浆地砖 · 玉国游戏</title>
+<title>熔岩栈道 3D · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
-.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.act{padding:10px 18px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(34,197,94,.12);color:var(--soft);font-weight:700;font-size:13px;touch-action:manipulation}
-.act:active{background:rgba(163,230,53,.28)}
+canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; background:#180a06; border-radius:12px; }
+.canvas-wrap { position:relative; }
+#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(30,8,4,.78); color:#fdba74; font-size:12px; text-align:center; line-height:1.5; }
+.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:#fdba74; font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #3a0f05; }
+.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(249,115,22,.16); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
+.act:active { background:rgba(251,146,60,.34); }
 </style>
 </head>
 <body>
@@ -19,29 +22,41 @@ canvas { width: min(94vw, 800px); height: auto; margin: 0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>岩浆地砖 <span>Lava Tiles</span></h1><p>脚下的地砖会不断塌陷成岩浆！用方向键或点击跳到相邻的安全砖上，撑得越久、踩得越多分越高。</p></div>
+  <div class="ghead"><h1>熔岩栈道 3D <span>Lava Walkway 3D</span></h1><p>第一视角走在立体熔岩石台上：石台会先冒火光预警再塌陷成岩浆，踩岩浆扣命，按 J 可以起跳越过裂缝；五层岩浆大厅逐步加速，收集全部宝石过关，终层有熔岩巨兽巡游。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>步数</span><b id="extra">0</b></div>
+    <div class="score-box"><span>关卡</span><b id="extra">0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
   <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="800" height="480"></canvas>
-
+    <canvas id="cv" width="900" height="560"></canvas>
+    <div id="hudline">第一视角走进熔岩栈道，用 WASD 或屏幕摇杆走动</div>
+    <div class="cross">＋</div>
+    <div class="dpads">
+      <button class="dpad" id="mLeft">◀</button>
+      <button class="dpad" id="mFwd">▲</button>
+      <button class="dpad" id="mRight">▶</button>
+      <button class="dpad" id="mBack">▼</button>
+    </div>
+    <div class="ctrl">
+      <button class="act" id="mJump">J 跳跃</button>
+      <button class="act" id="mAct">E 互动</button>
+    </div>
     <div class="overlay" id="overlay">
       <div class="big">🌋</div>
-      <h2 id="ovTitle">岩浆地砖</h2>
-      <p id="ovText">脚下的地砖会不断塌陷成岩浆！用方向键或点击跳到相邻的安全砖上，撑得越久、踩得越多分越高。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始</button></div>
+      <h2 id="ovTitle">熔岩栈道 3D</h2>
+      <p id="ovText">第一视角立体熔岩平台：WASD/摇杆移动，鼠标拖动转向；石台会先变橙预警再塌成岩浆，踩上去扣命 -8 并送回中心，按 J 可跳过一块裂缝。五层大厅逐步加速、终层熔岩巨兽巡游，收集全部宝石过关。三条命用尽即结束。</p>
+      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
     </div>
   </div></div>
   <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">方向键 / WASD 或点击相邻地砖移动 · 别踩已经塌陷的砖</p>
+  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走动，<kbd>J</kbd> 跳跃，鼠标拖动或 <kbd>Q</kbd><kbd>R</kbd> 转向。手机用屏幕摇杆与跳跃键。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>
 <script src="../../assets/js/userbar.js"></script>
+<script src="../../assets/js/m3d.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

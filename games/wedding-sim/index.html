@@ -3,46 +3,19 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>婚礼策划大亨 · 玉国游戏</title>
+<title>婚礼庄园大亨 3D · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-  .stage.wide{width:100%;display:block}
-  .bar-label{text-align:center;color:var(--muted);font-size:11px;letter-spacing:1px;margin:8px 0 6px}
-  .price-bar,.build-bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-  .price-btn,.build-btn{min-width:66px;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;line-height:1.3}
-  .build-btn small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:2px}
-  .price-btn:hover,.build-btn:hover{background:rgba(34,197,94,.14)}
-  .price-btn.sel,.build-btn.sel{border-color:var(--lime);background:rgba(163,230,53,.16);box-shadow:0 0 0 2px rgba(163,230,53,.1)}
-  .build-btn.locked{opacity:.42;cursor:not-allowed}
-  .orders{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(96vw,620px);margin:0 auto;touch-action:manipulation}
-  .order{border:1px solid var(--line);border-radius:12px;padding:10px 8px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));cursor:pointer;user-select:none;transition:transform .12s,border-color .12s;text-align:left;min-height:96px}
-  .order:hover{transform:translateY(-2px);border-color:var(--line-strong)}
-  .order:active{transform:scale(.97)}
-  .order.sel{border-color:var(--lime);box-shadow:0 0 0 2px rgba(163,230,53,.22);background:rgba(163,230,53,.12)}
-  .order.done{opacity:.4;cursor:default}
-  .order .who{font-size:12px;font-weight:800;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .order .meta{font-size:10px;color:var(--muted);line-height:1.65;margin-top:3px}
-  .order .budget{font-size:13px;font-weight:800;color:var(--gold);margin-top:4px}
-  .order .needs{font-size:12px;letter-spacing:1px;margin-top:3px}
-  .sim-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:min(94vw,520px);margin:0 auto;touch-action:manipulation;background:#0a1d14;padding:7px;border-radius:14px;border:1px solid var(--line)}
-  .slot{aspect-ratio:1;border-radius:8px;border:1px solid rgba(74,222,128,.14);background:linear-gradient(150deg,#173b28,#0d2419);display:grid;place-items:center;position:relative;cursor:pointer;user-select:none;font-size:clamp(17px,5vw,27px);transition:transform .12s}
-  .slot:active{transform:scale(.9)}
-  .slot.cursor{border-color:var(--lime);box-shadow:0 0 0 2px rgba(163,230,53,.55);z-index:2}
-  .slot .tag{position:absolute;bottom:1px;left:0;right:0;text-align:center;font-size:8px;color:var(--muted);line-height:1}
-  .slot.empty{color:var(--muted);opacity:.5;font-size:18px}
-  .rate-panel{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:12px}
-  .mini-btn{padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
-  .mini-btn:hover{background:rgba(34,197,94,.16)}
-  .mini-btn.on{background:rgba(163,230,53,.2);border-color:var(--lime);color:var(--lime)}
-  .mini-btn.locked{opacity:.4;cursor:not-allowed}
-  .rate-val{display:inline-block;min-width:70px;font-weight:800;color:var(--lime);font-size:15px}
-  .status{margin:12px auto 0;text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
-  .status b{color:var(--soft)}
-  .sim-log{margin-top:12px;max-height:126px;overflow:auto;font-size:12px;color:var(--muted);line-height:1.85;text-align:left;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.22)}
-  .sim-log b{color:var(--lime)}
-  .warn{color:#ff9a9a}
-  .overlay .big{font-size:44px}
-  @media (max-width:520px){.orders{gap:5px}.order{padding:8px 6px;min-height:92px}.order .who{font-size:11px}.order .meta{font-size:9px}}
+canvas { display:block; width:100%; height:auto; margin:0 auto; background:#1b2620; border-radius:12px; }
+.canvas-wrap { position:relative; }
+#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,25,.8); color:#93c5fd; font-size:12px; text-align:center; line-height:1.5; }
+.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
+.act:active { background:rgba(163,230,53,.28); }
+.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:#93c5fd; font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1425; }
+.play-wrap { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr); gap:14px; align-items:start; }
+@media(max-width:900px){ .play-wrap{ grid-template-columns:1fr; } }
+.side-panel { max-height:78vh; overflow:auto; }
 </style>
 </head>
 <body>
@@ -52,49 +25,44 @@
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>婚礼策划大亨 <span>Wedding Planner Tycoon</span></h1><p>接喜帖、搭舞台、配花艺与车队，30 天把一间小工作室做成全城新人信赖的婚礼品牌。</p></div>
+  <div class="ghead"><h1>婚礼庄园大亨 3D <span>Wedding Manor Tycoon 3D</span></h1><p>第二视角俯视经营立体婚礼庄园：采购鲜花面料与食材，走到工位完成花艺→策划→草坪仪式→高定礼服→庄园婚宴产业链，研发宴会厅与摄影团队，12 天做成五星婚礼庄园，终局承接豪门百桌婚宴。</p></div>
   <div class="scores">
-    <div class="score-box"><span>资金</span><b id="coins">¥2000</b></div>
-    <div class="score-box"><span>天数</span><b id="day">1/30</b></div>
-    <div class="score-box"><span>完成婚礼</span><b id="done">0</b></div>
-    <div class="score-box"><span>口碑</span><b id="rep">50</b></div>
-    <div class="score-box hi"><span>最高分</span><b id="best">0</b></div>
+    <div class="score-box"><span>得分</span><b id="score">0</b></div>
+    <div class="score-box"><span>经营进度</span><b id="extra">0</b></div>
+    <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel wide">
-    <div class="bar-label">今日喜帖（点选或按 A / S / D 接单，按 N 结算）</div>
-    <div class="orders" id="orders"></div>
-    <div class="bar-label">套餐定位（点选 · 键盘 Q / E 切换）</div>
-    <div class="price-bar" id="priceBar"></div>
-    <div class="bar-label">建设工作室（1~7 选设施 · 点地块建造 · X 拆除）</div>
-    <div class="build-bar" id="buildBar"></div>
-    <div class="sim-grid" id="simGrid"></div>
-    <div class="rate-panel">
-      <span class="rate-val" id="tierVal">今日 —</span>
-      <button class="mini-btn" id="hireBtn">聘策划师 ¥650</button><span class="rate-val" id="staffVal">策划师 0</span>
-      <button class="mini-btn" id="demoBtn">拆除模式 (X)</button>
-    </div>
-    <div class="status" id="status"></div>
-    <div class="sim-log" id="simLog"></div>
-    <div class="overlay" id="startOverlay">
-      <div class="big">💒</div><h2>婚礼工作室开张</h2>
-      <p>每天有 <b>三对新人</b> 上门，先看清他们要 <b>宴会厅 / 舞台 / 花艺 / 摄影 / 美妆 / 婚车 / 甜品</b> 中的哪几项，再接下最拿手的那单。<br>设施越齐全、<b>策划师</b> 越多，交付质量越高；<b>奢华套餐</b> 报价高但新人期待也高，<b>亲民套餐</b> 更容易满意。<br>口碑决定后续订单档次，办砸会掉口碑。30 天后比拼总资产。</p>
-      <div class="row"><button class="gbtn primary" id="startBtn">开始接单</button></div>
-    </div>
-    <div class="overlay hidden" id="overlay">
-      <div class="big">🏆</div><h2 id="ovTitle">30 天经营结算</h2><p id="ovText"></p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">再开一家</button></div>
-    </div>
+  <div class="play-wrap">
+    <div class="stage panel"><div class="canvas-wrap">
+      <canvas id="cv" width="900" height="560"></canvas>
+      <div id="hudline">第二视角走进立体婚礼庄园大亨 3D，用键盘或屏幕摇杆控制主角</div>
+      
+      <div class="dpads">
+        <button class="dpad" id="mLeft">◀</button>
+        <button class="dpad" id="mFwd">▲</button>
+        <button class="dpad" id="mRight">▶</button>
+        <button class="dpad" id="mBack">▼</button>
+      </div>
+      <div class="ctrl">
+        <button class="act" id="mAct">E 加工/交互</button>
+        <button class="act" id="newBtn">开始 / 重玩</button>
+      </div>
+      <div class="overlay" id="overlay">
+        <div class="big">💒</div>
+        <h2 id="ovTitle">婚礼庄园大亨 3D</h2>
+        <p id="ovText">你继承城郊一座荒废的婚礼庄园。鲜花、礼服面料、食材酒水与摄影耗材每天随行情波动。第二视角走进庄园，按 E 把花艺、策划、仪式、礼服、婚宴一步步做出来，价格高时结算；研发高定礼服与宴会厅、升级设备、雇员工、躲开巡逻事故。12 天达成配额，终局承接豪门百桌婚宴！</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开始经营</button></div>
+      </div>
+    </div></div>
+    <div class="panel" id="panel"></div>
   </div>
-  <div class="row" style="margin-top:14px">
-    <button class="gbtn primary" id="newBtn">新游戏</button>
-    <button class="gbtn" id="nextBtn">结算一天 (N)</button>
-  </div>
-  <p class="tips">键盘：<kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 接喜帖 · <kbd>Q</kbd><kbd>E</kbd> 调套餐 · <kbd>1</kbd>~<kbd>7</kbd> 选设施 · <kbd>方向键</kbd> 移动 · <kbd>空格/回车</kbd> 建造 · <kbd>H</kbd> 聘策划师 · <kbd>X</kbd> 拆除 · <kbd>N</kbd> 结算 · <kbd>R</kbd> 重开。手机可直接点按。</p>
+  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 第二视角俯视环游，靠近工位按 <kbd>E</kbd>/空格 加工；鼠标拖动画面转向、<kbd>Q</kbd><kbd>R</kbd> 旋转视角；<kbd>N</kbd> 结束当天。右侧面板采购原料、出售成品、升级设备、研发与雇员工。手机用屏幕摇杆与交互键。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>
 <script src="../../assets/js/userbar.js"></script>
+<script src="../../assets/js/m3d.js"></script>
+<script src="../../assets/js/tycoon3d.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

@@ -1,196 +1,78 @@
 (function () {
   'use strict';
-  var ID = 'ski-resort-sim';
-  var $ = function (id) { return document.getElementById(id); };
-  var MAXDAY = 30, SLOTS = 20, COLS = 5, ROWS = 4;
-  var BUILDS = [
-    { n: '初级雪道', icon: '⛷️', cost: 380, cap: 14, appeal: 6, up: 26, tag: '运力+14' },
-    { n: '高级雪道', icon: '🎿', cost: 620, cap: 12, appeal: 12, up: 40, tag: '客单价+' },
-    { n: '缆车', icon: '🚡', cost: 520, cap: 16, appeal: 8, up: 34, tag: '运力+16·抗暴雪' },
-    { n: '雪具租赁', icon: '🎒', cost: 280, cap: 0, appeal: 2, up: 16, tag: '人均消费+' },
-    { n: '山间小屋', icon: '🏔️', cost: 360, cap: 0, appeal: 4, up: 22, tag: '人均消费++' },
-    { n: '造雪机', icon: '❄️', cost: 440, cap: 0, appeal: 2, up: 30, tag: '抗暖冬' },
-    { n: '夜间照明', icon: '💡', cost: 320, cap: 0, appeal: 8, up: 20, tag: '夜场收入+' }
-  ];
-  var PRICES = [
-    { n: '经济', price: 50, pull: 1.35 },
-    { n: '标准', price: 95, pull: 1.0 },
-    { n: '豪华', price: 180, pull: .65 }
-  ];
-  var WEATHER = [
-    { n: '大雪纷飞', icon: '🌨️', pull: 1.45, cap: 1, rep: 1, warm: false, storm: false },
-    { n: '晴朗冬日', icon: '☀️', pull: 1.0, cap: 1, rep: 0, warm: false, storm: false },
-    { n: '暖冬融雪', icon: '🌤️', pull: .72, cap: .65, rep: 0, warm: true, storm: false },
-    { n: '暴风雪', icon: '❄️', pull: .82, cap: .8, rep: -1, warm: false, storm: true },
-    { n: '节假日', icon: '🎊', pull: 1.4, cap: 1, rep: 2, warm: false, storm: false },
-    { n: '粉雪季', icon: '✨', pull: 1.25, cap: 1, rep: 1, warm: false, storm: false }
-  ];
-  var WPOOL = [0, 1, 1, 1, 2, 3, 4, 5];
-  var grid = [], sel = 0, price = 1, cursor = 0, demo = false;
-  var weather = 1, forecast = 0, coaches = 0;
-  var coins = 2200, day = 1, rep = 50, guests = 0, started = false, over = false;
-
-  function count(i) { var n = 0; for (var k = 0; k < SLOTS; k++) if (grid[k] === i) n++; return n; }
-  function capacity() { var c = 0; for (var k = 0; k < SLOTS; k++) if (grid[k] >= 0) c += BUILDS[grid[k]].cap; return c; }
-  function appeal() { var a = coaches * 2; for (var k = 0; k < SLOTS; k++) if (grid[k] >= 0) a += BUILDS[grid[k]].appeal; return a; }
-  function upkeep() { var u = 140; for (var k = 0; k < SLOTS; k++) if (grid[k] >= 0) u += BUILDS[grid[k]].up; return u + coaches * 120; }
-  function nextWeather() { return WPOOL[YG.randInt(WPOOL.length)]; }
-  function hud() {
-    $('coins').textContent = '¥' + Math.round(coins);
-    $('day').textContent = day + '/' + MAXDAY;
-    $('guests').textContent = guests;
-    $('rep').textContent = Math.round(rep);
-    $('best').textContent = YG.best(ID) || '0';
-  }
-  function renderPrice() {
-    $('priceBar').innerHTML = '';
-    for (var i = 0; i < PRICES.length; i++) {
-      (function (idx) {
-        var p = PRICES[idx], el = document.createElement('div');
-        el.className = 'price-btn' + (idx === price ? ' sel' : '');
-        el.textContent = p.n + ' ¥' + p.price + ' · 客流×' + p.pull.toFixed(1);
-        el.addEventListener('click', function () { price = idx; renderPrice(); renderStatus(); YG.click(); });
-        $('priceBar').appendChild(el);
-      })(i);
-    }
-  }
-  function renderBuild() {
-    $('buildBar').innerHTML = '';
-    for (var i = 0; i < BUILDS.length; i++) {
-      (function (idx) {
-        var b = BUILDS[idx], el = document.createElement('div');
-        el.className = 'build-btn' + (idx === sel && !demo ? ' sel' : '') + (coins < b.cost ? ' locked' : '');
-        el.innerHTML = b.icon + ' ' + b.n + '<small>¥' + b.cost + ' · ' + b.tag + '</small>';
-        el.addEventListener('click', function () { sel = idx; demo = false; renderBuild(); renderGrid(); YG.click(); });
-        $('buildBar').appendChild(el);
-      })(i);
-    }
-  }
-  function renderGrid() {
-    $('simGrid').innerHTML = '';
-    for (var i = 0; i < SLOTS; i++) {
-      var d = document.createElement('div');
-      if (grid[i] < 0) { d.className = 'slot empty'; d.textContent = '+'; }
-      else {
-        d.className = 'slot'; d.textContent = BUILDS[grid[i]].icon;
-        var t = document.createElement('span'); t.className = 'tag'; t.textContent = BUILDS[grid[i]].n; d.appendChild(t);
-      }
-      if (i === cursor) d.className += ' cursor';
-      d.setAttribute('data-i', i);
-      $('simGrid').appendChild(d);
-    }
-  }
-  function renderStatus() {
-    var w = WEATHER[weather], f = WEATHER[forecast];
-    $('weatherVal').textContent = '今日 ' + w.icon + w.n;
-    $('forecastVal').textContent = '明日 ' + f.icon + f.n;
-    $('coachVal').textContent = '教练 ' + coaches;
-    $('hireBtn').classList.toggle('locked', coins < 600 || coaches >= 5);
-    $('demoBtn').classList.toggle('on', demo);
-    $('status').innerHTML = '吸引力 <b>' + appeal() + '</b> · 基础运力 <b>' + (4 + capacity() + coaches * 8) + '</b> · 今日票价 <b>' + PRICES[price].n + ' ¥' + PRICES[price].price + '</b> · 造雪机 <b>' + count(5) + '</b> · 缆车 <b>' + count(2) + '</b> · 累计滑雪客 <b>' + guests + '</b> 人 · 待结算第 <b>' + day + '</b> 天';
-  }
-  function refresh() { hud(); renderPrice(); renderBuild(); renderGrid(); renderStatus(); }
-  function log(html) { var el = $('simLog'); el.innerHTML = '<div>' + html + '</div>' + el.innerHTML; }
-  function reset() {
-    grid = []; for (var i = 0; i < SLOTS; i++) grid.push(-1);
-    sel = 0; price = 1; cursor = 0; demo = false; coaches = 0;
-    weather = 1; forecast = nextWeather();
-    coins = 2200; day = 1; rep = 50; guests = 0; over = false; started = false;
-    $('simLog').innerHTML = '';
-    $('startOverlay').classList.remove('hidden'); $('overlay').classList.add('hidden');
-    refresh();
-  }
-  function begin() {
-    started = true; over = false;
-    $('startOverlay').classList.add('hidden'); $('overlay').classList.add('hidden');
-    log('🎿 雪场开张，先修雪道和缆车，留意每日天气预告。');
-  }
-  function build(i) {
-    if (!started || over) return;
-    cursor = i;
-    if (demo) {
-      if (grid[i] < 0) return;
-      coins += Math.round(BUILDS[grid[i]].cost * .5);
-      log('拆除 <b>' + BUILDS[grid[i]].n + '</b>，回收一半成本。');
-      grid[i] = -1; YG.click(); refresh(); return;
-    }
-    if (grid[i] >= 0) return;
-    var b = BUILDS[sel];
-    if (coins < b.cost) { log('<span class="warn">资金不足，无法建造' + b.n + '。</span>'); YG.bad(); return; }
-    coins -= b.cost; grid[i] = sel;
-    log('建成 <b>' + b.n + '</b>，花费 ¥' + b.cost + '。');
-    YG.tone(560, .08, 'sine', .05); refresh();
-  }
-  function hire() {
-    if (!started || over) return;
-    if (coaches >= 5) { log('<span class="warn">教练已达上限 5 人。</span>'); YG.bad(); return; }
-    if (coins < 600) { log('<span class="warn">资金不足，聘不起教练。</span>'); YG.bad(); return; }
-    coins -= 600; coaches++;
-    log('聘请教练，现有 <b>' + coaches + '</b> 人，每天工资 ¥' + (coaches * 120) + '。');
-    YG.good(); refresh();
-  }
-  function rate(d) {
-    if (!started || over) return;
-    price = Math.max(0, Math.min(PRICES.length - 1, price + d));
-    YG.click(); renderPrice(); renderStatus();
-  }
-  function settle() {
-    if (!started || over) return;
-    var w = WEATHER[weather], p = PRICES[price];
-    var capFactor = w.cap, note = w.n;
-    if (w.warm && count(5) > 0) { capFactor = Math.min(1, capFactor + count(5) * .18); note += ' · 造雪机保住雪道'; }
-    if (w.storm && count(2) > 0) { capFactor = Math.min(1, capFactor + count(2) * .12); note += ' · 缆车照常运转'; }
-    var want = Math.max(0, Math.round((6 + rep * .2 + appeal() * .45) * p.pull * w.pull * (.85 + Math.random() * .3)));
-    var cap = Math.round((4 + capacity() + coaches * 8) * capFactor);
-    var served = Math.min(want, cap);
-    var nightBonus = Math.min(.3, count(6) * .08);
-    var revenue = Math.round(served * p.price * (1 + count(1) * .12 + nightBonus) + served * (count(3) * 10 + count(4) * 12) * (.6 + Math.random() * .4));
-    var cost = upkeep();
-    rep += served > 0 ? (w.rep >= 1 ? 2 : 1) : -1;
-    rep += w.rep;
-    if (coaches === 0 && Math.random() < .1) { rep -= 6; note += ' · <span class="warn">发生摔伤事故</span>'; }
-    rep = Math.max(0, Math.min(100, rep));
-    coins += revenue - cost; guests += served;
-    log('第' + day + '天（' + note + '）：客流 <b>' + want + '</b>，接待 <b>' + served + '</b> 人（运力 ' + cap + '）；收入 ¥' + revenue + ' · 运营 ¥' + cost + ' · 口碑 ' + Math.round(rep));
-    day++;
-    weather = forecast; forecast = nextWeather();
-    if (revenue - cost >= 0) YG.good(); else YG.bad();
-    refresh();
-    if (day > MAXDAY) endGame();
-  }
-  function endGame() {
-    over = true;
-    var score = Math.max(100, Math.round(coins + rep * 10 + guests * 1.5 + coaches * 50));
-    var isNew = YG.best(ID, score);
-    hud();
-    $('ovTitle').textContent = '30 天雪季结算';
-    $('ovText').textContent = '最终资金 ¥' + Math.round(coins) + ' · 累计滑雪客 ' + guests + ' 人 · 口碑 ' + Math.round(rep) + ' · 教练 ' + coaches + ' 人 · 总分 ' + score + (isNew ? ' 🎉 新纪录！' : '');
-    $('overlay').classList.remove('hidden');
-  }
-  $('startBtn').addEventListener('click', begin);
-  $('hireBtn').addEventListener('click', hire);
-  $('demoBtn').addEventListener('click', function () { demo = !demo; renderBuild(); renderGrid(); renderStatus(); YG.click(); });
-  $('simGrid').addEventListener('click', function (e) { var cell = e.target.closest('.slot'); if (cell) build(Number(cell.getAttribute('data-i'))); });
-  $('nextBtn').addEventListener('click', settle);
-  $('newBtn').addEventListener('click', reset);
-  $('ovAgain').addEventListener('click', reset);
-  window.addEventListener('keydown', function (e) {
-    var k = parseInt(e.key, 10);
-    if (k >= 1 && k <= 7) { sel = k - 1; demo = false; renderBuild(); renderGrid(); YG.click(); return; }
-    var r = Math.floor(cursor / COLS), c = cursor % COLS;
-    if (e.key === 'ArrowUp') r = Math.max(0, r - 1);
-    else if (e.key === 'ArrowDown') r = Math.min(ROWS - 1, r + 1);
-    else if (e.key === 'ArrowLeft') c = Math.max(0, c - 1);
-    else if (e.key === 'ArrowRight') c = Math.min(COLS - 1, c + 1);
-    else if (e.key === ' ' || e.key === 'Enter') { build(cursor); e.preventDefault(); return; }
-    else if (e.key === 'h' || e.key === 'H') { hire(); return; }
-    else if (e.key === 'x' || e.key === 'X') { demo = !demo; renderBuild(); renderGrid(); renderStatus(); YG.click(); return; }
-    else if (e.key === 'q' || e.key === 'Q') { rate(-1); return; }
-    else if (e.key === 'e' || e.key === 'E') { rate(1); return; }
-    else if (e.key === 'n' || e.key === 'N') { settle(); return; }
-    else if (e.key === 'r' || e.key === 'R') { reset(); return; }
-    else return;
-    cursor = r * COLS + c; e.preventDefault(); renderGrid();
+  /* 滑雪场大亨 3D —— 真 WebGL 第二视角深度经营：造雪→缆车售票→雪具→山间餐厅→滑雪学校产业链 */
+  window.__TYCOON = new Tycoon3D({
+    id: 'ski-resort-sim',
+    title: '滑雪场大亨 3D',
+    seed: 3308,
+    world: {
+      mode: 'third', ground: '#cfdbe8', playerColor: '#ef4444',
+      size: 20, start: [0, 16], startYaw: 0, speed: 5.4, camDist: 6.6, camHeight: 3.8,
+      fogStart: 30, fogEnd: 90
+    },
+    sim: { days: 12, dayLength: 70, cash: 2200, rent: 145, rep: 50 },
+    res: [
+      { key: 'snow', name: '造雪水电', ico: '⚡', base: 10 },
+      { key: 'gear', name: '雪具备件', ico: '🎿', base: 13 },
+      { key: 'food', name: '餐饮食材', ico: '🥘', base: 9 },
+      { key: 'slope', name: '平整雪道', ico: '🏔️', base: 0, buy: false },
+      { key: 'ticket', name: '雪票', ico: '🎫', base: 50, sell: true },
+      { key: 'rental', name: '雪具租赁', ico: '⛷️', base: 92, sell: true },
+      { key: 'meal', name: '山间热餐', ico: '🍲', base: 132, sell: true },
+      { key: 'lesson', name: '教练课程', ico: '🏂', base: 216, sell: true }
+    ],
+    startInv: { snow: 10, gear: 7, food: 6 },
+    stations: [
+      { key: 'slope', name: '压雪造雪站', model: 'machine', x: -9, z: -10, color: '#38bdf8', s: 1.25, solid: true, in: { snow: 1 }, out: { slope: 2 }, cd: 2.0, equip: 'snow', score: 7 },
+      { key: 'ticket', name: '售票缆车站', model: 'counter', x: -2, z: -12, color: '#ef4444', s: 1.25, solid: true, in: { slope: 2 }, out: { ticket: 2 }, cd: 2.2, equip: 'lift', score: 9 },
+      { key: 'rental', name: '雪具租赁大厅', model: 'shelf', x: 5, z: -12, color: '#f59e0b', s: 1.25, solid: true, in: { gear: 1, ticket: 1 }, out: { rental: 2 }, cd: 2.4, equip: 'rental', score: 12 },
+      { key: 'meal', name: '山间餐厅', model: 'oven', x: 11, z: -6, color: '#f97316', s: 1.25, solid: true, in: { food: 2, slope: 1 }, out: { meal: 2 }, cd: 2.8, equip: 'dining', score: 17, reqResearch: 'dining' },
+      { key: 'lesson', name: '滑雪学校', model: 'table', x: 1, z: -15, color: '#a78bfa', s: 1.25, solid: true, in: { rental: 2, ticket: 2 }, out: { lesson: 2 }, cd: 3.0, equip: 'school', score: 23, reqResearch: 'school' }
+    ],
+    equipList: [
+      { key: 'snow', name: '造雪机组', ico: '❄️', cost: 170, max: 4 },
+      { key: 'lift', name: '缆车索道', ico: '🚡', cost: 200, max: 4 },
+      { key: 'rental', name: '雪具大厅', ico: '🎿', cost: 235, max: 4 },
+      { key: 'dining', name: '山间餐厅', ico: '🍲', cost: 270, max: 4 },
+      { key: 'school', name: '滑雪学校', ico: '🏂', cost: 310, max: 4 }
+    ],
+    equipGain: 0.34,
+    researchList: [
+      { key: 'snowsys', name: '智能造雪系统', ico: '❄️', cost: 420, desc: '全工序产出 +12%', yield: 0.12 },
+      { key: 'dining', name: '山间餐厅执照', ico: '🍲', cost: 610, desc: '解锁山间餐厅，山间热餐售价 ×1.2', req: 'snowsys', price: { meal: 1.2 } },
+      { key: 'school', name: '滑雪学校认证', ico: '🏂', cost: 830, desc: '解锁滑雪学校，雪具租赁售价 ×1.25', req: 'dining', price: { rental: 1.25 } },
+      { key: 'night', name: '夜场灯光雪道', ico: '🌙', cost: 1050, desc: '雪票售价 ×1.3', req: 'school', price: { ticket: 1.3 } },
+      { key: 'resort', name: '国际滑雪度假区', ico: '🏅', cost: 1420, desc: '全工序产出 +22%', req: 'night', yield: 0.22 }
+    ],
+    quota: { base: 245, grow: 62, bonus: 108, boss: 510 },
+    maxWorkers: 3, hireCost: 250, workerWage: 42,
+    spoilRes: 'meal', hazards: 2, hazardColor: '#93c5fd',
+    decorCount: 16, decorModels: ['pine', 'rock', 'lamp', 'sign'],
+    decorColors: ['#2f6b4f', '#94a3b8', '#f8fafc', '#0ea5e9'],
+    bonusModel: 'gem', bonusRes: 'snow',
+    phases: [
+      { p: 1, day: 1, name: '山脚老缆车站' },
+      { p: 2, day: 4, name: '城郊滑雪场' },
+      { p: 3, day: 8, name: '高山滑雪度假村', research: 'school' },
+      { p: 4, day: 11, name: '国际滑雪度假区', research: 'resort', desc: '滑雪节大单筹备' }
+    ],
+    events: [
+      { text: '暴雪周末客流涌来，雪票溢价 +35%', priceMul: { ticket: 1.35 } },
+      { text: '造雪用电峰谷调价，造雪水电成本上涨', priceMul: { snow: 1.2 } },
+      { text: '滑雪协会团建订单到账 +¥170', cash: 170 },
+      { text: '索道年度检修，全员疲劳 +18', fatigue: 18 },
+      { text: '粉雪教学季，教练课程售价 +30%', priceMul: { lesson: 1.3 } },
+      { text: '美食节目探店，山间热餐售价 +35%', priceMul: { meal: 1.35 } }
+    ],
+    achievements: [
+      { key: 'first', name: '首道压雪', ico: '🏔️', desc: '累计产出 10 件', test: function (s) { return s.totalProduced >= 10; } },
+      { key: 'seller', name: '雪场管家', ico: '💰', desc: '累计交付 20 件', test: function (s) { return s.totalSold >= 20; } },
+      { key: 'rich', name: '日入 800', ico: '🤑', desc: '单日营收 ≥800', test: function (s) { return s.maxDayRev >= 800; } },
+      { key: 'tech', name: '设施全通', ico: '🔬', desc: '完成全部 5 项研发', test: function (s) { return Object.keys(s.research).length >= 5; } },
+      { key: 'staff', name: '团队满编', ico: '👷', desc: '雇佣 3 名员工', test: function (s) { return s.workers >= 3; } },
+      { key: 'fame', name: '雪场口碑', ico: '⭐', desc: '口碑达到 90', test: function (s, g) { return g.rep >= 90; } },
+      { key: 'resort', name: '国际度假区', ico: '🏅', desc: '进入阶段 4', test: function (s) { return s.phase >= 4; } },
+      { key: 'boss', name: '滑雪节', ico: '🏆', desc: '第 12 天达成终局配额', test: function (s) { return s.day >= 12 && s.today.rev >= s.quota; } }
+    ]
   });
-  reset();
 })();

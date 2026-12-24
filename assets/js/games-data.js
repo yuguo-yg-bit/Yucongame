@@ -77,8 +77,8 @@
     { id: 'auto-repair-sim', name: '汽车修理厂大亨 3D', en: 'Auto Repair Tycoon 3D', desc: '第二视角俯视走动经营立体汽修厂：采购汽配机油车漆轮胎，走到工位按 E 完成检测→机修→钣喷→性能改装产业链，研发烤漆房与 4S 授权，12 天把街边铺做成区域名厂，终局接下车队整包大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🔧', path: 'games/auto-repair-sim/index.html', big: true },
 
     /* ===== 自动新增 2 款大游戏 ===== */
-    { id: 'museum-sim', name: '博物馆大亨', en: 'Museum Tycoon', desc: '建展厅、征藏品、办特展、定票价，30 天把小陈列室做成城市文化地标。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🏛️', path: 'games/museum-sim/index.html', big: true },
-    { id: 'ski-resort-sim', name: '滑雪场大亨', en: 'Ski Resort Tycoon', desc: '修雪道、架缆车、开租赁、建山屋，30 天把雪坡经营成热门度假胜地。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🎿', path: 'games/ski-resort-sim/index.html', big: true },
+    { id: 'museum-sim', name: '博物馆大亨 3D', en: 'Museum Tycoon 3D', desc: '第一视角走进立体博物馆：采购文物残件与修复耗材，走到工位按 E 完成征集→修复→策展→特展→文创产业链，行情波动、设备升级、前置研发与成就墙，12 天做成城市文化地标，终局特展之夜。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D'], cat: '经营', icon: '🏛️', path: 'games/museum-sim/index.html', big: true },
+    { id: 'ski-resort-sim', name: '滑雪场大亨 3D', en: 'Ski Resort Tycoon 3D', desc: '第二视角俯视立体雪场：采购造雪水电、雪具备件与食材，走到工位按 E 完成压雪→售票→租赁→山间餐厅→滑雪学校产业链，行情波动、研发解锁与成就墙，12 天做成国际滑雪度假区，终局滑雪节大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🎿', path: 'games/ski-resort-sim/index.html', big: true },
 
     /* ===== 自动新增 10 款小游戏 ===== */
     { id: 'zuma', name: '祖玛消消乐', en: 'Zuma', desc: '击打轨道上的彩球，让三个同色相连即可消除，别让球链滚进终点。', tags: ['消除', '益智', '连锁'], cat: '消除', icon: '🔮', path: 'games/zuma/index.html' },
@@ -110,7 +110,7 @@
 
     /* ===== 自动新增 2 款大游戏 ===== */
     { id: 'gas-station-sim', name: '加油站大亨', en: 'Gas Station Tycoon', desc: '建加油机、开便利店、上充电桩、定油价，30 天把路边小站做成全城车流必停的能源驿站。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '⛽', path: 'games/gas-station-sim/index.html', big: true },
-    { id: 'wedding-sim', name: '婚礼策划大亨', en: 'Wedding Planner Tycoon', desc: '接喜帖、搭舞台、配花艺与车队，30 天把一间小工作室做成全城新人信赖的婚礼品牌。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '💒', path: 'games/wedding-sim/index.html', big: true },
+    { id: 'wedding-sim', name: '婚礼庄园大亨 3D', en: 'Wedding Manor Tycoon 3D', desc: '第二视角俯视立体婚礼庄园：采购鲜花面料与食材，走到工位按 E 完成花艺→草坪仪式→高定礼服→庄园婚宴→婚礼影像产业链，行情波动、研发解锁与成就墙，12 天做成五星婚礼圣地，终局豪门百桌婚宴。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '💒', path: 'games/wedding-sim/index.html', big: true },
 
     /* ===== 自动新增 10 款小游戏 ===== */
     { id: 'jigsaw', name: '拼图大师', en: 'Jigsaw Puzzle', desc: '打乱的方块等你归位。点两块交换位置，步数越少、用时越短，得分越高，共三关。', tags: ['益智', '拼图', '交换'], cat: '益智', icon: '🧩', path: 'games/jigsaw/index.html' },
@@ -129,7 +129,7 @@
     { id: 'library-sim', name: '图书馆大亨 3D', en: 'Library Tycoon 3D', desc: '第二视角俯视走动经营立体图书馆：采购图书咖啡，走到工位按 E 完成采编→借阅→自习→读书沙龙文化链，研发数字编目与城市书房品牌，12 天把旧图书馆做成文化地标，终局接下书房共建大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '📚', path: 'games/library-sim/index.html', big: true },
 
     /* ===== 自动新增 20 款小游戏 ===== */
-    { id: 'pacman', name: '吃豆人', en: 'Pac Man', desc: '在迷宫里吃光豆子，避开幽灵，吃下能量豆即可反杀。', tags: ['迷宫', '街机', '经典'], cat: '经典', icon: '🟡', path: 'games/pacman/index.html' },
+    { id: 'pacman', name: '金豆迷城 3D', en: 'Maze of Gold 3D', desc: '第二视角俯视真 WebGL 3D 迷宫：五层手工回廊难度递增，三条命吃光金豆过层，能量星定住幽灵并反杀 +80，终层迎战幽灵王。', tags: ['迷宫', '街机', '经典', '第二视角', '3D', '闯关'], cat: '经典', icon: '🟡', path: 'games/pacman/index.html' },
     { id: 'wordle', name: '猜词达人', en: 'Wordle', desc: '六次机会猜出五字母单词，绿色位置对、黄色字母对。', tags: ['单词', '推理', '经典'], cat: '益智', icon: '🔤', path: 'games/wordle/index.html' },
     { id: 'space-invaders', name: '太空侵略者', en: 'Space Invaders', desc: '守住防线，消灭一波波逼近的外星舰队。', tags: ['射击', '街机', '波次'], cat: '经典', icon: '👽', path: 'games/space-invaders/index.html' },
     { id: 'qbert', name: '金字塔跳跃', en: 'Qbert', desc: '沿着立方体金字塔跳跃，踩遍每一块，别被怪物抓到。', tags: ['跳跃', '街机', '反应'], cat: '经典', icon: '🔺', path: 'games/qbert/index.html' },
@@ -152,7 +152,7 @@
 
     /* ===== 自动新增 2 款大游戏 ===== */
     { id: 'car-wash-sim', name: '洗车店大亨', en: 'Car Wash Tycoon', desc: '洗车、打蜡、镀晶、吸尘，30 天把路边洗车点做成全城车主信赖的美容名店。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🚗', path: 'games/car-wash-sim/index.html', big: true },
-    { id: 'flower-shop-sim', name: '花店大亨', en: 'Flower Shop Tycoon', desc: '选花材、扎花束、控保鲜、定价格，30 天把街角小花摊做成全城人气的花艺名店。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '💐', path: 'games/flower-shop-sim/index.html', big: true },
+    { id: 'flower-shop-sim', name: '花店大亨 3D', en: 'Flower Shop Tycoon 3D', desc: '第二视角俯视立体花店：采购玫瑰百合包装配叶，走到工位按 E 完成醒花→扎束→礼盒→花艺课→婚礼花艺产业链，花市波动、易损礼盒、研发解锁与成就墙，12 天做成城市花艺品牌，终局情人节大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '💐', path: 'games/flower-shop-sim/index.html', big: true },
 
     /* ===== 自动新增 20 款小游戏 + 2 款经营模拟大游戏 ===== */
     { id: 'lucky-wheel', name: '幸运转盘', en: 'Lucky Wheel', desc: '看准时机喊停，指针停在哪个扇区就拿下对应分数，八次机会冲击高分。', tags: ['转盘', '时机', '休闲'], cat: '休闲', icon: '🎡', path: 'games/lucky-wheel/index.html' },
@@ -316,7 +316,7 @@
     { id: 'bike-shop-sim', name: '自行车店大亨', en: 'Bike Shop Tycoon', desc: '真WebGL 3D 第一视角深度经营：你在骑行绿道旁开了一间小车行。 12天实物资源链+市场波动+前置研发+成就与终局大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D', '深度经营'], cat: '经营', icon: '🚲', path: 'games/bike-shop-sim/index.html', big: true },
 
     /* ===== 自动新增 20 款小游戏 + 2 款第一/第二视角经营大游戏（第五批） ===== */
-    { id: 'lava-tiles', name: '岩浆地砖', en: 'Lava Tiles', desc: '脚下的地砖会不断塌陷成岩浆！用方向键或点击跳到相邻的安全砖上，撑得越久、踩得越多分越高。', tags: ['反应', '逃生', '街机'], cat: '反应', icon: '🌋', path: 'games/lava-tiles/index.html' },
+    { id: 'lava-tiles', name: '熔岩栈道 3D', en: 'Lava Walkway 3D', desc: '第一视角真 WebGL 3D 熔岩平台：石台冒火预警后塌成岩浆，WASD 走位、J 键跳过裂缝收宝石，五层逐步加速，终层熔岩巨兽追击，三条命挑战最佳分。', tags: ['反应', '逃生', '街机', '第一视角', '3D', '闯关'], cat: '反应', icon: '🌋', path: 'games/lava-tiles/index.html' },
     { id: 'arrow-escape', name: '箭头迷阵', en: 'Arrow Escape', desc: '只能顺着脚下的箭头方向前进！旋转箭头规划路线，收集星星到达终点。', tags: ['解谜', '路线', '益智'], cat: '益智', icon: '➡️', path: 'games/arrow-escape/index.html' },
     { id: 'ring-toss', name: '套圈达人', en: 'Ring Toss', desc: '左右移动瞄准，投出套圈圈住移动的瓶子。套中越多分越高，连中有额外奖励。', tags: ['瞄准', '时机', '连击'], cat: '休闲', icon: '🎯', path: 'games/ring-toss/index.html' },
     { id: 'pixel-painter', name: '像素画师', en: 'Pixel Painter', desc: '按目标图案给像素格涂上对应颜色，涂对得分、涂错扣分，看谁还原得又快又准。', tags: ['涂色', '记忆', '休闲'], cat: '休闲', icon: '🎨', path: 'games/pixel-painter/index.html' },

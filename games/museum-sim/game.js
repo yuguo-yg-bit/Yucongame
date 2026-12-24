@@ -1,229 +1,79 @@
 (function () {
   'use strict';
-  var ID = 'museum-sim';
-  var $ = function (id) { return document.getElementById(id); };
-  var MAXDAY = 30, SLOTS = 20, COLS = 5, ROWS = 4;
-  var BUILDS = [
-    { n: '展厅', icon: '🖼️', cost: 420, cap: 14, appeal: 8, spend: 0, pull: 0, up: 26, gallery: true, tag: '可布展·容量+14' },
-    { n: '珍宝馆', icon: '💎', cost: 680, cap: 10, appeal: 14, spend: 0, pull: 0, up: 42, gallery: true, tag: '可布展·吸引力高' },
-    { n: '文创商店', icon: '🛍️', cost: 300, cap: 0, appeal: 2, spend: 8, pull: 0, up: 18, tag: '人均消费+' },
-    { n: '导览台', icon: '🎤', cost: 260, cap: 0, appeal: 0, spend: 0, pull: .12, up: 14, tag: '客流+' },
-    { n: '咖啡角', icon: '☕', cost: 240, cap: 0, appeal: 2, spend: 6, pull: 0, up: 12, tag: '人均消费+' },
-    { n: '安保室', icon: '🛡️', cost: 340, cap: 0, appeal: 0, spend: 0, pull: 0, up: 22, gallery: false, tag: '防盗' },
-    { n: '修复室', icon: '🧪', cost: 380, cap: 0, appeal: 0, spend: 0, pull: 0, up: 24, gallery: false, tag: '展品加成' }
-  ];
-  var ART = [
-    { n: '普通藏品', icon: '🏺', cost: 120, value: 90, appeal: 6 },
-    { n: '珍贵文物', icon: '🗿', cost: 340, value: 280, appeal: 14 },
-    { n: '镇馆之宝', icon: '👑', cost: 760, value: 640, appeal: 26 }
-  ];
-  var PRICES = [
-    { n: '公益', price: 12, pull: 1.4 },
-    { n: '标准', price: 30, pull: 1.0 },
-    { n: '特展', price: 65, pull: .62 }
-  ];
-  var grid = [], exhibits = [], inv = [0, 0, 0];
-  var sel = 0, artSel = 0, price = 1, cursor = 0, mode = 'build', demo = false;
-  var coins = 2400, day = 1, rep = 45, visitors = 0, started = false, over = false;
-
-  function count(i) { var n = 0; for (var k = 0; k < SLOTS; k++) if (grid[k] === i) n++; return n; }
-  function exhibitCount() { var n = 0; for (var k = 0; k < SLOTS; k++) if (exhibits[k] >= 0) n++; return n; }
-  function exhibitValue() { var v = 0; for (var k = 0; k < SLOTS; k++) if (exhibits[k] >= 0) v += ART[exhibits[k]].value; return v; }
-  function capacity() { var c = 0; for (var k = 0; k < SLOTS; k++) if (grid[k] >= 0) c += BUILDS[grid[k]].cap; return c; }
-  function appeal() {
-    var a = 0;
-    for (var k = 0; k < SLOTS; k++) {
-      if (grid[k] < 0) continue;
-      a += BUILDS[grid[k]].appeal;
-      if (exhibits[k] >= 0) a += ART[exhibits[k]].appeal + count(6) * 3;
-    }
-    return a;
-  }
-  function upkeep() { var u = 120; for (var k = 0; k < SLOTS; k++) if (grid[k] >= 0) u += BUILDS[grid[k]].up; return u; }
-  function hud() {
-    $('coins').textContent = '¥' + Math.round(coins);
-    $('day').textContent = day + '/' + MAXDAY;
-    $('visitors').textContent = visitors;
-    $('rep').textContent = Math.round(rep);
-    $('best').textContent = YG.best(ID) || '0';
-  }
-  function renderPrice() {
-    $('priceBar').innerHTML = '';
-    for (var i = 0; i < PRICES.length; i++) {
-      (function (idx) {
-        var p = PRICES[idx], el = document.createElement('div');
-        el.className = 'price-btn' + (idx === price ? ' sel' : '');
-        el.textContent = p.n + ' ¥' + p.price + ' · 客流×' + p.pull.toFixed(1);
-        el.addEventListener('click', function () { price = idx; renderPrice(); renderStatus(); YG.click(); });
-        $('priceBar').appendChild(el);
-      })(i);
-    }
-  }
-  function renderArtifact() {
-    $('artifactBar').innerHTML = '';
-    for (var i = 0; i < ART.length; i++) {
-      (function (idx) {
-        var a = ART[idx], el = document.createElement('div');
-        el.className = 'artifact-btn' + (idx === artSel ? ' sel' : '') + (coins < a.cost ? ' locked' : '');
-        el.innerHTML = a.icon + ' ' + a.n + '<small>¥' + a.cost + ' · 库存 ' + inv[idx] + '</small>';
-        el.addEventListener('click', function () { artSel = idx; mode = 'curate'; demo = false; renderArtifact(); renderBuild(); renderGrid(); YG.click(); });
-        $('artifactBar').appendChild(el);
-      })(i);
-    }
-  }
-  function renderBuild() {
-    $('buildBar').innerHTML = '';
-    for (var i = 0; i < BUILDS.length; i++) {
-      (function (idx) {
-        var b = BUILDS[idx], el = document.createElement('div');
-        el.className = 'build-btn' + (idx === sel && mode === 'build' && !demo ? ' sel' : '') + (coins < b.cost ? ' locked' : '');
-        el.innerHTML = b.icon + ' ' + b.n + '<small>¥' + b.cost + ' · ' + b.tag + '</small>';
-        el.addEventListener('click', function () { sel = idx; mode = 'build'; demo = false; renderBuild(); renderArtifact(); renderGrid(); YG.click(); });
-        $('buildBar').appendChild(el);
-      })(i);
-    }
-  }
-  function renderGrid() {
-    $('simGrid').innerHTML = '';
-    for (var i = 0; i < SLOTS; i++) {
-      var d = document.createElement('div');
-      if (grid[i] < 0) { d.className = 'slot empty'; d.textContent = '+'; }
-      else {
-        d.className = 'slot'; d.textContent = BUILDS[grid[i]].icon;
-        var t = document.createElement('span'); t.className = 'tag'; t.textContent = BUILDS[grid[i]].n; d.appendChild(t);
-        if (exhibits[i] >= 0) { var e = document.createElement('span'); e.className = 'ex'; e.textContent = ART[exhibits[i]].icon; d.appendChild(e); }
-      }
-      if (i === cursor) d.className += ' cursor';
-      d.setAttribute('data-i', i);
-      $('simGrid').appendChild(d);
-    }
-  }
-  function renderStatus() {
-    $('curateVal').textContent = '布展 ' + exhibitCount() + ' 件 · 馆藏价值 ¥' + exhibitValue();
-    $('curateBtn').classList.toggle('on', mode === 'curate' && !demo);
-    $('demoBtn').classList.toggle('on', demo);
-    $('acquireBtn').classList.toggle('locked', coins < ART[artSel].cost);
-    $('status').innerHTML = '吸引力 <b>' + appeal() + '</b> · 容量 <b>' + (6 + capacity()) + '</b> · 今日票价 <b>' + PRICES[price].n + ' ¥' + PRICES[price].price + '</b> · 待布展藏品 <b>' + (inv[0] + inv[1] + inv[2]) + '</b> 件 · 累计参观 <b>' + visitors + '</b> 人 · 待结算第 <b>' + day + '</b> 天';
-  }
-  function refresh() { hud(); renderPrice(); renderArtifact(); renderBuild(); renderGrid(); renderStatus(); }
-  function log(html) { var el = $('simLog'); el.innerHTML = '<div>' + html + '</div>' + el.innerHTML; }
-  function reset() {
-    grid = []; exhibits = []; for (var i = 0; i < SLOTS; i++) { grid.push(-1); exhibits.push(-1); }
-    inv = [0, 0, 0]; sel = 0; artSel = 0; price = 1; cursor = 0; mode = 'build'; demo = false;
-    coins = 2400; day = 1; rep = 45; visitors = 0; over = false; started = false;
-    $('simLog').innerHTML = '';
-    $('startOverlay').classList.remove('hidden'); $('overlay').classList.add('hidden');
-    refresh();
-  }
-  function begin() {
-    started = true; over = false;
-    $('startOverlay').classList.add('hidden'); $('overlay').classList.add('hidden');
-    log('🏛️ 博物馆开馆，先建展厅，再征集藏品布展吧。');
-  }
-  function acquire() {
-    if (!started || over) return;
-    var a = ART[artSel];
-    if (coins < a.cost) { log('<span class="warn">资金不足，征集失败。</span>'); YG.bad(); return; }
-    coins -= a.cost; inv[artSel]++;
-    log('征集 <b>' + a.n + '</b>，花费 ¥' + a.cost + '，当前库存 ' + inv[artSel] + ' 件。');
-    YG.good(); refresh();
-  }
-  function act(i) {
-    if (!started || over) return;
-    cursor = i;
-    if (demo) {
-      if (grid[i] < 0) return;
-      if (exhibits[i] >= 0) { inv[exhibits[i]]++; exhibits[i] = -1; }
-      coins += Math.round(BUILDS[grid[i]].cost * .5);
-      log('拆除 <b>' + BUILDS[grid[i]].n + '</b>，回收一半成本。');
-      grid[i] = -1; YG.click(); refresh(); return;
-    }
-    if (mode === 'curate') {
-      if (grid[i] < 0 || !BUILDS[grid[i]].gallery) { log('<span class="warn">只能在展厅或珍宝馆布展。</span>'); YG.bad(); return; }
-      if (exhibits[i] >= 0) { log('<span class="warn">这个展位已有藏品。</span>'); YG.bad(); return; }
-      if (inv[artSel] <= 0) { log('<span class="warn">没有可布展的' + ART[artSel].n + '，先去征集。</span>'); YG.bad(); return; }
-      inv[artSel]--; exhibits[i] = artSel;
-      log('在 <b>' + BUILDS[grid[i]].n + '</b> 布展 <b>' + ART[artSel].n + '</b>，吸引力提升。');
-      YG.tone(620, .1, 'sine', .06); refresh(); return;
-    }
-    if (grid[i] >= 0) return;
-    var b = BUILDS[sel];
-    if (coins < b.cost) { log('<span class="warn">资金不足，无法建造' + b.n + '。</span>'); YG.bad(); return; }
-    coins -= b.cost; grid[i] = sel;
-    log('建成 <b>' + b.n + '</b>，花费 ¥' + b.cost + '。');
-    YG.tone(560, .08, 'sine', .05); refresh();
-  }
-  function rate(d) {
-    if (!started || over) return;
-    price = Math.max(0, Math.min(PRICES.length - 1, price + d));
-    YG.click(); renderPrice(); renderStatus();
-  }
-  function settle() {
-    if (!started || over) return;
-    var p = PRICES[price], ev = '', pull = 1, upMul = 1, repAdd = 0;
-    var r = Math.random();
-    if (r < .10) { pull = 1.4; repAdd = 5; ev = '媒体专访'; }
-    else if (r < .20) { pull = .76; ev = '<span class="warn">旅游淡季</span>'; }
-    else if (r < .30) { pull = 1.35; ev = '节假日特展'; }
-    else if (r < .38) { upMul = 1.5; ev = '<span class="warn">藏品维护涨价</span>'; }
-    else if (r < .46) { pull = 1.25; repAdd = 3; ev = '学校研学团'; }
-    var want = Math.max(0, Math.round((6 + rep * .22 + appeal() * .55) * p.pull * pull * (1 + count(3) * .12) * (.85 + Math.random() * .3)));
-    var served = Math.min(want, 6 + capacity());
-    var exhibitN = exhibitCount();
-    var revenue = Math.round(served * p.price * (1 + exhibitN * .04) + served * (count(2) * 8 + count(4) * 6) * (.6 + Math.random() * .4));
-    var cost = Math.round(upkeep() * upMul);
-    var theftChance = Math.max(0, .08 - count(5) * .04);
-    if (exhibitN > 0 && Math.random() < theftChance) {
-      for (var k = 0; k < SLOTS; k++) {
-        if (exhibits[k] >= 0) { exhibits[k] = -1; rep -= 8; ev += ' · <span class="warn">珍品失窃</span>'; break; }
-      }
-    }
-    coins += revenue - cost; visitors += served;
-    rep += served > 0 ? (exhibitN >= 2 ? 2 : 1) : -1;
-    rep += repAdd; rep = Math.max(0, Math.min(100, rep));
-    log('第' + day + '天：客流 <b>' + want + '</b>，接待 <b>' + served + '</b> 人；门票文创收入 ¥' + revenue + ' · 维护 ¥' + cost + (ev ? ' · ' + ev : '') + ' · 口碑 ' + Math.round(rep));
-    day++;
-    if (revenue - cost >= 0) YG.good(); else YG.bad();
-    refresh();
-    if (day > MAXDAY) endGame();
-  }
-  function endGame() {
-    over = true;
-    var score = Math.max(100, Math.round(coins + rep * 10 + visitors * 2 + exhibitValue() * .5));
-    var isNew = YG.best(ID, score);
-    hud();
-    $('ovTitle').textContent = '30 天馆庆结算';
-    $('ovText').textContent = '最终资金 ¥' + Math.round(coins) + ' · 累计参观 ' + visitors + ' 人 · 口碑 ' + Math.round(rep) + ' · 馆藏价值 ¥' + exhibitValue() + ' · 总分 ' + score + (isNew ? ' 🎉 新纪录！' : '');
-    $('overlay').classList.remove('hidden');
-  }
-  $('startBtn').addEventListener('click', begin);
-  $('acquireBtn').addEventListener('click', acquire);
-  $('curateBtn').addEventListener('click', function () { mode = mode === 'curate' ? 'build' : 'curate'; demo = false; renderBuild(); renderArtifact(); renderGrid(); renderStatus(); YG.click(); });
-  $('demoBtn').addEventListener('click', function () { demo = !demo; mode = 'build'; renderBuild(); renderArtifact(); renderGrid(); renderStatus(); YG.click(); });
-  $('simGrid').addEventListener('click', function (e) { var cell = e.target.closest('.slot'); if (cell) act(Number(cell.getAttribute('data-i'))); });
-  $('nextBtn').addEventListener('click', settle);
-  $('newBtn').addEventListener('click', reset);
-  $('ovAgain').addEventListener('click', reset);
-  window.addEventListener('keydown', function (e) {
-    var k = parseInt(e.key, 10);
-    if (k >= 1 && k <= 7) { sel = k - 1; mode = 'build'; demo = false; renderBuild(); renderArtifact(); renderGrid(); renderStatus(); YG.click(); return; }
-    if (k >= 8 && k <= 9) { artSel = k - 8; mode = 'curate'; demo = false; renderArtifact(); renderBuild(); renderGrid(); renderStatus(); YG.click(); return; }
-    if (k === 0) { artSel = 2; mode = 'curate'; demo = false; renderArtifact(); renderBuild(); renderGrid(); renderStatus(); YG.click(); return; }
-    var r = Math.floor(cursor / COLS), c = cursor % COLS;
-    if (e.key === 'ArrowUp') r = Math.max(0, r - 1);
-    else if (e.key === 'ArrowDown') r = Math.min(ROWS - 1, r + 1);
-    else if (e.key === 'ArrowLeft') c = Math.max(0, c - 1);
-    else if (e.key === 'ArrowRight') c = Math.min(COLS - 1, c + 1);
-    else if (e.key === ' ' || e.key === 'Enter') { act(cursor); e.preventDefault(); return; }
-    else if (e.key === 'a' || e.key === 'A') { acquire(); return; }
-    else if (e.key === 'c' || e.key === 'C') { mode = mode === 'curate' ? 'build' : 'curate'; demo = false; renderBuild(); renderArtifact(); renderGrid(); renderStatus(); YG.click(); return; }
-    else if (e.key === 'x' || e.key === 'X') { demo = !demo; mode = 'build'; renderBuild(); renderArtifact(); renderGrid(); renderStatus(); YG.click(); return; }
-    else if (e.key === 'q' || e.key === 'Q') { rate(-1); return; }
-    else if (e.key === 'e' || e.key === 'E') { rate(1); return; }
-    else if (e.key === 'n' || e.key === 'N') { settle(); return; }
-    else if (e.key === 'r' || e.key === 'R') { reset(); return; }
-    else return;
-    cursor = r * COLS + c; e.preventDefault(); renderGrid();
+  /* 博物馆大亨 3D —— 真 WebGL 第一视角深度经营：文物征集→修复→策展→特展→文创产业链 */
+  window.__TYCOON = new Tycoon3D({
+    id: 'museum-sim',
+    title: '博物馆大亨 3D',
+    seed: 7712,
+    world: {
+      mode: 'first', ground: '#26262e', playerColor: '#e2b714',
+      size: 20, start: [0, 16], startYaw: 0, speed: 5.2, jump: false,
+      fogStart: 30, fogEnd: 88
+    },
+    sim: { days: 12, dayLength: 70, cash: 2300, rent: 150, rep: 50 },
+    res: [
+      { key: 'relic', name: '文物残件', ico: '🏺', base: 26 },
+      { key: 'chem', name: '修复耗材', ico: '🧪', base: 12 },
+      { key: 'wood', name: '展陈木材', ico: '🪵', base: 9 },
+      { key: 'clay', name: '文创坯料', ico: '🧱', base: 7 },
+      { key: 'archive', name: '鉴真档案', ico: '📜', base: 0, buy: false },
+      { key: 'restored', name: '修复文物', ico: '🏛️', base: 0, buy: false },
+      { key: 'ticket', name: '常设展门票', ico: '🎫', base: 52, sell: true },
+      { key: 'special', name: '特展联票', ico: '🖼️', base: 118, sell: true },
+      { key: 'gift', name: '文创礼盒', ico: '🎁', base: 192, sell: true }
+    ],
+    startInv: { relic: 9, chem: 6, wood: 7, clay: 5 },
+    stations: [
+      { key: 'archive', name: '征集鉴宝台', model: 'counter', x: -9, z: -9, color: '#e2b714', s: 1.25, solid: true, in: { relic: 1 }, out: { archive: 2 }, cd: 2.0, equip: 'desk', score: 7 },
+      { key: 'restored', name: '文物修复室', model: 'machine', x: -2, z: -12, color: '#7dd3fc', s: 1.25, solid: true, in: { archive: 2, chem: 1 }, out: { restored: 2 }, cd: 2.3, equip: 'repair', score: 9 },
+      { key: 'ticket', name: '常设展厅', model: 'shelf', x: 5, z: -12, color: '#f59e0b', s: 1.25, solid: true, in: { restored: 2, wood: 1 }, out: { ticket: 2 }, cd: 2.4, equip: 'exhibit', score: 12 },
+      { key: 'special', name: '特展策划厅', model: 'portal', x: 11, z: -5, color: '#c084fc', s: 1.2, solid: true, in: { restored: 2, ticket: 2, chem: 1 }, out: { special: 2 }, cd: 2.9, equip: 'special', score: 18, reqResearch: 'special' },
+      { key: 'gift', name: '文创商店', model: 'cashier', x: 1, z: -15, color: '#f472b6', s: 1.25, solid: true, in: { ticket: 2, clay: 2 }, out: { gift: 2 }, cd: 2.8, equip: 'gift', score: 24, reqResearch: 'creative' }
+    ],
+    equipList: [
+      { key: 'desk', name: '征集鉴宝台', ico: '🔍', cost: 160, max: 4 },
+      { key: 'repair', name: '文物修复室', ico: '🧪', cost: 190, max: 4 },
+      { key: 'exhibit', name: '常设展厅', ico: '🖼️', cost: 225, max: 4 },
+      { key: 'special', name: '特展策划厅', ico: '✨', cost: 265, max: 4 },
+      { key: 'gift', name: '文创商店', ico: '🛍️', cost: 300, max: 4 }
+    ],
+    equipGain: 0.34,
+    researchList: [
+      { key: 'guide', name: '数字导览系统', ico: '📱', cost: 430, desc: '全工序展品产出 +12%', yield: 0.12 },
+      { key: 'special', name: '特展策展权', ico: '🖼️', cost: 640, desc: '解锁特展策划厅，特展联票售价 ×1.2', req: 'guide', price: { special: 1.2 } },
+      { key: 'creative', name: '文创 IP 授权', ico: '🎁', cost: 850, desc: '解锁文创商店，常设展门票售价 ×1.25', req: 'special', price: { ticket: 1.25 } },
+      { key: 'night', name: '博物馆夜场', ico: '🌙', cost: 1060, desc: '特展联票售价 ×1.3', req: 'creative', price: { special: 1.3 } },
+      { key: 'landmark', name: '城市文化地标', ico: '🏅', cost: 1400, desc: '全工序展品产出 +22%', req: 'night', yield: 0.22 }
+    ],
+    quota: { base: 250, grow: 64, bonus: 110, boss: 520 },
+    maxWorkers: 3, hireCost: 260, workerWage: 42,
+    spoilRes: 'special', hazards: 2, hazardColor: '#c084fc',
+    decorCount: 16, decorModels: ['shelf', 'chair', 'lamp', 'crate'],
+    decorColors: ['#e2b714', '#7dd3fc', '#c084fc', '#f472b6'],
+    bonusModel: 'coin', bonusRes: 'relic',
+    phases: [
+      { p: 1, day: 1, name: '社区陈列馆' },
+      { p: 2, day: 4, name: '城市博物馆' },
+      { p: 3, day: 8, name: '特展美术馆', research: 'creative' },
+      { p: 4, day: 11, name: '城市文化地标', research: 'landmark', desc: '特展之夜筹备' }
+    ],
+    events: [
+      { text: '国庆假期客流暴涨，常设展门票溢价 +35%', priceMul: { ticket: 1.35 } },
+      { text: '民间收藏家送拍，文物残件行情走高', priceMul: { relic: 1.2 } },
+      { text: '文保基金捐赠到账 +¥180', cash: 180 },
+      { text: '修复室通宵赶工，全员疲劳 +18', fatigue: 18 },
+      { text: '媒体探馆报道，特展联票售价 +30%', priceMul: { special: 1.3 } },
+      { text: '文创市集爆单，文创礼盒售价 +35%', priceMul: { gift: 1.35 } }
+    ],
+    achievements: [
+      { key: 'first', name: '首件展品', ico: '🏺', desc: '累计产出 10 件', test: function (s) { return s.totalProduced >= 10; } },
+      { key: 'curator', name: '金牌策展人', ico: '🖼️', desc: '累计交付 20 件', test: function (s) { return s.totalSold >= 20; } },
+      { key: 'rich', name: '日入 850', ico: '💰', desc: '单日营收 ≥850', test: function (s) { return s.maxDayRev >= 850; } },
+      { key: 'tech', name: '学术全通', ico: '🔬', desc: '完成全部 5 项研发', test: function (s) { return Object.keys(s.research).length >= 5; } },
+      { key: 'staff', name: '馆员满编', ico: '👷', desc: '雇佣 3 名员工', test: function (s) { return s.workers >= 3; } },
+      { key: 'fame', name: '人气展馆', ico: '⭐', desc: '口碑达到 90', test: function (s, g) { return g.rep >= 90; } },
+      { key: 'landmark', name: '文化地标', ico: '🏅', desc: '进入阶段 4', test: function (s) { return s.phase >= 4; } },
+      { key: 'boss', name: '特展之夜', ico: '🏆', desc: '第 12 天达成终局配额', test: function (s) { return s.day >= 12 && s.today.rev >= s.quota; } }
+    ]
   });
-  reset();
 })();
