@@ -109,7 +109,7 @@
     { id: 'traffic-light', name: '红绿灯反应王', en: 'Green Light', desc: '红灯亮起时千万别动，等绿灯瞬间立即拍下。10 回合测出你的极限反应速度。', tags: ['反应', '手速', '挑战'], cat: '反应', icon: '🚦', path: 'games/traffic-light/index.html' },
 
     /* ===== 自动新增 2 款大游戏 ===== */
-    { id: 'gas-station-sim', name: '加油站大亨', en: 'Gas Station Tycoon', desc: '建加油机、开便利店、上充电桩、定油价，30 天把路边小站做成全城车流必停的能源驿站。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '⛽', path: 'games/gas-station-sim/index.html', big: true },
+    { id: 'gas-station-sim', name: '加油站大亨 3D', en: 'Gas Station Tycoon 3D', desc: '第二视角俯视走动经营立体加油站：采购汽油添加剂与汽配，走到工位按 E 完成加油→便利→洗车→汽修→车队补给产业链，行情波动、研发解锁与成就墙，12 天做成沙漠能源枢纽，终局接下车队环线补给大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '⛽', path: 'games/gas-station-sim/index.html', big: true },
     { id: 'wedding-sim', name: '婚礼庄园大亨 3D', en: 'Wedding Manor Tycoon 3D', desc: '第二视角俯视立体婚礼庄园：采购鲜花面料与食材，走到工位按 E 完成花艺→草坪仪式→高定礼服→庄园婚宴→婚礼影像产业链，行情波动、研发解锁与成就墙，12 天做成五星婚礼圣地，终局豪门百桌婚宴。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '💒', path: 'games/wedding-sim/index.html', big: true },
 
     /* ===== 自动新增 10 款小游戏 ===== */
@@ -125,7 +125,7 @@
     { id: 'balloon-defense', name: '气球拦截', en: 'Balloon Defense', desc: '气球不断升起，抢在它们飞走前戳破。连击有加成，漏掉太多就失败。', tags: ['反应', '手速', '连击'], cat: '反应', icon: '🎈', path: 'games/balloon-defense/index.html' },
 
     /* ===== 自动新增 2 款大游戏 ===== */
-    { id: 'bubble-tea-sim', name: '奶茶店大亨', en: 'Bubble Tea Tycoon', desc: '照单调茶底、加配料、定甜度，一杯杯做出口碑，30 天把街边小店开成人气茶饮品牌。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🧋', path: 'games/bubble-tea-sim/index.html', big: true },
+    { id: 'bubble-tea-sim', name: '奶茶店大亨 3D', en: 'Bubble Tea Tycoon 3D', desc: '第一视角亲手经营立体奶茶铺：采购茶叶鲜奶鲜果珍珠，走到煮茶台、调饮吧、鲜果站按 E 完成煮茶→调饮→加料→联名礼盒匠心流程，行情波动、研发解锁与成就墙，12 天做成城市茶饮标杆，终局接下音乐节万杯大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D'], cat: '经营', icon: '🧋', path: 'games/bubble-tea-sim/index.html', big: true },
     { id: 'library-sim', name: '图书馆大亨 3D', en: 'Library Tycoon 3D', desc: '第二视角俯视走动经营立体图书馆：采购图书咖啡，走到工位按 E 完成采编→借阅→自习→读书沙龙文化链，研发数字编目与城市书房品牌，12 天把旧图书馆做成文化地标，终局接下书房共建大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '📚', path: 'games/library-sim/index.html', big: true },
 
     /* ===== 自动新增 20 款小游戏 ===== */
@@ -151,7 +151,7 @@
     { id: 'sort-trash', name: '城市环卫大亨', en: 'Trash Sort', desc: '真实资源循环！分类投料→处理线加工→产出再生资源，升级产线、雇分拣员、应对天候，12 日经营成环保标杆。', tags: ['经营', '模拟', '闯关', 'BOSS'], cat: '经营', icon: '♻️', path: 'games/sort-trash/index.html' },
 
     /* ===== 自动新增 2 款大游戏 ===== */
-    { id: 'car-wash-sim', name: '洗车店大亨', en: 'Car Wash Tycoon', desc: '洗车、打蜡、镀晶、吸尘，30 天把路边洗车点做成全城车主信赖的美容名店。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🚗', path: 'games/car-wash-sim/index.html', big: true },
+    { id: 'car-wash-sim', name: '洗车店大亨 3D', en: 'Car Wash Tycoon 3D', desc: '第二视角俯视走动经营立体洗车店：采购净水泡沫棕榈蜡与镀晶液，走到预洗、泡沫、内饰、打蜡、镀晶工位按 E 完成汽车美容链，行情波动、研发解锁与成就墙，12 天做成全城美容名店，终局接下车队整容大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🚗', path: 'games/car-wash-sim/index.html', big: true },
     { id: 'flower-shop-sim', name: '花店大亨 3D', en: 'Flower Shop Tycoon 3D', desc: '第二视角俯视立体花店：采购玫瑰百合包装配叶，走到工位按 E 完成醒花→扎束→礼盒→花艺课→婚礼花艺产业链，花市波动、易损礼盒、研发解锁与成就墙，12 天做成城市花艺品牌，终局情人节大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '💐', path: 'games/flower-shop-sim/index.html', big: true },
 
     /* ===== 自动新增 20 款小游戏 + 2 款经营模拟大游戏 ===== */
@@ -162,7 +162,7 @@
     { id: 'number-chain', name: '数字接龙', en: 'Number Chain', desc: '25 个数字乱成一团，按 1 到 25 的顺序逐个点出来，手眼并用别点错。', tags: ['数字', '顺序', '限时'], cat: '数字', icon: '🔢', path: 'games/number-chain/index.html' },
     { id: 'word-scramble', name: '字母拼词', en: 'Word Scramble', desc: '打乱的字母藏着一个英文单词，看提示、找答案，十道题比拼词汇量。', tags: ['单词', '益智', '限时'], cat: '益智', icon: '🔤', path: 'games/word-scramble/index.html' },
     { id: 'quiz-rush', name: '知识速答', en: 'Quiz Rush', desc: '十二道常识题轮番来袭，连对越多加成越高，看看你能冲到多少分。', tags: ['问答', '常识', '连击'], cat: '益智', icon: '🧠', path: 'games/quiz-rush/index.html' },
-    { id: 'cookie-clicker', name: '烘焙工坊帝国', en: 'Click Master', desc: '30天真实经营：看行情囤原料、排产烤饼干、定价卖顾客、管口碑雇员，破产与扩张只在一念之间。', tags: ['经营', '模拟', '大游戏'], cat: '经营', icon: '🍪', path: 'games/cookie-clicker/index.html', big: true },
+    { id: 'cookie-clicker', name: '烘焙工坊帝国 3D', en: 'Bakery Empire 3D', desc: '第一视角亲手经营立体烘焙工坊：看行情囤面粉黄油淡奶油，走到和面台、曲奇烤线、石窑蛋糕炉、裱花工坊按 E 完成和面→曲奇/蛋糕胚→奶油挞→帝国礼盒产业链，研发解锁与成就墙，12 天做成城市烘焙帝国，终局接下甜品节供餐大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D'], cat: '经营', icon: '🍪', path: 'games/cookie-clicker/index.html', big: true },
     { id: 'war-cards', name: '卡牌大战', en: 'War Cards', desc: '12 张赌桌的牌局博弈：选牌、跟注/加注/弃牌、读对手习惯，攒筹码买牌升级牌库，决战牌圣。', tags: ['纸牌', '博弈', '策略', '成长'], cat: '休闲', icon: '🃏', path: 'games/war-cards/index.html' },
     { id: 'sniper-shot', name: '狙击训练营', en: 'Sniper Training', desc: '架起狙击枪，在风偏中锁定目标。十发子弹，命中越靠近靶心分越高。', tags: ['射击', '瞄准', '反应'], cat: '休闲', icon: '🎯', path: 'games/sniper-shot/index.html' },
     { id: 'pov-maze', name: '第一人称迷宫', en: 'First Person Maze', desc: '走进立体迷宫，靠墙面与迷你地图辨路，找到那块金色的出口。', tags: ['迷宫', '探索', '第一人称'], cat: '益智', icon: '🧭', path: 'games/pov-maze/index.html' },
@@ -176,7 +176,7 @@
     { id: 'yahtzee', name: '快艇骰子', en: 'Yahtzee', desc: '五颗骰子、三次机会，凑出顺子、葫芦或五同，在十三轮里拿下最高总分。', tags: ['骰子', '策略', '数字'], cat: '数字', icon: '🎲', path: 'games/yahtzee/index.html' },
     { id: 'crossword-mini', name: '迷你填字', en: 'Mini Crossword', desc: '四个英文单词交织在 5×5 的方格里，看着提示把字母一个个填进去。', tags: ['填字', '单词', '益智'], cat: '益智', icon: '📝', path: 'games/crossword-mini/index.html' },
     { id: 'pharmacy-sim', name: '药店大亨 3D', en: 'Pharmacy Tycoon 3D', desc: '第二视角俯视走动经营立体药房：看行情采购草药辅料胶囊壳，走到工位按 E 完成调剂→压片→保健品→特药产业链，研发 GMP 与慢病中心，12 天把社区小药铺做成区域连锁药房，终局接下独家代理大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '💊', path: 'games/pharmacy-sim/index.html', big: true },
-    { id: 'post-office-sim', name: '邮局大亨', en: 'Post Office Tycoon', desc: '驿路风云：员工体力与工时、五条航线与动态运价、天气台风急件冷链、剧情事件抉择，30天经营成群岛枢纽。', tags: ['经营', '模拟', '大游戏', '调度'], cat: '经营', icon: '📮', path: 'games/post-office-sim/index.html', big: true },
+    { id: 'post-office-sim', name: '邮局大亨 3D · 驿路风云', en: 'Post Office Tycoon 3D', desc: '第一视角走进立体群岛邮局：采购纸箱邮票航油干冰报关单，走到收件柜台、自动分拣机、干线发车台、冷链仓按 E 完成收件→分拣→同城/急件/冷链→国际专递产业链，天气行情、研发解锁与成就墙，12 天做成群岛物流枢纽，终局接下跨海速递大单。', tags: ['经营', '模拟', '大游戏', '第一视角', '3D', '调度'], cat: '经营', icon: '📮', path: 'games/post-office-sim/index.html', big: true },
 
     /* ===== 自动新增 20 款小游戏 + 2 款第一/第二视角经营大游戏 ===== */
     { id: 'aquarium-sim', name: '水族馆大亨 3D', en: 'Aquarium Tycoon 3D', desc: '第二视角俯视走动经营立体水族馆：采购饲料净水剂珊瑚门票，走到工位完成水质→投喂→造景→表演→亲子套票→夜场产业链，研发海洋剧场与光影秀，12 天做成城市打卡地，终局接下科普嘉年华大单。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🐠', path: 'games/aquarium-sim/index.html', big: true },
