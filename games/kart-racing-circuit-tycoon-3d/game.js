@@ -1,0 +1,25 @@
+(function () {
+  'use strict';
+  window.__TYCOON = new Tycoon3D({"id":"kart-racing-circuit-tycoon-3d","seed":92031,"ground":"#1f4435","playerColor":"#fb923c","res":[{"key":"mat1","name":"沥青骨料","ico":"🪨","base":6},{"key":"mat2","name":"轮胎橡胶","ico":"🛞","base":7},{"key":"mat3","name":"引擎零件","ico":"⚙️","base":9},{"key":"mat4","name":"安全护具","ico":"🪖","base":7},{"key":"mat5","name":"赛事物料","ico":"🎌","base":8},{"key":"mat6","name":"补给餐食","ico":"🥤","base":6},{"key":"mid1","name":"平整赛道段","ico":"🛣️","base":0,"buy":false},{"key":"mid2","name":"改装卡丁车","ico":"🏎️","base":0,"buy":false},{"key":"mid3","name":"认证车手","ico":"🧑‍✈️","base":0,"buy":false},{"key":"mid4","name":"赛事转播信号","ico":"📡","base":0,"buy":false},{"key":"prod1","name":"周末体验赛","ico":"🏁","base":180,"sell":true},{"key":"prod2","name":"城市排位赛","ico":"⏱️","base":235,"sell":true},{"key":"prod3","name":"夜间灯光竞速","ico":"🌃","base":295,"sell":true},{"key":"prod4","name":"全城冠军杯","ico":"🏆","base":370,"sell":true}],"startInv":{"mat1":26,"mat2":24,"mat3":18,"mat4":20,"mat5":18,"mat6":20},"stations":[{"key":"st1","name":"赛道铺设","model":"machine","x":-10,"z":-9,"color":"#94a3b8","s":1.25,"cd":2.2,"equip":"eq1","score":12,"in":{"mat1":1},"out":{"mid1":2}},{"key":"st2","name":"车辆改装","model":"car","x":-3,"z":-10,"color":"#fb923c","s":1.25,"cd":2.3,"equip":"eq2","score":14,"in":{"mid1":1,"mat2":1},"out":{"mid2":2}},{"key":"st3","name":"车手报名","model":"counter","x":4,"z":-9,"color":"#86efac","s":1.25,"cd":2.4,"equip":"eq3","score":16,"in":{"mid2":1,"mat4":1},"out":{"mid3":2}},{"key":"st4","name":"安全培训","model":"sign","x":10,"z":-4,"color":"#7dd3fc","s":1.25,"cd":2.5,"equip":"eq4","score":18,"in":{"mid3":1,"mat4":1},"out":{"prod1":2}},{"key":"st5","name":"排位计时","model":"wheel","x":10,"z":4,"color":"#fde68a","s":1.25,"cd":2.6,"equip":"eq5","score":20,"in":"r2","out":{"prod1":1,"mat3":1}},{"key":"st6","name":"赛事直播","model":"building","x":3,"z":10,"color":"#a78bfa","s":1.25,"cd":2.7,"equip":"eq6","score":22,"in":"r3","out":{"prod2":1,"mat5":1}},{"key":"st7","name":"餐饮补给","model":"sink","x":-5,"z":9,"color":"#fbbf24","s":1.25,"cd":2.8,"equip":"eq7","score":24,"in":"r3","out":{"mid4":1,"mat6":1}},{"key":"st8","name":"冠军杯赛","model":"flag","x":-10,"z":3,"color":"#f472b6","s":1.25,"cd":3,"equip":"eq8","score":26,"in":"r4","out":{"prod3":1,"mat3":1,"mat5":1}}],"equipList":[{"key":"eq1","name":"智能摊铺机","ico":"🛣️","cost":200,"max":4},{"key":"eq2","name":"精密改装车间","ico":"🔧","cost":240,"max":4},{"key":"eq3","name":"线上报名系统","ico":"📝","cost":285,"max":4},{"key":"eq4","name":"模拟培训教室","ico":"🪖","cost":325,"max":4},{"key":"eq5","name":"光电计时塔","ico":"⏱️","cost":370,"max":4},{"key":"eq6","name":"多机位转播车","ico":"📡","cost":420,"max":4},{"key":"eq7","name":"车手补给餐厅","ico":"🍔","cost":470,"max":4},{"key":"eq8","name":"冠军颁奖看台","ico":"🏆","cost":530,"max":4}],"researchList":[{"key":"r1","name":"弯道安全体系","ico":"🛡️","cost":400,"desc":"全线赛事溢价","yield":0.12},{"key":"r2","name":"精准计时系统","ico":"⏱️","cost":600,"desc":"解锁排位计时","req":"r1","price":{"prod2":1.2}},{"key":"r3","name":"灯光夜赛方案","ico":"🌃","cost":770,"desc":"解锁直播与补给","req":"r2","price":{"prod3":1.25}},{"key":"r4","name":"城市联赛认证","ico":"🏆","cost":1050,"desc":"解锁冠军杯","req":"r3","price":{"prod4":1.35}}],"phases":[{"p":1,"day":1,"name":"城郊土跑道"},{"p":2,"day":4,"name":"标准卡丁车场"},{"p":3,"day":8,"name":"城市竞速地标","research":"r1"},{"p":4,"day":11,"name":"全城冠军赛场","research":"r4","desc":"承办年度冠军杯"}],"events":[{"text":"周末亲子潮来袭，体验赛一票难求","priceMul":{"prod1":1.4}},{"text":"车迷嘉年华开幕，排位赛热度飙升","priceMul":{"prod2":1.45}},{"text":"赛事赞助到账 +¥260","cash":260},{"text":"赛道护栏集中检修，疲劳 +20","fatigue":20},{"text":"轮胎厂商返利 +¥180","cash":180},{"text":"计时设备升级支出 −¥150","cash":-150}],"sim":{"days":12,"dayLength":76,"cash":3900,"rent":0,"rep":50},"world":{"mode":"third","size":20,"start":[0,15],"fogStart":30,"fogEnd":96},"quota":{"base":660,"grow":150,"bonus":220,"boss":980},"maxWorkers":3,"hireCost":360,"workerWage":62,"equipGain":0.34,"hazards":3,"decorCount":16,"bonusModel":"coin","bonusRes":"mat1","spoilRes":"mid3","hazardColor":"#f97316","decorModels":["flag","lamp","sign","wheel"],"decorColors":["#fb923c","#94a3b8","#f4c95d","#86efac"],"name":"卡丁车赛道大亨 3D","title":"卡丁车赛道大亨 3D","achievements":[{"key":"first","name":"发车 pioneers","ico":"🎯","desc":"累计完成 10 次工位作业","test":function anonymous(s,g
+) {
+return s["totalProduced"] >= 10;
+}},{"key":"seller","name":"场场爆满","ico":"📤","desc":"累计完成 20 单出货","test":function anonymous(s,g
+) {
+return s["totalSold"] >= 20;
+}},{"key":"rich","name":"单日营收破千","ico":"💎","desc":"单日营收 ≥1000","test":function anonymous(s,g
+) {
+return s["maxDayRev"] >= 1000;
+}},{"key":"tech","name":"竞速研发家","ico":"🧪","desc":"完成全部 4 项研发","test":function anonymous(s,g
+) {
+return s["research"] >= 4;
+}},{"key":"staff","name":"得力维修组","ico":"👷","desc":"招募 3 名员工","test":function anonymous(s,g
+) {
+return s["workers"] >= 3;
+}},{"key":"fame","name":"口碑满载","ico":"⭐","desc":"口碑达到 80","test":function anonymous(s,g
+) {
+return s["rep"] >= 80;
+}},{"key":"boss","name":"赛道大亨","ico":"👑","desc":"完成 12 天经营","test":function anonymous(s,g
+) {
+return s["finish"] >= 12;
+}}]});
+})();

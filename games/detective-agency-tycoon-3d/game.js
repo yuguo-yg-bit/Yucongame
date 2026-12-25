@@ -1,0 +1,25 @@
+(function () {
+  'use strict';
+  window.__TYCOON = new Tycoon3D({"id":"detective-agency-tycoon-3d","seed":92032,"ground":"#203628","playerColor":"#fde68a","res":[{"key":"mat1","name":"委托卷宗","ico":"📁","base":6},{"key":"mat2","name":"勘查工具","ico":"🔍","base":7},{"key":"mat3","name":"化验试剂","ico":"🧪","base":9},{"key":"mat4","name":"档案索引","ico":"🗂️","base":7},{"key":"mat5","name":"伪装装备","ico":"🎭","base":8},{"key":"mat6","name":"安保文书","ico":"📜","base":6},{"key":"mid1","name":"立案委托","ico":"📋","base":0,"buy":false},{"key":"mid2","name":"现场拓片","ico":"🖼️","base":0,"buy":false},{"key":"mid3","name":"关键物证","ico":"🔬","base":0,"buy":false},{"key":"mid4","name":"嫌疑画像","ico":"🖋️","base":0,"buy":false},{"key":"prod1","name":"寻人委托结案","ico":"🔎","base":180,"sell":true},{"key":"prod2","name":"商业调查结案","ico":"💼","base":235,"sell":true},{"key":"prod3","name":"密室疑案破解","ico":"🗝️","base":295,"sell":true},{"key":"prod4","name":"全城悬案告破","ico":"🏅","base":370,"sell":true}],"startInv":{"mat1":26,"mat2":24,"mat3":18,"mat4":20,"mat5":18,"mat6":20},"stations":[{"key":"st1","name":"委托受理","model":"counter","x":-10,"z":-9,"color":"#86efac","s":1.25,"cd":2.2,"equip":"eq1","score":12,"in":{"mat1":1},"out":{"mid1":2}},{"key":"st2","name":"现场勘查","model":"sign","x":-3,"z":-10,"color":"#7dd3fc","s":1.25,"cd":2.3,"equip":"eq2","score":14,"in":{"mid1":1,"mat2":1},"out":{"mid2":2}},{"key":"st3","name":"物证化验","model":"sink","x":4,"z":-9,"color":"#a78bfa","s":1.25,"cd":2.4,"equip":"eq3","score":16,"in":{"mid2":1,"mat3":1},"out":{"mid3":2}},{"key":"st4","name":"档案比对","model":"shelf","x":10,"z":-4,"color":"#fde68a","s":1.25,"cd":2.5,"equip":"eq4","score":18,"in":{"mid3":1,"mat4":1},"out":{"prod1":2}},{"key":"st5","name":"线索推理","model":"table","x":10,"z":4,"color":"#fb923c","s":1.25,"cd":2.6,"equip":"eq5","score":20,"in":"r2","out":{"prod1":1,"mat4":1}},{"key":"st6","name":"暗访取证","model":"car","x":3,"z":10,"color":"#f472b6","s":1.25,"cd":2.7,"equip":"eq6","score":22,"in":"r3","out":{"mid4":1,"mat5":1}},{"key":"st7","name":"结案报告","model":"machine","x":-5,"z":9,"color":"#5eead4","s":1.25,"cd":2.8,"equip":"eq7","score":24,"in":"r3","out":{"prod2":1,"mat6":1}},{"key":"st8","name":"名侦探授勋","model":"flag","x":-10,"z":3,"color":"#f4c95d","s":1.25,"cd":3,"equip":"eq8","score":26,"in":"r4","out":{"prod3":1,"mat5":1,"mat6":1}}],"equipList":[{"key":"eq1","name":"智能接案台","ico":"📁","cost":200,"max":4},{"key":"eq2","name":"便携勘查箱","ico":"🔍","cost":240,"max":4},{"key":"eq3","name":"微量物证实验室","ico":"🧪","cost":285,"max":4},{"key":"eq4","name":"电子档案库","ico":"🗂️","cost":325,"max":4},{"key":"eq5","name":"案情推演墙","ico":"🧩","cost":370,"max":4},{"key":"eq6","name":"隐形暗访车","ico":"🚗","cost":420,"max":4},{"key":"eq7","name":"结案归档系统","ico":"📜","cost":470,"max":4},{"key":"eq8","name":"荣誉授勋厅","ico":"🏅","cost":530,"max":4}],"researchList":[{"key":"r1","name":"规范取证流程","ico":"🛡️","cost":400,"desc":"全线结案溢价","yield":0.12},{"key":"r2","name":"案情建模推理","ico":"🧩","cost":600,"desc":"解锁线索推理","req":"r1","price":{"prod2":1.2}},{"key":"r3","name":"城市暗访网络","ico":"🕶️","cost":770,"desc":"解锁暗访与结案","req":"r2","price":{"prod3":1.25}},{"key":"r4","name":"悬案联合专案组","ico":"🏅","cost":1050,"desc":"解锁悬案告破","req":"r3","price":{"prod4":1.35}}],"phases":[{"p":1,"day":1,"name":"巷口小事务所"},{"p":2,"day":4,"name":"社区侦探社"},{"p":3,"day":8,"name":"城市调查机构","research":"r1"},{"p":4,"day":11,"name":"名侦探联盟","research":"r4","desc":"接下全城悬案"}],"events":[{"text":"失踪委托激增，寻人案加急","priceMul":{"prod1":1.4}},{"text":"商业展会开幕，调查需求上涨","priceMul":{"prod2":1.45}},{"text":"客户答谢佣金 +¥260","cash":260},{"text":"取证设备集中校准，疲劳 +20","fatigue":20},{"text":"老客户转介绍酬金 +¥180","cash":180},{"text":"档案库房维护支出 −¥150","cash":-150}],"sim":{"days":12,"dayLength":76,"cash":3900,"rent":0,"rep":50},"world":{"mode":"third","size":20,"start":[0,15],"fogStart":30,"fogEnd":96},"quota":{"base":660,"grow":150,"bonus":220,"boss":980},"maxWorkers":3,"hireCost":360,"workerWage":62,"equipGain":0.34,"hazards":3,"decorCount":16,"bonusModel":"coin","bonusRes":"mat1","spoilRes":"mid3","hazardColor":"#f59e0b","decorModels":["lamp","shelf","sign","chair"],"decorColors":["#fde68a","#86efac","#64748b","#a78bfa"],"name":"侦探事务所大亨 3D","title":"侦探事务所大亨 3D","achievements":[{"key":"first","name":"初出茅庐","ico":"🎯","desc":"累计完成 10 次工位作业","test":function anonymous(s,g
+) {
+return s["totalProduced"] >= 10;
+}},{"key":"seller","name":"结案如流","ico":"📤","desc":"累计完成 20 单出货","test":function anonymous(s,g
+) {
+return s["totalSold"] >= 20;
+}},{"key":"rich","name":"单日营收破千","ico":"💎","desc":"单日营收 ≥1000","test":function anonymous(s,g
+) {
+return s["maxDayRev"] >= 1000;
+}},{"key":"tech","name":"探案研发家","ico":"🧪","desc":"完成全部 4 项研发","test":function anonymous(s,g
+) {
+return s["research"] >= 4;
+}},{"key":"staff","name":"得力助手团","ico":"👷","desc":"招募 3 名员工","test":function anonymous(s,g
+) {
+return s["workers"] >= 3;
+}},{"key":"fame","name":"口碑满载","ico":"⭐","desc":"口碑达到 80","test":function anonymous(s,g
+) {
+return s["rep"] >= 80;
+}},{"key":"boss","name":"名侦探大亨","ico":"👑","desc":"完成 12 天经营","test":function anonymous(s,g
+) {
+return s["finish"] >= 12;
+}}]});
+})();
