@@ -802,7 +802,7 @@
     { id: 'moonlight-harbor-3d', name: '月光港湾', en: 'Moonlight Harbor', desc: '第二视角夜巡立体港湾，收集月光宝珠，躲开偷袭的海盗机器人。', tags: ['3D','第二视角','收集','港湾'], cat: '休闲', icon: '🌕', path: 'games/moonlight-harbor-3d/index.html' },
     { id: 'volcano-crater-3d', name: '火山口', en: 'Volcano Crater', desc: '第一视角深入火山口，采集炽热岩浆晶，躲开喷发的火球机器人。', tags: ['3D','第一视角','收集','火山'], cat: '经典', icon: '🌋', path: 'games/volcano-crater-3d/index.html' },
     { id: 'sky-realm-3d', name: '天空秘境', en: 'Sky Realm', desc: '第二视角翱翔云端秘境，收集漂浮星辰，躲开盘旋的机械飞鸟。', tags: ['3D','第二视角','收集','天空'], cat: '经典', icon: '🌤️', path: 'games/sky-realm-3d/index.html' },
-    { id: 'water-works-tycoon-3d', name: '自来水厂大亨 3D', en: 'Water Works Tycoon 3D', desc: '第二视角亲手经营立体自来水厂：取水泵房、混凝沉淀、过滤消毒、加压输送、水质检测与水费回收，12 天把社区水站做成城市供水枢纽。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '💧', path: 'games/water-works-tycoon-3d/index.html', big: true },
+    { id: 'water-works-tycoon-3d', name: '自来水厂大亨 3D', en: 'Water Works Tycoon 3D', desc: '第二视角亲手经营立体自来水厂：取水预处理、砂滤净化、消毒加压、瓶装水线与工业纯水站，低买高卖、升级设备、研发解锁，12 天把社区水站做成城市供水枢纽。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '💧', path: 'games/water-works-tycoon-3d/index.html', big: true },
     { id: 'esports-cafe-tycoon-3d', name: '电竞馆大亨 3D', en: 'Esports Cafe Tycoon 3D', desc: '第二视角亲手经营立体电竞馆：开机上座、会员充值、赛事奖金、直播分成、外设售卖与设备维护，12 天把街边网吧做成全城电竞赛事地标。', tags: ['经营','模拟','大游戏','第二视角','3D'], cat: '经营', icon: '🎮', path: 'games/esports-cafe-tycoon-3d/index.html', big: true },
 
 
@@ -902,7 +902,7 @@
     { id: 'peacock-garden-3d', name: '孔雀园', en: 'Peacock Garden', desc: '第二视角漫步立体孔雀园，收集璀璨的孔雀翎晶，躲开园丁机器人。', tags: ['3D', '立体', '第二视角', '收集', '走动'], cat: '休闲', icon: '🦚', path: 'games/peacock-garden-3d/index.html' },
     { id: 'sunflower-valley-3d', name: '向日葵谷', en: 'Sunflower Valley', desc: '第二视角奔跑立体向日葵谷，收集饱满的葵花金晶，躲开枝头啄籽的小鸟。', tags: ['3D', '立体', '第二视角', '收集', '走动'], cat: '休闲', icon: '🌻', path: 'games/sunflower-valley-3d/index.html' },
     { id: 'gemstone-beach-3d', name: '宝石滩', en: 'Gemstone Beach', desc: '第二视角漫步立体宝石滩，捡拾闪亮的海宝石，躲开横行的螃蟹机器人。', tags: ['3D', '立体', '第二视角', '收集', '走动'], cat: '休闲', icon: '💠', path: 'games/gemstone-beach-3d/index.html' },
-    { id: 'honey-workshop-tycoon-3d', name: '蜂蜜工坊大亨 3D', en: 'Honey Workshop Tycoon 3D', desc: '第二视角亲手经营立体蜂蜜工坊：蜂箱养殖、摇蜜取浆、灌装封罐与礼盒包装，12 天把家庭小蜂场做成有机蜜品牌。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '休闲', icon: '🍯', path: 'games/honey-workshop-tycoon-3d/index.html', big: true },
+    { id: 'honey-workshop-tycoon-3d', name: '蜂蜜工坊大亨 3D', en: 'Honey Workshop Tycoon 3D', desc: '第二视角亲手经营立体蜂蜜工坊：蜂箱采蜜、灌装车间、蜂巢工坊、蜂蜡香薰与有机礼盒总装，真实原料链 + 市场价格波动 + 研发解锁，12 天把家庭小蜂场做成有机蜜品牌。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🍯', path: 'games/honey-workshop-tycoon-3d/index.html', big: true },
     { id: 'spice-garden-tycoon-3d', name: '香料园艺大亨 3D', en: 'Spice Garden Tycoon 3D', desc: '第二视角亲手经营立体香料园：育苗、种植、晾晒、研磨、灌装一条龙，12 天把阳台香料角做成地标香料品牌。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '休闲', icon: '🌶️', path: 'games/spice-garden-tycoon-3d/index.html', big: true },
 
     /* ===== 自动新增 20 款可走动 3D 小游戏 + 2 款 3D 经营大游戏（第二十一批） ===== */
@@ -927,7 +927,7 @@
     { id: 'persimmon-grove-3d', name: '柿子树林', en: 'Persimmon Grove', desc: '第二视角奔跑立体柿子树林，采摘橙红柿子，躲开枝头盘旋的乌鸦。', tags: ['3D', '立体', '第二视角', '收集', '走动'], cat: '休闲', icon: '🍊', path: 'games/persimmon-grove-3d/index.html' },
     { id: 'seashell-cove-3d', name: '贝壳湾', en: 'Seashell Cove', desc: '第一视角漫步立体贝壳湾，捡拾闪亮海贝，躲开漂浮的发光水母。', tags: ['3D', '立体', '第一视角', '收集', '走动'], cat: '休闲', icon: '🐚', path: 'games/seashell-cove-3d/index.html' },
     { id: 'solar-farm-tycoon-3d', name: '光伏农场大亨 3D', en: 'Solar Farm Tycoon 3D', desc: '第二视角亲手经营立体光伏农场：硅砂提纯、拉棒切片、电池封装与清洁售电，12 天把小型光伏场做成城市绿色电站。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '☀️', path: 'games/solar-farm-tycoon-3d/index.html', big: true },
-    { id: 'cheese-factory-tycoon-3d', name: '奶酪工厂大亨 3D', en: 'Cheese Factory Tycoon 3D', desc: '第二视角亲手经营立体奶酪工坊：收奶杀菌、发酵凝乳、压榨熟成与礼盒包装，12 天把家庭小作坊做成知名奶酪品牌。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🧀', path: 'games/cheese-factory-tycoon-3d/index.html', big: true },
+    { id: 'cheese-factory-tycoon-3d', name: '奶酪工厂大亨 3D', en: 'Cheese Factory Tycoon 3D', desc: '第二视角亲手经营立体奶酪工坊：收奶凝乳、发酵压榨、熟成窖、烟熏工坊与奶酪礼盒总装，掌握库存、用工、设备与研发取舍，12 天把家庭小作坊做成 DOP 认证品牌。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🧀', path: 'games/cheese-factory-tycoon-3d/index.html', big: true },
 
     /* ===== 自动新增 20 款可走动 3D 小游戏 + 2 款 3D 经营大游戏（第二十二批） ===== */
     { id: 'firefly-grove-3d', name: '萤火虫林', en: 'Firefly Grove', desc: '第一视角立体萤火虫林，采集萤火，躲开夜行蝙蝠。', tags: ['3D', '立体', '第一视角', '收集', '走动'], cat: '休闲', icon: '✨', path: 'games/firefly-grove-3d/index.html' },
@@ -950,7 +950,7 @@
     { id: 'hydrangea-valley-3d', name: '绣球谷', en: 'Hydrangea Valley', desc: '第一视角立体绣球谷，采集绣球花，躲开花间水母。', tags: ['3D', '立体', '第一视角', '收集', '走动'], cat: '休闲', icon: '💠', path: 'games/hydrangea-valley-3d/index.html' },
     { id: 'azalea-garden-3d', name: '杜鹃花园', en: 'Azalea Garden', desc: '第二视角立体杜鹃花园，采集杜鹃花，躲开彩蝶精灵。', tags: ['3D', '立体', '第二视角', '收集', '走动'], cat: '经典', icon: '🌺', path: 'games/azalea-garden-3d/index.html' },
     { id: 'lilac-garden-3d', name: '紫丁香园', en: 'Lilac Garden', desc: '第一视角立体紫丁香园，采集丁香花，躲开侦察飞碟。', tags: ['3D', '立体', '第一视角', '收集', '走动'], cat: '休闲', icon: '💜', path: 'games/lilac-garden-3d/index.html' },
-    { id: 'brewery-tycoon-3d', name: '啤酒工坊大亨 3D', en: 'Brewery Tycoon 3D', desc: '第二视角亲手经营立体精酿啤酒工坊：脱粒备麦、发芽焙烤、糖化熬煮与发酵灌装，12 天把社区小酒坊做成城市精酿品牌。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🍺', path: 'games/brewery-tycoon-3d/index.html', big: true },
+    { id: 'brewery-tycoon-3d', name: '啤酒工坊大亨 3D', en: 'Brewery Tycoon 3D', desc: '第二视角亲手经营立体精酿啤酒工坊：糖化熬煮、发酵灌装、瓶装线、橡木桶窖与大师礼盒总装，原料采购、酒厂升级、研发与市场行情全都要管，12 天把社区小酒坊做成城市精酿品牌。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🍺', path: 'games/brewery-tycoon-3d/index.html', big: true },
     { id: 'perfume-tycoon-3d', name: '香水庄园大亨 3D', en: 'Perfume Manor Tycoon 3D', desc: '第二视角亲手经营立体香水庄园：采花育种、蒸馏萃取、调配香基与灌装香水，12 天把小花田做成知名香氛品牌。', tags: ['经营', '模拟', '大游戏', '第二视角', '3D'], cat: '经营', icon: '🌸', path: 'games/perfume-tycoon-3d/index.html', big: true },
     /* ===== 自动新增 20 款第一/第二视角立体小游戏 + 2 款立体经营大游戏（第五批） ===== */
     { id: 'amber-dunes-3d', name: '琥珀沙丘', en: 'Amber Dunes', desc: '第一视角立体琥珀沙丘，采集琥珀晶，躲开沙丘甲虫。', tags: ['3D', '立体', '第一视角', '收集', '走动'], cat: '经典', icon: '🏜️', path: 'games/amber-dunes-3d/index.html' },
@@ -1024,7 +1024,7 @@
     { id: 'apple-harvest-3d', name: '苹果丰收', en: 'Apple Harvest', desc: '第一视角走进丰收果园，采摘红苹果，躲开偷袭蝙蝠。', tags: ["3D", "立体", "第一视角", "收集", "走动"], cat: '休闲', icon: '🍎', path: 'games/apple-harvest-3d/index.html' },
     { id: 'mossy-cave-3d', name: '苔藓洞窟', en: 'Mossy Cave', desc: '第二视角深入苔藓洞窟，采集青玉，避开巡逻机械。', tags: ["3D", "立体", "第二视角", "收集", "走动"], cat: '经典', icon: '🕯️', path: 'games/mossy-cave-3d/index.html' },
     { id: 'fish-farm-tycoon-3d', name: '生态渔场大亨 3D', en: 'Fish Farm Tycoon 3D', desc: '第二视角亲手经营立体生态渔场：孵鱼苗、配饲料、生态养殖、礼盒打包，12 天把小渔塘做成城市海鲜供应基地。', tags: ["经营", "模拟", "大游戏", "第二视角", "3D"], cat: '经营', icon: '🐟', path: 'games/fish-farm-tycoon-3d/index.html', big: true },
-    { id: 'observatory-tycoon-3d', name: '天文台大亨 3D', en: 'Observatory Tycoon 3D', desc: '第一视角亲手经营立体天文台：天文观测、绘制星图、撰写论文、科普研学，12 天把山顶小台做成城市天文科普中心。', tags: ["经营", "模拟", "大游戏", "第一视角", "3D"], cat: '经营', icon: '🔭', path: 'games/observatory-tycoon-3d/index.html', big: true },
+    { id: 'observatory-tycoon-3d', name: '天文台大亨 3D', en: 'Observatory Tycoon 3D', desc: '第一视角亲手经营立体天文台：天文观测、绘制星图、论文发表、科普研学与深空观测网，真实科研资源链 + 设备升级 + 员工与研发，12 天把山顶小台做成城市天文科普中心。', tags: ["经营", "模拟", "大游戏", "第一视角", "3D"], cat: '经营', icon: '🔭', path: 'games/observatory-tycoon-3d/index.html', big: true },
 
     /* ===== 自动增游戏 · 20款3D小游戏 + 2款3D经营大游戏（第三批） ===== */
     { id: 'stardust-wasteland-3d', name: '星尘荒原', en: 'Stardust Wasteland', desc: '第一视角漫步立体星尘荒原，收集闪烁星尘，躲开巡航飞碟。', tags: ["3D","立体","第一视角","收集","走动"], cat: '经典', icon: '🌌', path: 'games/stardust-wasteland-3d/index.html' },

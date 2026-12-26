@@ -158,7 +158,7 @@
       var rr = cfg._researchMap[s.reqResearch];
       g.showMsg('🔒 需先研发「' + (rr ? rr.name : s.reqResearch) + '」'); if (window.YG) YG.bad(); return;
     }
-    if (st.cd[s.key] > 0) { g.showMsg('⏳ ' + s.name + ' 冷却中 ' + st.cd[s.key].toFixed(1) + 's'); return; }
+    if (st.cd[s.key] > 0.06) { g.showMsg('⏳ ' + s.name + ' 冷却中 ' + st.cd[s.key].toFixed(1) + 's'); return; }
     for (k in s.in) {
       if ((st.inv[k] || 0) < s.in[k]) {
         g.showMsg('缺少 ' + this._name(k) + '（需 ' + s.in[k] + '）· 去右侧面板采购'); if (window.YG) YG.bad(); return;

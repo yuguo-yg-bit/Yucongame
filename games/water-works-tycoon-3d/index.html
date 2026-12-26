@@ -6,13 +6,13 @@
 <title>自来水厂大亨 3D · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:100%; height:auto; margin:0 auto; background:#2b5560; border-radius:12px; }
+canvas { display:block; width:100%; height:auto; margin:0 auto; background:#22343f; border-radius:12px; }
 .canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.78); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
+#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,25,.8); color:#7dd3fc; font-size:12px; text-align:center; line-height:1.5; }
 .ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
 .act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
 .act:active { background:rgba(163,230,53,.28); }
-.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:rgba(163,230,53,.85); font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1c13; }
+.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:#7dd3fc; font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1425; }
 .play-wrap { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr); gap:14px; align-items:start; }
 @media(max-width:900px){ .play-wrap{ grid-template-columns:1fr; } }
 .side-panel { max-height:78vh; overflow:auto; }
@@ -25,16 +25,16 @@ canvas { display:block; width:100%; height:auto; margin:0 auto; background:#2b55
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>自来水厂大亨 3D <span>Water Works Tycoon 3D</span></h1><p>第二视角亲手经营立体自来水厂：取水泵房、混凝沉淀、过滤消毒、加压输送、水质检测与水费回收，12 天把社区水站做成城市供水枢纽。</p></div>
+  <div class="ghead"><h1>自来水厂大亨 3D <span>Water Works Tycoon 3D</span></h1><p>第二视角俯视走动经营立体自来水厂：采购原水、混凝剂、滤芯、电力与瓶坯，走到取水预处理、砂滤净化、消毒加压、瓶装水线、工业纯水站按 E 完成沉淀→过滤→市政/瓶装/工业纯水产业链，行情波动、设备升级、前置研发与成就墙，12 天做成城市供水枢纽，终局通过总枢纽验收。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>进度</span><b id="extra">0</b></div>
+    <div class="score-box"><span>经营进度</span><b id="extra">0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
   <div class="play-wrap">
     <div class="stage panel"><div class="canvas-wrap">
       <canvas id="cv" width="900" height="560"></canvas>
-      <div id="hudline">走进立体厂区，用键盘或屏幕摇杆控制主角</div>
+      <div id="hudline">第二视角俯视走进自来水厂大亨 3D，用键盘或屏幕摇杆控制主角</div>
       <div class="cross">＋</div>
       <div class="dpads">
         <button class="dpad" id="mLeft">◀</button>
@@ -49,13 +49,13 @@ canvas { display:block; width:100%; height:auto; margin:0 auto; background:#2b55
       <div class="overlay" id="overlay">
         <div class="big">💧</div>
         <h2 id="ovTitle">自来水厂大亨 3D</h2>
-        <p id="ovText">你是水厂厂长。走到取水泵房取原水、混凝沉淀去杂质、过滤池净化、消毒间杀菌、加压泵房输送净水出售。右侧面板采购药剂、研发深度处理工艺、升级设备、雇佣工人。水价随季节波动，水质事故会赔钱停供。每天完成供水配额，12 天把社区水站建成城市供水枢纽！</p>
+        <p id="ovText">江畔一座设备老化的社区水站等你接手。原水、混凝剂、滤芯、电力与瓶坯的进价每天随行情波动。第二视角俯视走动，走到取水预处理、砂滤净化、消毒加压、瓶装水线与工业纯水站按 E，把原水一步步做成过滤净水、市政供水、瓶装饮用水与工业纯水，价格高时结算；智慧泵房、加氯消毒、瓶装水线与工业纯水协议逐级解锁。12 天达成每日配额，终局迎接城市供水总枢纽验收大单！</p>
         <div class="row"><button class="gbtn primary" id="ovAgain">开始经营</button></div>
       </div>
     </div></div>
-    <div class="panel side-panel" id="panel"></div>
+    <div class="panel" id="panel"></div>
   </div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 在立体厂区走动，靠近工位按 <kbd>E</kbd>/空格 加工；鼠标拖动画面转向、<kbd>Q</kbd><kbd>R</kbd> 旋转视角；<kbd>N</kbd> 结束当天。右侧面板采购、出货、升级设备、研发与雇佣。手机用屏幕摇杆与交互键。</p>
+  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 第二视角俯视环游，靠近工位按 <kbd>E</kbd>/空格 加工；鼠标拖动画面转向、<kbd>Q</kbd><kbd>R</kbd> 旋转视角；<kbd>N</kbd> 结束当天。右侧面板采购原料、出售成品、升级设备、研发与雇员工。手机用屏幕摇杆与交互键。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

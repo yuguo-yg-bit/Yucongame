@@ -6,13 +6,13 @@
 <title>蜂蜜工坊大亨 3D · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:100%; height:auto; margin:0 auto; background:#6b5a1e; border-radius:12px; }
+canvas { display:block; width:100%; height:auto; margin:0 auto; background:#3f3516; border-radius:12px; }
 .canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.78); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
+#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,25,.8); color:#fde68a; font-size:12px; text-align:center; line-height:1.5; }
 .ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
 .act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
 .act:active { background:rgba(163,230,53,.28); }
-.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:rgba(163,230,53,.85); font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1c13; }
+.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:#fde68a; font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1425; }
 .play-wrap { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr); gap:14px; align-items:start; }
 @media(max-width:900px){ .play-wrap{ grid-template-columns:1fr; } }
 .side-panel { max-height:78vh; overflow:auto; }
@@ -25,16 +25,16 @@ canvas { display:block; width:100%; height:auto; margin:0 auto; background:#6b5a
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>蜂蜜工坊大亨 3D <span>Honey Workshop Tycoon 3D</span></h1><p>第二视角亲手经营立体蜂蜜工坊：蜂箱养殖、摇蜜取浆、灌装封罐与礼盒包装，12 天把家庭小蜂场做成有机蜜品牌。</p></div>
+  <div class="ghead"><h1>蜂蜜工坊大亨 3D <span>Honey Workshop Tycoon 3D</span></h1><p>第二视角俯视走动经营立体蜂蜜工坊：采购蜂群、蜜源花田、蜜罐、蜂蜡与礼盒包材，走到蜂箱、灌装线、蜂巢工坊、蜂蜡工坊、礼盒总装按 E 完成原蜜→四种成品产业链，行情波动、设备升级、前置研发与成就墙，12 天做成有机蜜品牌，终局拿下年度礼盒大单。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>进度</span><b id="extra">第1/12天</b></div>
+    <div class="score-box"><span>经营进度</span><b id="extra">0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
   <div class="play-wrap">
     <div class="stage panel"><div class="canvas-wrap">
       <canvas id="cv" width="900" height="560"></canvas>
-      <div id="hudline">走进立体工坊，用键盘或屏幕摇杆控制主角</div>
+      <div id="hudline">第二视角俯视走进蜂蜜工坊大亨 3D，用键盘或屏幕摇杆控制主角</div>
       <div class="cross">＋</div>
       <div class="dpads">
         <button class="dpad" id="mLeft">◀</button>
@@ -49,13 +49,13 @@ canvas { display:block; width:100%; height:auto; margin:0 auto; background:#6b5a
       <div class="overlay" id="overlay">
         <div class="big">🍯</div>
         <h2 id="ovTitle">蜂蜜工坊大亨 3D</h2>
-        <p id="ovText">第二视角亲手经营立体蜂蜜工坊：蜂箱养殖、摇蜜取浆、灌装封罐与礼盒包装，12 天把家庭小蜂场做成有机蜜品牌。 你是店主。摄像机随角色在立体工坊移动，走到各工位按 E 完成一道道工序，形成完整产出链；右侧面板采购升级、研发新项目、雇佣员工。营收与口碑随时波动，小心捣乱的障碍。每天达成营收配额，12 天做成行业地标！</p>
+        <p id="ovText">你接手山谷里一座只剩十几个旧蜂箱的家庭蜂场。蜂群、蜜源花田、蜜罐、蜂蜡与礼盒包材的进价每天随行情波动。第二视角俯视走动，走到蜂箱、灌装线、蜂巢工坊、蜂蜡工坊与礼盒总装按 E，把一箱箱原蜜做成罐装蜂蜜、蜂巢蜜、蜂蜡香薰与蜂蜜礼盒，价格高时结算；生态花田、蜂巢蜜工艺、蜂蜡精炼与有机认证逐级解锁。12 天达成每日配额，终局承办年度礼盒大单！</p>
         <div class="row"><button class="gbtn primary" id="ovAgain">开始经营</button></div>
       </div>
     </div></div>
-    <div class="panel side-panel" id="panel"></div>
+    <div class="panel" id="panel"></div>
   </div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 在立体工坊走动，靠近工位按 <kbd>E</kbd>/空格 加工；鼠标拖动画面转向、<kbd>Q</kbd><kbd>R</kbd> 旋转视角；<kbd>N</kbd> 结束当天。右侧面板采购、出货、升级、研发与雇佣。手机用屏幕摇杆与交互键。</p>
+  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 第二视角俯视环游，靠近工位按 <kbd>E</kbd>/空格 加工；鼠标拖动画面转向、<kbd>Q</kbd><kbd>R</kbd> 旋转视角；<kbd>N</kbd> 结束当天。右侧面板采购原料、出售成品、升级设备、研发与雇员工。手机用屏幕摇杆与交互键。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
