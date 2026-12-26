@@ -3,16 +3,53 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>气球爆破 3D · 玉国游戏</title>
+<title>气球嘉年华 · 庆典承包 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; }
-.canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.74); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
-.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
-.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
-.act:active { background:rgba(163,230,53,.28); }
-.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:rgba(163,230,53,.85); font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1c13; }
+.stage.panel { display:block; }
+canvas { display:block; width:100%; height:auto; border-radius:12px; cursor:crosshair; }
+.canvas-wrap { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+#hudline { position:absolute; left:0; right:0; top:0; z-index:2; pointer-events:none; padding:7px 12px; background:linear-gradient(180deg,rgba(3,14,9,.92),rgba(3,14,9,.4)); color:var(--lime); font-size:12px; text-align:center; line-height:1.5; font-variant-numeric:tabular-nums; }
+#toast { position:absolute; left:50%; top:44px; transform:translateX(-50%); z-index:3; pointer-events:none; padding:6px 14px; border-radius:999px; background:rgba(3,14,9,.9); border:1px solid var(--line-strong); color:var(--gold); font-size:13px; font-weight:700; opacity:0; transition:opacity .25s; white-space:nowrap; }
+#toast.show { opacity:1; }
+#comboPop { position:absolute; right:14px; top:44px; z-index:3; pointer-events:none; color:var(--gold); font-size:20px; font-weight:900; text-shadow:0 2px 10px #000; opacity:0; transform:scale(.7); transition:all .3s; }
+#comboPop.show { opacity:1; transform:scale(1); }
+.deck { display:grid; grid-template-columns:1.05fr .95fr; gap:12px; margin-top:12px; }
+@media(max-width:760px){ .deck { grid-template-columns:1fr; } }
+.card { border:1px solid var(--line); border-radius:14px; padding:12px; background:rgba(255,255,255,.03); }
+.card h3 { margin:0 0 8px; font-size:13px; color:var(--lime); letter-spacing:.5px; display:flex; justify-content:space-between; align-items:center; }
+.card h3 small { color:var(--muted); font-weight:500; }
+.supply { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:8px; }
+.sp { border:1px solid var(--line); border-radius:9px; padding:6px 5px; background:rgba(0,0,0,.25); text-align:center; font-size:11px; }
+.sp small { display:block; color:var(--muted); font-size:9px; margin-top:2px; }
+.sp .btn { display:inline-block; margin-top:4px; padding:2px 8px; border-radius:6px; border:1px solid var(--line-strong); background:rgba(34,197,94,.14); color:var(--soft); font-size:10px; cursor:pointer; }
+.sp .btn:disabled { opacity:.35; cursor:not-allowed; }
+.order { border:1px solid var(--line); border-radius:9px; padding:7px 9px; margin-bottom:6px; background:rgba(0,0,0,.22); font-size:11px; line-height:1.6; cursor:pointer; }
+.order.sel { border-color:var(--lime); background:rgba(34,197,94,.1); }
+.order small { color:var(--muted); }
+.skills { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.skill { border:1px solid var(--line); border-radius:9px; padding:7px 4px; background:rgba(0,0,0,.25); color:var(--soft); font-size:11px; font-weight:700; text-align:center; cursor:pointer; }
+.skill small { display:block; font-size:9px; color:var(--muted); margin-top:3px; font-weight:500; }
+.skill.cool { opacity:.45; cursor:not-allowed; }
+.bar { height:5px; border-radius:99px; background:rgba(255,255,255,.09); overflow:hidden; margin-top:5px; }
+.bar i { display:block; height:100%; border-radius:99px; background:var(--lime); transition:width .1s linear; }
+.bar.warn i { background:#f87171; }
+.tabs { display:flex; gap:5px; margin-bottom:9px; flex-wrap:wrap; }
+.tab { padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; }
+.tab.on { color:#04150d; background:var(--lime); border-color:transparent; }
+.item { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:12px; }
+.item:last-child { border-bottom:0; }
+.item small { display:block; color:var(--muted); font-size:10px; margin-top:2px; }
+.mini { padding:5px 9px; border-radius:7px; border:1px solid var(--line-strong); background:rgba(34,197,94,.14); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.mini:hover { background:rgba(34,197,94,.28); }
+.mini.gold { background:rgba(244,201,93,.16); border-color:rgba(244,201,93,.5); color:var(--gold); }
+.mini:disabled, .gbtn:disabled { opacity:.35; cursor:not-allowed; }
+.row2 { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.badge { padding:3px 7px; border-radius:6px; border:1px solid var(--line); color:var(--muted); font-size:10px; display:inline-block; margin:2px; }
+.badge.got { border-color:var(--gold); color:var(--gold); background:rgba(244,201,93,.12); }
+#log { max-height:92px; overflow:auto; margin-top:10px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(0,0,0,.25); color:var(--muted); font-size:11px; line-height:1.7; }
+#log b { color:var(--soft); }
+.overlay .statline { font-size:12px; color:var(--soft); background:rgba(255,255,255,.05); padding:10px 16px; border-radius:10px; line-height:1.9; }
 </style>
 </head>
 <body>
@@ -22,41 +59,67 @@ canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>气球爆破 3D <span>Balloon Pop 3D</span></h1><p>满场彩色气球，冲上去一个个戳破，解压又考手速。</p></div>
+  <div class="ghead"><h1>气球嘉年华 <span>庆典承包</span></h1><p>备氦气、选订单、顺风向发镖——连珠引爆一整片，避开灯笼球，压轴皇城万球大典。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>收集进度</span><b id="extra">0</b></div>
+    <div class="score-box"><span>银两</span><b id="cash">¥220</b></div>
+    <div class="score-box"><span>口碑</span><b id="rep">60</b></div>
+    <div class="score-box"><span>节庆</span><b id="extra">1/8</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="900" height="560"></canvas>
-    <div id="hudline">走进场景，用键盘或屏幕按钮控制主角</div>
-    
-    <div class="dpads">
-      <button class="dpad" id="mLeft">◀</button>
-      <button class="dpad" id="mFwd">▲</button>
-      <button class="dpad" id="mRight">▶</button>
-      <button class="dpad" id="mBack">▼</button>
+  <div class="stage panel">
+    <div class="canvas-wrap">
+      <canvas id="cv" width="900" height="430"></canvas>
+      <div id="hudline">彩气球摊 · 备货选单后开演</div>
+      <div id="toast"></div>
+      <div id="comboPop"></div>
+      <div class="overlay" id="overlay">
+        <div class="big">🎈</div>
+        <h2 id="ovTitle">气球嘉年华 · 庆典承包</h2>
+        <p id="ovText">每场先补氦气、球皮与飞镖并接下庆典订单，再用飞镖预判风向引爆气球：彩色球交订单，金愿球赏钱高，连珠球连锁炸开一片，务必避开灯笼禁爆球。道具 Q 稳风夹、W 连爆镖、E 补气泵。八场节庆后迎战皇城万球大典。</p>
+        <div class="statline" id="ovStat"></div>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开摊营业</button></div>
+      </div>
     </div>
-    <div class="ctrl">
-      <button class="act" id="mAct">E 交互 / 射击</button>
-      <button class="act" id="mJump">J 跳跃</button>
+    <div class="row" style="margin-top:12px">
+      <button class="gbtn primary" id="newBtn">重开新局</button>
+      <button class="gbtn" id="soundBtn">🔊 音效开</button>
+      <button class="gbtn" id="pauseBtn">⏸ 暂停</button>
     </div>
-    <div class="overlay" id="overlay">
-      <div class="big">🎈</div>
-      <h2 id="ovTitle">气球爆破</h2>
-      <p id="ovText">走近气球即可戳破得分，60 秒内戳破尽可能多的气球，连戳不停分越高。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    <div class="deck">
+      <div class="card">
+        <h3>🎈 开场备货 <small id="supplyHint">氦气 / 球皮 / 飞镖</small></h3>
+        <div class="supply" id="supplyGrid"></div>
+        <h3>📜 庆典订单 <small id="orderHint">选一单主攻</small></h3>
+        <div id="orderList"></div>
+        <div class="row2" style="margin-top:8px">
+          <button class="gbtn primary" id="playBtn" style="flex:1">🎯 开演引爆</button>
+        </div>
+        <h3 style="margin-top:12px">🧰 庆典道具 <small>冷却中不可用</small></h3>
+        <div class="skills" id="skillBar"></div>
+        <div class="bar" style="margin-top:9px"><i id="heliBar" style="width:100%"></i></div>
+      </div>
+      <div class="card">
+        <div class="tabs">
+          <button class="tab on" data-tab="up">🔧 摊位升级</button>
+          <button class="tab" data-tab="dart">🏹 飞镖补给</button>
+          <button class="tab" data-tab="res">📖 庆典技艺</button>
+          <button class="tab" data-tab="achv">🏅 成就</button>
+        </div>
+        <div id="panelUp"></div>
+        <div id="panelDart" class="hidden"></div>
+        <div id="panelRes" class="hidden"></div>
+        <div id="panelAchv" class="hidden"></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键走动，<kbd>Q</kbd><kbd>R</kbd> 或拖动画面转视角，<kbd>J</kbd> 跳跃，<kbd>E</kbd>/空格 交互；手机用屏幕按钮与拖动。</p>
+    <div id="log"></div>
+  </div>
+  <p class="tips">操作：点击/触摸气球发射飞镖，风向旗提示漂移方向，需打提前量；<kbd>Q</kbd> 稳风夹、<kbd>W</kbd> 连爆镖、<kbd>E</kbd> 补气泵，<kbd>1</kbd>~<kbd>4</kbd> 切镖种。氦气耗尽气球下沉且无法发镖，误爆灯笼球 ≥3 或口碑 &lt;20 即停业。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>
 <script src="../../assets/js/userbar.js"></script>
-<script src="../../assets/js/m3d.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

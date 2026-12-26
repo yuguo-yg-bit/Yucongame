@@ -3,15 +3,59 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>车站安检 · 玉国游戏</title>
+<title>玉国驿站 · 安检调度 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; background:#3a4250; border-radius:12px; }
-.canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.74); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
-.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
-.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
-.act:active { background:rgba(163,230,53,.28); }
+.stage.panel { display:block; }
+canvas { display:block; width:100%; height:auto; border-radius:12px; }
+.canvas-wrap { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+#hudline { position:absolute; left:0; right:0; top:0; z-index:2; pointer-events:none; padding:7px 12px; background:linear-gradient(180deg,rgba(3,14,9,.92),rgba(3,14,9,.4)); color:var(--lime); font-size:12px; text-align:center; line-height:1.5; font-variant-numeric:tabular-nums; }
+#toast { position:absolute; left:50%; top:44px; transform:translateX(-50%); z-index:3; pointer-events:none; padding:6px 14px; border-radius:999px; background:rgba(3,14,9,.9); border:1px solid var(--line-strong); color:var(--gold); font-size:13px; font-weight:700; opacity:0; transition:opacity .25s; white-space:nowrap; }
+#toast.show { opacity:1; }
+#comboPop { position:absolute; right:14px; top:44px; z-index:3; pointer-events:none; color:var(--gold); font-size:20px; font-weight:900; text-shadow:0 2px 10px #000; opacity:0; transform:scale(.7); transition:all .3s; }
+#comboPop.show { opacity:1; transform:scale(1); }
+.deck { display:grid; grid-template-columns:1.05fr .95fr; gap:12px; margin-top:12px; }
+@media(max-width:760px){ .deck { grid-template-columns:1fr; } }
+.card { border:1px solid var(--line); border-radius:14px; padding:12px; background:rgba(255,255,255,.03); }
+.card h3 { margin:0 0 8px; font-size:13px; color:var(--lime); letter-spacing:.5px; display:flex; justify-content:space-between; align-items:center; }
+.card h3 small { color:var(--muted); font-weight:500; }
+.trav { border:1px solid var(--line); border-radius:10px; padding:7px 9px; margin-bottom:6px; background:rgba(0,0,0,.22); font-size:12px; cursor:pointer; transition:border-color .15s,background .15s; }
+.trav:hover { border-color:var(--line-strong); }
+.trav.sel { border-color:var(--lime); box-shadow:0 0 10px rgba(163,230,53,.2); background:rgba(34,197,94,.12); }
+.trav.urgent { border-color:rgba(248,113,113,.7); }
+.trav .top { display:flex; justify-content:space-between; gap:6px; font-weight:700; }
+.trav .meta { color:var(--muted); font-size:11px; margin-top:2px; }
+.bar { height:5px; border-radius:99px; background:rgba(255,255,255,.09); overflow:hidden; margin-top:5px; }
+.bar i { display:block; height:100%; border-radius:99px; background:var(--lime); transition:width .1s linear; }
+.bar.warn i { background:#f87171; }
+.lanes { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:8px 0; }
+.lane { border:1px solid var(--line); border-radius:10px; padding:7px 5px; background:rgba(0,0,0,.25); color:var(--soft); font-size:11px; font-weight:700; text-align:center; cursor:pointer; }
+.lane:hover { border-color:var(--line-strong); }
+.lane.on { border-color:var(--lime); background:rgba(163,230,53,.14); }
+.lane.down { border-color:#f87171; color:#fca5a5; opacity:.65; }
+.lane small { display:block; font-size:9px; color:var(--muted); font-weight:500; margin-top:3px; }
+.bagbox { border:1px solid var(--line); border-radius:10px; padding:9px; background:rgba(0,0,0,.28); min-height:98px; }
+.bagitems { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-top:8px; }
+.bitem { border:1px solid var(--line); border-radius:8px; padding:6px 8px; background:rgba(255,255,255,.04); color:var(--text); font-size:12px; text-align:left; cursor:pointer; }
+.bitem:hover { border-color:var(--gold); background:rgba(244,201,93,.14); }
+.bitem.seized { opacity:.35; text-decoration:line-through; cursor:default; }
+.bitem.hidden-item { font-style:italic; }
+.tabs { display:flex; gap:5px; margin-bottom:9px; flex-wrap:wrap; }
+.tab { padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; }
+.tab.on { color:#04150d; background:var(--lime); border-color:transparent; }
+.item { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:12px; }
+.item:last-child { border-bottom:0; }
+.item small { display:block; color:var(--muted); font-size:10px; margin-top:2px; }
+.mini { padding:5px 9px; border-radius:7px; border:1px solid var(--line-strong); background:rgba(34,197,94,.14); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.mini:hover { background:rgba(34,197,94,.28); }
+.mini.gold { background:rgba(244,201,93,.16); border-color:rgba(244,201,93,.5); color:var(--gold); }
+.mini:disabled, .gbtn:disabled { opacity:.35; cursor:not-allowed; }
+.row2 { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.badge { padding:3px 7px; border-radius:6px; border:1px solid var(--line); color:var(--muted); font-size:10px; display:inline-block; margin:2px; }
+.badge.got { border-color:var(--gold); color:var(--gold); background:rgba(244,201,93,.12); }
+#log { max-height:92px; overflow:auto; margin-top:10px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(0,0,0,.25); color:var(--muted); font-size:11px; line-height:1.7; }
+#log b { color:var(--soft); }
+.overlay .statline { font-size:12px; color:var(--soft); background:rgba(255,255,255,.05); padding:10px 16px; border-radius:10px; line-height:1.9; }
 </style>
 </head>
 <body>
@@ -21,40 +65,68 @@ canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; back
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>车站安检 <span>Station Guard 3D</span></h1><p>第一人称化身车站安检员，快速点击出现的可疑行李进行检查，别放过危险品，60 秒守住安全关。</p></div>
+  <div class="ghead"><h1>玉国驿站 <span>安检调度</span></h1><p>分诊派线、查验行李、管住设备与人手——12 日把破驿站经营成皇城第一关。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>目标</span><b id="extra">0</b></div>
+    <div class="score-box"><span>银两</span><b id="cash">¥260</b></div>
+    <div class="score-box"><span>口碑</span><b id="rep">60</b></div>
+    <div class="score-box"><span>运营日</span><b id="extra">1/12</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="900" height="560"></canvas>
-    <div id="hudline">走进立体场景，用键盘或屏幕摇杆控制主角</div>
-    <div class="dpads">
-      <button class="dpad" id="mLeft">◀</button>
-      <button class="dpad" id="mFwd">▲</button>
-      <button class="dpad" id="mRight">▶</button>
-      <button class="dpad" id="mBack">▼</button>
+  <div class="stage panel">
+    <div class="canvas-wrap">
+      <canvas id="cv" width="900" height="360"></canvas>
+      <div id="hudline">玉门驿站 · 开站后点击候检旅客派线</div>
+      <div id="toast"></div>
+      <div id="comboPop"></div>
+      <div class="overlay" id="overlay">
+        <div class="big">🏯</div>
+        <h2 id="ovTitle">玉国驿站 · 安检调度</h2>
+        <p id="ovText">点击候检旅客选中，再选人工开箱 / X 光机 / 搜犬岗派线；行李剖视出现后点出违禁品扣押，也可提前放行。盯住设备热量、安检吏体力与旅客耐心，撑过 12 个运营日并守住皇城专列。</p>
+        <div class="statline" id="ovStat"></div>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开站营业</button></div>
+      </div>
     </div>
-    <div class="ctrl">
-      <button class="act" id="mAct">E 交互 / 操作</button>
-      <button class="act" id="mJump">J 跳跃</button>
+    <div class="row" style="margin-top:12px">
+      <button class="gbtn primary" id="newBtn">重开新局</button>
+      <button class="gbtn" id="speedBtn">⏩ 1× 速度</button>
+      <button class="gbtn" id="soundBtn">🔊 音效开</button>
+      <button class="gbtn" id="pauseBtn">⏸ 暂停</button>
     </div>
-    <div class="overlay" id="overlay">
-      <div class="big">🚨</div>
-      <h2 id="ovTitle">车站安检</h2>
-      <p id="ovText">走进立体场景，点击画面即可对最近的目标进行射击/操作，命中即得分。用键盘或屏幕摇杆自由走动、拖动画面转视角，在限定时间内冲高分。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    <div class="deck">
+      <div class="card">
+        <h3>🧳 候检队列 <small id="queueHint">开站后旅客陆续到站</small></h3>
+        <div id="queueList"></div>
+        <h3 style="margin-top:10px">🛂 派线通道 <small id="selHint">先选旅客</small></h3>
+        <div class="lanes" id="laneBtns"></div>
+        <div class="bagbox" id="bagBox" style="font-size:12px;color:var(--muted);line-height:1.8">选中旅客并派线后，行李剖视会显示在此处；点击违禁品扣押，或点「放行」提前结束查验。</div>
+        <div class="row2" style="margin-top:9px">
+          <button class="gbtn primary" id="passBtn" style="flex:1">✅ 放行该旅客</button>
+          <button class="gbtn" id="coolBtn">🧯 停机检修 ¥20</button>
+          <button class="gbtn" id="restBtn">☕ 安检吏轮休</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tabs">
+          <button class="tab on" data-tab="up">🔧 驿站升级</button>
+          <button class="tab" data-tab="res">📜 查验研发</button>
+          <button class="tab" data-tab="staff">👮 雇员名册</button>
+          <button class="tab" data-tab="achv">🏅 成就</button>
+        </div>
+        <div id="panelUp"></div>
+        <div id="panelRes" class="hidden"></div>
+        <div id="panelStaff" class="hidden"></div>
+        <div id="panelAchv" class="hidden"></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走动，<kbd>Q</kbd><kbd>R</kbd> 转视角；点击画面即可操作/射击；手机用屏幕摇杆移动、点按钮操作。拖动画面可转视角。</p>
+    <div id="log"></div>
+  </div>
+  <p class="tips">玩法：点候检旅客 → 点通道派线（<kbd>1</kbd>人工 / <kbd>2</kbd>X光 / <kbd>3</kbd>搜犬）→ 在行李剖视中点违禁品扣押，<kbd>空格</kbd>放行。人工善抓夹层，X 光快但会过热，搜犬嗅火药毒瓶最灵。口碑跌破 20 或现金低于 −¥100 即查封。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>
 <script src="../../assets/js/userbar.js"></script>
-<script src="../../assets/js/m3d.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
