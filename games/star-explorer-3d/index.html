@@ -3,16 +3,43 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>星际拾星 · 玉国游戏</title>
+<title>星海打捞商 · 深空航线 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; }
-.canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.74); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
-.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
-.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
-.act:active { background:rgba(163,230,53,.28); }
-.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:rgba(163,230,53,.85); font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1c13; }
+.stage.panel { display:block; }
+canvas { display:block; width:100%; height:auto; border-radius:12px; cursor:crosshair; }
+.canvas-wrap { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+#hudline { position:absolute; left:0; right:0; top:0; z-index:2; pointer-events:none; padding:7px 12px; background:linear-gradient(180deg,rgba(6,8,26,.92),rgba(6,8,26,.3)); color:#c7d2fe; font-size:12px; text-align:center; line-height:1.5; font-variant-numeric:tabular-nums; }
+#toast { position:absolute; left:50%; top:42px; transform:translateX(-50%); z-index:3; pointer-events:none; padding:6px 14px; border-radius:999px; background:rgba(6,8,26,.93); border:1px solid rgba(129,140,248,.6); color:#a5b4fc; font-size:13px; font-weight:700; opacity:0; transition:opacity .25s; white-space:nowrap; }
+#toast.show { opacity:1; }
+.deck { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+@media(max-width:760px){ .deck { grid-template-columns:1fr; } }
+.card { border:1px solid var(--line); border-radius:14px; padding:12px; background:rgba(255,255,255,.03); }
+.card h3 { margin:0 0 8px; font-size:13px; color:#a5b4fc; letter-spacing:.5px; display:flex; justify-content:space-between; align-items:center; }
+.card h3 small { color:var(--muted); font-weight:500; }
+.ggrid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+.gbtn2 { border:1px solid var(--line); border-radius:9px; padding:7px 8px; background:rgba(0,0,0,.25); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; text-align:left; line-height:1.45; }
+.gbtn2.on { border-color:#818cf8; background:rgba(129,140,248,.16); }
+.gbtn2 small { display:block; color:var(--muted); font-size:9px; font-weight:500; margin-top:2px; }
+.gbtn2:disabled { opacity:.4; cursor:not-allowed; }
+.item { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:11px; }
+.item:last-child { border-bottom:0; }
+.item small { display:block; color:var(--muted); font-size:10px; margin-top:2px; line-height:1.45; }
+.mini { padding:4px 8px; border-radius:7px; border:1px solid var(--line-strong); background:rgba(129,140,248,.14); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.mini:hover { background:rgba(129,140,248,.28); }
+.mini.gold { border-color:rgba(244,201,93,.5); color:var(--gold); background:rgba(244,201,93,.12); }
+.mini:disabled, .gbtn:disabled { opacity:.35; cursor:not-allowed; }
+.tabs { display:flex; gap:5px; margin-bottom:9px; flex-wrap:wrap; }
+.tab { padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; }
+.tab.on { color:#0c0a22; background:#c7d2fe; border-color:transparent; }
+.badge { padding:3px 7px; border-radius:6px; border:1px solid var(--line); color:var(--muted); font-size:10px; display:inline-block; margin:2px; }
+.badge.got { border-color:var(--gold); color:var(--gold); background:rgba(244,201,93,.12); }
+.row2 { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.bar { height:5px; border-radius:3px; background:rgba(255,255,255,.1); margin-top:4px; overflow:hidden; }
+.bar i { display:block; height:100%; background:#818cf8; }
+#log { max-height:88px; overflow:auto; margin-top:10px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(0,0,0,.25); color:var(--muted); font-size:11px; line-height:1.7; }
+#log b { color:var(--soft); }
+.overlay .statline { font-size:12px; color:var(--soft); background:rgba(255,255,255,.05); padding:10px 16px; border-radius:10px; line-height:1.9; text-align:left; }
 </style>
 </head>
 <body>
@@ -22,41 +49,62 @@ canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>星际拾星 <span>Star Explorer</span></h1><p>登上太空站，收集散落的星辰，避开巡逻的飞碟。</p></div>
+  <div class="ghead"><h1>星海打捞商 <span>深空航线</span></h1><p>惯性驾驶、扫描打捞、低买高卖、补给修船与委托跑商——12 段航线向外跃迁，从星环守护者眼下取回三枚密钥。</p></div>
   <div class="scores">
-    <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>收集进度</span><b id="extra">0</b></div>
+    <div class="score-box"><span>总资产</span><b id="score">0</b></div>
+    <div class="score-box"><span>星币</span><b id="cash">₡180</b></div>
+    <div class="score-box"><span>货舱</span><b id="extra">0/6</b></div>
+    <div class="score-box"><span>航段</span><b id="lv">1/12</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="900" height="560"></canvas>
-    <div id="hudline">走进场景，用键盘或屏幕按钮控制主角</div>
-    <div class="cross">+</div>
-    <div class="dpads">
-      <button class="dpad" id="mLeft">◀</button>
-      <button class="dpad" id="mFwd">▲</button>
-      <button class="dpad" id="mRight">▶</button>
-      <button class="dpad" id="mBack">▼</button>
+  <div class="stage panel">
+    <div class="canvas-wrap">
+      <canvas id="cv" width="900" height="460"></canvas>
+      <div id="hudline">星海打捞商 · WASD 推进 · Space 扫描 · E 打捞/进站 · F 脉冲炮</div>
+      <div id="toast"></div>
+      <div class="overlay hidden" id="overlay">
+        <div class="big">🚀</div>
+        <h2 id="ovTitle">星海打捞商 · 深空航线</h2>
+        <p id="ovText">「拾星号」交到你手上。沿 12 段航线向外跃迁：发射扫描脉冲找残骸与矿包，飞近打捞装舱；到空间站看四类货物的独立行情低买高卖、补燃料修船、接委托。躲开陨石、辐射带、引力井与海盗无人机，最终在星环守护者的激光下取回三枚密钥。</p>
+        <div class="statline" id="ovStat"></div>
+        <div class="row"><button class="gbtn primary" id="ovAgain">启航第 1 段</button></div>
+      </div>
     </div>
-    <div class="ctrl">
-      <button class="act" id="mAct">E 交互 / 射击</button>
-      <button class="act" id="mJump">J 跳跃</button>
+    <div class="row" style="margin-top:12px">
+      <button class="gbtn primary" id="newBtn">重开航线</button>
+      <button class="gbtn" id="scanBtn">📡 扫描脉冲</button>
+      <button class="gbtn" id="fireBtn">💥 脉冲炮</button>
+      <button class="gbtn" id="retreatBtn">🏳 返航结算</button>
+      <button class="gbtn" id="soundBtn">🔊 音效开</button>
     </div>
-    <div class="overlay" id="overlay">
-      <div class="big">⭐</div>
-      <h2 id="ovTitle">星际拾星</h2>
-      <p id="ovText">第一人称在太空站中自由行走，靠近星星自动收集。飞碟会扣分，集齐目标星辰即可通关。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    <div class="deck">
+      <div class="card">
+        <h3>🚀 飞船仪表 <small id="shipHint">燃料 100%</small></h3>
+        <div id="shipBody"></div>
+      </div>
+      <div class="card">
+        <h3>🏪 空间站交易 <small id="stationHint">靠近空间站按 E 进站</small></h3>
+        <div id="stationBody"></div>
+      </div>
+      <div class="card">
+        <h3>🔧 改装与研发 <small id="achHint">成就 0/10</small></h3>
+        <div class="tabs" id="upTabs"></div>
+        <div id="upBody"></div>
+      </div>
+      <div class="card">
+        <h3>🗺️ 航线档案 <small id="starHint">★ 0/36</small></h3>
+        <div id="floorBody"></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走动，拖动画面看向四周，点击画面/<kbd>E</kbd> 射击或交互；手机用屏幕按钮。</p>
+    <div id="log"></div>
+  </div>
+  <p class="tips">玩法：<kbd>WASD</kbd>/方向键推进（有惯性），<kbd>Space</kbd> 扫描脉冲，<kbd>E</kbd> 打捞 / 进站 / 进跃迁门，<kbd>F</kbd> 脉冲炮击退海盗。
+    四类货物在各站价格按 0.6~1.6× 独立波动，可囤货赌下一段高价；燃料与船体告急时记得补给维修。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>
 <script src="../../assets/js/userbar.js"></script>
-<script src="../../assets/js/m3d.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

@@ -3,16 +3,41 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>熔岩奔跑 · 玉国游戏</title>
+<title>熔岩浮岛 · 逃生工坊 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; }
-.canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.74); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
-.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
-.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
-.act:active { background:rgba(163,230,53,.28); }
-.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:rgba(163,230,53,.85); font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1c13; }
+.stage.panel { display:block; }
+canvas { display:block; width:100%; height:auto; border-radius:12px; cursor:pointer; }
+.canvas-wrap { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+#hudline { position:absolute; left:0; right:0; top:0; z-index:2; pointer-events:none; padding:7px 12px; background:linear-gradient(180deg,rgba(32,10,6,.92),rgba(32,10,6,.3)); color:#fed7aa; font-size:12px; text-align:center; line-height:1.5; font-variant-numeric:tabular-nums; }
+#toast { position:absolute; left:50%; top:42px; transform:translateX(-50%); z-index:3; pointer-events:none; padding:6px 14px; border-radius:999px; background:rgba(32,10,6,.93); border:1px solid rgba(251,146,60,.6); color:#fdba74; font-size:13px; font-weight:700; opacity:0; transition:opacity .25s; white-space:nowrap; }
+#toast.show { opacity:1; }
+.deck { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+@media(max-width:760px){ .deck { grid-template-columns:1fr; } }
+.card { border:1px solid var(--line); border-radius:14px; padding:12px; background:rgba(255,255,255,.03); }
+.card h3 { margin:0 0 8px; font-size:13px; color:#fdba74; letter-spacing:.5px; display:flex; justify-content:space-between; align-items:center; }
+.card h3 small { color:var(--muted); font-weight:500; }
+.ggrid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+.gbtn2 { border:1px solid var(--line); border-radius:9px; padding:7px 8px; background:rgba(0,0,0,.25); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; text-align:left; line-height:1.45; }
+.gbtn2.on { border-color:#fb923c; background:rgba(251,146,60,.16); }
+.gbtn2 small { display:block; color:var(--muted); font-size:9px; font-weight:500; margin-top:2px; }
+.gbtn2:disabled { opacity:.4; cursor:not-allowed; }
+.item { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:11px; }
+.item:last-child { border-bottom:0; }
+.item small { display:block; color:var(--muted); font-size:10px; margin-top:2px; line-height:1.45; }
+.mini { padding:4px 8px; border-radius:7px; border:1px solid var(--line-strong); background:rgba(251,146,60,.14); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.mini:hover { background:rgba(251,146,60,.28); }
+.mini.gold { border-color:rgba(244,201,93,.5); color:var(--gold); background:rgba(244,201,93,.12); }
+.mini:disabled, .gbtn:disabled { opacity:.35; cursor:not-allowed; }
+.tabs { display:flex; gap:5px; margin-bottom:9px; flex-wrap:wrap; }
+.tab { padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; }
+.tab.on { color:#200a04; background:#fdba74; border-color:transparent; }
+.badge { padding:3px 7px; border-radius:6px; border:1px solid var(--line); color:var(--muted); font-size:10px; display:inline-block; margin:2px; }
+.badge.got { border-color:var(--gold); color:var(--gold); background:rgba(244,201,93,.12); }
+.row2 { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+#log { max-height:88px; overflow:auto; margin-top:10px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(0,0,0,.25); color:var(--muted); font-size:11px; line-height:1.7; }
+#log b { color:var(--soft); }
+.overlay .statline { font-size:12px; color:var(--soft); background:rgba(255,255,255,.05); padding:10px 16px; border-radius:10px; line-height:1.9; text-align:left; }
 </style>
 </head>
 <body>
@@ -22,41 +47,61 @@ canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>熔岩奔跑 <span>Lava Run</span></h1><p>岩浆在脚下流动，踩着黑岩收集水晶，别碰到滚烫的熔岩。</p></div>
+  <div class="ghead"><h1>熔岩浮岛 <span>逃生工坊</span></h1><p>上涨的岩浆、会塌的玄武岩、喷火峡谷与上下层岔路——10 段横版逃生，用火晶强化装备，甩开熔岩巨兽。</p></div>
   <div class="scores">
-    <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>收集进度</span><b id="extra">0</b></div>
+    <div class="score-box"><span>总分</span><b id="score">0</b></div>
+    <div class="score-box"><span>火晶</span><b id="cash">0</b></div>
+    <div class="score-box"><span>连击</span><b id="extra">0</b></div>
+    <div class="score-box"><span>段数</span><b id="lv">1/10</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="900" height="560"></canvas>
-    <div id="hudline">走进场景，用键盘或屏幕按钮控制主角</div>
-    
-    <div class="dpads">
-      <button class="dpad" id="mLeft">◀</button>
-      <button class="dpad" id="mFwd">▲</button>
-      <button class="dpad" id="mRight">▶</button>
-      <button class="dpad" id="mBack">▼</button>
+  <div class="stage panel">
+    <div class="canvas-wrap">
+      <canvas id="cv" width="900" height="460"></canvas>
+      <div id="hudline">熔岩浮岛 · A/D 移动 · W/空格跳跃 · E 启动机关</div>
+      <div id="toast"></div>
+      <div class="overlay hidden" id="overlay">
+        <div class="big">🌋</div>
+        <h2 id="ovTitle">熔岩浮岛 · 逃生工坊</h2>
+        <p id="ovText">赤炎谷苏醒，岩浆一寸寸漫过黑岩浮岛。向右突围：上层高台安全但火晶少，下层捷径藏火晶却会塌陷、喷火。扳动降岩闸与石桥闸、用冰晶箱与时间沙瓶化险，第 10 段边逃边启动三座封印塔，甩开身后的熔岩巨兽。</p>
+        <div class="statline" id="ovStat"></div>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开始逃生</button></div>
+      </div>
     </div>
-    <div class="ctrl">
-      <button class="act" id="mAct">E 交互 / 射击</button>
-      <button class="act" id="mJump">J 跳跃</button>
+    <div class="row" style="margin-top:12px">
+      <button class="gbtn primary" id="newBtn">重开逃生</button>
+      <button class="gbtn" id="retreatBtn">🏳 撤退结算</button>
+      <button class="gbtn" id="soundBtn">🔊 音效开</button>
     </div>
-    <div class="overlay" id="overlay">
-      <div class="big">🌋</div>
-      <h2 id="ovTitle">熔岩奔跑</h2>
-      <p id="ovText">在火山地带自由走动，靠近水晶自动收集。熔岩碰到会扣分，集齐目标水晶即可通关。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    <div class="deck">
+      <div class="card">
+        <h3>🎒 补给道具 <small id="gearHint">火晶 0</small></h3>
+        <div class="ggrid" id="gearBar"></div>
+        <div style="margin-top:8px;font-size:10px;color:var(--muted)">数字键 1~3 使用；抵达传送石过关后自动少量补给。</div>
+      </div>
+      <div class="card">
+        <h3>🔥 本段状态 <small id="missionHint">0/0 火晶</small></h3>
+        <div id="missionBody"></div>
+      </div>
+      <div class="card">
+        <h3>🔧 火晶强化 <small id="achHint">成就 0/10</small></h3>
+        <div class="tabs" id="upTabs"></div>
+        <div id="upBody"></div>
+      </div>
+      <div class="card">
+        <h3>🗺️ 逃生路线 <small id="starHint">★ 0/30</small></h3>
+        <div id="floorBody"></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键走动，<kbd>Q</kbd><kbd>R</kbd> 或拖动画面转视角，<kbd>J</kbd> 跳跃，<kbd>E</kbd>/空格 交互；手机用屏幕按钮与拖动。</p>
+    <div id="log"></div>
+  </div>
+  <p class="tips">玩法：<kbd>A/D</kbd> 或 <kbd>←/→</kbd> 移动，<kbd>W/空格/↑</kbd> 跳跃，<kbd>E</kbd> 启动机关 / 封印塔；<kbd>1~3</kbd> 使用补给。
+    裂纹台踩上会预警塌陷，喷气孔有红光预警；连拾 5 颗火晶触发「炽热连击」×1.5 分，落入熔岩将损失本段 30% 火晶。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>
 <script src="../../assets/js/userbar.js"></script>
-<script src="../../assets/js/m3d.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

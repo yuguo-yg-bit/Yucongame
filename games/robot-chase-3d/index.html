@@ -3,16 +3,41 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>机器人追逐 · 玉国游戏</title>
+<title>机城潜行 · 失控工厂 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; }
-.canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.74); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
-.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
-.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
-.act:active { background:rgba(163,230,53,.28); }
-.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:rgba(163,230,53,.85); font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1c13; }
+.stage.panel { display:block; }
+canvas { display:block; width:100%; height:auto; border-radius:12px; cursor:crosshair; }
+.canvas-wrap { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+#hudline { position:absolute; left:0; right:0; top:0; z-index:2; pointer-events:none; padding:7px 12px; background:linear-gradient(180deg,rgba(6,16,28,.92),rgba(6,16,28,.3)); color:#bae6fd; font-size:12px; text-align:center; line-height:1.5; font-variant-numeric:tabular-nums; }
+#toast { position:absolute; left:50%; top:42px; transform:translateX(-50%); z-index:3; pointer-events:none; padding:6px 14px; border-radius:999px; background:rgba(6,16,28,.93); border:1px solid rgba(56,189,248,.6); color:#7dd3fc; font-size:13px; font-weight:700; opacity:0; transition:opacity .25s; white-space:nowrap; }
+#toast.show { opacity:1; }
+.deck { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+@media(max-width:760px){ .deck { grid-template-columns:1fr; } }
+.card { border:1px solid var(--line); border-radius:14px; padding:12px; background:rgba(255,255,255,.03); }
+.card h3 { margin:0 0 8px; font-size:13px; color:#7dd3fc; letter-spacing:.5px; display:flex; justify-content:space-between; align-items:center; }
+.card h3 small { color:var(--muted); font-weight:500; }
+.ggrid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+.gbtn2 { border:1px solid var(--line); border-radius:9px; padding:7px 8px; background:rgba(0,0,0,.25); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; text-align:left; line-height:1.45; }
+.gbtn2.on { border-color:#38bdf8; background:rgba(56,189,248,.16); }
+.gbtn2 small { display:block; color:var(--muted); font-size:9px; font-weight:500; margin-top:2px; }
+.gbtn2:disabled { opacity:.4; cursor:not-allowed; }
+.item { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:11px; }
+.item:last-child { border-bottom:0; }
+.item small { display:block; color:var(--muted); font-size:10px; margin-top:2px; line-height:1.45; }
+.mini { padding:4px 8px; border-radius:7px; border:1px solid var(--line-strong); background:rgba(56,189,248,.14); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.mini:hover { background:rgba(56,189,248,.28); }
+.mini.gold { border-color:rgba(244,201,93,.5); color:var(--gold); background:rgba(244,201,93,.12); }
+.mini:disabled, .gbtn:disabled { opacity:.35; cursor:not-allowed; }
+.tabs { display:flex; gap:5px; margin-bottom:9px; flex-wrap:wrap; }
+.tab { padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; }
+.tab.on { color:#061422; background:#7dd3fc; border-color:transparent; }
+.badge { padding:3px 7px; border-radius:6px; border:1px solid var(--line); color:var(--muted); font-size:10px; display:inline-block; margin:2px; }
+.badge.got { border-color:var(--gold); color:var(--gold); background:rgba(244,201,93,.12); }
+.row2 { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+#log { max-height:88px; overflow:auto; margin-top:10px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(0,0,0,.25); color:var(--muted); font-size:11px; line-height:1.7; }
+#log b { color:var(--soft); }
+.overlay .statline { font-size:12px; color:var(--soft); background:rgba(255,255,255,.05); padding:10px 16px; border-radius:10px; line-height:1.9; text-align:left; }
 </style>
 </head>
 <body>
@@ -22,41 +47,62 @@ canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>机器人追逐 <span>Robot Chase</span></h1><p>工厂里的机器人失控了！一边收集零件一边躲开追兵。</p></div>
+  <div class="ghead"><h1>机城潜行 <span>失控工厂</span></h1><p>读守卫视野锥、控脚步噪音、破解终端、调配潜行道具——10 层潜入天工坊，切断失控的玄枢核心。</p></div>
   <div class="scores">
-    <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>收集进度</span><b id="extra">0</b></div>
+    <div class="score-box"><span>总分</span><b id="score">0</b></div>
+    <div class="score-box"><span>情报点</span><b id="cash">40</b></div>
+    <div class="score-box"><span>警戒</span><b id="extra">0%</b></div>
+    <div class="score-box"><span>楼层</span><b id="lv">1/10</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="900" height="560"></canvas>
-    <div id="hudline">走进场景，用键盘或屏幕按钮控制主角</div>
-    
-    <div class="dpads">
-      <button class="dpad" id="mLeft">◀</button>
-      <button class="dpad" id="mFwd">▲</button>
-      <button class="dpad" id="mRight">▶</button>
-      <button class="dpad" id="mBack">▼</button>
+  <div class="stage panel">
+    <div class="canvas-wrap">
+      <canvas id="cv" width="900" height="460"></canvas>
+      <div id="hudline">机城潜行 · WASD 移动 · Shift 疾跑 · E 破解/交互</div>
+      <div id="toast"></div>
+      <div class="overlay hidden" id="overlay">
+        <div class="big">🕶️</div>
+        <h2 id="ovTitle">机城潜行 · 失控工厂</h2>
+        <p id="ovText">玄枢失控，天工坊大门紧锁。你要避开守卫机器人的扇形视野与摄像头扫视，贴阴影、控噪音、破解终端，集齐数据核心后抵达撤离点。电磁脉冲、伪装芯片、诱饵与开锁卡可助你化险为夷，10 层之后直面追踪激光的主宰核心。</p>
+        <div class="statline" id="ovStat"></div>
+        <div class="row"><button class="gbtn primary" id="ovAgain">潜入第 1 层</button></div>
+      </div>
     </div>
-    <div class="ctrl">
-      <button class="act" id="mAct">E 交互 / 射击</button>
-      <button class="act" id="mJump">J 跳跃</button>
+    <div class="row" style="margin-top:12px">
+      <button class="gbtn primary" id="newBtn">重开潜入</button>
+      <button class="gbtn" id="retreatBtn">🏳 中止潜入</button>
+      <button class="gbtn" id="soundBtn">🔊 音效开</button>
+      <button class="gbtn" id="pauseBtn">⏸ 暂停</button>
     </div>
-    <div class="overlay" id="overlay">
-      <div class="big">🤖</div>
-      <h2 id="ovTitle">机器人追逐</h2>
-      <p id="ovText">机器人在全场追着你跑。靠近零件自动收集，被追上会扣分，集齐目标零件即可通关。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    <div class="deck">
+      <div class="card">
+        <h3>🎒 潜行道具 <small id="gearHint">情报点 40</small></h3>
+        <div class="ggrid" id="gearBar"></div>
+        <div style="margin-top:8px;font-size:10px;color:var(--muted)">数字键 1~4 使用；道具消耗情报点，通关与破解可补充。</div>
+      </div>
+      <div class="card">
+        <h3>📋 本层任务 <small id="missionHint">核心 0/2</small></h3>
+        <div id="missionBody"></div>
+      </div>
+      <div class="card">
+        <h3>🔧 装备与研发 <small id="achHint">成就 0/10</small></h3>
+        <div class="tabs" id="upTabs"></div>
+        <div id="upBody"></div>
+      </div>
+      <div class="card">
+        <h3>🗺️ 楼层档案 <small id="starHint">★ 0/30</small></h3>
+        <div id="floorBody"></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键走动，<kbd>Q</kbd><kbd>R</kbd> 或拖动画面转视角，<kbd>J</kbd> 跳跃，<kbd>E</kbd>/空格 交互；手机用屏幕按钮与拖动。</p>
+    <div id="log"></div>
+  </div>
+  <p class="tips">玩法：<kbd>WASD</kbd>/方向键移动，<kbd>Shift</kbd> 疾跑（噪音翻倍），<kbd>E</kbd> 破解终端 / 开启权限门 / 抵达撤离点；<kbd>1~4</kbd> 使用道具。
+    阴影格降低被发现速度，脱离视野警戒会衰减；零警报通关可得「幽灵」额外分。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>
 <script src="../../assets/js/userbar.js"></script>
-<script src="../../assets/js/m3d.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

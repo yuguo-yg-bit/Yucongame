@@ -3,16 +3,50 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>糖果乐园 · 玉国游戏</title>
+<title>糖果工坊 · 甜品订单大亨 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; }
-.canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.74); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
-.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
-.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
-.act:active { background:rgba(163,230,53,.28); }
-.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:rgba(163,230,53,.85); font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1c13; }
+.stage.panel { display:block; }
+canvas { display:block; width:100%; height:auto; border-radius:12px; cursor:pointer; }
+.canvas-wrap { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+#hudline { position:absolute; left:0; right:0; top:0; z-index:2; pointer-events:none; padding:7px 12px; background:linear-gradient(180deg,rgba(24,10,28,.92),rgba(24,10,28,.35)); color:#fbcfe8; font-size:12px; text-align:center; line-height:1.5; font-variant-numeric:tabular-nums; }
+#toast { position:absolute; left:50%; top:42px; transform:translateX(-50%); z-index:3; pointer-events:none; padding:6px 14px; border-radius:999px; background:rgba(24,10,28,.92); border:1px solid rgba(244,201,93,.5); color:var(--gold); font-size:13px; font-weight:700; opacity:0; transition:opacity .25s; white-space:nowrap; }
+#toast.show { opacity:1; }
+.deck { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+@media(max-width:760px){ .deck { grid-template-columns:1fr; } }
+.card { border:1px solid var(--line); border-radius:14px; padding:12px; background:rgba(255,255,255,.03); }
+.card h3 { margin:0 0 8px; font-size:13px; color:#f9a8d4; letter-spacing:.5px; display:flex; justify-content:space-between; align-items:center; }
+.card h3 small { color:var(--muted); font-weight:500; }
+.rgrid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+.rbtn { border:1px solid var(--line); border-radius:9px; padding:7px 8px; background:rgba(0,0,0,.25); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; text-align:left; line-height:1.5; }
+.rbtn.on { border-color:#f472b6; background:rgba(244,114,182,.16); }
+.rbtn small { display:block; color:var(--muted); font-size:9px; font-weight:500; margin-top:2px; }
+.rbtn:disabled { opacity:.4; cursor:not-allowed; }
+.mkt { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+.mrow { display:flex; justify-content:space-between; align-items:center; gap:4px; padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:rgba(0,0,0,.2); font-size:11px; }
+.mrow small { display:block; color:var(--muted); font-size:9px; }
+.mini { padding:4px 8px; border-radius:7px; border:1px solid var(--line-strong); background:rgba(34,197,94,.14); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.mini:hover { background:rgba(34,197,94,.28); }
+.mini.gold { border-color:rgba(244,201,93,.5); color:var(--gold); background:rgba(244,201,93,.12); }
+.mini:disabled, .gbtn:disabled { opacity:.35; cursor:not-allowed; }
+.olist { display:flex; flex-direction:column; gap:7px; }
+.ocard { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:rgba(0,0,0,.24); font-size:11px; }
+.ocard.boss { border-color:#f472b6; background:rgba(244,114,182,.1); }
+.ocard small { display:block; color:var(--muted); font-size:10px; margin-top:2px; line-height:1.5; }
+.obar { height:4px; border-radius:3px; background:rgba(255,255,255,.1); margin-top:5px; overflow:hidden; }
+.obar i { display:block; height:100%; background:#f472b6; }
+.item { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:11px; }
+.item:last-child { border-bottom:0; }
+.item small { display:block; color:var(--muted); font-size:10px; margin-top:2px; }
+.badge { padding:3px 7px; border-radius:6px; border:1px solid var(--line); color:var(--muted); font-size:10px; display:inline-block; margin:2px; }
+.badge.got { border-color:var(--gold); color:var(--gold); background:rgba(244,201,93,.12); }
+#log { max-height:90px; overflow:auto; margin-top:10px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(0,0,0,.25); color:var(--muted); font-size:11px; line-height:1.7; }
+#log b { color:var(--soft); }
+.row2 { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.tabs { display:flex; gap:5px; margin-bottom:9px; flex-wrap:wrap; }
+.tab { padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; }
+.tab.on { color:#180a1c; background:#f9a8d4; border-color:transparent; }
+.overlay .statline { font-size:12px; color:var(--soft); background:rgba(255,255,255,.05); padding:10px 16px; border-radius:10px; line-height:1.9; text-align:left; }
 </style>
 </head>
 <body>
@@ -22,41 +56,67 @@ canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>糖果乐园 <span>Candy Land</span></h1><p>走进梦幻糖果乐园，收集满地糖果，别被巨大的蘑菇绊倒。</p></div>
+  <div class="ghead"><h1>糖果工坊 <span>甜品订单大亨</span></h1><p>看糖市行情囤料、控火候起锅、赶订单交付——12 天从街角小作坊做到御膳房御用糖坊。</p></div>
   <div class="scores">
-    <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>收集进度</span><b id="extra">0</b></div>
+    <div class="score-box"><span>总分</span><b id="score">0</b></div>
+    <div class="score-box"><span>银两</span><b id="cash">¥180</b></div>
+    <div class="score-box"><span>口碑</span><b id="extra">20</b></div>
+    <div class="score-box"><span>运营日</span><b id="lv">1/12</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="900" height="560"></canvas>
-    <div id="hudline">走进场景，用键盘或屏幕按钮控制主角</div>
-    
-    <div class="dpads">
-      <button class="dpad" id="mLeft">◀</button>
-      <button class="dpad" id="mFwd">▲</button>
-      <button class="dpad" id="mRight">▶</button>
-      <button class="dpad" id="mBack">▼</button>
+  <div class="stage panel">
+    <div class="canvas-wrap">
+      <canvas id="cv" width="900" height="460"></canvas>
+      <div id="hudline">糖果工坊 · 点配方开锅，指针进金色甜区时起锅</div>
+      <div id="toast"></div>
+      <div class="overlay" id="overlay">
+        <div class="big">🍬</div>
+        <h2 id="ovTitle">糖果工坊 · 甜品订单大亨</h2>
+        <p id="ovText">每日清晨看行情买原料，选配方开锅；火候指针扫过金色甜区时点「起锅」得精品，冷却后包装上架，赶在订单倒计时结束前交付。还要留意天气客流、货架保鲜、炉灶积温与学徒疲劳。12 日后迎接御膳房千盒大单！</p>
+        <div class="statline" id="ovStat"></div>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开坊营业</button></div>
+      </div>
     </div>
-    <div class="ctrl">
-      <button class="act" id="mAct">E 交互 / 射击</button>
-      <button class="act" id="mJump">J 跳跃</button>
+    <div class="row" style="margin-top:12px">
+      <button class="gbtn primary" id="newBtn">重开 12 日</button>
+      <button class="gbtn" id="endDayBtn">🏳 提前打烊</button>
+      <button class="gbtn" id="speedBtn">⏩ 1× 速度</button>
+      <button class="gbtn" id="soundBtn">🔊 音效开</button>
     </div>
-    <div class="overlay" id="overlay">
-      <div class="big">🍬</div>
-      <h2 id="ovTitle">糖果乐园</h2>
-      <p id="ovText">在糖果世界里自由走动，靠近糖果自动收集。蘑菇是障碍，集齐目标糖果即可通关。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    <div class="deck">
+      <div class="card">
+        <h3>🍭 配方与熬糖 <small id="potHint">锅 0/1 · 炉温 0%</small></h3>
+        <div class="rgrid" id="recipeBar"></div>
+        <div class="row2" style="margin-top:9px">
+          <button class="mini gold" id="takeBtn">🔥 起锅（看火候）</button>
+          <button class="mini" id="packBtn">🎀 包装上架</button>
+          <button class="mini" id="cleanBtn">🧹 清炉</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📜 今日订单 <small id="orderHint">0/3</small></h3>
+        <div class="olist" id="orderList"></div>
+      </div>
+      <div class="card">
+        <h3>🧺 糖市原料 <small id="weatherHint">☀️ 晴</small></h3>
+        <div class="mkt" id="market"></div>
+        <div style="margin-top:8px;font-size:10px;color:var(--muted)">低价囤料、高价少买；原料每日变价，卖不掉的糖会风化。</div>
+      </div>
+      <div class="card">
+        <h3>🔧 工坊养成 <small id="achHint">成就 0/10</small></h3>
+        <div class="tabs" id="upTabs"></div>
+        <div id="upBody"></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键走动，<kbd>Q</kbd><kbd>R</kbd> 或拖动画面转视角，<kbd>J</kbd> 跳跃，<kbd>E</kbd>/空格 交互；手机用屏幕按钮与拖动。</p>
+    <div id="log"></div>
+  </div>
+  <p class="tips">玩法：<kbd>点配方</kbd>开锅 → 指针进金色甜区点「起锅」→ 冷却完成点「包装上架」→ 点击订单「交付」。
+    精品售价 ×1.45 且加口碑；焦糊只能折价。货架保鲜与炉灶积温需勤打理，日结可升级设备、雇学徒、研发配方。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>
 <script src="../../assets/js/userbar.js"></script>
-<script src="../../assets/js/m3d.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
