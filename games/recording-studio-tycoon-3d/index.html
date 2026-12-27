@@ -6,12 +6,13 @@
 <title>录音棚大亨 3D · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:100%; height:auto; margin:0 auto; background:#2a3a5a; border-radius:12px; }
+canvas { display:block; width:100%; height:auto; margin:0 auto; background:#1a1626; border-radius:12px; }
 .canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.78); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
+#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(16,10,28,.84); color:#e9d5ff; font-size:12px; text-align:center; line-height:1.5; }
 .ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
 .act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
 .act:active { background:rgba(163,230,53,.28); }
+.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:#e9d5ff; font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #140b26; }
 .play-wrap { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr); gap:14px; align-items:start; }
 @media(max-width:900px){ .play-wrap{ grid-template-columns:1fr; } }
 .side-panel { max-height:78vh; overflow:auto; }
@@ -24,16 +25,17 @@ canvas { display:block; width:100%; height:auto; margin:0 auto; background:#2a3a
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>录音棚大亨 3D <span>Recording Studio Tycoon 3D</span></h1><p>第二视角亲手经营立体录音棚：录音、混音、母带、发行，12 天把一间地下小棚做成城市王牌唱片厂牌。</p></div>
+  <div class="ghead"><h1>录音棚大亨 3D <span>Recording Studio Tycoon 3D</span></h1><p>第一视角走进立体录音棚：采购电容麦克风、音频线材、吸音板、编曲素材、母带盘与宣传流量，在主录音间、人声棚、混音台、母带室、视觉棚、巡演中心 6 个工位按 E，串起流媒体单曲、黑胶专辑、音乐录影带与年度纪念碟盒四条产品线，行情波动、设备升级、前置研发与成就墙，12 天做成城市王牌厂牌，终局拿下金曲大单。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>进度</span><b id="extra">第1/12天</b></div>
+    <div class="score-box"><span>经营进度</span><b id="extra">0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
   <div class="play-wrap">
     <div class="stage panel"><div class="canvas-wrap">
       <canvas id="cv" width="900" height="560"></canvas>
-      <div id="hudline">走进立体场景，用键盘或屏幕摇杆控制主角</div>
+      <div id="hudline">第一视角走进录音棚大亨 3D，用键盘或屏幕摇杆控制主角</div>
+      <div class="cross">＋</div>
       <div class="dpads">
         <button class="dpad" id="mLeft">◀</button>
         <button class="dpad" id="mFwd">▲</button>
@@ -47,13 +49,13 @@ canvas { display:block; width:100%; height:auto; margin:0 auto; background:#2a3a
       <div class="overlay" id="overlay">
         <div class="big">🎙️</div>
         <h2 id="ovTitle">录音棚大亨 3D</h2>
-        <p id="ovText">你是录音棚的老板。摄像机随你在第二视角立体录音棚移动，走到各工位按 E 完成工序：录音留小样→混音做音轨→母带制作专辑，再到右侧面板采购麦克风线材、发行整机、升级设备、研发音频工艺、雇请录音师。唱片行情每天波动，每天达成营收配额，12 天做成城市王牌唱片厂牌！</p>
+        <p id="ovText">老城区地下室只放得下半套鼓，你带着两台旧麦克风接手。麦克风、线材、吸音板、编曲素材、母带盘与宣传流量都要按行情采购：主录音间耗线材、产量高，人声棚耗吸音板、产量低但省线材；原始母带混成单曲后，既能直接分发回款，也能压黑胶、拍 MV，最后装进年度纪念碟盒。第一视角走到 6 个工位按 E 加工，6.5 秒内交替工位触发流水线连击；用利润升级设备、研发声学改造/母带工艺/独立厂牌、雇员工。12 天达成每日配额，冲向金曲榜！</p>
         <div class="row"><button class="gbtn primary" id="ovAgain">开始经营</button></div>
       </div>
     </div></div>
     <div class="panel side-panel" id="panel"></div>
   </div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 在立体场景走动，靠近工位按 <kbd>E</kbd>/空格 加工；鼠标拖动画面转向、<kbd>Q</kbd><kbd>R</kbd> 旋转视角；<kbd>N</kbd> 结束当天。右侧面板采购、出货、升级、研发与雇佣。手机用屏幕摇杆与交互键。</p>
+  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 第一视角走动，靠近工位按 <kbd>E</kbd>/空格 加工；鼠标拖动画面转向、<kbd>Q</kbd><kbd>R</kbd> 旋转视角；<kbd>N</kbd> 结束当天。右侧面板采购资源、出售成品、升级设备、研发与雇员工。手机用屏幕摇杆与交互键。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

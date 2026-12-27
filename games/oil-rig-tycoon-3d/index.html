@@ -6,9 +6,9 @@
 <title>海上钻井平台大亨 3D · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:100%; height:auto; margin:0 auto; background:#1f4a5a; border-radius:12px; }
+canvas { display:block; width:100%; height:auto; margin:0 auto; background:#0e2233; border-radius:12px; }
 .canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.78); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
+#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,25,.84); color:#fde68a; font-size:12px; text-align:center; line-height:1.5; }
 .ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
 .act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
 .act:active { background:rgba(163,230,53,.28); }
@@ -24,16 +24,16 @@ canvas { display:block; width:100%; height:auto; margin:0 auto; background:#1f4a
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>海上钻井平台大亨 3D <span>Oil Rig Tycoon 3D</span></h1><p>第二视角亲手经营立体海上钻井平台：钻井取油、油气炼化、灌装储运，12 天把一座小平台做成海域能源巨头。</p></div>
+  <div class="ghead"><h1>海上钻井平台大亨 3D <span>Oil Rig Tycoon 3D</span></h1><p>第二视角俯视走动经营立体海上平台：采购耐压钢管、钻头齿、炼化药剂、密封件、储运油桶与催化剂，在钻井平台、增压采油、常压炼化、加氢裂化、润滑油调配、灌装码头 6 个工位按 E，串起船用柴油、航空煤油、工业润滑油与出口成品油四条产品线，行情波动、设备升级、前置研发与成就墙，12 天做成海域能源巨头，终局拿下国际出口船单。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>进度</span><b id="extra">第1/12天</b></div>
+    <div class="score-box"><span>经营进度</span><b id="extra">0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
   <div class="play-wrap">
     <div class="stage panel"><div class="canvas-wrap">
       <canvas id="cv" width="900" height="560"></canvas>
-      <div id="hudline">走进立体场景，用键盘或屏幕摇杆控制主角</div>
+      <div id="hudline">第二视角俯视走进海上钻井平台大亨 3D，用键盘或屏幕摇杆控制主角</div>
       <div class="dpads">
         <button class="dpad" id="mLeft">◀</button>
         <button class="dpad" id="mFwd">▲</button>
@@ -47,13 +47,13 @@ canvas { display:block; width:100%; height:auto; margin:0 auto; background:#1f4a
       <div class="overlay" id="overlay">
         <div class="big">🛢️</div>
         <h2 id="ovTitle">海上钻井平台大亨 3D</h2>
-        <p id="ovText">你是海上钻井平台的负责人。摄像机随角色在第二视角立体平台移动，走到各工位按 E 完成工序：钻井取原油→炼化成燃油→灌装成品桶，再到右侧面板采购钢材药剂、出售成品、升级设备、研发钻探工艺、雇请工人。行情每天波动，每天达成营收配额，12 天做成海域能源巨头！</p>
+        <p id="ovText">你从老船长手里接过一座近海小钻井平台：两台旧钻机、一个常压炼化炉，储油桶都要现买。钢管、钻头齿、药剂、密封件、油桶与催化剂随行情波动：原油既能炼船用柴油回款，也能裂化航煤、配工业润滑油；柴油与航煤单卖或凑出口成品油。第二视角俯视走到 6 个工位按 E 加工，6.5 秒内交替工位触发流水线连击；用利润升级设备、研发深水钻探/加氢裂化/国际船单、雇员工。12 天达成每日配额，终局拿下出口大单！</p>
         <div class="row"><button class="gbtn primary" id="ovAgain">开始经营</button></div>
       </div>
     </div></div>
     <div class="panel side-panel" id="panel"></div>
   </div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 在立体场景走动，靠近工位按 <kbd>E</kbd>/空格 加工；鼠标拖动画面转向、<kbd>Q</kbd><kbd>R</kbd> 旋转视角；<kbd>N</kbd> 结束当天。右侧面板采购、出货、升级、研发与雇佣。手机用屏幕摇杆与交互键。</p>
+  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 第二视角俯视环游，靠近工位按 <kbd>E</kbd>/空格 加工；鼠标拖动画面转向、<kbd>Q</kbd><kbd>R</kbd> 旋转视角；<kbd>N</kbd> 结束当天。右侧面板采购物资、出售成品、升级设备、研发与雇员工。手机用屏幕摇杆与交互键。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>

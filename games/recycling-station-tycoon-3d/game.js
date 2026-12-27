@@ -1,75 +1,115 @@
 (function () {
   'use strict';
-  /* 回收站大亨 3D · 收货→分拣→破碎→再生→冶炼，环保与再生资源经营 */
-  new Tycoon3D({
+  /* 回收站大亨 3D · 真 WebGL 第二视角：6 类回收物 → 纸浆/塑料粒 → 玻璃珠/铝锭/板材 → 零碳礼盒 */
+  var T = new Tycoon3D({
     id: 'recycling-station-tycoon-3d',
     title: '回收站大亨 3D',
-    seed: 6202,
-    world: { mode: 'third', ground: '#2f4034', playerColor: '#a3e635', size: 20, start: [0, 15], camDist: 6.4, fogStart: 30, fogEnd: 92 },
-    sim: { days: 12, dayLength: 68, cash: 2100, rent: 150, rep: 50 },
-
+    seed: 62103,
+    world: {
+      mode: 'third', ground: '#1b2a22', playerColor: '#4ade80',
+      size: 20, start: [0, 15], camDist: 6.4, camHeight: 3.7,
+      fogStart: 30, fogEnd: 92
+    },
+    sim: { days: 12, dayLength: 72, cash: 2600, rent: 155, rep: 50 },
     res: [
-      { key: 'junk',     name: '废旧物资', ico: '♻️', base: 8 },
-      { key: 'sorted',   name: '分拣料',   ico: '🗂️', base: 0, buy: false },
-      { key: 'crushed',  name: '破碎料',   ico: '⚙️', base: 0, buy: false },
-      { key: 'recycle',  name: '再生资源', ico: '📦', base: 34, sell: true },
-      { key: 'metal',    name: '再生金属', ico: '🔩', base: 72, sell: true }
+      { key: 'paper', name: '废纸箱', ico: '📦', base: 4 },
+      { key: 'plasticBottle', name: '废塑料瓶', ico: '🧴', base: 5 },
+      { key: 'glassBottle', name: '废玻璃瓶', ico: '🍾', base: 3 },
+      { key: 'metal', name: '废金属', ico: '🥫', base: 6 },
+      { key: 'appliance', name: '废家电', ico: '🔌', base: 10 },
+      { key: 'aux', name: '环保助剂', ico: '🧪', base: 7 },
+      { key: 'pulp', name: '再生纸浆', ico: '📄', base: 0, buy: false },
+      { key: 'plastic', name: '再生塑料粒', ico: '🧩', base: 0, buy: false },
+      { key: 'cullet', name: '玻璃再生珠', ico: '🔮', base: 46, sell: true },
+      { key: 'ingot', name: '再生铝锭', ico: '🧱', base: 92, sell: true },
+      { key: 'board', name: '环保板材', ico: '🛰️', base: 138, sell: true },
+      { key: 'eco', name: '零碳礼盒', ico: '♻️', base: 348, sell: true }
     ],
-    startInv: { junk: 10 },
-
+    startInv: { paper: 9, plasticBottle: 8, glassBottle: 8, metal: 7, appliance: 4, aux: 7, pulp: 2 },
     stations: [
-      { key: 'weigh',  name: '收货过磅', model: 'counter', x: -8, z: -8,  color: '#2f6a4a', s: 1.25, in: { junk: 1 },    out: { sorted: 2 },   cd: 2.2, equip: 'scale',   score: 7 },
-      { key: 'sort',   name: '分类分拣', model: 'bin',     x: -3, z: -10, color: '#a3e635', s: 1.3,  in: { sorted: 2 },  out: { crushed: 2 },  cd: 2.3, equip: 'sorter',  score: 7 },
-      { key: 'crush',  name: '破碎处理', model: 'machine', x:  3, z: -9,  color: '#427a5c', s: 1.2,  in: { crushed: 2 }, out: { recycle: 2 },  cd: 2.5, equip: 'crusher', score: 9 },
-      { key: 'smelt',  name: '金属冶炼', model: 'oven',    x:  9, z: -6,  color: '#5b6f64', s: 1.25, in: { crushed: 2 }, out: { metal: 1 },    cd: 2.7, equip: 'smelter', score: 12, reqResearch: 'smelt' }
+      { key: 'pulp', name: '纸浆线', model: 'sink', x: -11, z: -8, color: '#38bdf8', s: 1.25, solid: true, in: { paper: 3, aux: 1 }, out: { pulp: 4 }, cd: 2.0, equip: 'pulper', score: 7 },
+      { key: 'plastic', name: '造粒线', model: 'machine', x: -6, z: -13, color: '#f59e0b', s: 1.25, solid: true, in: { plasticBottle: 2, aux: 1 }, out: { plastic: 3 }, cd: 2.1, equip: 'extruder', score: 9 },
+      { key: 'glass', name: '玻璃磨珠', model: 'oven', x: 0, z: -14, color: '#22d3ee', s: 1.25, solid: true, in: { glassBottle: 3 }, out: { cullet: 3 }, cd: 2.0, equip: 'crusher', score: 10 },
+      { key: 'metal', name: '金属熔铸', model: 'machine', x: 6, z: -13, color: '#94a3b8', s: 1.25, solid: true, in: { metal: 2, appliance: 1 }, out: { ingot: 2 }, cd: 2.6, equip: 'smelter', score: 14 },
+      { key: 'board', name: '板材热压', model: 'shelf', x: 11, z: -7, color: '#84cc16', s: 1.3, solid: true, in: { pulp: 2, plastic: 2 }, out: { board: 2 }, cd: 2.8, equip: 'press', score: 20, reqResearch: 'autosort' },
+      { key: 'eco', name: '零碳礼盒', model: 'cashier', x: 0, z: -3, color: '#fde047', s: 1.25, solid: true, in: { board: 1, ingot: 1, cullet: 1 }, out: { eco: 2 }, cd: 3.0, equip: 'eco', score: 30, reqResearch: 'zeroCarbon' }
     ],
-
     equipList: [
-      { key: 'scale',   name: '仓储地磅', ico: '⚖️', cost: 160, max: 4 },
-      { key: 'sorter',  name: '分拣线',   ico: '🧺', cost: 180, max: 4 },
-      { key: 'crusher', name: '破碎机',   ico: '⚙️', cost: 220, max: 4 },
-      { key: 'smelter', name: '冶炼炉',   ico: '🔥', cost: 300, max: 3 }
+      { key: 'pulper', name: '纸浆线', ico: '📄', cost: 145, max: 4 },
+      { key: 'extruder', name: '造粒线', ico: '🧩', cost: 160, max: 4 },
+      { key: 'crusher', name: '玻璃磨珠', ico: '🔮', cost: 170, max: 4 },
+      { key: 'smelter', name: '熔铸炉', ico: '🧱', cost: 205, max: 4 },
+      { key: 'press', name: '热压线', ico: '🛰️', cost: 240, max: 4 },
+      { key: 'eco', name: '礼盒线', ico: '♻️', cost: 280, max: 4 }
     ],
-    equipGain: 0.35,
-
+    equipGain: 0.32,
     researchList: [
-      { key: 'magnet',  name: '磁选技术', ico: '🧲', cost: 470,  desc: '分拣产量提升', yield: 0.12 },
-      { key: 'smelt',   name: '金属冶炼', ico: '🔥', cost: 680,  desc: '解锁高价再生金属' },
-      { key: 'optical', name: '光学分选', ico: '💡', cost: 820,  desc: '破碎产量再提升', yield: 0.2, req: 'magnet' },
-      { key: 'green',   name: '绿色认证', ico: '🌿', cost: 1180, desc: '再生资源与金属售价提升', price: { recycle: 1.24, metal: 1.26 }, req: 'smelt' }
+      { key: 'sort', name: '精细分拣', ico: '♻️', cost: 340, desc: '全工序产出 +10%', yield: 0.10 },
+      { key: 'autosort', name: '自动分选线', ico: '🏭', cost: 520, desc: '解锁板材热压，玻璃再生珠售价 ×1.25', req: 'sort', price: { cullet: 1.25 } },
+      { key: 'smeltTech', name: '低温熔炼', ico: '🔥', cost: 700, desc: '再生铝锭售价 ×1.3', req: 'autosort', price: { ingot: 1.3 } },
+      { key: 'zeroCarbon', name: '零碳认证', ico: '🌍', cost: 960, desc: '解锁零碳礼盒，环保板材售价 ×1.3', req: 'smeltTech', price: { board: 1.3 } },
+      { key: 'cityMine', name: '城市矿山', ico: '🏙️', cost: 1260, desc: '全工序产出 +20%，零碳礼盒售价 ×1.35', req: 'zeroCarbon', yield: 0.20, price: { eco: 1.35 } }
     ],
-
-    quota: { base: 230, grow: 62, bonus: 105, boss: 500 },
-    maxWorkers: 3, hireCost: 250, workerWage: 40,
-    spoilRes: 'recycle', hazards: 4, hazardColor: '#facc15',
-    decorCount: 16, decorModels: ['barrel', 'crate', 'lamp', 'bin'], decorColors: ['#334155', '#8a6236', '#f4c95d', '#2c6e4f'],
-    bonusModel: 'coin', bonusRes: null,
-
+    quota: { base: 280, grow: 78, bonus: 120, boss: 600 },
+    maxWorkers: 3, hireCost: 280, workerWage: 45,
+    spoilRes: 'eco', hazards: 2, hazardColor: '#8aa39b',
+    decorCount: 18, decorModels: ['tree', 'bin', 'crate', 'lamp', 'barrel'],
+    decorColors: ['#2f8f5f', '#22c55e', '#94a3b8', '#f4c95d'],
+    bonusModel: 'coin', bonusRes: 'plasticBottle',
     phases: [
-      { p: 1, day: 1,  name: '社区回收点' },
-      { p: 2, day: 4,  name: '规范回收站' },
-      { p: 3, day: 8,  name: '再生工厂', research: 'magnet', desc: '磁选线投用' },
-      { p: 4, day: 11, name: '循环产业园', research: 'green', desc: '绿色认证' }
+      { p: 1, day: 1, name: '社区回收点' },
+      { p: 2, day: 4, name: '分拣中转站', research: 'sort', desc: '精细分拣上线' },
+      { p: 3, day: 8, name: '再生材料厂', research: 'smeltTech', desc: '低温熔炼投产' },
+      { p: 4, day: 11, name: '循环产业园', research: 'cityMine', desc: '零碳礼盒拿下市政单' }
     ],
-
     events: [
-      { text: '环保意识高涨，再生资源售价上涨', priceMul: { recycle: 1.3, metal: 1.2 } },
-      { text: '政府环保补贴到账 +¥180', cash: 180 },
-      { text: '设备故障频发，疲劳 +20', fatigue: 20 },
-      { text: '金属价格暴涨，再生金属 +45%', priceMul: { metal: 1.45 } },
-      { text: '社区捐赠物资变现 +¥120', cash: 120 },
-      { text: '运输成本上涨，运营 −¥130', cash: -130 }
+      { text: '环保督察奖励到账 +¥180', cash: 180 },
+      { text: '双十一纸箱潮，环保板材售价 +35%', priceMul: { board: 1.35 } },
+      { text: '暴雨分拣停摆，全员疲劳 +18', fatigue: 18 },
+      { text: '再生铝行情上涨，再生铝锭售价 +42%', priceMul: { ingot: 1.42 } },
+      { text: '社区回收日追加 +¥140', cash: 140 },
+      { text: '破碎线检修支出 −¥120', cash: -120 }
     ],
-
     achievements: [
-      { key: 'first',  name: '首批分拣', ico: '🗂️', desc: '累计产出 10 件', test: function (s) { return s.totalProduced >= 10; } },
-      { key: 'seller', name: '出货能手', ico: '📦', desc: '累计出货 20 单', test: function (s) { return s.totalSold >= 20; } },
-      { key: 'rich',   name: '日营收破600', ico: '💰', desc: '单日营收 ≥600', test: function (s) { return s.maxDayRev >= 600; } },
-      { key: 'tech',   name: '研发全开', ico: '🔬', desc: '完成全部 4 项研发', test: function (s) { return Object.keys(s.research).length >= 4; } },
-      { key: 'staff',  name: '工人满员', ico: '👷', desc: '雇佣 3 名员工', test: function (s) { return s.workers >= 3; } },
-      { key: 'fame',   name: '口碑大师', ico: '⭐', desc: '口碑达到 90', test: function (s, g) { return g.rep >= 90; } },
-      { key: 'green',  name: '循环产业园', ico: '🌿', desc: '进入阶段 4', test: function (s) { return s.phase >= 4; } },
-      { key: 'boss',   name: '再生帝国', ico: '🏆', desc: '第 12 天达成终局配额', test: function (s) { return s.day >= 12 && s.today.rev >= s.quota; } }
+      { key: 'first', name: '变废为宝', ico: '♻️', desc: '累计产出 10 件', test: function (s) { return s.totalProduced >= 10; } },
+      { key: 'seller', name: '绿色出货', ico: '🏆', desc: '累计出货 20 件', test: function (s) { return s.totalSold >= 20; } },
+      { key: 'rich', name: '日入 900', ico: '💰', desc: '单日营收 ≥900', test: function (s) { return s.maxDayRev >= 900; } },
+      { key: 'tech', name: '工艺全通', ico: '🔬', desc: '完成全部 5 项研发', test: function (s) { return Object.keys(s.research).length >= 5; } },
+      { key: 'staff', name: '园区满员', ico: '👷', desc: '雇佣 3 名员工', test: function (s) { return s.workers >= 3; } },
+      { key: 'fame', name: '五星回收站', ico: '⭐', desc: '口碑达到 90', test: function (s, g) { return g.rep >= 90; } },
+      { key: 'combo', name: '流水线大师', ico: '🔥', desc: '连击达到 5', test: function (s) { return (s.bestCombo || 0) >= 5; } },
+      { key: 'boss', name: '城市矿山', ico: '👑', desc: '第 12 天达成终局配额', test: function (s) { return s.day >= 12 && s.today.rev >= s.quota; } }
     ]
   });
+
+  /* 流水线连击：6.5 秒内交替操作不同工位，额外 +1 件该工位产出并加分 */
+  function addCombo(T) {
+    var orig = T._interact.bind(T);
+    T._interact = function (g, o) {
+      var st = this.st;
+      var key = o && o.station && o.station.key;
+      var before = st ? st.today.actions : 0;
+      orig(g, o);
+      if (!st || !o || !o.station || st.today.actions === before) return;
+      var now = performance.now();
+      if (this._cbKey && this._cbKey !== key && now - this._cbTime < 6500) {
+        this._cbCombo = (this._cbCombo || 1) + 1;
+        var outK = Object.keys(o.station.out || {})[0];
+        if (outK) { st.inv[outK] = (st.inv[outK] || 0) + 1; st.totalProduced++; st.today.produced++; }
+        st.combo = this._cbCombo;
+        st.bestCombo = Math.max(st.bestCombo || 0, this._cbCombo);
+        g.addScore(4 * this._cbCombo);
+        g.showMsg('🔥 流水线连击 ×' + this._cbCombo + '　' + this._name(outK) + ' 额外 +1');
+        if (window.YG) YG.good();
+        this._log('流水线连击 ×' + this._cbCombo + '：' + this._name(outK) + ' 额外 +1');
+        this._cbTime = now; this._cbKey = key;
+        this._checkAch(); this._refreshPanel();
+      } else {
+        if (this._cbKey !== key) this._cbCombo = 1;
+        this._cbTime = now; this._cbKey = key;
+      }
+    };
+  }
+  addCombo(T);
+  window.__TYCOON = T;
 })();

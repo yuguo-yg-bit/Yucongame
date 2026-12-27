@@ -8,10 +8,11 @@
 <style>
 canvas { display:block; width:100%; height:auto; margin:0 auto; background:#1e2b38; border-radius:12px; }
 .canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.78); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
+#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,25,.8); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
 .ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
 .act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
 .act:active { background:rgba(163,230,53,.28); }
+.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:#a3e635; font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1425; }
 .play-wrap { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr); gap:14px; align-items:start; }
 @media(max-width:900px){ .play-wrap{ grid-template-columns:1fr; } }
 .side-panel { max-height:78vh; overflow:auto; }
@@ -24,16 +25,17 @@ canvas { display:block; width:100%; height:auto; margin:0 auto; background:#1e2b
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>玩具制造大亨 3D <span>Toy Factory Tycoon 3D</span></h1><p>第一视角亲手经营立体玩具工厂：切割木料、喷漆上色、装配齿轮、包装出货，12 天把小作坊做成知名玩具厂。</p></div>
+  <div class="ghead"><h1>玩具制造大亨 3D <span>Toy Factory Tycoon 3D</span></h1><p>第一视角走进立体玩具工厂：采购木料、环保漆、齿轮、棉布、机芯与包材，在 6 个工位按 E 串起木板、彩绘壳、毛绒玩偶、木质拼图、发条机器人与典藏礼盒四条产品线，行情波动、设备升级、前置研发、员工与成就墙，12 天做成国际玩具品牌，终局拿下年度礼盒大单。</p></div>
   <div class="scores">
     <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>进度</span><b id="extra">第1/12天</b></div>
+    <div class="score-box"><span>经营进度</span><b id="extra">0</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
   <div class="play-wrap">
     <div class="stage panel"><div class="canvas-wrap">
       <canvas id="cv" width="900" height="560"></canvas>
-      <div id="hudline">走进立体场景，用键盘或屏幕摇杆控制主角</div>
+      <div id="hudline">第一视角走进玩具制造大亨 3D，用键盘或屏幕摇杆控制主角</div>
+      <div class="cross">＋</div>
       <div class="dpads">
         <button class="dpad" id="mLeft">◀</button>
         <button class="dpad" id="mFwd">▲</button>
@@ -47,13 +49,13 @@ canvas { display:block; width:100%; height:auto; margin:0 auto; background:#1e2b
       <div class="overlay" id="overlay">
         <div class="big">🧸</div>
         <h2 id="ovTitle">玩具制造大亨 3D</h2>
-        <p id="ovText">你是玩具工厂的经营者。摄像机随角色在第一视角立体车间移动，走到各工位按 E 完成工序：切割→喷漆→装配→包装，再到右侧面板采购原料、出售玩具、升级设备、研发工艺、雇员工。行情每天波动，每天达成营收配额，12 天做成知名玩具厂！</p>
+        <p id="ovText">你接手老城一间只剩旧锯床的家庭玩具作坊。木料、环保漆、发条齿轮、棉布、电子机芯与礼盒包材都要按行情采购：木板既能做走量的木质拼图，也能喷成彩绘壳冲发条机器人；毛绒玩偶既能直接卖钱，也是典藏礼盒的组件。第一视角走到 6 个工位按 E 加工，6.5 秒内交替工位触发流水线连击；用利润升级设备、研发发条/涂装/国际认证、雇员工。12 天达成每日配额，终局拿下年度礼盒大单！</p>
         <div class="row"><button class="gbtn primary" id="ovAgain">开始经营</button></div>
       </div>
     </div></div>
     <div class="panel side-panel" id="panel"></div>
   </div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 在立体场景走动，靠近工位按 <kbd>E</kbd>/空格 加工；鼠标拖动画面转向、<kbd>Q</kbd><kbd>R</kbd> 旋转视角；<kbd>N</kbd> 结束当天。右侧面板采购、出货、升级、研发与雇佣。手机用屏幕摇杆与交互键。</p>
+  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 第一视角走动，靠近工位按 <kbd>E</kbd>/空格 加工；鼠标拖动画面转向、<kbd>Q</kbd><kbd>R</kbd> 旋转视角；<kbd>N</kbd> 结束当天。右侧面板采购原料、出售成品、升级设备、研发与雇员工。手机用屏幕摇杆与交互键。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
