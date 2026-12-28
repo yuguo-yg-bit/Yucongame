@@ -3,16 +3,45 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>图书馆管理员 · 玉国游戏</title>
+<title>玉国藏书阁 · 典籍流转与修复 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; background:#0d1f16; border-radius:12px; }
-.canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.74); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
-.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
-.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
-.act:active { background:rgba(163,230,53,.28); }
-.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:rgba(163,230,53,.85); font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1c13; }
+.stage.panel { display:block; }
+canvas { display:block; width:100%; height:auto; border-radius:12px; cursor:pointer; }
+.canvas-wrap { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+#hudline { position:absolute; left:0; right:0; top:0; z-index:2; pointer-events:none; padding:7px 12px; background:linear-gradient(180deg,rgba(24,20,14,.94),rgba(24,20,14,.35)); color:#fde68a; font-size:12px; text-align:center; line-height:1.5; font-variant-numeric:tabular-nums; }
+#toast { position:absolute; left:50%; top:42px; transform:translateX(-50%); z-index:3; pointer-events:none; padding:6px 14px; border-radius:999px; background:rgba(24,20,14,.93); border:1px solid rgba(244,201,93,.5); color:var(--gold); font-size:13px; font-weight:700; opacity:0; transition:opacity .25s; white-space:nowrap; }
+#toast.show { opacity:1; }
+.deck { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:12px; margin-top:12px; }
+@media(max-width:760px){ .deck { grid-template-columns:1fr; } }
+.card { border:1px solid var(--line); border-radius:12px; padding:11px; background:rgba(255,255,255,.03); }
+.card + .card { margin-top:8px; }
+.card.sel { border-color:#f4c95d; background:rgba(244,201,93,.08); }
+.card.boss { border-color:#f472b6; background:rgba(244,114,182,.09); }
+.sec-t { font-size:12px; font-weight:800; color:#f4c95d; letter-spacing:.5px; margin:4px 0 8px; border-left:3px solid #f4c95d; padding-left:7px; }
+.ct { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; }
+.mu { color:var(--muted); font-size:11px; line-height:1.6; }
+.cheap { color:#86efac; font-size:11px; font-weight:700; }
+.dear { color:#fca5a5; font-size:11px; font-weight:700; }
+.bar { height:5px; border-radius:3px; background:rgba(255,255,255,.1); overflow:hidden; margin:6px 0; }
+.bar i { display:block; height:100%; transition:width .2s; }
+.rowbtn { display:flex; gap:6px; flex-wrap:wrap; margin-top:7px; }
+.mini { padding:5px 9px; border-radius:8px; border:1px solid var(--line-strong); background:rgba(244,201,93,.1); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.mini:hover:not(:disabled) { background:rgba(244,201,93,.24); }
+.mini.go { border-color:rgba(163,230,53,.55); color:#bef264; background:rgba(163,230,53,.12); }
+.mini.dull { background:rgba(255,255,255,.04); color:var(--muted); }
+.mini:disabled { opacity:.35; cursor:not-allowed; }
+.tabs { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px; }
+.tab { padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; }
+.tab.active { background:#f4c95d; color:#1a150e; border-color:transparent; }
+.achgrid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+.ach { border:1px solid var(--line); border-radius:8px; padding:6px; background:rgba(0,0,0,.2); opacity:.5; }
+.ach.got { opacity:1; border-color:rgba(244,201,93,.6); background:rgba(244,201,93,.1); }
+.ach b { display:block; font-size:14px; }
+.ach span { display:block; font-size:11px; font-weight:700; }
+.ach small { display:block; font-size:9px; color:var(--muted); }
+#log { max-height:110px; overflow:auto; margin-top:8px; padding:8px 10px; border:1px solid var(--line); border-radius:9px; background:rgba(0,0,0,.22); color:var(--muted); font-size:10px; line-height:1.7; }
+.tips kbd { display:inline-block; padding:1px 5px; border:1px solid var(--line-strong); border-radius:4px; font-size:11px; margin:0 2px; }
 </style>
 </head>
 <body>
@@ -22,41 +51,58 @@ canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; back
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>图书馆管理员 <span>Librarian</span></h1><p>在立体图书馆的书架迷宫间归位散落的图书，小心移动的书车，做一名细心的管理员。</p></div>
+  <div class="ghead"><h1>玉国藏书阁 <span>典籍流转与修复</span></h1><p>分流排队读者、按经史子集编目上架、朱印借阅、选对工具修补虫蛀水渍——12 日把积尘旧阁建成天下第一典藏之所。</p></div>
   <div class="scores">
-    <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>收集进度</span><b id="extra">0</b></div>
+    <div class="score-box"><span>总分</span><b id="score">0</b></div>
+    <div class="score-box"><span>剩余时间</span><b id="extra">72s</b></div>
+    <div class="score-box"><span>运营日</span><b id="stageTag">第 1 日</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="900" height="560"></canvas>
-    <div id="hudline">走进场景，用键盘或屏幕摇杆控制主角</div>
-
-    <div class="dpads">
-      <button class="dpad" id="mLeft">◀</button>
-      <button class="dpad" id="mFwd">▲</button>
-      <button class="dpad" id="mRight">▶</button>
-      <button class="dpad" id="mBack">▼</button>
+  <div class="stage panel">
+    <div class="canvas-wrap">
+      <canvas id="cv" width="900" height="540"></canvas>
+      <div id="hudline">玉国藏书阁 · 点击右侧读者办理业务</div>
+      <div id="toast"></div>
+      <div class="overlay" id="overlay">
+        <div class="big">📚</div>
+        <h2 id="ovTitle">玉国藏书阁 · 典籍流转与修复</h2>
+        <p id="ovText">读者排队分流 → 四库编目上架 → 朱印借阅 → 古籍修复 → 日结升级。梅雨霉斑、科举学子潮、书蠹虫灾逐日登场，12 日后迎接「内阁修典大考」！</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开阁迎客</button></div>
+      </div>
     </div>
-    <div class="ctrl">
-      <button class="act" id="mAct">E 交互 / 操作</button>
-      <button class="act" id="mJump">J 跳跃</button>
+    <div class="row" style="margin-top:12px">
+      <button class="gbtn primary" id="newBtn">重开 12 日</button>
+      <button class="gbtn" id="actBtn">🖋 时机判定（空格）</button>
+      <button class="gbtn" id="speedBtn">⏩ 1× 速度</button>
+      <button class="gbtn" id="endBtn">📅 提前收工结算</button>
     </div>
-    <div class="overlay" id="overlay">
-      <div class="big">📚</div>
-      <h2 id="ovTitle">图书馆管理员</h2>
-      <p id="ovText">走进立体场景，用键盘或屏幕摇杆操控主角自由走动，靠近物品自动收集，躲开障碍，在限定时间内收满目标数量即可过关。拖动画面可转视角。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    <div class="deck">
+      <div class="card">
+        <div class="tabs" id="panelTabs">
+          <button class="tab active" data-tab="desk">📖 阅典台 / 读者</button>
+          <button class="tab" data-tab="buy">🧺 文具采购</button>
+          <button class="tab" data-tab="up">🔧 馆舍研发</button>
+          <button class="tab" data-tab="staff">👥 雇员轮休</button>
+          <button class="tab" data-tab="ach">🏅 成就图鉴</button>
+        </div>
+        <div id="panelBody"></div>
+      </div>
+      <div class="card">
+        <div class="sec-t">阁务指南</div>
+        <p class="mu">① <b>分流</b>：读者耐心条将尽时先办，优先处理藏家与修复委托。</p>
+        <p class="mu">② <b>四库编目</b>：待编目典籍按「经 / 史 / 子 / 集」正确归架，放错会扣声望并拖慢检索。</p>
+        <p class="mu">③ <b>朱印借阅</b>：游标落在朱印金区盖章得精准加成，失手可能蹭花书页。</p>
+        <p class="mu">④ <b>古籍修复</b>：虫蛀用楮皮纸、水渍用浆糊、霉斑用樟脑、散页用函套；选对工具再卡准时机得<b>善本</b>。</p>
+        <div id="log"></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走动，<kbd>Q</kbd><kbd>R</kbd> 转视角，<kbd>J</kbd> 跳跃；手机用屏幕摇杆，靠近物品自动收集。</p>
+  </div>
+  <p class="tips">操作：<kbd>点击画面</kbd>或<kbd>空格</kbd>完成朱印 / 修复判定；右侧面板接待读者、归架编目、采购与升级。进度自动保存在本机。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>
 <script src="../../assets/js/userbar.js"></script>
-<script src="../../assets/js/m3d.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

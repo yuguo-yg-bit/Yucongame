@@ -3,15 +3,51 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>礼物工坊 · 玉国游戏</title>
+<title>锦盒坊 · 节庆礼单大亨 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; background:#4a2f3a; border-radius:12px; }
-.canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.74); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
-.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
-.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
-.act:active { background:rgba(163,230,53,.28); }
+.stage.panel { display:block; }
+canvas { display:block; width:100%; height:auto; border-radius:12px; cursor:pointer; }
+.canvas-wrap { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+#hudline { position:absolute; left:0; right:0; top:0; z-index:2; pointer-events:none; padding:7px 12px; background:linear-gradient(180deg,rgba(30,14,24,.94),rgba(30,14,24,.35)); color:#fde68a; font-size:12px; text-align:center; line-height:1.5; font-variant-numeric:tabular-nums; }
+#toast { position:absolute; left:50%; top:42px; transform:translateX(-50%); z-index:3; pointer-events:none; padding:6px 14px; border-radius:999px; background:rgba(30,14,24,.92); border:1px solid rgba(244,201,93,.5); color:var(--gold); font-size:13px; font-weight:700; opacity:0; transition:opacity .25s; white-space:nowrap; }
+#toast.show { opacity:1; }
+.deck { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:12px; margin-top:12px; }
+@media(max-width:760px){ .deck { grid-template-columns:1fr; } }
+.card { border:1px solid var(--line); border-radius:12px; padding:11px; background:rgba(255,255,255,.03); }
+.card + .card { margin-top:8px; }
+.card.sel { border-color:#f4c95d; background:rgba(244,201,93,.07); }
+.card.boss { border-color:#f472b6; background:rgba(244,114,182,.09); }
+.sec-t { font-size:12px; font-weight:800; color:#f4c95d; letter-spacing:.5px; margin:4px 0 8px; border-left:3px solid #f4c95d; padding-left:7px; }
+.ct { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; }
+.mu { color:var(--muted); font-size:11px; line-height:1.6; }
+.cheap { color:#86efac; font-size:11px; font-weight:700; }
+.dear { color:#fca5a5; font-size:11px; font-weight:700; }
+.bar { height:5px; border-radius:3px; background:rgba(255,255,255,.1); overflow:hidden; margin:6px 0; }
+.bar i { display:block; height:100%; transition:width .2s; }
+.rowbtn { display:flex; gap:6px; flex-wrap:wrap; margin-top:7px; }
+.mini { padding:5px 9px; border-radius:8px; border:1px solid var(--line-strong); background:rgba(244,201,93,.1); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.mini:hover:not(:disabled) { background:rgba(244,201,93,.24); }
+.mini.go { border-color:rgba(163,230,53,.55); color:#bef264; background:rgba(163,230,53,.12); }
+.mini.dull { background:rgba(255,255,255,.04); color:var(--muted); }
+.mini:disabled { opacity:.35; cursor:not-allowed; }
+.grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+.recipe { border:1px solid var(--line); border-radius:9px; padding:8px; background:rgba(0,0,0,.22); color:var(--soft); cursor:pointer; text-align:left; }
+.recipe:hover:not(:disabled) { border-color:#f4c95d; }
+.recipe:disabled { opacity:.4; cursor:not-allowed; }
+.recipe b { display:block; font-size:12px; }
+.recipe small { display:block; color:var(--muted); font-size:10px; margin-top:3px; }
+.tabs { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px; }
+.tab { padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; }
+.tab.active { background:#f4c95d; color:#1a1018; border-color:transparent; }
+.achgrid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+.ach { border:1px solid var(--line); border-radius:8px; padding:6px; background:rgba(0,0,0,.2); opacity:.5; }
+.ach.got { opacity:1; border-color:rgba(244,201,93,.6); background:rgba(244,201,93,.1); }
+.ach b { display:block; font-size:14px; }
+.ach span { display:block; font-size:11px; font-weight:700; }
+.ach small { display:block; font-size:9px; color:var(--muted); }
+#log { max-height:110px; overflow:auto; margin-top:8px; padding:8px 10px; border:1px solid var(--line); border-radius:9px; background:rgba(0,0,0,.22); color:var(--muted); font-size:10px; line-height:1.7; }
+.tips kbd { display:inline-block; padding:1px 5px; border:1px solid var(--line-strong); border-radius:4px; font-size:11px; margin:0 2px; }
 </style>
 </head>
 <body>
@@ -21,40 +57,58 @@ canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; back
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>礼物工坊 <span>Gift Wrap 3D</span></h1><p>第一人称走进圣诞礼物工坊，快速点击包装好的礼物盒打上蝴蝶结，手速越快得分越高，60 秒冲刺。</p></div>
+  <div class="ghead"><h1>锦盒坊 <span>节庆礼单大亨</span></h1><p>看集市行情囤料、接礼单、三道工序裁纸折盒系带、赶在客人失去耐心前交付——12 日从巷尾小铺做到宫廷御用礼坊。</p></div>
   <div class="scores">
-    <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>目标</span><b id="extra">0</b></div>
+    <div class="score-box"><span>总分</span><b id="score">0</b></div>
+    <div class="score-box"><span>剩余时间</span><b id="extra">72s</b></div>
+    <div class="score-box"><span>运营日</span><b id="stageTag">第 1 日</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="900" height="560"></canvas>
-    <div id="hudline">走进立体场景，用键盘或屏幕摇杆控制主角</div>
-    <div class="dpads">
-      <button class="dpad" id="mLeft">◀</button>
-      <button class="dpad" id="mFwd">▲</button>
-      <button class="dpad" id="mRight">▶</button>
-      <button class="dpad" id="mBack">▼</button>
+  <div class="stage panel">
+    <div class="canvas-wrap">
+      <canvas id="cv" width="900" height="540"></canvas>
+      <div id="hudline">锦盒坊 · 在右侧「礼单」选配方开工</div>
+      <div id="toast"></div>
+      <div class="overlay" id="overlay">
+        <div class="big">🎁</div>
+        <h2 id="ovTitle">锦盒坊 · 节庆礼单大亨</h2>
+        <p id="ovText">看行情采购原料 → 接礼单 → 三道工序制作 → 交付或零售 → 日结升级。12 日后迎接宫廷千盒大单！</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">开门营业</button></div>
+      </div>
     </div>
-    <div class="ctrl">
-      <button class="act" id="mAct">E 交互 / 操作</button>
-      <button class="act" id="mJump">J 跳跃</button>
+    <div class="row" style="margin-top:12px">
+      <button class="gbtn primary" id="newBtn">重开 12 日</button>
+      <button class="gbtn" id="actBtn">✂️ 工序判定（空格）</button>
+      <button class="gbtn" id="speedBtn">⏩ 1× 速度</button>
+      <button class="gbtn" id="endBtn">📅 提前收工结算</button>
     </div>
-    <div class="overlay" id="overlay">
-      <div class="big">🎁</div>
-      <h2 id="ovTitle">礼物工坊</h2>
-      <p id="ovText">走进立体场景，点击画面即可对最近的目标进行射击/操作，命中即得分。用键盘或屏幕摇杆自由走动、拖动画面转视角，在限定时间内冲高分。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    <div class="deck">
+      <div class="card">
+        <div class="tabs" id="panelTabs">
+          <button class="tab active" data-tab="order">📜 礼单 / 制作</button>
+          <button class="tab" data-tab="buy">🧺 集市采购</button>
+          <button class="tab" data-tab="up">🔧 升级研发</button>
+          <button class="tab" data-tab="staff">👥 雇工轮休</button>
+          <button class="tab" data-tab="ach">🏅 成就图鉴</button>
+        </div>
+        <div id="panelBody"></div>
+      </div>
+      <div class="card">
+        <div class="sec-t">经营指南</div>
+        <p class="mu">① <b>采购</b>：彩纸/丝带/干花/漆盒每日随天气变价，低价囤料压现金，高价少买。</p>
+        <p class="mu">② <b>三道工序</b>：裁纸→折盒→系带，每环点击画面或按空格判定；游标落在金色区域得「金」，两环以上金 = <b>精品</b>（售价 ×1.45）。</p>
+        <p class="mu">③ <b>礼单 vs 散客</b>：礼单赏银高但有时限，散客买货架现货；同一批礼盒要给谁，由你取舍。</p>
+        <p class="mu">④ <b>日结</b>：扣租金与工资，按口碑评 1~3★；升级设备、研发工艺、雇学徒（疲劳需轮休），第 12 日迎接宫廷千盒大单。</p>
+        <div id="log"></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走动，<kbd>Q</kbd><kbd>R</kbd> 转视角；点击画面即可操作/射击；手机用屏幕摇杆移动、点按钮操作。拖动画面可转视角。</p>
+  </div>
+  <p class="tips">操作：<kbd>点击画面</kbd>或<kbd>空格</kbd>完成工序判定；右侧面板接单、交付、采购、升级。进度自动保存在本机，可随时继续。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>
 <script src="../../assets/js/userbar.js"></script>
-<script src="../../assets/js/m3d.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

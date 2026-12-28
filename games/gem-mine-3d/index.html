@@ -3,16 +3,45 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>宝石矿洞 · 玉国游戏</title>
+<title>苍岩矿脉 · 深层宝石矿场 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; background:#0d1f16; border-radius:12px; }
-.canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.74); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
-.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
-.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
-.act:active { background:rgba(163,230,53,.28); }
-.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:rgba(163,230,53,.85); font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1c13; }
+.stage.panel { display:block; }
+canvas { display:block; width:100%; height:auto; border-radius:12px; cursor:pointer; }
+.canvas-wrap { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#0d1418; }
+#hudline { position:absolute; left:0; right:0; top:0; z-index:2; pointer-events:none; padding:7px 12px; background:linear-gradient(180deg,rgba(10,16,20,.95),rgba(10,16,20,.35)); color:#fde68a; font-size:12px; text-align:center; line-height:1.5; font-variant-numeric:tabular-nums; }
+#toast { position:absolute; left:50%; top:42px; transform:translateX(-50%); z-index:3; pointer-events:none; padding:6px 14px; border-radius:999px; background:rgba(10,16,20,.94); border:1px solid rgba(244,201,93,.5); color:var(--gold); font-size:13px; font-weight:700; opacity:0; transition:opacity .25s; white-space:nowrap; }
+#toast.show { opacity:1; }
+.deck { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:12px; margin-top:12px; }
+@media(max-width:760px){ .deck { grid-template-columns:1fr; } }
+.card { border:1px solid var(--line); border-radius:12px; padding:11px; background:rgba(255,255,255,.03); }
+.card + .card { margin-top:8px; }
+.card.sel { border-color:#f4c95d; background:rgba(244,201,93,.08); }
+.card.boss { border-color:#f472b6; background:rgba(244,114,182,.09); }
+.sec-t { font-size:12px; font-weight:800; color:#f4c95d; letter-spacing:.5px; margin:4px 0 8px; border-left:3px solid #f4c95d; padding-left:7px; }
+.ct { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; }
+.mu { color:var(--muted); font-size:11px; line-height:1.6; }
+.cheap { color:#86efac; font-size:11px; font-weight:700; }
+.dear { color:#fca5a5; font-size:11px; font-weight:700; }
+.bar { height:5px; border-radius:3px; background:rgba(255,255,255,.1); overflow:hidden; margin:6px 0; }
+.bar i { display:block; height:100%; transition:width .2s; }
+.rowbtn { display:flex; gap:6px; flex-wrap:wrap; margin-top:7px; }
+.mini { padding:5px 9px; border-radius:8px; border:1px solid var(--line-strong); background:rgba(244,201,93,.1); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.mini:hover:not(:disabled) { background:rgba(244,201,93,.24); }
+.mini.go { border-color:rgba(163,230,53,.55); color:#bef264; background:rgba(163,230,53,.12); }
+.mini.dull { background:rgba(255,255,255,.04); color:var(--muted); }
+.mini:disabled { opacity:.35; cursor:not-allowed; }
+.tabs { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px; }
+.tab { padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; }
+.tab.active { background:#f4c95d; color:#1a150e; border-color:transparent; }
+.achgrid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+.ach { border:1px solid var(--line); border-radius:8px; padding:6px; background:rgba(0,0,0,.2); opacity:.5; }
+.ach.got { opacity:1; border-color:rgba(244,201,93,.6); background:rgba(244,201,93,.1); }
+.ach b { display:block; font-size:14px; }
+.ach span { display:block; font-size:11px; font-weight:700; }
+.ach small { display:block; font-size:9px; color:var(--muted); }
+#log { max-height:110px; overflow:auto; margin-top:8px; padding:8px 10px; border:1px solid var(--line); border-radius:9px; background:rgba(0,0,0,.22); color:var(--muted); font-size:10px; line-height:1.7; }
+.tips kbd { display:inline-block; padding:1px 5px; border:1px solid var(--line-strong); border-radius:4px; font-size:11px; margin:0 2px; }
 </style>
 </head>
 <body>
@@ -22,41 +51,58 @@ canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; back
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>宝石矿洞 <span>Gem Mine</span></h1><p>走进幽深的立体宝石矿洞，开采闪耀的宝石，躲开来回疾驰的矿车，淘出属于自己的财富。</p></div>
+  <div class="ghead"><h1>苍岩矿脉 <span>深层宝石矿场</span></h1><p>三向掘进、支护防塌、通风排瓦斯、抽水排水、矿车提升、行情出货——十二层纵深直抵「龙脉晶窟」，采齐三色高阶宝石并安全撤离。</p></div>
   <div class="scores">
-    <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>收集进度</span><b id="extra">0</b></div>
+    <div class="score-box"><span>总分</span><b id="score">0</b></div>
+    <div class="score-box"><span>本层剩余</span><b id="extra">65s</b></div>
+    <div class="score-box"><span>矿层</span><b id="stageTag">第 1/12 层</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="900" height="560"></canvas>
-    <div id="hudline">走进场景，用键盘或屏幕摇杆控制主角</div>
-
-    <div class="dpads">
-      <button class="dpad" id="mLeft">◀</button>
-      <button class="dpad" id="mFwd">▲</button>
-      <button class="dpad" id="mRight">▶</button>
-      <button class="dpad" id="mBack">▼</button>
+  <div class="stage panel">
+    <div class="canvas-wrap">
+      <canvas id="cv" width="900" height="540"></canvas>
+      <div id="hudline">苍岩矿脉 · 选择巷道掘进</div>
+      <div id="toast"></div>
+      <div class="overlay" id="overlay">
+        <div class="big">💎</div>
+        <h2 id="ovTitle">苍岩矿脉 · 深层宝石矿场</h2>
+        <p id="ovText">左 / 中 / 右三条巷道各有岩层硬度、矿脉线索与灾害风险。掘进消耗体力、镐耐久与灯油；松散要支护、瓦斯要通风、涌水要抽水；矿车满载须绞车提升，按当日宝石行情出货，再升级装备深入下一层。第 12 层挑战「龙脉晶窟 · 晶王」。</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">下井开工</button></div>
+      </div>
     </div>
-    <div class="ctrl">
-      <button class="act" id="mAct">E 交互 / 操作</button>
-      <button class="act" id="mJump">J 跳跃</button>
+    <div class="row" style="margin-top:12px">
+      <button class="gbtn primary" id="newBtn">重开 12 层</button>
+      <button class="gbtn" id="actBtn">⛏ 掘进当前巷道</button>
+      <button class="gbtn" id="speedBtn">⏩ 1× 速度</button>
     </div>
-    <div class="overlay" id="overlay">
-      <div class="big">💎</div>
-      <h2 id="ovTitle">宝石矿洞</h2>
-      <p id="ovText">走进立体场景，用键盘或屏幕摇杆操控主角自由走动，靠近物品自动收集，躲开障碍，在限定时间内收满目标数量即可过关。拖动画面可转视角。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    <div class="deck">
+      <div class="card">
+        <div class="tabs" id="panelTabs">
+          <button class="tab active" data-tab="dig">⛏ 巷道 / 安全</button>
+          <button class="tab" data-tab="market">💰 出货 / 选矿</button>
+          <button class="tab" data-tab="buy">🧺 补给采购</button>
+          <button class="tab" data-tab="up">🔧 设备研发</button>
+          <button class="tab" data-tab="staff">👷 矿工班组</button>
+          <button class="tab" data-tab="ach">🏅 成就图鉴</button>
+        </div>
+        <div id="panelBody"></div>
+      </div>
+      <div class="card">
+        <div class="sec-t">井下守则</div>
+        <p class="mu">① <b>三向掘进</b>：先点选巷道，再看硬度与灾害标签；深层矿脉更值钱，但体力与镐耗也更高。</p>
+        <p class="mu">② <b>安全第一</b>：塌方风险满 100 损失半车矿；瓦斯满 100 爆炸损失 40% 矿车并扣声望；涌水 ≥60 令掘进费力且减产。</p>
+        <p class="mu">③ <b>矿车与行情</b>：矿车容量有限，满载须绞车提升；地面四种宝石价格每日 0.7~1.5× 波动，可囤货等涨价。</p>
+        <p class="mu">④ <b>第 12 层</b>：晶王会周期性震塌巷道，须在 65 秒内采齐 3 类高阶宝石并提升撤离。</p>
+        <div id="log"></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走动，<kbd>Q</kbd><kbd>R</kbd> 转视角，<kbd>J</kbd> 跳跃；手机用屏幕摇杆，靠近物品自动收集。</p>
+  </div>
+  <p class="tips">操作：<kbd>点击画面三条巷道</kbd>或<kbd>1/2/3</kbd>选巷道，<kbd>空格</kbd>掘进，<kbd>S</kbd>支护、<kbd>V</kbd>通风、<kbd>P</kbd>抽水、<kbd>H</kbd>提升矿车。进度自动保存在本机。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>
 <script src="../../assets/js/userbar.js"></script>
-<script src="../../assets/js/m3d.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

@@ -3,16 +3,46 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<title>金币狂奔 · 玉国游戏</title>
+<title>金库密行 · 十二关潜行劫案 · 玉国游戏</title>
 <link rel="stylesheet" href="../../assets/css/game.css">
 <style>
-canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; }
-.canvas-wrap { position:relative; }
-#hudline { position:absolute; left:8px; right:8px; top:8px; z-index:2; pointer-events:none; padding:6px 10px; border-radius:8px; background:rgba(3,14,9,.74); color:#a3e635; font-size:12px; text-align:center; line-height:1.5; }
-.ctrl { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
-.act { padding:10px 16px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,197,94,.12); color:var(--soft); font-weight:700; font-size:13px; touch-action:manipulation; }
-.act:active { background:rgba(163,230,53,.28); }
-.cross { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:rgba(163,230,53,.85); font-size:22px; pointer-events:none; z-index:2; text-shadow:0 0 8px #0a1c13; }
+.stage.panel { display:block; }
+canvas { display:block; width:100%; height:auto; border-radius:12px; cursor:crosshair; }
+.canvas-wrap { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#0b0f17; }
+#hudline { position:absolute; left:0; right:0; top:0; z-index:2; pointer-events:none; padding:7px 12px; background:linear-gradient(180deg,rgba(8,12,20,.95),rgba(8,12,20,.32)); color:#fde68a; font-size:12px; text-align:center; line-height:1.5; font-variant-numeric:tabular-nums; }
+#toast { position:absolute; left:50%; top:42px; transform:translateX(-50%); z-index:3; pointer-events:none; padding:6px 14px; border-radius:999px; background:rgba(8,12,20,.94); border:1px solid rgba(244,201,93,.5); color:var(--gold); font-size:13px; font-weight:700; opacity:0; transition:opacity .25s; white-space:nowrap; }
+#toast.show { opacity:1; }
+.deck { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:12px; margin-top:12px; }
+@media(max-width:760px){ .deck { grid-template-columns:1fr; } }
+.card { border:1px solid var(--line); border-radius:12px; padding:11px; background:rgba(255,255,255,.03); }
+.card + .card { margin-top:8px; }
+.card.sel { border-color:#f4c95d; background:rgba(244,201,93,.08); }
+.card.boss { border-color:#f472b6; background:rgba(244,114,182,.09); }
+.sec-t { font-size:12px; font-weight:800; color:#f4c95d; letter-spacing:.5px; margin:4px 0 8px; border-left:3px solid #f4c95d; padding-left:7px; }
+.ct { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; }
+.mu { color:var(--muted); font-size:11px; line-height:1.6; }
+.cheap { color:#86efac; font-size:11px; font-weight:700; }
+.dear { color:#fca5a5; font-size:11px; font-weight:700; }
+.bar { height:5px; border-radius:3px; background:rgba(255,255,255,.1); overflow:hidden; margin:6px 0; }
+.bar i { display:block; height:100%; transition:width .2s; }
+.rowbtn { display:flex; gap:6px; flex-wrap:wrap; margin-top:7px; }
+.mini { padding:5px 9px; border-radius:8px; border:1px solid var(--line-strong); background:rgba(244,201,93,.1); color:var(--soft); font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.mini:hover:not(:disabled) { background:rgba(244,201,93,.24); }
+.mini.go { border-color:rgba(163,230,53,.55); color:#bef264; background:rgba(163,230,53,.12); }
+.mini.on { border-color:#f4c95d; color:#1a150e; background:#f4c95d; }
+.mini.dull { background:rgba(255,255,255,.04); color:var(--muted); }
+.mini:disabled { opacity:.35; cursor:not-allowed; }
+.tabs { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px; }
+.tab { padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; }
+.tab.active { background:#f4c95d; color:#1a150e; border-color:transparent; }
+.achgrid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+.ach { border:1px solid var(--line); border-radius:8px; padding:6px; background:rgba(0,0,0,.2); opacity:.5; }
+.ach.got { opacity:1; border-color:rgba(244,201,93,.6); background:rgba(244,201,93,.1); }
+.ach b { display:block; font-size:14px; }
+.ach span { display:block; font-size:11px; font-weight:700; }
+.ach small { display:block; font-size:9px; color:var(--muted); }
+#log { max-height:110px; overflow:auto; margin-top:8px; padding:8px 10px; border:1px solid var(--line); border-radius:9px; background:rgba(0,0,0,.22); color:var(--muted); font-size:10px; line-height:1.7; }
+.tips kbd { display:inline-block; padding:1px 5px; border:1px solid var(--line-strong); border-radius:4px; font-size:11px; margin:0 2px; }
 </style>
 </head>
 <body>
@@ -22,41 +52,56 @@ canvas { display:block; width:min(94vw, 900px); height:auto; margin:0 auto; }
     <div class="brand-mini"><b>YUCON GAME</b> · 玉国游戏</div>
     <span data-userbar="compact" data-href="../../account.html" data-label="登录 / 注册"></span>
   </div>
-  <div class="ghead"><h1>金币狂奔 <span>Coin Rush 3D</span></h1><p>在限时内跑遍场地收集金币，躲开巡逻的机器人与滚木。</p></div>
+  <div class="ghead"><h1>金库密行 <span>十二关潜行劫案</span></h1><p>读巡逻节律、藏身阴影与柜后、撬锁取赃、控制噪音与负重，带齐必需赃物从暗门撤离；十重机关金库后挑战「御库·镇库金龙」。</p></div>
   <div class="scores">
-    <div class="score-box"><span>得分</span><b id="score">0</b></div>
-    <div class="score-box"><span>收集进度</span><b id="extra">0</b></div>
+    <div class="score-box"><span>总分</span><b id="score">0</b></div>
+    <div class="score-box"><span>倒计时 / 赃物</span><b id="extra">75s</b></div>
+    <div class="score-box"><span>金库</span><b id="stageTag">第 1/11 关</b></div>
     <div class="score-box hi"><span>最佳</span><b id="best">--</b></div>
   </div>
-  <div class="stage panel"><div class="canvas-wrap">
-    <canvas id="cv" width="900" height="560"></canvas>
-    <div id="hudline">走进场景，用键盘或屏幕按钮控制主角</div>
-    
-    <div class="dpads">
-      <button class="dpad" id="mLeft">◀</button>
-      <button class="dpad" id="mFwd">▲</button>
-      <button class="dpad" id="mRight">▶</button>
-      <button class="dpad" id="mBack">▼</button>
+  <div class="stage panel">
+    <div class="canvas-wrap">
+      <canvas id="cv" width="900" height="540"></canvas>
+      <div id="hudline">金库密行 · 避开视野，撬锁取赃后从绿色暗门撤离</div>
+      <div id="toast"></div>
+      <div class="overlay" id="overlay">
+        <div class="big">🗝️</div>
+        <h2 id="ovTitle">金库密行 · 十二关潜行劫案</h2>
+        <p id="ovText">天下钱庄十二重机关金库，守卫持灯巡逻、探照灯扫射、巡逻犬听声辨位。潜行放慢脚步、疾行会引来注意、贴柜屏息可隐身；撬开金匣取走必需赃物，再回到左下角绿色暗门撤离。第 11 关迎战「镇库金龙」。</p>
+        <div class="row"><button class="gbtn primary" id="ovAgain">潜入第一重金库</button></div>
+      </div>
     </div>
-    <div class="ctrl">
-      <button class="act" id="mAct">E 交互 / 射击</button>
-      <button class="act" id="mJump">J 跳跃</button>
+    <div class="row" style="margin-top:12px">
+      <button class="gbtn primary" id="newBtn">重开十一关</button>
+      <button class="gbtn" id="actBtn">🗝️ 撬锁（按住 E）</button>
+      <button class="gbtn" id="modeBtn">👣 潜行 / 疾行</button>
+      <button class="gbtn" id="hideBtn">🕶️ 贴柜屏息</button>
     </div>
-    <div class="overlay" id="overlay">
-      <div class="big">🪙</div>
-      <h2 id="ovTitle">金币狂奔</h2>
-      <p id="ovText">主角可自由走动与跳跃，靠近金币自动收集。机器人和滚木会扣分，集齐目标金币即获胜。</p>
-      <div class="row"><button class="gbtn primary" id="ovAgain">开始游戏</button></div>
+    <div class="deck">
+      <div class="card">
+        <div class="tabs" id="panelTabs">
+          <button class="tab active" data-tab="gear">🎒 装备 / 道具</button>
+          <button class="tab" data-tab="shop">🌑 黑市升级</button>
+          <button class="tab" data-tab="ach">🏅 成就图鉴</button>
+        </div>
+        <div id="panelBody"></div>
+      </div>
+      <div class="card">
+        <div class="sec-t">夜行要诀</div>
+        <p class="mu">① <b>视野与警戒</b>：进入守卫扇形光锥每秒警戒 +28%，满 100% 触发全库警报；脱离视野缓慢回落，蓝色阴影带几乎不会被发现。</p>
+        <p class="mu">② <b>移动取舍</b>：潜行安静但慢；疾行快却有脚步声，会吸引守卫与巡逻犬；贴柜屏息不可移动，但视野完全不可见。</p>
+        <p class="mu">③ <b>撬锁与负重</b>：靠近金匣按住撬锁，银锭金叶越重越拖慢移速；按 Q 弃赃减重会发出巨响，贪心还是轻装由你决定。</p>
+        <p class="mu">④ <b>撤离评价</b>：带齐必需赃物回到绿色暗门，按用时与警报评 1~3 星；零警报额外「幽影奖金」。</p>
+        <div id="log"></div>
+      </div>
     </div>
-  </div></div>
-  <div class="row" style="margin-top:12px"><button class="gbtn primary" id="newBtn">开始 / 重玩</button></div>
-  <p class="tips">键盘 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键走动，<kbd>Q</kbd><kbd>R</kbd> 或拖动画面转视角，<kbd>J</kbd> 跳跃，<kbd>E</kbd>/空格 交互；手机用屏幕按钮与拖动。</p>
+  </div>
+  <p class="tips">操作：<kbd>WASD / 方向键</kbd> 移动，<kbd>Shift</kbd> 疾行，<kbd>C</kbd> 潜行，<kbd>H</kbd> 贴柜屏息，<kbd>E / 空格</kbd> 撬锁，<kbd>Q</kbd> 弃赃，<kbd>1~4</kbd> 道具；手机用下方按钮。</p>
 </div>
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/secure.js"></script>
 <script src="../../assets/js/account.js"></script>
 <script src="../../assets/js/userbar.js"></script>
-<script src="../../assets/js/m3d.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
